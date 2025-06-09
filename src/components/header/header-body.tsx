@@ -1,0 +1,71 @@
+import Image from "next/image";
+import Link from "next/link";
+import React from "react";
+import { FiSearch } from "react-icons/fi";
+import { GoHeart } from "react-icons/go";
+import ShoppingBag from "@/assets/icons/ShoppingBag";
+import Avatar from "@/assets/icons/avatar";
+
+const HeaderBody = () => {
+  return (
+    <div className="h-[80px]">
+      <div className="container h-full flex items-center bg-white">
+        {/* Logo */}
+        <Link href="/">
+          <Image
+            src="/icons/Logo.svg"
+            alt="Fitvibe Logo"
+            width={130}
+            height={36}
+            className="block"
+          />
+        </Link>
+
+        {/* Navigation - Desktop */}
+        <nav className="ml-[63px] hidden md:flex items-center space-x-10 text-third font-semibold">
+          <Link href="/">Home</Link>
+          <Link href="/about">About</Link>
+          <Link href="/contact">Contact</Link>
+        </nav>
+
+        {/* Search Bar */}
+        <div className="flex-1 max-w-[711px] ml-14 hidden md:block">
+          <div className="relative">
+            <FiSearch
+              size={16}
+              color="#32323280"
+              className="absolute top-4 left-4"
+            />
+            <input
+              type="text"
+              placeholder="Search..."
+              className="w-full h-12 pl-10 pr-10 py-2 border border-gray-300 rounded-[50px] focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all placeholder:text-base"
+            />
+          </div>
+        </div>
+
+        {/* Action Icons */}
+        <div className="ml-9.5 flex items-center space-x-[15px]">
+          <button className="w-[50px] h-[49px] flex items-center justify-center md:flex p-2 bg-[#efefef] rounded-full cursor-pointer">
+            <GoHeart size={20} color="#000000" />
+          </button>
+          <button className="w-[50px] h-[49px] relative flex items-center justify-center md:flex p-2 bg-[#efefef] rounded-full cursor-pointer">
+            <ShoppingBag />
+            <span className="absolute -top-1 -right-1 bg-third text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+              2
+            </span>
+          </button>
+          <button className="w-[50px] h-[49px] flex items-center justify-center md:flex p-2 bg-[#db4444] rounded-full cursor-pointer">
+            <Avatar />
+          </button>
+          <button className="h-[49px] pl-4 pr-5 py-3 rounded-[27px] md:flex items-center gap-2.5 transition-colors font-medium text-[21px] leading-[23px] border border-[#1417214d] cursor-pointer">
+            <Avatar size={16} color="#141721" />
+            <span>Sign in</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default HeaderBody;
