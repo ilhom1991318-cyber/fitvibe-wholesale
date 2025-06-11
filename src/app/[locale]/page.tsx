@@ -1,3 +1,9 @@
+import HeroSection from "./hero-section";
+
 export default function Home() {
-  return <div>Hello world</div>;
+  return (
+    <div>
+      <HeroSection />
+    </div>
+  );
 }
