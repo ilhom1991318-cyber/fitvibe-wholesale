@@ -1,12 +1,10 @@
 import React from "react";
-import HeaderTop from "./header-top";
 import HeaderBody from "./header-body";
 import HeaderNavigation from "./header-navigation";
 
 const Header = () => {
   return (
-    <header>
-      <HeaderTop />
+    <header className="sticky top-0 w-full z-10">
       <HeaderBody />
       <HeaderNavigation />
     </header>

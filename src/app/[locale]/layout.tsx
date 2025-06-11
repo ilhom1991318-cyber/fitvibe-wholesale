@@ -6,6 +6,7 @@ import Footer from "@/components/footer";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import HeaderTop from "@/components/header/header-top";
 
 const gilroy = localFont({
   src: [
@@ -87,6 +88,7 @@ export default async function RootLayout({
       <body className={`${gilroy.className} antialiased`}>
         <NextIntlClientProvider>
           <div className="flex min-h-screen flex-col">
+            <HeaderTop />
             <Header />
             <main className="grow">{children}</main>
             <Footer />
