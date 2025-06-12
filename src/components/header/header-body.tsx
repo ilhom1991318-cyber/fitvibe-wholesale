@@ -8,8 +8,8 @@ import Avatar from "@/assets/icons/avatar";
 
 const HeaderBody = () => {
   return (
-    <div className="h-[80px]">
-      <div className="container h-full flex items-center bg-white">
+    <div className="h-[80px] bg-white">
+      <div className="container h-full flex items-center">
         {/* Logo */}
         <Link href="/">
           <Image
