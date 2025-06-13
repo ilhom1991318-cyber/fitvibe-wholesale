@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+// Import Swiper styles
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+import "swiper/css/autoplay";
 import "../globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
@@ -85,7 +90,7 @@ export default async function RootLayout({
 
   return (
     <html lang={locale}>
-      <body className={`${gilroy.className} antialiased`}>
+      <body className={`${gilroy.className} antialiased overflow-x-hidden`}>
         <NextIntlClientProvider>
           <div className="flex min-h-screen flex-col">
             <HeaderTop />

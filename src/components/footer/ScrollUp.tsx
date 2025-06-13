@@ -6,7 +6,7 @@ const ScrollUp = () => {
   return (
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="fixed bottom-8 right-8 bg-[#111] border border-gray-700 rounded-full p-3 shadow-lg hover:bg-gray-900 transition-colors"
+      className="fixed bottom-8 right-8 bg-primary border border-gray-700 rounded-full p-3 shadow-lg hover:bg-gray-900 transition-colors"
       aria-label="Scroll to top"
     >
       <IoIosArrowUp />

@@ -111,8 +111,8 @@ const BrandsCarousel = () => {
                 </div>
               </CarouselItem>
             </CarouselContent>
-            <CarouselPrevious className="" />
-            <CarouselNext className="" />
+            <CarouselPrevious className="w-18 h-18 [&_svg]:!w-8 [&_svg]:!h-8 -translate-x-11 max-[1700px]:translate-x-20 cursor-pointer" />
+            <CarouselNext className="w-18 h-18 [&_svg]:!w-8 [&_svg]:!h-8 translate-x-11 max-[1700px]:-translate-x-20 cursor-pointer" />
           </Carousel>
         </div>
       </div>
