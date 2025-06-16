@@ -11,7 +11,6 @@ interface CartItem {
   originalPrice?: number;
   quantity: number;
   image: string;
-  selected: boolean;
   hasDiscount?: boolean;
   discountPercent?: number;
 }
@@ -24,7 +23,6 @@ export default function ShoppingCartPage() {
       price: 68899,
       quantity: 1,
       image: "/images/product-3.png",
-      selected: true,
     },
     {
       id: 2,
@@ -33,7 +31,6 @@ export default function ShoppingCartPage() {
       originalPrice: 78899,
       quantity: 1,
       image: "/images/product-3.png",
-      selected: true,
       hasDiscount: true,
       discountPercent: 10,
     },
@@ -43,7 +40,6 @@ export default function ShoppingCartPage() {
       price: 68899,
       quantity: 1,
       image: "/images/product-3.png",
-      selected: false,
     },
   ]);
 
@@ -58,20 +54,12 @@ export default function ShoppingCartPage() {
     );
   };
 
-  const toggleSelection = (id: number) => {
-    setCartItems((items) =>
-      items.map((item) =>
-        item.id === id ? { ...item, selected: !item.selected } : item
-      )
-    );
-  };
-
   const removeItem = (id: number) => {
     setCartItems((items) => items.filter((item) => item.id !== id));
   };
 
-  const selectedItems = cartItems.filter((item) => item.selected);
-  const subtotal = selectedItems.reduce(
+  // All items are always counted for summary now
+  const subtotal = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
   );
@@ -100,30 +88,6 @@ export default function ShoppingCartPage() {
         <div className="lg:col-span-2 space-y-4">
           {cartItems.map((item) => (
             <div key={item.id} className="flex items-center p-4">
-              {/* Checkbox */}
-              <button
-                onClick={() => toggleSelection(item.id)}
-                className={`w-6 h-6 mr-[52px] rounded border-2 flex items-center justify-center ${
-                  item.selected
-                    ? "bg-[#ff4d6d] border-[#ff4d6d]"
-                    : "border-[#e0e0e0] hover:border-[#ff4d6d]"
-                }`}
-              >
-                {item.selected && (
-                  <svg
-                    className="w-4 h-4 text-white"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                )}
-              </button>
-
               {/* Product Image */}
               <div className="relative mr-5">
                 <div className="w-[152px] h-[152px] border border-[#e0e0e0] rounded-lg p-2 flex items-center justify-center">
