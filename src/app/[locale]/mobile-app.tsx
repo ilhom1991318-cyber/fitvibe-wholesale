@@ -28,7 +28,7 @@ const MobileApp = () => {
             alt="A hand hoding a phone which has fit-vibe app on the screen"
             width={567}
             height={465}
-            className="absolute right-[62px] bottom-0 max-w-[567px] max-h-[465px] object-cover"
+            className="absolute right-[62px] max-[1400px]:right-[0px] bottom-0 max-w-[567px] max-h-[465px] object-cover"
           />
         </div>
       </div>

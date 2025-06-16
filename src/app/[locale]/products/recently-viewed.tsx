@@ -19,14 +19,14 @@ const RecentlyViewed = () => {
           {Array.from({ length: 5 }).map((_, index) => (
             <CarouselItem
               key={index}
-              className="pl-5 md:basis-1/2 lg:basis-1/4"
+              className="pl-5 md:basis-1/3 min-[1300px]:!basis-1/4"
             >
               <ProductCard className="!h-[484px] [&_.product-img]:h-[302px] [&_.product-title]:text-[21px] [&_.product-title]:font-bold [&_.product-add-to-bag]:w-[58px] [&_.product-add-to-bag]:h-[58px]" />
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="w-18 h-18 [&_svg]:!w-8 [&_svg]:!h-8 -translate-x-11 cursor-pointer" />
-        <CarouselNext className="w-18 h-18 [&_svg]:!w-8 [&_svg]:!h-8 translate-x-11 cursor-pointer" />
+        <CarouselPrevious className="w-18 h-18 [&_svg]:!w-8 [&_svg]:!h-8 -translate-x-11 max-[1700px]:translate-x-2 cursor-pointer" />
+        <CarouselNext className="w-18 h-18 [&_svg]:!w-8 [&_svg]:!h-8 translate-x-11 max-[1700px]:-translate-x-2 cursor-pointer" />
       </Carousel>
     </div>
   );

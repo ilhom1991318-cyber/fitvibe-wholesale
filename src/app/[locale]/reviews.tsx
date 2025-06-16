@@ -8,7 +8,7 @@ import "swiper/css/autoplay";
 import type { SwiperRef } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import { Card, CardContent } from "@/components/ui/card";
-import { Star, ChevronUp, ChevronDown } from "lucide-react";
+import { Star } from "lucide-react";
 import Image from "next/image";
 
 interface Testimonial {
@@ -56,7 +56,7 @@ const Reviews = () => {
   return (
     <section className="relative h-[784px] bg-[url('/images/reviews-bg.png')] bg-cover bg-center bg-black/60 overflow-hidden">
       <div className="absolute inset-0 bg-black/60">
-        <div className="container h-full flex items-center justify-between">
+        <div className="container h-full flex items-center gap-5 justify-between">
           <div className="max-w-[642px]">
             <h2 className="mb-5 text-white text-[64px] font-bold">Reviews</h2>
             <p className="mb-[55px] text-[21px] leading-[1.5] text-white">
@@ -73,7 +73,7 @@ const Reviews = () => {
                   width={56}
                   height={56}
                 />
-                <p className="text-[21px] leading-[1.5] text-white">
+                <p className="text-[21px] text-center leading-[1.5] text-white">
                   ullamcorper odio
                 </p>
               </div>
@@ -84,7 +84,7 @@ const Reviews = () => {
                   width={56}
                   height={56}
                 />
-                <p className="text-[21px] leading-[1.5] text-white">
+                <p className="text-[21px] text-center leading-[1.5] text-white">
                   ullamcorper odio
                 </p>
               </div>
@@ -95,7 +95,7 @@ const Reviews = () => {
                   width={56}
                   height={56}
                 />
-                <p className="text-[21px] leading-[1.5] text-white">
+                <p className="text-[21px] text-center leading-[1.5] text-white">
                   ullamcorper odio
                 </p>
               </div>
@@ -156,18 +156,8 @@ const Reviews = () => {
               ))}
             </Swiper>
 
-            {/* Custom Navigation Buttons */}
-            <div className="absolute bottom-14 right-4 z-50 flex flex-col gap-2">
-              <button className="swiper-button-prev-custom h-8 w-8 bg-white rounded-full flex items-center justify-center shadow-md hover:bg-gray-100 transition-colors">
-                <ChevronUp size={16} />
-              </button>
-              <button className="swiper-button-next-custom h-8 w-8 bg-white rounded-full flex items-center justify-center shadow-md hover:bg-gray-100 transition-colors">
-                <ChevronDown size={16} />
-              </button>
-            </div>
-
             {/* Custom Pagination */}
-            <div className="custom-pagination absolute !left-0 !right-auto -translate-x-[101px] z-10 flex items-center gap-1 rotate-90"></div>
+            <div className="custom-pagination absolute !left-0 !right-auto -translate-x-[101px] max-[1400px]:-translate-x-[65px] z-10 flex items-center gap-1 rotate-90"></div>
           </div>
         </div>
       </div>

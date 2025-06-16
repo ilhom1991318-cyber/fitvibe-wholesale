@@ -42,7 +42,7 @@ const Bestsellers = () => {
               {Array.from({ length: 10 }).map((_, index) => (
                 <CarouselItem
                   key={index}
-                  className="pl-5 md:basis-1/2 lg:basis-1/6"
+                  className="pl-5 md:basis-1/5 min-[1400px]:!basis-1/6"
                 >
                   <ProductCard className="!h-[366px] bg-white" />
                 </CarouselItem>

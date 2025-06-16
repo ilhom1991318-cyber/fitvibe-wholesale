@@ -74,7 +74,7 @@ const ShopByCategory = () => {
           Shop by category
         </h2>
 
-        <div className="grid grid-cols-4 md:grid-cols-8 gap-6 md:gap-8 grid-rows-[177px]">
+        <div className="grid grid-cols-4 md:grid-cols-8 gap-6 md:gap-8 grid-rows-[177px] max-[1400px]:grid-rows-[140px]">
           {categories.map((category) => (
             <Link
               key={category.id}
