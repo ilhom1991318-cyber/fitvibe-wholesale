@@ -9,6 +9,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import RecentlyViewed from "../recently-viewed";
 
 export default function ProductDetail() {
   const [quantity, setQuantity] = useState(1);
@@ -354,7 +355,7 @@ export default function ProductDetail() {
         </div>
 
         {/* Customer Reviews Section */}
-        <div className="mt-12 border-t border-[#e0e0e0] pt-8">
+        <div className="mt-12 mb-7.5 border-t border-[#e0e0e0] pt-8">
           <h2 className="text-xl font-bold text-[#1a1a1a] mb-6">
             Customer reviews
           </h2>
@@ -512,6 +513,8 @@ export default function ProductDetail() {
             </div>
           </div>
         </div>
+
+        <RecentlyViewed />
       </div>
     </section>
   );

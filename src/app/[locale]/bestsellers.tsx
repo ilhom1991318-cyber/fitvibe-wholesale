@@ -44,7 +44,7 @@ const Bestsellers = () => {
                   key={index}
                   className="pl-5 md:basis-1/5 min-[1400px]:!basis-1/6"
                 >
-                  <ProductCard className="!h-[366px] bg-white" />
+                  <ProductCard className="bg-white" />
                 </CarouselItem>
               ))}
             </CarouselContent>

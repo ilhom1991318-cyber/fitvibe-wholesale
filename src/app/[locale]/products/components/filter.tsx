@@ -13,7 +13,7 @@ import { Slider } from "@/components/slider";
 
 const Filter = () => {
   return (
-    <div className="w-[365px] h-[900px] px-7.5 shrink-0 sticky top-0">
+    <div className="w-[365px] h-[900px] px-7.5 shrink-0 sticky top-0 overflow-auto">
       <h3 className="mb-7.5 text-4xl font-semibold text-black">Filters</h3>
 
       <Accordion type="multiple">

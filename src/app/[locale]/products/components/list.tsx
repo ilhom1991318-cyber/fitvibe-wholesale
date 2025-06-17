@@ -23,7 +23,7 @@ const ProductsList = () => {
         </Button>
       </div>
 
-      <ul className="grid grid-cols-4 max-[1400px]:grid-cols-3 grid-rows-[366px] gap-[21px_27px]">
+      <ul className="grid grid-cols-4 max-[1400px]:grid-cols-3 gap-[21px_27px]">
         <li>
           <ProductCard />
         </li>

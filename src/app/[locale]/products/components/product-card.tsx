@@ -28,9 +28,10 @@ const ProductCard = ({ className }: { className?: string }) => {
           className="product-img w-full h-[210px] object-contain rounded-xl"
         />
       </div>
-      <div className="p-5 flex-grow">
-        <h3 className="product-title font-semibold text-base">
-          21 Centruy, Calcium magnesium Zinc + D3
+      <div className="p-5 flex-grow flex flex-col justify-between gap-2">
+        <h3 className="product-title font-semibold text-base line-clamp-3">
+          California Gold Nutrition, LactoBif® 100 Probiotics, 100 Billion CFU,
+          30 Veggie Capsules
         </h3>
 
         <div className="flex items-center justify-between">

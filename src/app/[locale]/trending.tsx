@@ -41,7 +41,7 @@ const Trending = () => {
                   key={index}
                   className="pl-5 md:basis-1/2 lg:basis-1/4"
                 >
-                  <ProductCard className="!h-[484px] [&_.product-img]:h-[302px] [&_.product-title]:text-[21px] [&_.product-title]:font-bold [&_.product-add-to-bag]:w-[58px] [&_.product-add-to-bag]:h-[58px]" />
+                  <ProductCard className="[&_.product-img]:h-[302px] [&_.product-title]:text-[21px] [&_.product-title]:font-bold [&_.product-add-to-bag]:w-[58px] [&_.product-add-to-bag]:h-[58px]" />
                 </CarouselItem>
               ))}
             </CarouselContent>
