@@ -8,12 +8,14 @@ import Reviews from "./reviews";
 import ShopByCategory from "./shop-by-category";
 import SpecialOffers from "./special-offers";
 import Trending from "./trending";
+import Why from "./why";
 
 export default function Home() {
   return (
     <div>
       <HeroSection />
       <BrandsCarousel />
+      <Why />
       <Bestsellers />
       <Trending />
       <Recommended />
