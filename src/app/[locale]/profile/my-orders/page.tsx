@@ -19,7 +19,12 @@ const Page = () => {
             21 Century, Calcium magnesium Zinc + D3
           </h3>
           <div>
-            <Badge variant="default">On the way</Badge>
+            <Badge
+              variant="default"
+              className="py-2 px-[15px] rounded-[50px] bg-[#f7f8f7] text-[18px] font-medium leading-normal text-[#ff9211]"
+            >
+              On the way
+            </Badge>
           </div>
           <div className="flex items-center gap-[5px] justify-between mt-2">
             <span className="text-[18px] leading-normal font-medium text-[#FF385C]">
@@ -46,7 +51,10 @@ const Page = () => {
             21 Century, Calcium magnesium Zinc + D3
           </h3>
           <div>
-            <Badge variant="default" className="text-[#0ba95a]">
+            <Badge
+              variant="default"
+              className="py-2 px-[15px] rounded-[50px] bg-[#f7f8f7] text-[18px] font-medium leading-normal text-[#0ba95a]"
+            >
               Delivered
             </Badge>
           </div>

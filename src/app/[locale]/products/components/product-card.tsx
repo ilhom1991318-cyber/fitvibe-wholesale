@@ -2,7 +2,7 @@ import React from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { GoHeart } from "react-icons/go";
+import { GoHeartFill } from "react-icons/go";
 import { cn } from "@/lib/utils";
 
 const ProductCard = ({ className }: { className?: string }) => {
@@ -17,8 +17,8 @@ const ProductCard = ({ className }: { className?: string }) => {
         <Badge className="absolute top-2.5 left-2.5 w-[53px] h-[40px] p-0 bg-[#0ba95a] text-base  font-bold">
           -10%
         </Badge>
-        <div className="absolute top-2.5 right-2.5 w-[24px] h-[24px] flex items-center justify-center cursor-pointer text-primary opacity-50">
-          <GoHeart size={22} />
+        <div className="absolute top-2.5 right-2.5 w-[24px] h-[24px] flex items-center justify-center cursor-pointer text-primary">
+          <GoHeartFill size={22} color="#ff385c" />
         </div>
         <Image
           src={"/images/product.png"}
