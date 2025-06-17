@@ -1,4 +1,4 @@
-import Image from "next/image";
+// import Image from "next/image";
 import Link from "next/link";
 import type { FC } from "react";
 import { HiOutlineLocationMarker } from "react-icons/hi";
@@ -17,7 +17,7 @@ const Footer: FC = () => {
       <div className="container">
         <div className="flex flex-col md:flex-row mb-12">
           {/* Logo */}
-          <div className="mb-8 md:mb-0">
+          {/* <div className="mb-8 md:mb-0">
             <Link href="/" className="inline-block">
               <Image
                 src="/icons/Logo.svg"
@@ -27,7 +27,7 @@ const Footer: FC = () => {
                 className="block"
               />
             </Link>
-          </div>
+          </div> */}
 
           {/* Contact Info */}
           <div className="mb-8 ml-[91px]">
