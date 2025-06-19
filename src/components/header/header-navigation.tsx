@@ -14,8 +14,10 @@ import {
   HoverCardTrigger,
 } from "../ui/hover-card";
 import { MdKeyboardArrowRight } from "react-icons/md";
+import { useTranslations } from "next-intl";
 
 const HeaderNavigation = () => {
+  const t = useTranslations("header");
   return (
     <div className="h-[74px] bg-primary">
       <div className="container h-full">
@@ -25,10 +27,10 @@ const HeaderNavigation = () => {
               name="categories"
               id="categories"
               defaultValue={"all"}
-              className="w-[194px] h-[49px] pr-4 appearance-none bg-[#FFFFFF33] text-white rounded-[29px] text-center text-[21px] leading-[100%]"
+              className="h-[49px] pl-5 pr-[42px] appearance-none bg-[#FFFFFF33] text-white rounded-[29px] text-center text-[21px] leading-[100%]"
             >
               <option value="all" disabled>
-                All categories
+                {t("All categories")}
               </option>
             </select>
             <MdKeyboardArrowRight className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white size-6 rotate-90" />
@@ -40,7 +42,7 @@ const HeaderNavigation = () => {
                 <li className="h-[49px] p-[15px] flex items-center gap-2 cursor-pointer rounded-[60px] hover:bg-[#ffffff33] transition-colors">
                   <Capsule />
                   <span className="font-medium text-base text-secondary">
-                    Supplements
+                    {t("Supplements")}
                   </span>
                 </li>
               </HoverCardTrigger>
@@ -58,38 +60,44 @@ const HeaderNavigation = () => {
             <li className="h-[49px] p-[15px] flex items-center gap-2 cursor-pointer rounded-[60px] hover:bg-[#ffffff33] transition-colors">
               <Dumbbell />
               <span className="font-medium text-base text-secondary">
-                Sport
+                {t("Sport")}
               </span>
             </li>
             <li className="h-[49px] p-[15px] flex items-center gap-2 cursor-pointer rounded-[60px] hover:bg-[#ffffff33] transition-colors">
               <Leaf />
               <span className="font-medium text-base text-secondary">
-                Personal care
+                {t("Personal care")}
               </span>
             </li>
             <li className="h-[49px] p-[15px] flex items-center gap-2 cursor-pointer rounded-[60px] hover:bg-[#ffffff33] transition-colors">
               <Mask />
               <span className="font-medium text-base text-secondary">
-                Beauty
+                {t("Beauty")}
               </span>
             </li>
             <li className="h-[49px] p-[15px] flex items-center gap-2 cursor-pointer rounded-[60px] hover:bg-[#ffffff33] transition-colors">
               <Grocery />
               <span className="font-medium text-base text-secondary">
-                Grocery
+                {t("Grocery")}
               </span>
             </li>
             <li className="h-[49px] p-[15px] flex items-center gap-2 cursor-pointer rounded-[60px] hover:bg-[#ffffff33] transition-colors">
               <Home />
-              <span className="font-medium text-base text-secondary">Home</span>
+              <span className="font-medium text-base text-secondary">
+                {t("Home")}
+              </span>
             </li>
             <li className="h-[49px] p-[15px] flex items-center gap-2 cursor-pointer rounded-[60px] hover:bg-[#ffffff33] transition-colors">
               <Baby />
-              <span className="font-medium text-base text-secondary">Baby</span>
+              <span className="font-medium text-base text-secondary">
+                {t("Baby")}
+              </span>
             </li>
             <li className="h-[49px] p-[15px] flex items-center gap-2 cursor-pointer rounded-[60px] hover:bg-[#ffffff33] transition-colors">
               <Pet />
-              <span className="font-medium text-base text-secondary">Pet</span>
+              <span className="font-medium text-base text-secondary">
+                {t("Pet")}
+              </span>
             </li>
           </ul>
 
@@ -99,7 +107,7 @@ const HeaderNavigation = () => {
             href="/brands"
             className="font-bold text-secondary leading-[100%]"
           >
-            Brands
+            {t("Brands")}
           </Link>
         </div>
       </div>

@@ -1,6 +1,28 @@
 {
-  "HomePage": {
-    "title": "Hello world!",
-    "about": "Go to the about page"
+  "header": {
+    "Home": "Главная",
+    "About": "О нас",
+    "Contact": "Контакты",
+    "Sign in": "Войти",
+    "All categories": "Все категории",
+    "Supplements": "Добавки",
+    "Sport": "Спорт",
+    "Personal care": "Личная гигиена",
+    "Beauty": "Красота",
+    "Grocery": "Продукты",
+    "Baby": "Детские товары",
+    "Pet": "Домашние животные",
+    "Brands": "Бренды"
+  },
+  "why": {
+    "Why FitVibe?": "Почему FitVibe?",
+    "authenticProducts": "{count}+ Аутентичных продуктов",
+    "Directly sourced products from authorized distributors": "Продукты напрямую от авторизованных дистрибьюторов",
+    "Freshness guaranteed": "Гарантия свежести",
+    "freshnessDescription": "Температурный контроль для обеспечения качества.",
+    "24/7 customer service": "Круглосуточная поддержка клиентов",
+    "customerServiceDescription": "Служба поддержки на расстоянии одного клика.",
+    "Genuine reviews": "Подлинные отзывы",
+    "verifiedReviews": "Проверенные отзывы клиентов помогают вам принимать более обоснованные решения при покупке."
   }
 }

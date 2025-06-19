@@ -5,8 +5,10 @@ import { FiSearch } from "react-icons/fi";
 import { GoHeart } from "react-icons/go";
 import ShoppingBag from "@/assets/icons/ShoppingBag";
 import Avatar from "@/assets/icons/avatar";
+import { useTranslations } from "next-intl";
 
 const HeaderBody = () => {
+  const t = useTranslations("header");
   return (
     <div className="h-[80px] bg-white">
       <div className="container h-full flex items-center">
@@ -23,9 +25,9 @@ const HeaderBody = () => {
 
         {/* Navigation - Desktop */}
         <nav className="ml-[63px] hidden md:flex items-center space-x-10 text-third font-semibold">
-          <Link href="/">Home</Link>
-          <Link href="/about">About</Link>
-          <Link href="/contact">Contact</Link>
+          <Link href="/">{t("Home")}</Link>
+          <Link href="/about">{t("About")}</Link>
+          <Link href="/contact">{t("Contact")}</Link>
         </nav>
 
         {/* Search Bar */}
@@ -60,7 +62,7 @@ const HeaderBody = () => {
           </button>
           <button className="h-[49px] pl-4 pr-5 py-3 rounded-[27px] md:flex items-center gap-2.5 transition-colors font-medium text-[21px] leading-[23px] border border-[#1417214d] cursor-pointer">
             <Avatar size={16} color="#141721" />
-            <span>Sign in</span>
+            <span>{t("Sign in")}</span>
           </button>
         </div>
       </div>

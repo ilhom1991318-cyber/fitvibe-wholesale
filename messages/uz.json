@@ -1,6 +1,28 @@
 {
-  "HomePage": {
-    "title": "Hello world!",
-    "about": "Go to the about page"
+  "header": {
+    "Home": "Asosiy",
+    "About": "Biz haqimizda",
+    "Contact": "Aloqa",
+    "Sign in": "Kirish",
+    "All categories": "Barcha kategoriyalar",
+    "Supplements": "Qo'shimchalar",
+    "Sport": "Sport",
+    "Personal care": "Shaxsiy parvarish",
+    "Beauty": "Go'zallik",
+    "Grocery": "Mahsulotlar",
+    "Baby": "Bolalar tovarlari",
+    "Pet": "Uy hayvonlari",
+    "Brands": "Brendlar"
+  },
+  "why": {
+    "Why FitVibe?": "Nima uchun FitVibe?",
+    "authenticProducts": "{count}+ Asl mahsulotlar",
+    "Directly sourced products from authorized distributors": "Mahsulotlar to'g'ridan-to'g'ri ruxsat etilgan distribyutorlardan",
+    "Freshness guaranteed": "Yangi mahsulotlar kafolati",
+    "freshnessDescription": "Sifatni ta'minlash uchun harorat nazorati ostidagi omborlar.",
+    "24/7 customer service": "24/7 mijozlarga xizmat ko'rsatish",
+    "customerServiceDescription": "Mijozlarga xizmat ko'rsatish bir klik masofasida.",
+    "Genuine reviews": "Haqiqiy sharhlar",
+    "verifiedReviews": "Tasdiqlangan mijoz sharhlari sizga aqlli xarid qilish qarorlarini qabul qilishda yordam beradi."
   }
 }
