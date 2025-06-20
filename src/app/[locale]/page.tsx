@@ -10,12 +10,18 @@ import SpecialOffers from "./special-offers";
 import Trending from "./trending";
 import Why from "./why";
 
-export default function Home() {
+type Props = {
+  params: { locale: string };
+};
+
+export default function Home({ params }: Props) {
+  const { locale } = params;
+
   return (
     <div>
       <HeroSection />
       <BrandsCarousel />
-      <Why />
+      <Why locale={locale} />
       <Bestsellers />
       <Trending />
       <Recommended />

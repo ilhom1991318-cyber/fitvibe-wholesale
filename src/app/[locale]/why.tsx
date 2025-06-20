@@ -1,9 +1,37 @@
-import { useTranslations } from "next-intl";
+import { getAdvantages } from "@/lib/api/advantages";
+import { Advantage } from "@/types/advantages";
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import React from "react";
 
-const Why = () => {
-  const t = useTranslations("why");
+interface WhyProps {
+  locale: string;
+}
+
+const getTitle = (adv: Advantage, locale: string) =>
+  locale === "uz"
+    ? adv.title_uz
+    : locale === "en"
+    ? adv.title_en
+    : adv.title_ru;
+
+const getDescription = (adv: Advantage, locale: string) =>
+  locale === "uz"
+    ? adv.description_uz
+    : locale === "en"
+    ? adv.description_en
+    : adv.description_ru;
+
+const Why = async ({ locale }: WhyProps) => {
+  const lang = typeof locale === "string" ? locale : "ru";
+
+  const t = await getTranslations("why");
+  let advantages: Advantage[] = [];
+  try {
+    const res = await getAdvantages();
+    advantages = res.data || [];
+  } catch {
+    advantages = [];
+  }
 
   return (
     <section className="pb-[77px]">
@@ -12,74 +40,34 @@ const Why = () => {
           {t("Why FitVibe?")}
         </h2>
         <div className="grid grid-cols-4 gap-5">
-          <div className="py-7.5 flex flex-col items-center border border-[#e4e4e4] rounded-[20px] text-center">
-            <Image
-              src="/icons/reward.svg"
-              alt="Reward icon"
-              width={48}
-              height={48}
-              className="mb-[33px]"
-            />
-            <div className="max-w-[231px] w-full">
-              <h3 className="mb-1.5 font-bold text-[26px]">
-                {t("authenticProducts", { count: 50000 })}
-              </h3>
-              <p className="text-[18px] leading-normal text-[#414141]">
-                {t("Directly sourced products from authorized distributors")}
-              </p>
+          {/* Dynamic advantages */}
+          {advantages.map((adv) => (
+            <div
+              key={adv.id}
+              className="py-7.5 flex flex-col items-center border border-[#e4e4e4] rounded-[20px] text-center"
+            >
+              <Image
+                src={
+                  adv.file?.thumbnails?.icon?.src ||
+                  adv.file?.thumbnails?.small?.src ||
+                  adv.file?.thumbnails?.normal?.src ||
+                  "/icons/reward.svg"
+                }
+                alt={getTitle(adv, lang)}
+                width={48}
+                height={48}
+                className="mb-[33px]"
+              />
+              <div className="max-w-[231px] w-full">
+                <h3 className="mb-1.5 font-bold text-[26px]">
+                  {getTitle(adv, lang)}
+                </h3>
+                <p className="text-[18px] leading-normal text-[#414141]">
+                  {getDescription(adv, lang)}
+                </p>
+              </div>
             </div>
-          </div>
-          <div className="py-7.5 flex flex-col items-center border border-[#e4e4e4] rounded-[20px] text-center">
-            <Image
-              src="/icons/fresh.svg"
-              alt="Reward icon"
-              width={48}
-              height={48}
-              className="mb-[33px]"
-            />
-            <div className="max-w-[231px] w-full">
-              <h3 className="mb-1.5 font-bold text-[26px]">
-                {t("Freshness guaranteed")}
-              </h3>
-              <p className="text-[18px] leading-normal text-[#414141]">
-                {t("freshnessDescription")}
-              </p>
-            </div>
-          </div>
-          <div className="py-7.5 flex flex-col items-center border border-[#e4e4e4] rounded-[20px] text-center">
-            <Image
-              src="/icons/24-7.svg"
-              alt="Reward icon"
-              width={48}
-              height={48}
-              className="mb-[33px]"
-            />
-            <div className="max-w-[231px] w-full">
-              <h3 className="mb-1.5 font-bold text-[26px]">
-                {t("24/7 customer service")}
-              </h3>
-              <p className="text-[18px] leading-normal text-[#414141]">
-                {t("customerServiceDescription")}
-              </p>
-            </div>
-          </div>
-          <div className="py-7.5 flex flex-col items-center border border-[#e4e4e4] rounded-[20px] text-center">
-            <Image
-              src="/icons/reviews.svg"
-              alt="Reward icon"
-              width={48}
-              height={48}
-              className="mb-[33px]"
-            />
-            <div className="max-w-[231px] w-full">
-              <h3 className="mb-1.5 font-bold text-[26px]">
-                {t("Genuine reviews")}
-              </h3>
-              <p className="text-[18px] leading-normal text-[#414141]">
-                {t("verifiedReviews")}
-              </p>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
