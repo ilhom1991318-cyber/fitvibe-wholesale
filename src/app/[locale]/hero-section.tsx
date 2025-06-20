@@ -130,6 +130,7 @@ const HeroSection = () => {
                     height={622}
                     className="w-full h-[622px] object-cover"
                     priority={index === 0}
+                    quality={100}
                   />
                 ) : (
                   <div className="w-full h-[622px] bg-gray-200 flex items-center justify-center">
