@@ -1,39 +1,3 @@
-// import React from "react";
-// import {
-//   Carousel,
-//   CarouselContent,
-//   CarouselItem,
-//   CarouselNext,
-//   CarouselPrevious,
-// } from "@/components/ui/carousel";
-// import Image from "next/image";
-
-// const HeroSection = () => {
-//   return (
-//     <section>
-//       <Carousel className="w-full">
-//         <CarouselPrevious className="size-18 [&_svg]:!size-8 translate-x-20 z-20 cursor-pointer" />
-//         <CarouselContent>
-//           {Array.from({ length: 5 }).map((_, index) => (
-//             <CarouselItem key={index} className="pl-0">
-//               <Image
-//                 src={"/images/hero-banner.png"}
-//                 alt="Banner for Fit-vibe"
-//                 width={1920}
-//                 height={622}
-//                 className="w-full h-[622px] object-cover"
-//               />
-//             </CarouselItem>
-//           ))}
-//         </CarouselContent>
-//         <CarouselNext className="size-18 [&_svg]:!size-8 -translate-x-20 z-20 cursor-pointer" />
-//       </Carousel>
-//     </section>
-//   );
-// };
-
-// export default HeroSection;
-
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -47,50 +11,141 @@ import {
 } from "@/components/ui/carousel";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { useParams } from "next/navigation";
+import { Skeleton } from "@/components/ui/skeleton";
+import { getBanners } from "@/lib/api/banners";
+import { Banner, BannerFile } from "@/types/banners";
+
+const getBannerImage = (banner: Banner, locale: string) => {
+  let file: BannerFile | null | undefined = null;
+  if (locale === "uz") file = banner.file_uz;
+  else if (locale === "ru") file = banner.file_ru;
+  else if (locale === "en") file = banner.file_en;
+  if (!file) file = banner.file_ru || banner.file_en || banner.file_uz;
+
+  if (file?.thumbnails?.normal?.src) return file.thumbnails.normal.src;
+  if (file?.domain && file?.folder && file?.file)
+    return `${file.domain}${file.folder}${file.file}`;
+  return "";
+};
+
+const SkeletonBanner = () => (
+  <div className="p-3 pl-7">
+    <Skeleton className="w-full h-[622px] rounded-3xl" />
+  </div>
+);
 
 const HeroSection = () => {
   const [api, setApi] = useState<CarouselApi | null>(null);
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const totalSlides = 5;
+  const [banners, setBanners] = useState<Banner[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const params = useParams();
+  const locale = typeof params?.locale === "string" ? params.locale : "ru";
+
+  useEffect(() => {
+    setLoading(true);
+    getBanners()
+      .then((res) => setBanners(res.data))
+      .catch((err) => {
+        console.error(err);
+        setError("Failed to load banners.");
+      })
+      .finally(() => setLoading(false));
+  }, []);
 
   useEffect(() => {
     if (!api) return;
-
-    const onSelect = () => {
-      setSelectedIndex(api.selectedScrollSnap());
-    };
-
+    const onSelect = () => setSelectedIndex(api.selectedScrollSnap());
     api.on("select", onSelect);
     onSelect();
-
     return () => {
       api.off("select", onSelect);
     };
   }, [api]);
+
+  if (loading) {
+    return (
+      <section className="relative">
+        <Carousel className="w-full">
+          <CarouselPrevious className="size-18 [&_svg]:!size-8 translate-x-20 z-20 cursor-pointer" />
+          <CarouselContent>
+            {Array.from({ length: 3 }).map((_, idx) => (
+              <CarouselItem key={idx} className="pl-0">
+                <SkeletonBanner />
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselNext className="size-18 [&_svg]:!size-8 -translate-x-20 z-20 cursor-pointer" />
+        </Carousel>
+        <div className="absolute bottom-[54px] left-[50%] translate-x-[-50%] flex justify-center mt-4 space-x-2">
+          {Array.from({ length: 3 }).map((_, idx) => (
+            <span
+              key={idx}
+              className={cn(
+                "w-3 h-3 rounded-full transition-colors border",
+                idx === 0
+                  ? "bg-[#ff385c] border-[#f385c]"
+                  : "bg-white border-[#d5d5d5]"
+              )}
+            />
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="h-[622px] flex items-center justify-center">
+        <span>{error}</span>
+      </section>
+    );
+  }
+
+  if (!banners.length) {
+    return (
+      <section className="h-[622px] flex items-center justify-center">
+        <span>No banners found</span>
+      </section>
+    );
+  }
 
   return (
     <section className="relative">
       <Carousel setApi={setApi} className="w-full">
         <CarouselPrevious className="size-18 [&_svg]:!size-8 translate-x-20 z-20 cursor-pointer" />
         <CarouselContent>
-          {Array.from({ length: totalSlides }).map((_, index) => (
-            <CarouselItem key={index} className="pl-0">
-              <Image
-                src={"/images/hero-banner.png"}
-                alt={`Banner ${index + 1}`}
-                width={1920}
-                height={622}
-                className="w-full h-[622px] object-cover"
-              />
-            </CarouselItem>
-          ))}
+          {banners.map((banner, index) => {
+            const imgSrc = getBannerImage(banner, locale);
+            return (
+              <CarouselItem key={banner.id} className="pl-0">
+                {imgSrc ? (
+                  <Image
+                    src={imgSrc}
+                    alt={`Banner ${index + 1}`}
+                    width={1920}
+                    height={622}
+                    className="w-full h-[622px] object-cover"
+                    priority={index === 0}
+                  />
+                ) : (
+                  <div className="w-full h-[622px] bg-gray-200 flex items-center justify-center">
+                    No image
+                  </div>
+                )}
+              </CarouselItem>
+            );
+          })}
         </CarouselContent>
         <CarouselNext className="size-18 [&_svg]:!size-8 -translate-x-20 z-20 cursor-pointer" />
       </Carousel>
 
       {/* Pagination Dots */}
       <div className="absolute bottom-[54px] left-[50%] translate-x-[-50%] flex justify-center mt-4 space-x-2">
-        {Array.from({ length: totalSlides }).map((_, index) => (
+        {banners.map((_, index) => (
           <button
             key={index}
             onClick={() => api?.scrollTo(index)}
@@ -100,6 +155,8 @@ const HeroSection = () => {
                 ? "bg-[#ff385c] border-[#f385c]"
                 : "bg-white border-[#d5d5d5]"
             )}
+            aria-label={`Go to banner ${index + 1}`}
+            type="button"
           />
         ))}
       </div>
