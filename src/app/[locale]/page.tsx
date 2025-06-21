@@ -11,10 +11,11 @@ import Trending from "./trending";
 import Why from "./why";
 
 type Props = {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 };
 
-export default function Home({ params }: Props) {
+export default async function Home(props: Props) {
+  const params = await props.params;
   const { locale } = params;
 
   return (
