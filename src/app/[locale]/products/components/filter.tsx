@@ -6,10 +6,11 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import Search from "@/components/ui/search";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Button } from "@/components/ui/button";
-import { Slider } from "@/components/slider";
+
+import Categories from "./categories";
+import BrandsFilter from "./brands";
+import Price from "./price";
 
 const Filter = () => {
   return (
@@ -20,54 +21,19 @@ const Filter = () => {
         <AccordionItem value="item-1">
           <AccordionTrigger>Category</AccordionTrigger>
           <AccordionContent>
-            Yes. It adheres to the WAI-ARIA design pattern.
+            <Categories />
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-2">
           <AccordionTrigger>Brands</AccordionTrigger>
           <AccordionContent className="pb-0">
-            <div>
-              <Search className="mb-[15px]" />
-              <div>
-                <label className="mb-[15px] flex items-center gap-2 cursor-pointer">
-                  <Checkbox className="w-4 h-4 data-[state=checked]:bg-[#1890ff] data-[state=checked]:border-none" />
-                  <span className="text-[#000000e0] font-medium text-base">
-                    NOW Foods
-                  </span>
-                </label>
-                <label className="mb-[15px] flex items-center gap-2 cursor-pointer">
-                  <Checkbox className="w-4 h-4 data-[state=checked]:bg-[#1890ff] data-[state=checked]:border-none" />
-                  <span className="text-[#000000e0] font-medium text-base">
-                    California Gold Nutrition (359)
-                  </span>
-                </label>
-                <label className="mb-[15px] flex items-center gap-2 cursor-pointer">
-                  <Checkbox className="w-4 h-4 data-[state=checked]:bg-[#1890ff] data-[state=checked]:border-none" />
-                  <span className="text-[#000000e0] font-medium text-base">
-                    Swanson (359)
-                  </span>
-                </label>
-
-                <Button
-                  variant="ghost"
-                  className="text-[#126cc5] cursor-pointer"
-                >
-                  +10 more
-                </Button>
-              </div>
-            </div>
+            <BrandsFilter />
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-3">
           <AccordionTrigger>Price</AccordionTrigger>
           <AccordionContent className="pt-5 pb-0">
-            <Slider
-              min={0}
-              max={1000000000}
-              minStepsBetweenThumbs={1000}
-              step={1000}
-              formatLabel={(value) => `${value.toLocaleString("uz-UZ")} UZS`}
-            />
+            <Price />
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-4">

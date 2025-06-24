@@ -9,3 +9,11 @@ export const getAll = async <T>(
   const res = await api.get<ApiResponse<T>>(url, config);
   return res.data;
 };
+
+export const getAllWithoutPagination = async <T>(
+  url: string,
+  config?: AxiosRequestConfig
+): Promise<T> => {
+  const res = await api.get<T>(url, config);
+  return res.data;
+};

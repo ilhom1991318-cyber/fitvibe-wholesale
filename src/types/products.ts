@@ -1,0 +1,100 @@
+import { Brend } from "./brends";
+import { Category } from "./categories";
+
+export interface Product {
+  id: number;
+  name: string;
+  upc: string;
+  file_id: number;
+  parent_id: unknown;
+  category_id: unknown;
+  brand_id: number;
+  color_id: unknown;
+  price: string;
+  status: number;
+  created_at: unknown;
+  updated_at: string;
+  ref_id: string;
+  synced_at: number;
+  parsed: number;
+  quantity: number;
+  file: File;
+  brand: Brend;
+  categories: Category[];
+  translate: Translate;
+}
+
+export interface File {
+  id: number;
+  title: string;
+  description: string;
+  slug: string;
+  ext: string;
+  file: string;
+  folder: string;
+  domain: string;
+  user_id: unknown;
+  folder_id: unknown;
+  path: string;
+  size: number;
+  created_at: string;
+  updated_at: string;
+  thumbnails: Thumbnails;
+}
+
+export interface Thumbnails {
+  icon: Icon;
+  small: Small;
+  low: Low;
+  normal: Normal;
+}
+
+export interface Icon {
+  w: number;
+  h: number;
+  q: number;
+  slug: string;
+  src: string;
+  path: string;
+}
+
+export interface Small {
+  w: number;
+  h: number;
+  q: number;
+  slug: string;
+  src: string;
+  path: string;
+}
+
+export interface Low {
+  w: number;
+  h: number;
+  q: number;
+  slug: string;
+  src: string;
+  path: string;
+}
+
+export interface Normal {
+  w: number;
+  h: number;
+  q: number;
+  slug: string;
+  src: string;
+  path: string;
+}
+
+export interface Translate {
+  id: number;
+  translate_id: number;
+  name: string;
+  description?: string;
+  lang: number;
+  created_at: unknown;
+  updated_at: unknown;
+  recommendations_for_use?: string;
+  ingredients?: string;
+  warnings?: string;
+  disclaimer?: string;
+}

@@ -2,7 +2,7 @@ import React from "react";
 
 import Filter from "./components/filter";
 import ProductsList from "./components/list";
-import RecentlyViewed from "./recently-viewed";
+// import RecentlyViewed from "./recently-viewed";
 
 const ProductsListPage = () => {
   return (
@@ -14,9 +14,7 @@ const ProductsListPage = () => {
         </div>
       </div>
 
-      <div className="container">
-        <RecentlyViewed />
-      </div>
+      <div className="container">{/* <RecentlyViewed /> */}</div>
     </section>
   );
 };
