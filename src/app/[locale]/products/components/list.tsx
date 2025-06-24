@@ -7,18 +7,16 @@ import Search from "@/components/ui/search";
 import { getProducts } from "@/lib/api/getProducts";
 import { Product } from "@/types/products";
 import { Skeleton } from "@/components/ui/skeleton";
-// import { useSearchParams } from "next/navigation";
-// import qs from "qs";
-// import { get } from "lodash";
+import { useSearchParams } from "next/navigation";
 
 const ProductsList = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-  // const searchParams = useSearchParams();
+  const searchParams = useSearchParams();
 
-  // const queryObj = qs.parse(searchParams.toString(), {
-  //   ignoreQueryPrefix: true,
-  // });
+  const categoryId = searchParams.get("filter[category_id]");
+  const brandIds = searchParams.get("filter[brand_ids]");
+  const price = searchParams.get("filter[price]");
 
   useEffect(() => {
     setLoading(true);
@@ -26,17 +24,18 @@ const ProductsList = () => {
       extra: {
         _l: "ru",
         _f: "json",
+        categories: categoryId,
+        brands: brandIds,
+        min_price: price ? price.split(",")[0] : undefined,
+        max_price: price ? price.split(",")[1] : undefined,
       },
       include: "file,brand,categories,translate",
       limit: 20,
       sort: "-id",
-      filter: {
-        // category_id: get(queryObj, "filter.category_id"),
-      },
     })
       .then((res) => setProducts(res.data || []))
       .finally(() => setLoading(false));
-  }, []);
+  }, [categoryId, brandIds, price]);
 
   return (
     <div>
