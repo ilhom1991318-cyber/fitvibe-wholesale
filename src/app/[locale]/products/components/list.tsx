@@ -67,6 +67,7 @@ const ProductsList = () => {
           : products.map((product) => (
               <li key={product.id}>
                 <ProductCard
+                  id={product.id}
                   name={product.translate?.name || product.name}
                   price={product.price}
                   image={

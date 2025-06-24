@@ -10,7 +10,7 @@ export const getAll = async <T>(
   return res.data;
 };
 
-export const getAllWithoutPagination = async <T>(
+export const getWithoutPagination = async <T>(
   url: string,
   config?: AxiosRequestConfig
 ): Promise<T> => {
