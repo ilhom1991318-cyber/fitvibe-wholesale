@@ -10,6 +10,7 @@ import Search from "@/components/ui/search";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/slider";
+import Categories from "./categories";
 
 const Filter = () => {
   return (
@@ -20,7 +21,7 @@ const Filter = () => {
         <AccordionItem value="item-1">
           <AccordionTrigger>Category</AccordionTrigger>
           <AccordionContent>
-            Yes. It adheres to the WAI-ARIA design pattern.
+            <Categories />
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-2">

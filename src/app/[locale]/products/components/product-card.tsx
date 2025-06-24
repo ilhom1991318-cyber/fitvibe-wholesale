@@ -5,7 +5,14 @@ import Image from "next/image";
 import { GoHeartFill } from "react-icons/go";
 import { cn } from "@/lib/utils";
 
-const ProductCard = ({ className }: { className?: string }) => {
+type ProductCardProps = {
+  name: string;
+  price: string;
+  image: string;
+  className?: string;
+};
+
+const ProductCard = ({ name, price, image, className }: ProductCardProps) => {
   return (
     <div
       className={cn(
@@ -21,8 +28,8 @@ const ProductCard = ({ className }: { className?: string }) => {
           <GoHeartFill size={22} color="#ff385c" />
         </div>
         <Image
-          src={"/images/product.png"}
-          alt="Product of FiteVibe"
+          src={image || "/images/product.png"}
+          alt={name}
           width={240}
           height={210}
           className="product-img w-full h-[210px] object-contain rounded-xl"
@@ -30,20 +37,17 @@ const ProductCard = ({ className }: { className?: string }) => {
       </div>
       <div className="p-5 flex-grow flex flex-col justify-between gap-2">
         <h3 className="product-title font-semibold text-base line-clamp-3">
-          California Gold Nutrition, LactoBif® 100 Probiotics, 100 Billion CFU,
-          30 Veggie Capsules
+          {name}
         </h3>
-
         <div className="flex items-center justify-between">
           <div className="flex flex-col">
             <span className="text-third line-through text-base leading-[100%]">
-              68,899 so’m
+              {/* You can show old price here if available */}
             </span>
             <strong className="text-[#3AB57C] font-bold text-[21px] leading-[100%]">
-              68,899 so’m
+              {Number(price).toLocaleString()} so’m
             </strong>
           </div>
-
           <Button className="product-add-to-bag w-[42px] h-[42px] cursor-pointer !p-0 rounded-full">
             <Image
               src={"/icons/bag.svg"}

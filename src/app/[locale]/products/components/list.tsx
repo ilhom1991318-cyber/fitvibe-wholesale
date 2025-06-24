@@ -1,17 +1,52 @@
+"use client";
 import { Button } from "@/components/ui/button";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { FaSort } from "react-icons/fa";
 import ProductCard from "./product-card";
 import Search from "@/components/ui/search";
+import { getProducts } from "@/lib/api/getProducts";
+import { Product } from "@/types/products";
+import { Skeleton } from "@/components/ui/skeleton";
+// import { useSearchParams } from "next/navigation";
+// import qs from "qs";
+// import { get } from "lodash";
 
 const ProductsList = () => {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  // const searchParams = useSearchParams();
+
+  // const queryObj = qs.parse(searchParams.toString(), {
+  //   ignoreQueryPrefix: true,
+  // });
+
+  useEffect(() => {
+    setLoading(true);
+    getProducts({
+      extra: {
+        _l: "ru",
+        _f: "json",
+      },
+      include: "file,brand,categories,translate",
+      limit: 20,
+      sort: "-id",
+      filter: {
+        // category_id: get(queryObj, "filter.category_id"),
+      },
+    })
+      .then((res) => setProducts(res.data || []))
+      .finally(() => setLoading(false));
+  }, []);
+
   return (
     <div>
       <Search className="mb-5" />
 
       <div className="flex items-center justify-between mb-5">
         <span className="font-medium text-base leading-[100%] text-primary">
-          1-34 of 1324 results
+          {products.length
+            ? `1-${products.length} of ${products.length} results`
+            : "No results"}
         </span>
         <Button
           variant={"outline"}
@@ -24,42 +59,26 @@ const ProductsList = () => {
       </div>
 
       <ul className="grid grid-cols-4 max-[1400px]:grid-cols-3 gap-[21px_27px]">
-        <li>
-          <ProductCard />
-        </li>
-        <li>
-          <ProductCard />
-        </li>
-        <li>
-          <ProductCard />
-        </li>
-        <li>
-          <ProductCard />
-        </li>
-        <li>
-          <ProductCard />
-        </li>
-        <li>
-          <ProductCard />
-        </li>
-        <li>
-          <ProductCard />
-        </li>
-        <li>
-          <ProductCard />
-        </li>
-        <li>
-          <ProductCard />
-        </li>
-        <li>
-          <ProductCard />
-        </li>
-        <li>
-          <ProductCard />
-        </li>
-        <li>
-          <ProductCard />
-        </li>
+        {loading
+          ? Array.from({ length: 12 }).map((_, i) => (
+              <li key={i}>
+                <Skeleton className="h-[340px] rounded-[18px] w-full" />
+              </li>
+            ))
+          : products.map((product) => (
+              <li key={product.id}>
+                <ProductCard
+                  name={product.translate?.name || product.name}
+                  price={product.price}
+                  image={
+                    product.file?.thumbnails?.normal?.src ||
+                    product.file?.thumbnails?.small?.src ||
+                    product.file?.thumbnails?.icon?.src ||
+                    "/images/product.png"
+                  }
+                />
+              </li>
+            ))}
       </ul>
 
       <div className="mb-[137px] flex items-center justify-center">
