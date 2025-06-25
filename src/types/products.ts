@@ -10,7 +10,7 @@ export interface Product {
   category_id: unknown;
   brand_id: number;
   color_id: unknown;
-  price: string;
+  price: string | number;
   status: number;
   created_at: unknown;
   updated_at: string;
@@ -19,6 +19,7 @@ export interface Product {
   parsed: number;
   quantity: number;
   file: File;
+  files: File[];
   brand: Brend;
   categories: Category[];
   translate: Translate;
