@@ -1,3 +1,5 @@
+import { File } from "./system";
+
 export interface Category {
   id: number;
   name_ru: string;
@@ -12,7 +14,7 @@ export interface Category {
   created_at: string;
   updated_at: string;
   children: Category[] | undefined;
-  file: unknown;
+  file: File;
   pivot: Pivot;
 }
 

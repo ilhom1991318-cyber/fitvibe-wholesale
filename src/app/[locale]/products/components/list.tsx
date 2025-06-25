@@ -7,16 +7,18 @@ import Search from "@/components/ui/search";
 import { getProducts } from "@/lib/api/getProducts";
 import { Product } from "@/types/products";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 
 const ProductsList = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const searchParams = useSearchParams();
+  const params = useParams<{ slug: string; locale: "uz" | "ru" | "en" }>();
 
   const categoryId = searchParams.get("filter[category_id]");
   const brandIds = searchParams.get("filter[brand_ids]");
   const price = searchParams.get("filter[price]");
+  const categorySlug = params.slug;
 
   useEffect(() => {
     setLoading(true);
@@ -28,6 +30,7 @@ const ProductsList = () => {
         brands: brandIds,
         min_price: price ? price.split(",")[0] : undefined,
         max_price: price ? price.split(",")[1] : undefined,
+        category: categorySlug,
       },
       include: "file,brand,categories,translate",
       limit: 20,
@@ -35,7 +38,7 @@ const ProductsList = () => {
     })
       .then((res) => setProducts(res.data || []))
       .finally(() => setLoading(false));
-  }, [categoryId, brandIds, price]);
+  }, [categoryId, brandIds, price, categorySlug]);
 
   return (
     <div>
@@ -69,7 +72,7 @@ const ProductsList = () => {
                 <ProductCard
                   id={product.id}
                   name={product.translate?.name || product.name}
-                  price={product.price}
+                  price={product.price as string}
                   image={
                     product.file?.thumbnails?.normal?.src ||
                     product.file?.thumbnails?.small?.src ||
