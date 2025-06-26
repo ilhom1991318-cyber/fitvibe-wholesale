@@ -12,11 +12,14 @@ export default function UserInitializer() {
     const token = localStorage.getItem("token");
     if (!token) return;
 
-    getWithoutPagination<{ success: User }>("/profile/auth/get-me", {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    })
+    getWithoutPagination<{ success: User }>(
+      "/profile/auth/get-me?include=file,addresses",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    )
       .then((data) => {
         setUser(data.success); // Save user + token to context
       })

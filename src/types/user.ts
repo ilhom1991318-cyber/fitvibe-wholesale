@@ -1,3 +1,5 @@
+import { File } from "./system";
+
 export type Role = {
   id: number;
   user_id: number;
@@ -8,6 +10,8 @@ export type User = {
   id: number;
   name: string;
   file_id: number | null;
+  file: File | null;
+  addresses: Addresses;
   phone: string;
   type: string | null;
   status: number;
@@ -18,3 +22,16 @@ export type User = {
   token: string;
   role: Role;
 };
+
+export type Addresses = Address[];
+
+export interface Address {
+  id: number;
+  user_id: number;
+  address: string;
+  lat: string;
+  lng: string;
+  is_default: number;
+  created_at: string;
+  updated_at: string;
+}

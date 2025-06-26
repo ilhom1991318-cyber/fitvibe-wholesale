@@ -7,7 +7,25 @@ const api = axios.create({
   headers: {
     "Content-Type": "application/json",
     Accept: "application/json",
+    "Cache-Control": "no-cache",
   },
+  params: {
+    t: Date.now(), // 🧠 prevents Next.js from deduplicating during SSR
+  },
+});
+
+// Add token to each POST, PUT, DELETE request
+api.interceptors.request.use((config) => {
+  if (
+    typeof window !== "undefined" &&
+    ["post", "put", "delete"].includes(config.method || "")
+  ) {
+    const token = localStorage.getItem("token");
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+  }
+  return config;
 });
 
 export default api;
