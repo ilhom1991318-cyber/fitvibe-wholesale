@@ -12,6 +12,8 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import HeaderTop from "@/components/header/header-top";
+import { UserProvider } from "@/context/user-context";
+import UserInitializer from "@/components/UserInitializer";
 
 const gilroy = localFont({
   src: [
@@ -92,12 +94,15 @@ export default async function RootLayout({
     <html lang={locale}>
       <body className={`${gilroy.className} antialiased overflow-x-hidden`}>
         <NextIntlClientProvider>
-          <div className="flex min-h-screen flex-col">
-            <HeaderTop />
-            <Header />
-            <main className="grow">{children}</main>
-            <Footer />
-          </div>
+          <UserProvider>
+            <UserInitializer />
+            <div className="flex min-h-screen flex-col">
+              <HeaderTop />
+              <Header />
+              <main className="grow">{children}</main>
+              <Footer />
+            </div>
+          </UserProvider>
         </NextIntlClientProvider>
       </body>
     </html>

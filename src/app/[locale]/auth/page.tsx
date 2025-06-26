@@ -7,9 +7,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import LoginForm from "./login-form";
 import RegisterForm from "./register-form";
 import PhoneConfirmForm from "./phone-confirm";
+import { useUser } from "@/context/user-context";
 
 export default function AuthorizationPage() {
   const router = useRouter();
+  const { setUser } = useUser();
   const [activeTab, setActiveTab] = useState("register");
   const [currentStep, setCurrentStep] = useState<"auth" | "verification">(
     "auth"
@@ -56,7 +58,8 @@ export default function AuthorizationPage() {
 
               <TabsContent value="login" className="space-y-6">
                 <LoginForm
-                  onSuccess={() => {
+                  onSuccess={(data) => {
+                    setUser(data);
                     router.push("/");
                   }}
                 />

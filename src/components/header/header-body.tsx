@@ -1,3 +1,4 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
@@ -6,9 +7,13 @@ import { GoHeart } from "react-icons/go";
 import ShoppingBag from "@/assets/icons/ShoppingBag";
 import Avatar from "@/assets/icons/avatar";
 import { useTranslations } from "next-intl";
+import { useUser } from "@/context/user-context";
 
 const HeaderBody = () => {
   const t = useTranslations("header");
+  const { user } = useUser();
+  console.log(user);
+
   return (
     <div className="h-[80px] bg-white">
       <div className="container h-full flex items-center">
@@ -57,13 +62,17 @@ const HeaderBody = () => {
               2
             </span>
           </button>
-          <button className="w-[50px] h-[49px] flex items-center justify-center md:flex p-2 bg-[#db4444] rounded-full cursor-pointer">
-            <Avatar />
-          </button>
-          <button className="h-[49px] pl-4 pr-5 py-3 rounded-[27px] md:flex items-center gap-2.5 transition-colors font-medium text-[21px] leading-[23px] border border-[#1417214d] cursor-pointer">
-            <Avatar size={16} color="#141721" />
-            <span>{t("Sign in")}</span>
-          </button>
+          {user && (
+            <button className="w-[50px] h-[49px] flex items-center justify-center md:flex p-2 bg-[#db4444] rounded-full cursor-pointer">
+              <Avatar />
+            </button>
+          )}
+          {!user && (
+            <button className="h-[49px] pl-4 pr-5 py-3 rounded-[27px] md:flex items-center gap-2.5 transition-colors font-medium text-[21px] leading-[23px] border border-[#1417214d] cursor-pointer">
+              <Avatar size={16} color="#141721" />
+              <span>{t("Sign in")}</span>
+            </button>
+          )}
         </div>
       </div>
     </div>
