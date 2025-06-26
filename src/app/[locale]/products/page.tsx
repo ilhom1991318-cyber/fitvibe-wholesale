@@ -1,7 +1,7 @@
 import React from "react";
-
 import Filter from "./components/filter";
 import ProductsList from "./components/list";
+
 // import RecentlyViewed from "./recently-viewed";
 
 const ProductsListPage = () => {

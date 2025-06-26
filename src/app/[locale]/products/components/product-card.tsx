@@ -4,8 +4,7 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { GoHeartFill } from "react-icons/go";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
-import { useLocale } from "next-intl";
+import { Link } from "@/i18n/navigation";
 
 type ProductCardProps = {
   id: number;
@@ -22,7 +21,6 @@ const ProductCard = ({
   image,
   className,
 }: ProductCardProps) => {
-  const locale = useLocale();
   return (
     <div
       className={cn(
@@ -47,7 +45,7 @@ const ProductCard = ({
       </div>
       <div className="p-5 flex-grow flex flex-col justify-between gap-2">
         <h3 className="product-title font-semibold text-base line-clamp-3">
-          <Link href={`/${locale}/products/${id}`}>{name}</Link>
+          <Link href={`/products/detail/${id}`}>{name}</Link>
         </h3>
         <div className="flex items-center justify-between">
           <div className="flex flex-col">
