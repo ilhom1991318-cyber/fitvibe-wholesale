@@ -13,6 +13,8 @@ import {
 } from "@/components/ui/form";
 import { useForm } from "react-hook-form";
 import api from "@/lib/api/axios";
+import { get } from "lodash";
+import { User } from "@/types/user";
 
 type LoginFormValues = {
   phone: string;
@@ -22,7 +24,7 @@ type LoginFormValues = {
 export default function LoginForm({
   onSuccess,
 }: {
-  onSuccess: (phone: string) => void;
+  onSuccess: (user: User) => void;
 }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -37,13 +39,14 @@ export default function LoginForm({
     setError(null);
     setLoading(true);
     try {
-      await api.post("/profile/auth/sign-in", {
+      const res = await api.post<User>("/profile/auth/sign-in", {
         phone: values.phone,
         password: values.password,
       });
-      onSuccess(values.phone);
-    } catch (e: any) {
-      setError(e?.response?.data?.message || "Login failed");
+      localStorage.setItem("token", res.data.token);
+      onSuccess(res.data);
+    } catch (e: unknown) {
+      setError(get(e, "response.data.message") || "Login failed");
     } finally {
       setLoading(false);
     }
