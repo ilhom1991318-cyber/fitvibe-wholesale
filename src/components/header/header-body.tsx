@@ -12,6 +12,7 @@ import { Link } from "@/i18n/navigation";
 const HeaderBody = () => {
   const t = useTranslations("header");
   const { user } = useUser();
+  const cartProducts = 0;
 
   return (
     <div className="h-[80px] bg-white">
@@ -30,8 +31,8 @@ const HeaderBody = () => {
         {/* Navigation - Desktop */}
         <nav className="ml-[63px] hidden md:flex items-center space-x-10 text-third font-semibold">
           <Link href="/">{t("Home")}</Link>
-          <Link href="/about">{t("About")}</Link>
-          <Link href="/contact">{t("Contact")}</Link>
+          <Link href="/pages/about-us">{t("About")}</Link>
+          <Link href="/pages/contacts">{t("Contact")}</Link>
         </nav>
 
         {/* Search Bar */}
@@ -44,7 +45,7 @@ const HeaderBody = () => {
             />
             <input
               type="text"
-              placeholder="Search..."
+              placeholder={t("Search")}
               className="w-full h-12 pl-10 pr-10 py-2 border border-gray-300 rounded-[50px] focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all placeholder:text-base"
             />
           </div>
@@ -52,15 +53,21 @@ const HeaderBody = () => {
 
         {/* Action Icons */}
         <div className="ml-9.5 flex items-center space-x-[15px]">
-          <button className="w-[50px] h-[49px] flex items-center justify-center md:flex p-2 bg-[#efefef] rounded-full cursor-pointer">
-            <GoHeart size={20} color="#000000" />
-          </button>
-          <button className="w-[50px] h-[49px] relative flex items-center justify-center md:flex p-2 bg-[#efefef] rounded-full cursor-pointer">
-            <ShoppingBag />
-            <span className="absolute -top-1 -right-1 bg-third text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
-              2
-            </span>
-          </button>
+          <Link href={'/profile/favorites'}>
+            <button className="w-[50px] h-[49px] flex items-center justify-center md:flex p-2 bg-[#efefef] rounded-full cursor-pointer">
+              <GoHeart size={20} color="#000000" />
+            </button>
+          </Link>
+          <Link href={'/cart'}>
+            <button className="w-[50px] h-[49px] relative flex items-center justify-center md:flex p-2 bg-[#efefef] rounded-full cursor-pointer">
+              <ShoppingBag />
+              {cartProducts > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-third text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+                    {cartProducts}
+                  </span>
+              )}
+            </button>
+          </Link>
           {user && (
             <Link
               href={"/profile"}

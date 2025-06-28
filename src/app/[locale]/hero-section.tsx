@@ -116,19 +116,21 @@ const HeroSection = () => {
   return (
     <section className="relative">
       <Carousel setApi={setApi} className="w-full">
-        <CarouselPrevious className="size-18 [&_svg]:!size-8 translate-x-20 z-20 cursor-pointer" />
+        {banners.length > 1 && (
+            <CarouselPrevious className="size-18 [&_svg]:!size-8 translate-x-20 z-20 cursor-pointer" />
+        )}
         <CarouselContent>
           {banners.map((banner, index) => {
             const imgSrc = getBannerImage(banner, locale);
             return (
-              <CarouselItem key={banner.id} className="pl-0">
+              <CarouselItem key={banner.id} className="pl-0 relative" style={{paddingBottom: '35%'}}>
                 {imgSrc ? (
                   <Image
                     src={imgSrc}
                     alt={`Banner ${index + 1}`}
                     width={1920}
                     height={622}
-                    className="w-full h-[622px] object-cover"
+                    className="w-full h-full object-cover absolute left-0 top-0 "
                     priority={index === 0}
                     quality={100}
                   />
@@ -141,7 +143,9 @@ const HeroSection = () => {
             );
           })}
         </CarouselContent>
-        <CarouselNext className="size-18 [&_svg]:!size-8 -translate-x-20 z-20 cursor-pointer" />
+        {banners.length > 1 && (
+            <CarouselNext className="size-18 [&_svg]:!size-8 -translate-x-20 z-20 cursor-pointer" />
+        )}
       </Carousel>
 
       {/* Pagination Dots */}

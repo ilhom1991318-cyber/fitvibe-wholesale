@@ -33,7 +33,7 @@ const Why = async ({ locale }: WhyProps) => {
     advantages = [];
   }
 
-  return (
+  return advantages.length > 0 && (
     <section className="pb-[77px]">
       <div className="container">
         <h2 className="mb-6 text-center font-bold text-[32px]">
@@ -48,9 +48,7 @@ const Why = async ({ locale }: WhyProps) => {
             >
               <Image
                 src={
-                  adv.file?.thumbnails?.icon?.src ||
                   adv.file?.thumbnails?.small?.src ||
-                  adv.file?.thumbnails?.normal?.src ||
                   "/icons/reward.svg"
                 }
                 alt={getTitle(adv, lang)}
@@ -59,10 +57,10 @@ const Why = async ({ locale }: WhyProps) => {
                 className="mb-[33px]"
               />
               <div className="max-w-[231px] w-full">
-                <h3 className="mb-1.5 font-bold text-[26px]">
+                <h3 className="mb-3 font-bold text-[22px] leading-tight">
                   {getTitle(adv, lang)}
                 </h3>
-                <p className="text-[18px] leading-normal text-[#414141]">
+                <p className="text-[16px] leading-normal text-[#414141]">
                   {getDescription(adv, lang)}
                 </p>
               </div>

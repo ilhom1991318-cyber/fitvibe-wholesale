@@ -8,6 +8,7 @@ import Grocery from "@/assets/icons/grocery";
 import Home from "@/assets/icons/home";
 import Baby from "@/assets/icons/baby";
 import Pet from "@/assets/icons/pet";
+import {useTranslations} from "next-intl";
 
 interface CategoryItem {
   id: string;
@@ -17,6 +18,7 @@ interface CategoryItem {
 }
 
 const ShopByCategory = () => {
+  const t = useTranslations("");
   const categories: CategoryItem[] = [
     {
       id: "supplements",
@@ -71,7 +73,7 @@ const ShopByCategory = () => {
     <section className="py-[80px] bg-[#f7f8f7]">
       <div className="container">
         <h2 className="mb-7.5 text-[32px] leading-[1] font-bold">
-          Shop by category
+          {t("Shop by category")}
         </h2>
 
         <div className="grid grid-cols-4 md:grid-cols-8 gap-6 md:gap-8 grid-rows-[177px] max-[1400px]:grid-rows-[140px]">
