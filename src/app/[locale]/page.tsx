@@ -28,7 +28,7 @@ export default async function Home(props: Props) {
       <Recommended />
       <SpecialOffers />
       <Essentials />
-      <ShopByCategory />
+      <ShopByCategory locale={locale}/>
       <Reviews />
       <MobileApp />
     </div>

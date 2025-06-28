@@ -13,6 +13,7 @@ import {notFound} from "next/navigation";
 import {routing} from "@/i18n/routing";
 import HeaderTop from "@/components/header/header-top";
 import {UserProvider} from "@/context/user-context";
+import {SystemProvider} from "@/context/system-context";
 import UserInitializer from "@/components/UserInitializer";
 
 const gilroy = localFont({
@@ -95,13 +96,15 @@ export default async function RootLayout({
         <body className={`${gilroy.className} antialiased overflow-x-hidden`}>
         <NextIntlClientProvider>
             <UserProvider>
-                <UserInitializer/>
-                <div className="flex min-h-screen flex-col">
-                    <HeaderTop/>
-                    <Header/>
-                    <main className="grow">{children}</main>
-                    <Footer/>
-                </div>
+                <SystemProvider>
+                    <UserInitializer/>
+                    <div className="flex min-h-screen flex-col">
+                        <HeaderTop/>
+                        <Header/>
+                        <main className="grow">{children}</main>
+                        <Footer/>
+                    </div>
+                </SystemProvider>
             </UserProvider>
         </NextIntlClientProvider>
         </body>

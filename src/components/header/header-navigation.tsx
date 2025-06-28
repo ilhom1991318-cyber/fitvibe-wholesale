@@ -1,9 +1,4 @@
 import React from "react";
-// import {
-//   HoverCard,
-//   HoverCardContent,
-//   HoverCardTrigger,
-// } from "../ui/hover-card";
 import { getTranslations } from "next-intl/server";
 import { getCategories } from "@/lib/api/getCategories";
 import Image from "next/image";
