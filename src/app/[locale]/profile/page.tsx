@@ -23,6 +23,7 @@ import { useUser } from "@/context/user-context";
 import { get } from "lodash";
 import { UploadedFile, uploadFile } from "@/lib/api/file";
 import { updateUser } from "@/lib/api/user";
+import AddressForm from "./address-form";
 
 const uzbekPhoneSchema = z
   .string()
@@ -180,9 +181,7 @@ const Page = () => {
               <h3 className="font-semibold text-[21px] leading-normal">
                 Address
               </h3>
-              <Button type="button" className="cursor-pointer">
-                + Add new address
-              </Button>
+              <AddressForm />
             </div>
 
             {/* Address */}
