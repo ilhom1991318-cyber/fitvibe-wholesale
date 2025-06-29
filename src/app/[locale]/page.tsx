@@ -11,26 +11,40 @@ import Trending from "./trending";
 import Why from "./why";
 
 type Props = {
-  params: Promise<{ locale: string }>;
+    params: Promise<{ locale: string }>;
 };
 
-export default async function Home(props: Props) {
-  const params = await props.params;
-  const { locale } = params;
+async function getTrendingNowProducts(lang) {
+    const res = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/products?include=file,translate,promotionGroup&per_page=20&sort=-id&_l=${lang}`,
+    );
 
-  return (
-    <div>
-      <HeroSection />
-      <BrandsCarousel />
-      <Why locale={locale} />
-      <Bestsellers />
-      <Trending />
-      <Recommended />
-      <SpecialOffers />
-      <Essentials />
-      <ShopByCategory locale={locale}/>
-      <Reviews />
-      <MobileApp />
-    </div>
-  );
+    if (!res.ok) {
+        // This will activate the closest `error.js` Error Boundary
+        throw new Error("Failed to fetch data");
+    }
+
+    return res.json();
+}
+
+export default async function Home(props: Props) {
+    const params = await props.params;
+    const {locale} = params;
+    const {data: trendingNowProducts} = await getTrendingNowProducts(locale);
+
+    return (
+        <div>
+            <HeroSection/>
+            <BrandsCarousel/>
+            <ShopByCategory locale={locale}/>
+            <Trending items={trendingNowProducts}/>
+            <Bestsellers/>
+            <Recommended/>
+            <SpecialOffers/>
+            <Why locale={locale}/>
+            <Essentials/>
+            <Reviews/>
+            <MobileApp/>
+        </div>
+    );
 }

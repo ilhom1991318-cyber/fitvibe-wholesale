@@ -5,7 +5,6 @@ import {useTranslations} from "next-intl";
 import axios from "axios";
 import {useEffect, useState} from "react";
 import get from "lodash/get";
-import {Image} from "next";
 
 
 const ShopByCategory = ({locale}) => {
