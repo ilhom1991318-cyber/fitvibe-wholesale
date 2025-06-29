@@ -8,7 +8,10 @@ type Category = {
   name_en: string;
 };
 
+type Favorite = number;
+
 type SystemType = {
+  favorites?: Favorite[];
   categories?: Category[];
 };
 
@@ -18,14 +21,16 @@ type SystemContextType = {
 };
 
 const defaultValue: SystemContextType = {
-  system: {},
+  system: {
+    favorites: []
+  },
   setSystem: () => {},
 };
 
 const SystemContext = createContext<SystemContextType>(defaultValue);
 
 export const SystemProvider = ({ children }: { children: ReactNode }) => {
-  const [system, setSystem] = useState<SystemType>({});
+  const [system, setSystem] = useState<SystemType>(defaultValue.system);
 
   return (
       <SystemContext.Provider value={{ system, setSystem }}>

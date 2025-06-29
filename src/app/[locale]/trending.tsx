@@ -1,16 +1,11 @@
+'use client';
 import Link from "next/link";
 import React from "react";
 import {FaArrowRightLong} from "react-icons/fa6";
-import {
-    Carousel,
-    CarouselContent,
-    CarouselItem,
-    CarouselNext,
-    CarouselPrevious,
-} from "@/components/ui/carousel";
 import ProductCard from "./products/components/product-card";
 import {useTranslations} from "next-intl";
-import get from 'lodash/get';
+import {Swiper, SwiperSlide} from "swiper/react";
+import { Navigation } from 'swiper/modules';
 
 const Trending = ({items}) => {
     const t = useTranslations("");
@@ -35,24 +30,47 @@ const Trending = ({items}) => {
                     </div>
                 </div>
                 <div className="container">
-                    <Carousel className="w-full">
-                        <CarouselContent className="-ml-5">
-                            {items.map((item, index) => (
-                                <CarouselItem
-                                    key={index}
-                                    className="pl-5 md:basis-1/2 lg:basis-1/6"
-                                >
-                                    <ProductCard
-                                        item={item}
-                                        className=""/>
-                                </CarouselItem>
-                            ))}
-                        </CarouselContent>
-                        <CarouselPrevious
-                            className="w-18 h-18 [&_svg]:!w-8 [&_svg]:!h-8 -translate-x-11 max-[1700px]:translate-x-20 cursor-pointer"/>
-                        <CarouselNext
-                            className="w-18 h-18 [&_svg]:!w-8 [&_svg]:!h-8 translate-x-11 max-[1700px]:-translate-x-20 cursor-pointer"/>
-                    </Carousel>
+                    <div className="relative">
+                        <div className="absolute top-1/2 left-0 z-10 -translate-y-1/2">
+                            <button className="swiper-button-prev-custom">←</button>
+                        </div>
+                        <div className="absolute top-1/2 right-0 z-10 -translate-y-1/2">
+                            <button className="swiper-button-next-custom">→</button>
+                        </div>
+
+                        <Swiper
+                            modules={[Navigation]}
+                            className={'products-slider'}
+                            spaceBetween={20}
+                            slidesPerView={5}
+                            slidesPerGroup={2}
+                            navigation={{
+                                nextEl: '.swiper-button-next-custom',
+                                prevEl: '.swiper-button-prev-custom',
+                            }}
+                            breakpoints={{
+                                320: {
+                                    slidesPerView: 2,
+                                },
+                                768: {
+                                    slidesPerView: 3,
+                                },
+                                992: {
+                                    slidesPerView: 5
+                                }
+                            }}
+                        >
+                            {items.map((item,ind) => {
+                                return(
+                                    <SwiperSlide key={ind}>
+                                        <ProductCard
+                                            item={item}
+                                            className=""/>
+                                    </SwiperSlide>
+                                )
+                            })}
+                        </Swiper>
+                    </div>
                 </div>
             </div>
         </section>

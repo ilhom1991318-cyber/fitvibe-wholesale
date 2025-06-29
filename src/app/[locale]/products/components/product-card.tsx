@@ -1,31 +1,38 @@
-import React from "react";
+'use client';
+import React, {useEffect} from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { GoHeartFill } from "react-icons/go";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import get from "lodash/get";
+import Favorite from "./favorite";
 
 const ProductCard = ({item, className}) => {
-  const salePercent = get(item, 'promotion_group.percent');
+  const currentTimestamp = Math.floor(Date.now() / 1000);
+  const promotion_group = get(item, 'promotion_group') || {status: 0};
+  const promotion_group_percent = Number(get(item, 'promotion_group.percent', 0));
+  const is_active_promotion_group = promotion_group.status === 1 && promotion_group.start_date < currentTimestamp && promotion_group.end_date > currentTimestamp;
+
+
+  const price = get(item, 'price') ? Number(item.price) : 0;
 
   return (
     <div
       className={cn(
-        "h-full border border-[#d8d8d8] rounded-[18px] flex flex-col",
+        "product-card h-full border border-[#d8d8d8] rounded-[18px] flex flex-col",
         className
       )}
     >
       <div className="relative p-2.5 pr-[11px]">
-        {salePercent && (
+        {is_active_promotion_group && (
             <Badge className="absolute top-2.5 left-2.5 w-[53px] h-[40px] p-0 bg-[#0ba95a] text-base  font-bold">
-              -{salePercent}%
+              -{promotion_group_percent}%
             </Badge>
         )}
-        <div className="absolute top-2.5 right-2.5 w-[24px] h-[24px] flex items-center justify-center cursor-pointer text-primary">
-          <GoHeartFill size={22} color="#ff385c" />
-        </div>
+        {item && (
+            <Favorite item={item}/>
+        )}
         <Image
           src={get(item, 'file.thumbnails.small.src') || "/images/product.png"}
           alt={get(item, 'translate.name')}
@@ -40,11 +47,21 @@ const ProductCard = ({item, className}) => {
         </h3>
         <div className="flex items-center justify-between">
           <div className="flex flex-col">
-            <span className="text-third line-through text-base leading-[100%]">
-            </span>
-            <strong className="text-[#3AB57C] font-bold text-[21px] leading-[100%]">
-              {Number(get(item, 'price')).toLocaleString()} so’m
-            </strong>
+            {is_active_promotion_group ? (
+                <>
+                  <span className="text-third line-through text-base leading-[100%]">
+                    {price.toLocaleString()} so’m
+                  </span>
+                  <strong className="text-[#3AB57C] font-bold text-[21px] leading-[100%]">
+                    {(price - (price * promotion_group_percent / 100)).toLocaleString()} so’m
+                  </strong>
+                </>
+            ) : (
+                <strong className="text-[#3AB57C] font-bold text-[21px] leading-[100%]">
+                  {price.toLocaleString()} so’m
+                </strong>
+            )}
+
           </div>
           <Button className="product-add-to-bag w-[42px] h-[42px] cursor-pointer !p-0 rounded-full">
             <Image
