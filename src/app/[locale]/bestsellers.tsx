@@ -1,56 +1,100 @@
+'use client';
 import Link from "next/link";
-import React from "react";
+import React, {useEffect, useState} from "react";
 import { FaArrowRightLong } from "react-icons/fa6";
 import CategoryFilter from "./categories";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
 import ProductCard from "./products/components/product-card";
+import {useTranslations} from "next-intl";
+import {useSystem} from "@/context/system-context";
+import axios from "axios";
+import {Swiper, SwiperSlide} from "swiper/react";
+import { Navigation } from 'swiper/modules';
 
-const Bestsellers = () => {
+const Bestsellers = ({locale}) => {
+  const t = useTranslations("");
+  const {system} = useSystem();
+  const parent_categories = system.parent_categories;
+  const [activeCategory, setActiveCategory] = useState(null);
+  const [products, setProducts] = useState([]);
+
+  const loadProducts = () => {
+    axios.get(`${process.env.NEXT_PUBLIC_API_URL}/products?categories=${activeCategory}&include=file,translate,promotionGroup&_f=json&_l=${locale}`)
+        .then(({data}) => {
+          const items = data.data;
+          setProducts(items)
+        })
+        .catch(error => {
+        })
+  }
+
+  useEffect(() => {
+    if(activeCategory){
+      loadProducts()
+    }
+  }, [activeCategory])
+
   return (
     <section className="bg-[#f7f8f7] overflow-hidden">
       <div className="pt-[55px] pb-[80px]">
         <div className="container !mb-[35px]">
-          <h2 className="mb-[10px] font-bold text-[32px] leading-[100%] text-black">
-            Bestsellers
-          </h2>
 
           <div className="flex justify-between items-center mb-[30px]">
-            <h4 className="text-[21px] leading-[1.5]">
-              Et ut non rhoncus enim tellus lacinia. Adipiscing ut in dolor
-              volutpat.
-            </h4>
+            <h2 className="font-bold text-[32px] leading-[100%] text-black">
+              {t("Bestsellers")}
+            </h2>
             <Link
-              href="/"
-              className="flex items-center gap-[5px] text-[#FF385C] text-[21px] font-semibold"
+                href="/"
+                className="flex items-center gap-[5px] text-[#FF385C] text-[21px] font-semibold"
             >
-              <span>See all</span>
-              <FaArrowRightLong />
+              <span>{t("See all")}</span>
+              <FaArrowRightLong/>
             </Link>
           </div>
 
-          <CategoryFilter />
+          <CategoryFilter items={parent_categories} {...{activeCategory, setActiveCategory}}/>
         </div>
         <div className="container">
-          <Carousel className="w-full [&_[data-slot=carousel-content]]:overflow-visible">
-            <CarouselContent className="-ml-5">
-              {Array.from({ length: 10 }).map((_, index) => (
-                <CarouselItem
-                  key={index}
-                  className="pl-5 md:basis-1/5 min-[1400px]:!basis-1/6"
-                >
-                  <ProductCard className="bg-white" />
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious className="w-18 h-18 [&_svg]:!w-8 [&_svg]:!h-8 -translate-x-11 max-[1700px]:translate-x-20 cursor-pointer" />
-            <CarouselNext className="w-18 h-18 [&_svg]:!w-8 [&_svg]:!h-8 translate-x-11 max-[1700px]:-translate-x-20 cursor-pointer" />
-          </Carousel>
+          <div className="relative">
+            <div className="absolute top-1/2 left-0 z-10 -translate-y-1/2">
+              <button className="swiper-button-prev-custom bestsellers-slider-prev">←</button>
+            </div>
+            <div className="absolute top-1/2 right-0 z-10 -translate-y-1/2">
+              <button className="swiper-button-next-custom bestsellers-slider-next">→</button>
+            </div>
+
+            <Swiper
+                modules={[Navigation]}
+                className={'products-slider'}
+                spaceBetween={20}
+                slidesPerView={5}
+                slidesPerGroup={2}
+                navigation={{
+                  nextEl: '.bestsellers-slider-next',
+                  prevEl: '.bestsellers-slider-prev',
+                }}
+                breakpoints={{
+                  320: {
+                    slidesPerView: 2,
+                  },
+                  768: {
+                    slidesPerView: 3,
+                  },
+                  992: {
+                    slidesPerView: 5
+                  }
+                }}
+            >
+              {products.map((item,ind) => {
+                return(
+                    <SwiperSlide key={ind}>
+                      <ProductCard
+                          item={item}
+                          className=""/>
+                    </SwiperSlide>
+                )
+              })}
+            </Swiper>
+          </div>
         </div>
       </div>
     </section>

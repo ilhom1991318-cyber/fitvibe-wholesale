@@ -18,7 +18,7 @@ const HeaderNavigation = async () => {
   return (
     <div className="h-[74px] bg-primary">
       <div className="container h-full">
-        <div className="max-w-[1369px] h-full flex items-center justify-between">
+        <div className="h-full flex items-center justify-between">
           <ul className="flex items-center gap-2.5 flex-1">
             <li className="h-[49px] p-[15px] flex items-center gap-2 cursor-pointer rounded-[60px] hover:bg-[#ffffff33] transition-colors">
               <Link href="/products">

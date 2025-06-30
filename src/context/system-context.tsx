@@ -12,7 +12,7 @@ type Favorite = number;
 
 type SystemType = {
   favorites?: Favorite[];
-  categories?: Category[];
+  parent_categories?: Category[];
 };
 
 type SystemContextType = {
@@ -22,7 +22,8 @@ type SystemContextType = {
 
 const defaultValue: SystemContextType = {
   system: {
-    favorites: []
+    favorites: [],
+    parent_categories: []
   },
   setSystem: () => {},
 };

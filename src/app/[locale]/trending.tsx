@@ -14,8 +14,6 @@ const Trending = ({items}) => {
         <section>
             <div className="pt-[55px] pb-[80px]">
                 <div className="container !mb-[35px]">
-
-
                     <div className="flex justify-between items-center mb-[30px]">
                         <h2 className="font-bold text-[32px] leading-[100%] text-black">
                             {t("Сегодня в трендах")}
@@ -32,10 +30,10 @@ const Trending = ({items}) => {
                 <div className="container">
                     <div className="relative">
                         <div className="absolute top-1/2 left-0 z-10 -translate-y-1/2">
-                            <button className="swiper-button-prev-custom">←</button>
+                            <button className="swiper-button-prev-custom trending-slider-prev">←</button>
                         </div>
                         <div className="absolute top-1/2 right-0 z-10 -translate-y-1/2">
-                            <button className="swiper-button-next-custom">→</button>
+                            <button className="swiper-button-next-custom trending-slider-next">→</button>
                         </div>
 
                         <Swiper
@@ -45,8 +43,8 @@ const Trending = ({items}) => {
                             slidesPerView={5}
                             slidesPerGroup={2}
                             navigation={{
-                                nextEl: '.swiper-button-next-custom',
-                                prevEl: '.swiper-button-prev-custom',
+                                nextEl: '.trending-slider-next',
+                                prevEl: '.trending-slider-prev',
                             }}
                             breakpoints={{
                                 320: {
