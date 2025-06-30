@@ -51,15 +51,15 @@ const ProductCard = ({item, className}) => {
             {is_active_promotion_group ? (
                 <>
                   <span className="text-third line-through text-base leading-[100%]">
-                    {helpers.convertToReadable(price)} so’m
+                    {helpers.convertToReadable(price)} сум
                   </span>
                   <strong className="text-[#3AB57C] font-bold text-[21px] leading-[100%]">
-                    {helpers.convertToReadable((price - (price * promotion_group_percent / 100)))} so’m
+                    {helpers.convertToReadable((price - (price * promotion_group_percent / 100)))} сум
                   </strong>
                 </>
             ) : (
                 <strong className="text-[#3AB57C] font-bold text-[21px] leading-[100%]">
-                  {helpers.convertToReadable(price)} so’m
+                  {helpers.convertToReadable(price)} сум
                 </strong>
             )}
 

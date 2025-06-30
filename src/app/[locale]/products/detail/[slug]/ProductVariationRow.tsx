@@ -3,9 +3,10 @@ import {get} from "lodash";
 import { useRouter } from "next/navigation";
 
 const ProductVariationRow = ({variations, option, secondOption, locale, secondVariations}) => {
+    const router = useRouter();
+
     const [result, setResult] = useState([])
     const uniqueArr = [...new Set(Object.values(variations))];
-    const router = useRouter();
 
     useEffect(() => {
         if(secondVariations){

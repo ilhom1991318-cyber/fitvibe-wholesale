@@ -15,6 +15,7 @@ import {useLocale, useTranslations} from "next-intl";
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import ProductVariationRow from "./ProductVariationRow";
+import helpers from "@/helpers";
 
 interface IProps {
   productData: Product | null;
@@ -52,10 +53,15 @@ const ProductTop = (props: IProps) => {
   const decrementQuantity = () =>
     setQuantity((prev) => (prev > 1 ? prev - 1 : 1));
 
-  const group_id = get(productData, 'group_id', "")
   const name = get(productData, 'translate.name', "")
   const productQuantity = get(productData, 'quantity')
-  const options = get(productData, 'options', []).slice(0,2)
+  const options = get(productData, 'options', []).slice(0,2).sort((a,b) => a.option_id - b.option_id)
+
+  const currentTimestamp = Math.floor(Date.now() / 1000);
+  const promotion_group = get(productData, 'promotion_group') || {status: 0, start_date: undefined, end_date: undefined};
+  const promotion_group_percent = Number(get(productData, 'promotion_group.percent', 0));
+  const is_active_promotion_group = promotion_group.status === 1 && promotion_group.start_date < currentTimestamp && promotion_group.end_date > currentTimestamp;
+  const price = get(productData, 'price') ? Number(productData.price) : 0;
 
   return (
     <div className="product-single-top">
@@ -63,9 +69,12 @@ const ProductTop = (props: IProps) => {
       <div className="product-single-top__left">
         <div className="relative border border-[#e0e0e0] rounded-lg p-4 mb-4">
           {/* Discount Badge */}
-          <div className="absolute top-4 left-4 bg-[#00b050] text-white font-bold text-sm py-1 px-2 rounded-md z-10">
-            -10%
-          </div>
+          {is_active_promotion_group && (
+              <div className="absolute top-4 left-4 bg-[#00b050] text-white font-bold text-sm py-1 px-2 rounded-md z-10">
+                -{promotion_group_percent}%
+              </div>
+          )}
+
 
           {/* Wishlist Button */}
           <Favorite item={productData}/>
@@ -234,59 +243,27 @@ const ProductTop = (props: IProps) => {
               )
             })
         )}
-
-        {/* Package Quantity */}
-        {/*<div className="mb-8">*/}
-        {/*  <div className="flex items-center gap-2 mb-2 text-[21px] leading-[1]">*/}
-        {/*    <span className="text-[#1a1a1a] font-bold">Package quantity:</span>*/}
-        {/*    <span className="text-[#1a1a1a]">30 count</span>*/}
-        {/*  </div>*/}
-        {/*  <div className="flex flex-wrap gap-3 text-2xl font-semibold text-[#000000]">*/}
-        {/*    {[0, 1, 2].map((index) => (*/}
-        {/*      <button*/}
-        {/*        key={index}*/}
-        {/*        className={`px-7.5 py-[15px] rounded-[18px] border cursor-pointer ${*/}
-        {/*          selectedPackage === index*/}
-        {/*            ? "border-[#ff4d6d]"*/}
-        {/*            : "border-[#e0e0e0]"*/}
-        {/*        } min-w-[120px] text-center`}*/}
-        {/*        onClick={() => setSelectedPackage(index)}*/}
-        {/*      >*/}
-        {/*        <div*/}
-        {/*          className={`mb-2.5 ${*/}
-        {/*            selectedPackage === index*/}
-        {/*              ? "text-[#1a1a1a]"*/}
-        {/*              : "text-[#1a1a1a]"*/}
-        {/*          }`}*/}
-        {/*        >*/}
-        {/*          30 Count*/}
-        {/*        </div>*/}
-        {/*        <div*/}
-        {/*          className={`text-[18px] leading-[1.5] font-medium text-[#ff385c] ${*/}
-        {/*            selectedPackage === index*/}
-        {/*              ? "text-[#ff4d6d]"*/}
-        {/*              : "text-[#7d7d7d]"*/}
-        {/*          }`}*/}
-        {/*        >*/}
-        {/*          432,046 UZS*/}
-        {/*        </div>*/}
-        {/*      </button>*/}
-        {/*    ))}*/}
-        {/*  </div>*/}
-        {/*</div>*/}
       </div>
 
       {/* Price and Actions Section */}
       <div className="product-single-top__right">
         <div className="flex flex-col gap-5">
           <div>
-            <div className="text-[#1a1a1a] font-medium mb-1">Price:</div>
-            <div className="flex items-center gap-2">
-              <span className="text-[#7d7d7d] line-through">68,899</span>
-              <span className="text-[#00b050] text-2xl font-bold">
-                {get(productData, "price")} so`m
-              </span>
-            </div>
+            <div className="text-[#1a1a1a] font-medium mb-1">{t("Price")}:</div>
+            {is_active_promotion_group ? (
+                <div className="flex items-center gap-2">
+                  <span className="text-[#7d7d7d] line-through">
+                    {helpers.convertToReadable(price)} сум
+                  </span>
+                  <span className="text-[#00b050] text-2xl font-bold">
+                    {helpers.convertToReadable((price - (price * promotion_group_percent / 100)))} сум
+                  </span>
+                </div>
+            ) : (
+                <span className="text-[#00b050] text-2xl font-bold">
+                  {helpers.convertToReadable(price)} сум
+                </span>
+            )}
           </div>
 
           {/* Quantity Selector */}
@@ -311,13 +288,13 @@ const ProductTop = (props: IProps) => {
           {/* Add to Cart Button */}
           <button className="bg-[#ff4d6d] hover:bg-[#ff3a5f] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors">
             <ShoppingBag className="w-5 h-5" />
-            Add to cart
+            {t("Add to cart")}
           </button>
 
           {/* Checkout Button */}
-          <button className="border border-[#e0e0e0] hover:bg-[#f5f5f5] text-[#1a1a1a] font-medium py-3 px-6 rounded-full transition-colors">
-            Proceed to checkout
-          </button>
+          {/*<button className="border border-[#e0e0e0] hover:bg-[#f5f5f5] text-[#1a1a1a] font-medium py-3 px-6 rounded-full transition-colors">*/}
+          {/*  Proceed to checkout*/}
+          {/*</button>*/}
         </div>
       </div>
     </div>

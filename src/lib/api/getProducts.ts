@@ -23,7 +23,7 @@ export const getSingleProduct = async (
                 _f: "json",
                 append: 'quantity'
             },
-            include: "file,brand,options.option,categories,translate,files",
+            include: "file,brand,options.option,categories,translate,promotionGroup,files",
             limit: 1,
         })
     );
