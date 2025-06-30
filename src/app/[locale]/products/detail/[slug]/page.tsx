@@ -129,7 +129,7 @@ export default function ProductDetail() {
                     </div>
                   </div>
                   <div className="col-span-5">
-                    <div className="editor-content">
+                    <div className="">
                       {get(productData, 'translate.supplement_facts') && (
                           <div
                               className="editor-content-supplement-table"
