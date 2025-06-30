@@ -7,7 +7,7 @@ export const getCategories = async (
   params: TParams | void
 ): Promise<ApiResponse<Category>> => {
   const response = await getAll<Category>(
-    queryBuilder("/categories", params ?? {})
+    queryBuilder("/categories", params || {})
   );
   return response;
 };
@@ -17,7 +17,7 @@ export const getCategoryBySlug = async (
   params: TParams | void
 ): Promise<Category> => {
   const response = await getWithoutPagination<Category>(
-    queryBuilder(`/categories/${slug}`, params ?? {})
+    queryBuilder(`/categories/${slug}`, params || {})
   );
   return response;
 };
