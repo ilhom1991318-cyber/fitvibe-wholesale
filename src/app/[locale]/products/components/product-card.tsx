@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import get from "lodash/get";
 import Favorite from "./favorite";
+import helpers from "@/helpers"
 
 const ProductCard = ({item, className}) => {
   const currentTimestamp = Math.floor(Date.now() / 1000);
@@ -50,15 +51,15 @@ const ProductCard = ({item, className}) => {
             {is_active_promotion_group ? (
                 <>
                   <span className="text-third line-through text-base leading-[100%]">
-                    {price.toLocaleString()} so’m
+                    {helpers.convertToReadable(price)} so’m
                   </span>
                   <strong className="text-[#3AB57C] font-bold text-[21px] leading-[100%]">
-                    {(price - (price * promotion_group_percent / 100)).toLocaleString()} so’m
+                    {helpers.convertToReadable((price - (price * promotion_group_percent / 100)))} so’m
                   </strong>
                 </>
             ) : (
                 <strong className="text-[#3AB57C] font-bold text-[21px] leading-[100%]">
-                  {price.toLocaleString()} so’m
+                  {helpers.convertToReadable(price)} so’m
                 </strong>
             )}
 
