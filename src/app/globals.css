@@ -166,14 +166,14 @@
     height: auto;
 }
 
-.products-slider .favorite-button{
+.product-card .favorite-button{
     position: absolute;
     right: 20px;
     top: 20px;
     cursor: pointer;
 }
 
-.products-slider .favorite-button svg{
+.product-card .favorite-button svg{
     width: 24px;
     height: 24px;
 }

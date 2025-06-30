@@ -2,6 +2,7 @@ import React from "react";
 import { Slider } from "@/components/slider";
 import useDebounce from "@/hooks/useDebounce";
 import { useUpdateFilterQuery } from "@/lib/useUpdateFilterQuery";
+import helpers from "@/helpers";
 
 const Price = () => {
   const updateQuery = useUpdateFilterQuery();
@@ -21,7 +22,7 @@ const Price = () => {
         max={1000000}
         minStepsBetweenThumbs={100}
         step={100}
-        formatLabel={(value) => `${value.toLocaleString("uz-UZ")} UZS`}
+        formatLabel={(value) => `${helpers.convertToReadable(value)} UZS`}
         value={value}
         onValueChange={(values) => {
           setValue(values);

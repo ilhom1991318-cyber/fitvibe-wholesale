@@ -5,7 +5,6 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "swiper/css/autoplay";
-import "../globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import {NextIntlClientProvider, hasLocale} from "next-intl";
@@ -15,6 +14,7 @@ import HeaderTop from "@/components/header/header-top";
 import {UserProvider} from "@/context/user-context";
 import {SystemProvider} from "@/context/system-context";
 import UserInitializer from "@/components/UserInitializer";
+import "../globals.css";
 
 const gilroy = localFont({
     src: [

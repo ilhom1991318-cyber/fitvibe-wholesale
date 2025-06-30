@@ -5,8 +5,11 @@ import { ChevronLeft } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import qs from "qs";
+import {useTranslations} from "next-intl";
 
-const Categories = () => {
+const Categories = ({locale}) => {
+  const t = useTranslations("");
+
   // Selected categories for breadcrumb navigation
   const [selectedCategories, setSelectedCategories] = useState<Category[]>([]);
   // Top/root categories for reset/back
@@ -118,7 +121,7 @@ const Categories = () => {
         {selectedCategories.length === 0 ? (
           <li key={"all"} className="flex items-center gap-2 text-[#000]">
             <span className={cn("text-[#000000e0] font-semibold")}>
-              All categories
+              {t("All categories")}
             </span>
           </li>
         ) : (
@@ -129,7 +132,7 @@ const Categories = () => {
           >
             <ChevronLeft size={18} />
             <span className={cn("text-[#000000e0] font-semibold")}>
-              All categories
+              {t("All categories")}
             </span>
           </li>
         )}
@@ -148,7 +151,7 @@ const Categories = () => {
                   !category.children && "text-[#2c7500]"
                 )}
               >
-                {category.name_ru}
+                {category[`name_${locale}`]}
               </span>
             </li>
           ))}
@@ -163,10 +166,10 @@ const Categories = () => {
             className="cursor-pointer"
             onClick={() => handleSelectCategory(category)}
           >
-            {category.name_ru}{" "}
-            {category.children && (
+            {category[`name_${locale}`]}{" "}
+            {category.children?.length > 0 && (
               <span className="text-[#666666]">
-                ({category.children.length})
+                ({category.children?.length})
               </span>
             )}
           </p>

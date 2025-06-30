@@ -18,7 +18,7 @@ const Bestsellers = ({locale}) => {
   const [products, setProducts] = useState([]);
 
   const loadProducts = () => {
-    axios.get(`${process.env.NEXT_PUBLIC_API_URL}/products?categories=${activeCategory}&include=file,translate,promotionGroup&_f=json&_l=${locale}`)
+    axios.get(`${process.env.NEXT_PUBLIC_API_URL}/products?categories=${activeCategory}&include=file,translate,promotionGroup&_f=json&_l=${locale}&_t=${Date.now()}`)
         .then(({data}) => {
           const items = data.data;
           setProducts(items)
