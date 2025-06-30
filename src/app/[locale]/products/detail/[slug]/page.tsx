@@ -16,14 +16,16 @@ import { useParams } from "next/navigation";
 import ProductTop from "./ProductTop";
 import { get } from "lodash";
 import ProductTopSkeleton from "@/app/[locale]/products/detail/[slug]/ProductTop.skeleton";
-import { useTranslations } from "next-intl";
+import {useLocale, useTranslations} from "next-intl";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import CategoryBreadcrumbs from "./CategoryBreadcrumbs"
 // import RecentlyViewed from "../../[slug]/recently-viewed";
 
 export default function ProductDetail() {
   const params = useParams<{ slug: string; locale: "uz" | "ru" | "en" }>();
   const t = useTranslations("");
+  const locale = useLocale();
 
   const [productData, setProductData] = useState<Product | null>(null);
   const [loading, setIsLoading] = useState<boolean>(true);
@@ -42,38 +44,28 @@ export default function ProductDetail() {
       });
   }, []);
 
+  const brand = get(productData, 'brand');
+  const categories = get(productData, 'categories', []);
   return (
     <section className="py-6">
       <div className="container">
         <div className="mb-5">
-          <div className="mb-2.5 flex items-center gap-[5px]">
-            <p className="text-base font-medium text-[#888888]">Brands A-Z</p>
-            <ChevronRight size={16} className="text-[#888]" />
-            <p className="text-base font-medium text-[#888888]">
-              Life Extension
-            </p>
-          </div>
-          <div className="flex items-center gap-[5px]">
-            <Link href={"#"} className="text-base font-medium text-[#888888]">
-              Categories
-            </Link>
-            <ChevronRight size={16} className="text-[#888]" />
-            <Link href={"#"} className="text-base font-medium text-[#888888]">
-              Supplements
-            </Link>
-            <ChevronRight size={16} className="text-[#888]" />
-            <Link href={"#"} className="text-base font-medium text-[#888888]">
-              Vitamins
-            </Link>
-            <ChevronRight size={16} className="text-[#888]" />
-            <Link href={"#"} className="text-base font-medium text-[#888888]">
-              Intake
-            </Link>
-            <ChevronRight size={16} className="text-[#888]" />
-            <Link href={"#"} className="text-base font-medium text-[#888888]">
-              Pills
-            </Link>
-          </div>
+          {brand && (
+              <div className="flex items-center gap-[5px]">
+                <p className="text-base font-medium text-[#888888]">{t("Brands A-Z")}</p>
+                <ChevronRight size={16} className="text-[#888]" />
+                <Link href={`/products?filter[brand_ids]=${brand.id}`} className="text-base font-medium text-[#888888]">
+                  {get(brand, `name_${locale}`)}
+                </Link>
+              </div>
+          )}
+
+          {categories.map(category => {
+            return(
+                <CategoryBreadcrumbs category={category} locale={locale} />
+            )
+          })}
+
         </div>
 
         {loading ? (
