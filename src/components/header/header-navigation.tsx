@@ -34,14 +34,6 @@ const HeaderNavigation = async () => {
                     href={`/products/${ct.slug}`}
                     className="h-[49px] p-[15px] flex items-center gap-2 cursor-pointer rounded-[60px] hover:bg-[#ffffff33] transition-colors"
                   >
-                    {ct.file && (
-                      <Image
-                        src={ct.file.thumbnails.icon.src}
-                        alt={ct.name_ru}
-                        width={18}
-                        height={18}
-                      />
-                    )}
                     <span className="font-medium text-base text-secondary">
                       {get(ct, `name_${locale}`, ct.name_ru)}
                     </span>
