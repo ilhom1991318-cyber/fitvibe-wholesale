@@ -1,30 +1,31 @@
-import { ApiResponse, TParams } from "@/types/api";
-import { getAll, getWithoutPagination } from "./api";
-import { Product } from "@/types/products";
+import {ApiResponse, TParams} from "@/types/api";
+import {getAll, getWithoutPagination} from "./api";
+import {Product} from "@/types/products";
 import queryBuilder from "../queryBuilder";
-import { TLang } from "@/types/system";
+import {TLang} from "@/types/system";
 
 export const getProducts = async (
-  params: TParams | void
+    params: TParams | void
 ): Promise<ApiResponse<Product>> => {
-  const response = await getAll<Product>(
-    queryBuilder("/products", params ?? {})
-  );
-  return response;
+    const response = await getAll<Product>(
+        queryBuilder("/products", params ?? {})
+    );
+    return response;
 };
 export const getSingleProduct = async (
-  slug: string | number | undefined,
-  lang: TLang = "ru"
+    slug: string | number | undefined,
+    lang: TLang = "ru"
 ): Promise<Product> => {
-  const response = await getWithoutPagination<Product>(
-    queryBuilder(`/products/${slug}`, {
-      extra: {
-        _l: lang,
-        _f: "json",
-      },
-      include: "file,brand,categories,translate,files",
-      limit: 1,
-    })
-  );
-  return response;
+    const response = await getWithoutPagination<Product>(
+        queryBuilder(`/products/${slug}`, {
+            extra: {
+                _l: lang,
+                _f: "json",
+                append: 'quantity'
+            },
+            include: "file,brand,options.option,categories,translate,files",
+            limit: 1,
+        })
+    );
+    return response;
 };

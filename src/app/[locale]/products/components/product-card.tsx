@@ -44,7 +44,7 @@ const ProductCard = ({item, className}) => {
       </div>
       <div className="p-5 flex-grow flex flex-col justify-between gap-2">
         <h3 className="product-title font-semibold text-base line-clamp-3">
-          <Link href={`/products/detail/${get(item, 'id')}`}>{get(item, 'translate.name')}</Link>
+          <Link href={`/products/detail/${get(item, 'slug')}`}>{get(item, 'translate.name')}</Link>
         </h3>
         <div className="flex items-center justify-between">
           <div className="flex flex-col">

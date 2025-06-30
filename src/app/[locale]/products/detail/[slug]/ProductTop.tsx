@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-// Swiper imports
+'use client';
+import React, {useEffect, useState} from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Thumbs } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
@@ -7,45 +7,60 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/thumbs";
 import Image from "next/image";
-import { Heart, Share2, ShoppingBag, Minus, Plus } from "lucide-react";
+import { ShoppingBag, Minus, Plus } from "lucide-react";
 import { Product } from "@/types/products";
-import { get } from "lodash";
-import ProductTopSkeleton from "./ProductTop.skeleton";
+import {get} from "lodash";
+import Favorite from "@/app/[locale]/products/components/favorite";
+import {useLocale, useTranslations} from "next-intl";
+import axios from "axios";
+import { useRouter } from "next/navigation";
+import ProductVariationRow from "./ProductVariationRow";
 
 interface IProps {
-  loading: boolean;
   productData: Product | null;
 }
 
 const ProductTop = (props: IProps) => {
-  const { loading, productData } = props;
+  const { productData } = props;
+  const t = useTranslations("");
+  const locale = useLocale();
+  const router = useRouter();
 
   const [quantity, setQuantity] = useState(1);
-  const [selectedPotency, setSelectedPotency] = useState("5mg");
-  const [selectedPackage, setSelectedPackage] = useState(0);
   const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | null>(null);
-  const [activeThumb, setActiveThumb] = useState(0); // <-- add this
+  const [activeThumb, setActiveThumb] = useState(0);
+  const [images, setImages] = useState([]);
+  const [variations, setVariations] = useState<any>(null);
 
-  if (loading) {
-    return <ProductTopSkeleton />;
+  useEffect(() => {
+    loadVariations()
+    if(productData?.file){
+      setImages([productData.file, ...productData.files].reduce((prev,curr) => [...prev, curr.thumbnails.normal], []))
+    }
+  }, [])
+
+  const loadVariations = () => {
+    axios.get(`${process.env.NEXT_PUBLIC_API_URL}/products/${productData?.id}/variations?_f=json&_l=${locale}&_t=${Date.now()}`)
+        .then(({data}) => {
+          setVariations(data)
+        })
+        .catch(error => {
+        })
   }
-
-  const images =
-    productData?.files &&
-    productData.files.length > 0 &&
-    productData.files.map((file) => ({
-      src: file.thumbnails?.normal?.src || "/images/product-img.png",
-      alt: productData.name,
-    }));
 
   const incrementQuantity = () => setQuantity((prev) => prev + 1);
   const decrementQuantity = () =>
     setQuantity((prev) => (prev > 1 ? prev - 1 : 1));
 
+  const group_id = get(productData, 'group_id', "")
+  const name = get(productData, 'translate.name', "")
+  const productQuantity = get(productData, 'quantity')
+  const options = get(productData, 'options', []).slice(0,2)
+
   return (
-    <div className="mb-7.5 flex flex-col md:flex-row gap-5">
+    <div className="product-single-top">
       {/* Product Images Section */}
-      <div className="w-[493px] shrink-0">
+      <div className="product-single-top__left">
         <div className="relative border border-[#e0e0e0] rounded-lg p-4 mb-4">
           {/* Discount Badge */}
           <div className="absolute top-4 left-4 bg-[#00b050] text-white font-bold text-sm py-1 px-2 rounded-md z-10">
@@ -53,18 +68,11 @@ const ProductTop = (props: IProps) => {
           </div>
 
           {/* Wishlist Button */}
-          <button className="absolute top-4 right-4 p-2 z-10">
-            <Heart className="w-6 h-6 text-[#9e9e9e] stroke-[1.5px]" />
-          </button>
-
-          {/* Share Button */}
-          <button className="absolute top-16 right-4 p-2 z-10">
-            <Share2 className="w-6 h-6 text-[#9e9e9e] stroke-[1.5px]" />
-          </button>
+          <Favorite item={productData}/>
 
           {/* Main Product Image Carousel */}
           <div className="flex justify-center">
-            {!loading && images && (
+            {images && (
               <Swiper
                 className="w-full"
                 thumbs={{ swiper: thumbsSwiper }}
@@ -75,7 +83,7 @@ const ProductTop = (props: IProps) => {
                   <SwiperSlide key={idx}>
                     <Image
                       src={img.src}
-                      alt={img.alt}
+                      alt={name}
                       width={493}
                       height={466}
                       className="h-[400px] object-contain"
@@ -90,7 +98,7 @@ const ProductTop = (props: IProps) => {
 
         {/* Thumbnail Images Carousel */}
         <div className="flex gap-5">
-          {!loading && images && (
+          {images && (
             <Swiper
               onSwiper={setThumbsSwiper}
               spaceBetween={20}
@@ -110,7 +118,7 @@ const ProductTop = (props: IProps) => {
                   >
                     <Image
                       src={img.src}
-                      alt={img.alt}
+                      alt={name}
                       width={109}
                       height={109}
                       className="object-contain"
@@ -124,125 +132,152 @@ const ProductTop = (props: IProps) => {
       </div>
 
       {/* Product Details Section */}
-      <div className="md:w-[55%]">
+      <div className="product-single-top__center">
         {/* Ratings */}
-        <div className="flex items-center gap-2 mb-3">
-          <div className="flex">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <svg
-                key={star}
-                className="w-5 h-5 text-[#ff9017]"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-              >
-                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-              </svg>
-            ))}
-          </div>
-          <span className="text-[#ff9017] font-medium">4.7</span>
-          <span className="text-[#7d7d7d] text-sm">(171)</span>
-        </div>
+        {/*<div className="flex items-center gap-2 mb-3">*/}
+        {/*  <div className="flex">*/}
+        {/*    {[1, 2, 3, 4, 5].map((star) => (*/}
+        {/*      <svg*/}
+        {/*        key={star}*/}
+        {/*        className="w-5 h-5 text-[#ff9017]"*/}
+        {/*        fill="currentColor"*/}
+        {/*        viewBox="0 0 20 20"*/}
+        {/*      >*/}
+        {/*        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />*/}
+        {/*      </svg>*/}
+        {/*    ))}*/}
+        {/*  </div>*/}
+        {/*  <span className="text-[#ff9017] font-medium">4.7</span>*/}
+        {/*  <span className="text-[#7d7d7d] text-sm">(171)</span>*/}
+        {/*</div>*/}
 
         {/* Product Title */}
         <h1 className="text-2xl font-semibold text-[#1a1a1a] leading-tight mb-2.5">
-          {get(productData, "name")}
+          {name}
         </h1>
 
-        {/* Categories */}
-        <div className="flex flex-wrap gap-2.5 mb-[35px]">
-          <span className="bg-[#f5f5f5] text-[#111111] px-[15px] py-2.5 text-base leading-[1] font-medium rounded-full">
-            Trending
-          </span>
-          <span className="bg-[#f5f5f5] text-[#111111] px-[15px] py-2.5 text-base leading-[1] font-medium rounded-full">
-            Supplements
-          </span>
-          <span className="bg-[#f5f5f5] text-[#111111] px-[15px] py-2.5 text-base leading-[1] font-medium rounded-full">
-            Fatburners
-          </span>
-        </div>
-
         {/* Availability */}
-        <div className="mb-6">
-          <div className="flex items-center gap-2 text-[21px] leading-[1]">
-            <span className="text-[#000000] font-bold">Availability:</span>
-            <span className="text-[#0ba95a]">In stock</span>
-            <span className="text-[#db4444]">/ Out of stock</span>
+        <div className="mb-6 mt-6">
+          <div className="flex items-center gap-2 text-[18px] leading-[1]">
+            <span className="text-[#000000] font-bold">{t("Availability")}:</span>
+            {productQuantity > 0 ? (
+                <span className="text-[#0ba95a]">{t("In stock")}</span>
+            ) : (
+                <span className="text-[#db4444]">{t("Out of stock")}</span>
+            )}
           </div>
         </div>
 
-        {/* Potency */}
-        <div className="mb-6">
-          <div className="flex items-center gap-2 mb-2 text-[21px] leading-[1]">
-            <span className="text-[#1a1a1a] font-bold">Potency:</span>
-            <span className="text-[#1a1a1a]">5mg</span>
-          </div>
-          <div className="flex gap-3 text-2xl font-semibold text-[#000000]">
-            <button
-              className={`px-7.5 py-[15px] rounded-[18px] border cursor-pointer ${
-                selectedPotency === "5mg"
-                  ? "border-[#ff385c]"
-                  : "border-[#e0e0e0]"
-              }`}
-              onClick={() => setSelectedPotency("5mg")}
-            >
-              5mg
-            </button>
-            <button
-              className={`px-7.5 py-[15px] rounded-[18px] border cursor-pointer ${
-                selectedPotency === "10mg"
-                  ? "border-[#ff385c]"
-                  : "border-[#dcdcdc]"
-              }`}
-              onClick={() => setSelectedPotency("10mg")}
-            >
-              10mg
-            </button>
-          </div>
-        </div>
+        {options.length === 2 && (
+            <>
+              {(variations && options[0]) && (
+                  <ProductVariationRow
+                      locale={locale}
+                      option={options[0]}
+                      secondOption={options[1] ? options[1] :null}
+                      variations={variations[options[0].option_id]}
+                      secondVariations={options[1] ? variations[options[1].option_id] : null}
+                  />
+              )}
+              {(variations && options[1]) && (
+                  <ProductVariationRow
+                      locale={locale}
+                      option={options[1]}
+                      secondOption={options[0]}
+                      variations={variations[options[1].option_id]}
+                      secondVariations={options[0] ? variations[options[0].option_id] : null}
+                  />
+              )}
+            </>
+        )}
+
+        {options.length === 1 && (
+            options.map(option => {
+              const variationSlugs = variations ? Object.keys(variations[option.option_id]) : [];
+              const activeValue = get(option, 'value');
+              return(
+                  <div className='mb-6' key={option.option_id}>
+                    <div className="flex items-center gap-2 mb-2 text-[18px] leading-[1]">
+                      <span className="text-[#1a1a1a] font-bold">{get(option, `option.name_${locale}`)}:</span>
+                      <span className="text-[#1a1a1a]">{activeValue}</span>
+                    </div>
+                    {Array.isArray(variationSlugs) && variationSlugs.length > 0 && (
+                        <div className="flex flex-wrap gap-3 text-[18px] font-semibold text-[#000000]">
+                          {variationSlugs.map((slug, index) => {
+                            const value = variations[option.option_id][slug];
+                            return(
+                                <button
+                                    onClick={() => router.push(`/products/detail/${slug}`)}
+                                    key={index}
+                                    className={`px-5 py-[10px] rounded-[18px] border cursor-pointer ${
+                                        activeValue === value ? "border-[#ff4d6d]" : "border-[#e0e0e0]"} text-center`}
+                                >
+                                  <div className={activeValue === value ? "text-[#1a1a1a]" : "text-[#1a1a1a]"}>
+                                    {value}
+                                  </div>
+                                  {/*<div*/}
+                                  {/*    className={`text-[18px] leading-[1.5] font-medium text-[#ff385c] ${*/}
+                                  {/*        selectedPackage === index*/}
+                                  {/*            ? "text-[#ff4d6d]"*/}
+                                  {/*            : "text-[#7d7d7d]"*/}
+                                  {/*    }`}*/}
+                                  {/*>*/}
+                                  {/*  432,046 UZS*/}
+                                  {/*</div>*/}
+                                </button>
+                            )
+                          })}
+                        </div>
+                    )}
+
+                  </div>
+              )
+            })
+        )}
 
         {/* Package Quantity */}
-        <div className="mb-8">
-          <div className="flex items-center gap-2 mb-2 text-[21px] leading-[1]">
-            <span className="text-[#1a1a1a] font-bold">Package quantity:</span>
-            <span className="text-[#1a1a1a]">30 count</span>
-          </div>
-          <div className="flex flex-wrap gap-3 text-2xl font-semibold text-[#000000]">
-            {[0, 1, 2].map((index) => (
-              <button
-                key={index}
-                className={`px-7.5 py-[15px] rounded-[18px] border cursor-pointer ${
-                  selectedPackage === index
-                    ? "border-[#ff4d6d]"
-                    : "border-[#e0e0e0]"
-                } min-w-[120px] text-center`}
-                onClick={() => setSelectedPackage(index)}
-              >
-                <div
-                  className={`mb-2.5 ${
-                    selectedPackage === index
-                      ? "text-[#1a1a1a]"
-                      : "text-[#1a1a1a]"
-                  }`}
-                >
-                  30 Count
-                </div>
-                <div
-                  className={`text-[18px] leading-[1.5] font-medium text-[#ff385c] ${
-                    selectedPackage === index
-                      ? "text-[#ff4d6d]"
-                      : "text-[#7d7d7d]"
-                  }`}
-                >
-                  432,046 UZS
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
+        {/*<div className="mb-8">*/}
+        {/*  <div className="flex items-center gap-2 mb-2 text-[21px] leading-[1]">*/}
+        {/*    <span className="text-[#1a1a1a] font-bold">Package quantity:</span>*/}
+        {/*    <span className="text-[#1a1a1a]">30 count</span>*/}
+        {/*  </div>*/}
+        {/*  <div className="flex flex-wrap gap-3 text-2xl font-semibold text-[#000000]">*/}
+        {/*    {[0, 1, 2].map((index) => (*/}
+        {/*      <button*/}
+        {/*        key={index}*/}
+        {/*        className={`px-7.5 py-[15px] rounded-[18px] border cursor-pointer ${*/}
+        {/*          selectedPackage === index*/}
+        {/*            ? "border-[#ff4d6d]"*/}
+        {/*            : "border-[#e0e0e0]"*/}
+        {/*        } min-w-[120px] text-center`}*/}
+        {/*        onClick={() => setSelectedPackage(index)}*/}
+        {/*      >*/}
+        {/*        <div*/}
+        {/*          className={`mb-2.5 ${*/}
+        {/*            selectedPackage === index*/}
+        {/*              ? "text-[#1a1a1a]"*/}
+        {/*              : "text-[#1a1a1a]"*/}
+        {/*          }`}*/}
+        {/*        >*/}
+        {/*          30 Count*/}
+        {/*        </div>*/}
+        {/*        <div*/}
+        {/*          className={`text-[18px] leading-[1.5] font-medium text-[#ff385c] ${*/}
+        {/*            selectedPackage === index*/}
+        {/*              ? "text-[#ff4d6d]"*/}
+        {/*              : "text-[#7d7d7d]"*/}
+        {/*          }`}*/}
+        {/*        >*/}
+        {/*          432,046 UZS*/}
+        {/*        </div>*/}
+        {/*      </button>*/}
+        {/*    ))}*/}
+        {/*  </div>*/}
+        {/*</div>*/}
       </div>
 
       {/* Price and Actions Section */}
-      <div className="md:w-[30%] md:border-l md:pl-8 md:ml-[-30px] md:border-[#e0e0e0]">
+      <div className="product-single-top__right">
         <div className="flex flex-col gap-5">
           <div>
             <div className="text-[#1a1a1a] font-medium mb-1">Price:</div>

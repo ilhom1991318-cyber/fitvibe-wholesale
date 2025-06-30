@@ -1,6 +1,5 @@
 "use client";
-
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -16,6 +15,7 @@ import "swiper/css/thumbs";
 import { useParams } from "next/navigation";
 import ProductTop from "./ProductTop";
 import { get } from "lodash";
+import ProductTopSkeleton from "@/app/[locale]/products/detail/[slug]/ProductTop.skeleton";
 // import RecentlyViewed from "../../[slug]/recently-viewed";
 
 export default function ProductDetail() {
@@ -36,12 +36,18 @@ export default function ProductDetail() {
       .finally(() => {
         setIsLoading(false);
       });
-  }, [params.slug, params.locale]);
+  }, []);
 
   return (
     <section className="py-6">
       <div className="container">
-        <ProductTop loading={loading} productData={productData} />
+
+        {loading ? (
+            <ProductTopSkeleton />
+        ) : (
+            <ProductTop productData={productData} />
+        )}
+
         <div className="mb-7.5">
           <Accordion
             type="single"
