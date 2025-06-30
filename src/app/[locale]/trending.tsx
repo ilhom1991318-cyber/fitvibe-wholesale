@@ -7,7 +7,7 @@ import {useTranslations} from "next-intl";
 import {Swiper, SwiperSlide} from "swiper/react";
 import { Navigation } from 'swiper/modules';
 
-const Trending = ({items}) => {
+const Trending = ({ items }: { items: any[] }) => {
     const t = useTranslations("");
 
     return (

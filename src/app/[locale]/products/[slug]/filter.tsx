@@ -23,13 +23,13 @@ const Filter = () => {
         <AccordionItem value="item-1">
           <AccordionTrigger>{t("Categories")}</AccordionTrigger>
           <AccordionContent>
-            <Categories locale={locale}/>
+            <Categories locale={locale as "uz" | "ru" | "en"} />
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-2">
           <AccordionTrigger>{t("Brands")}</AccordionTrigger>
           <AccordionContent className="pb-0">
-            <BrandsFilter locale={locale}/>
+            <BrandsFilter locale={locale as "uz" | "ru" | "en"}/>
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-3">

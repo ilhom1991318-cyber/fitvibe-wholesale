@@ -4,18 +4,19 @@ import React, {useEffect, useState} from "react";
 import { FaArrowRightLong } from "react-icons/fa6";
 import CategoryFilter from "./categories";
 import ProductCard from "./products/components/product-card";
-import {useTranslations} from "next-intl";
+import {useLocale, useTranslations} from "next-intl";
 import {useSystem} from "@/context/system-context";
 import axios from "axios";
 import {Swiper, SwiperSlide} from "swiper/react";
 import { Navigation } from 'swiper/modules';
 
-const Bestsellers = ({locale}) => {
+const Bestsellers = () => {
   const t = useTranslations("");
   const {system} = useSystem();
   const parent_categories = system.parent_categories;
-  const [activeCategory, setActiveCategory] = useState(null);
+  const [activeCategory, setActiveCategory] = useState<number | null>(null);
   const [products, setProducts] = useState([]);
+  const locale = useLocale();
 
   const loadProducts = () => {
     axios.get(`${process.env.NEXT_PUBLIC_API_URL}/products?categories=${activeCategory}&include=file,translate,promotionGroup&_f=json&_l=${locale}&_t=${Date.now()}`)

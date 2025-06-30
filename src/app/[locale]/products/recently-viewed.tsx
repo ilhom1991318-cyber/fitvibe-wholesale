@@ -6,7 +6,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import ProductCard from "./components/product-card";
+// import ProductCard from "./components/product-card";
 
 const RecentlyViewed = () => {
   return (
@@ -21,13 +21,13 @@ const RecentlyViewed = () => {
               key={index}
               className="pl-5 md:basis-1/3 min-[1300px]:!basis-1/4"
             >
-              <ProductCard
-                id={index}
-                image="sfds"
-                name="fewfwe"
-                price="4"
-                className="[&_.product-img]:h-[302px] [&_.product-title]:text-[21px] [&_.product-title]:font-bold [&_.product-add-to-bag]:w-[58px] [&_.product-add-to-bag]:h-[58px]"
-              />
+              {/*<ProductCard*/}
+              {/*  id={index}*/}
+              {/*  image="sfds"*/}
+              {/*  name="fewfwe"*/}
+              {/*  price="4"*/}
+              {/*  className="[&_.product-img]:h-[302px] [&_.product-title]:text-[21px] [&_.product-title]:font-bold [&_.product-add-to-bag]:w-[58px] [&_.product-add-to-bag]:h-[58px]"*/}
+              {/*/>*/}
             </CarouselItem>
           ))}
         </CarouselContent>

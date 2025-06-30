@@ -5,7 +5,7 @@ import FavoriteActiveIcon from "@/assets/icons/favoriteActive";
 import {useSystem} from "@/context/system-context";
 import get from "lodash/get";
 
-const Favorite = ({item}) => {
+const Favorite = ({ item }: { item: any }) => {
     const { system, setSystem } = useSystem();
     const favorites = system.favorites || [];
 

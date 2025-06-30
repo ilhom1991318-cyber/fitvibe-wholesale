@@ -15,7 +15,7 @@ type Props = {
     params: Promise<{ locale: string }>;
 };
 
-async function getTrendingNowProducts(lang) {
+async function getTrendingNowProducts(lang:string) {
     const res = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/products?include=file,translate,promotionGroup&per_page=20&sort=-id&_l=${lang}`,
     );
@@ -28,7 +28,7 @@ async function getTrendingNowProducts(lang) {
     return res.json();
 }
 
-async function getRecommendedProducts(lang) {
+async function getRecommendedProducts(lang:string) {
     const res = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/products?include=file,translate,promotionGroup&per_page=20&sort=-id&_l=${lang}`,
     );
@@ -41,7 +41,7 @@ async function getRecommendedProducts(lang) {
     return res.json();
 }
 
-async function getNewProducts(lang) {
+async function getNewProducts(lang:string) {
     const res = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/products?include=file,translate,promotionGroup&per_page=20&sort=-id&_l=${lang}`,
     );
@@ -68,7 +68,7 @@ export default async function Home(props: Props) {
             <Recommended items={recommendedProducts}/>
             <ShopByCategory locale={locale}/>
             <Trending items={trendingNowProducts}/>
-            <Bestsellers locale={locale}/>
+            <Bestsellers/>
             <New items={newProducts}/>
             <Why locale={locale}/>
             {/*<Essentials/>*/}

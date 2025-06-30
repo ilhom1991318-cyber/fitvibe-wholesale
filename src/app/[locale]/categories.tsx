@@ -1,22 +1,42 @@
 'use client';
-import React, {useEffect} from 'react';
-import {Button} from "@/components/ui/button";
+import React, { useEffect } from 'react';
+import { Button } from "@/components/ui/button";
 
-const Categories = ({items = [], activeCategory, setActiveCategory}) => {
+type Category = {
+    id: number;
+    name_ru: string;
+    name_uz: string;
+    name_en: string;
+};
+
+type Props = {
+    items?: Category[];
+    activeCategory: number | string | null;
+    setActiveCategory: (id: number | null) => void;
+};
+
+const Categories = ({
+                        items = [],
+                        activeCategory,
+                        setActiveCategory,
+                    }: Props) => {
+
     useEffect(() => {
-        if(!activeCategory){
-            setActiveCategory(items[0] ? items[0].id : null)
+        if (!activeCategory) {
+            if (items) {
+                setActiveCategory(items[0] ? items[0].id : null);
+            }
         }
     }, [items]);
 
     return (
         <div className="flex flex-wrap gap-3 justify-center md:justify-start">
-            {items.map((category) => (
+            {items?.map((category) => (
                 <Button
                     key={category.id}
                     variant={activeCategory === category.id ? "default" : "outline"}
                     onClick={() => {
-                        setActiveCategory(category.id)
+                        setActiveCategory(category.id);
                     }}
                     className={`rounded-full px-[15px] py-2 text-[21px] leading-[1.5] font-normal transition-all duration-200 whitespace-nowrap cursor-pointer
             ${

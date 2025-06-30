@@ -6,7 +6,7 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { useUpdateFilterQuery } from "@/lib/useUpdateFilterQuery";
 
-const Categories = () => {
+const Categories = ({ locale }: { locale: "uz" | "ru" | "en" }) => {
   const updateQuery = useUpdateFilterQuery();
   const params = useParams<{ slug: string; locale: "uz" | "ru" | "en" }>();
   const updateFilterQuery = useUpdateFilterQuery();
@@ -89,7 +89,7 @@ const Categories = () => {
                   !category.children && "text-[#2c7500]"
                 )}
               >
-                {category.name_ru}
+                {category[`name_${locale}`]}
               </span>
             </li>
           ))}
@@ -104,7 +104,7 @@ const Categories = () => {
             className="cursor-pointer"
             onClick={() => handleSelectCategory(category)}
           >
-            {category.name_ru}{" "}
+            {category[`name_${locale}`]}{" "}
             {category.children && (
               <span className="text-[#666666]">
                 ({category.children.length})

@@ -7,7 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import qs from "qs";
 import {useTranslations} from "next-intl";
 
-const Categories = ({locale}) => {
+const Categories = ({ locale }: { locale: "uz" | "ru" | "en" }) => {
   const t = useTranslations("");
 
   // Selected categories for breadcrumb navigation
@@ -167,10 +167,11 @@ const Categories = ({locale}) => {
             onClick={() => handleSelectCategory(category)}
           >
             {category[`name_${locale}`]}{" "}
-            {category.children?.length > 0 && (
-              <span className="text-[#666666]">
-                ({category.children?.length})
-              </span>
+
+            {category.children && category.children.length > 0 && (
+                <span className="text-[#666666]">
+                  ({category.children.length})
+                </span>
             )}
           </p>
         ))

@@ -9,11 +9,13 @@ import { useUpdateFilterQuery } from "@/lib/useUpdateFilterQuery";
 import {useTranslations} from "next-intl";
 import { useSearchParams } from "next/navigation";
 
-const BrandsFilter = ({locale}) => {
+const BrandsFilter = ({ locale }: { locale: "uz" | "ru" | "en" }) => {
   const searchParams = useSearchParams();
   const brandIdsParam = searchParams.get("filter[brand_ids]");
   const brandIds = brandIdsParam ? brandIdsParam.split(",") : [];
-  const brandIdsNumber = brandIds.length > 0 ? brandIds.reduce((prev,curr) => [...prev, Number(curr)], []) : []
+  const brandIdsNumber = brandIds.length > 0
+      ? brandIds.reduce<number[]>((prev, curr) => [...prev, Number(curr)], [])
+      : [];
 
   const t = useTranslations("");
 

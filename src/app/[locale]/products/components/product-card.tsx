@@ -9,7 +9,7 @@ import get from "lodash/get";
 import Favorite from "./favorite";
 import helpers from "@/helpers"
 
-const ProductCard = ({item, className}) => {
+const ProductCard = ({ item, className = "" }: { item: any; className?: string }) => {
   const currentTimestamp = Math.floor(Date.now() / 1000);
   const promotion_group = get(item, 'promotion_group') || {status: 0};
   const promotion_group_percent = Number(get(item, 'promotion_group.percent', 0));

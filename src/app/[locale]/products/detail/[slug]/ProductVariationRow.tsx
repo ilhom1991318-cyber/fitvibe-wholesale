@@ -39,7 +39,7 @@ const ProductVariationRow = ({variations, option, secondOption, locale, secondVa
                               `}
                             >
                             <div className="text-[#1a1a1a]">
-                                {v}
+                                {v as string}
                             </div>
                         </button>
                     )
