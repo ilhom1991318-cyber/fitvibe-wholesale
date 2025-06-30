@@ -54,7 +54,7 @@ const BrandsCarousel = () => {
                 ? null
                 : brends.map((brend) => (
                     <CarouselItem className="basis-[150px] pl-0" key={brend.id}>
-                      <Link href={`/brands/${brend.slug}`} className="flex text-center items-center justify-center w-[150px] h-[72px] bg-white shadow-[0px_13px_25px_0px_#00000014] rounded-[8px]">
+                      <Link href={`/products?filter[brand_ids]=${brend.id}`} className="flex text-center items-center justify-center w-[150px] h-[72px] bg-white shadow-[0px_13px_25px_0px_#00000014] rounded-[8px]">
                         {brend.file ? (
                             <img
                                 src={brend.file?.thumbnails?.small?.src}

@@ -25,7 +25,7 @@ const BrandsFilter = ({locale}) => {
 
   useEffect(() => {
     setLoading(true);
-    getAllBrands({ limit: 1000 })
+    getAllBrands({ limit: 1000, sort: `name_${locale}` })
       .then((response) => setBrends(response || []))
       .catch((error) => {
         console.error("Error fetching brands:", error);
