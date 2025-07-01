@@ -10,7 +10,13 @@ type Category = {
 
 type Favorite = number;
 
+type CartItem = {
+  product_id: number;
+  quantity: number;
+};
+
 type SystemType = {
+  cart?: CartItem[];
   favorites?: Favorite[];
   parent_categories?: Category[];
 };
@@ -22,6 +28,7 @@ type SystemContextType = {
 
 const defaultValue: SystemContextType = {
   system: {
+    cart: [],
     favorites: [],
     parent_categories: []
   },

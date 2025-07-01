@@ -8,11 +8,13 @@ import Avatar from "@/assets/icons/avatar";
 import { useTranslations } from "next-intl";
 import { useUser } from "@/context/user-context";
 import { Link } from "@/i18n/navigation";
+import {useSystem} from "@/context/system-context";
 
 const HeaderBody = () => {
   const t = useTranslations("header");
   const { user } = useUser();
-  const cartProducts = 0;
+  const { system } = useSystem();
+  const cartProducts = system.cart.length;
 
   return (
     <div className="h-[80px] bg-white">
@@ -36,7 +38,7 @@ const HeaderBody = () => {
         </nav>
 
         {/* Search Bar */}
-        <div className="flex-1 max-w-[711px] ml-14 hidden md:block">
+        <div className="flex-1 ml-14 hidden md:block">
           <div className="relative">
             <FiSearch
               size={16}
@@ -53,12 +55,12 @@ const HeaderBody = () => {
 
         {/* Action Icons */}
         <div className="ml-9.5 flex items-center space-x-[15px]">
-          <Link href={'/profile/favorites'}>
+          <Link href={user ? '/profile/wishlist' : '/auth'}>
             <button className="w-[50px] h-[49px] flex items-center justify-center md:flex p-2 bg-[#efefef] rounded-full cursor-pointer">
               <GoHeart size={20} color="#000000" />
             </button>
           </Link>
-          <Link href={'/cart'}>
+          <Link href={user ? '/shopping-cart' : '/auth'}>
             <button className="w-[50px] h-[49px] relative flex items-center justify-center md:flex p-2 bg-[#efefef] rounded-full cursor-pointer">
               <ShoppingBag />
               {cartProducts > 0 && (

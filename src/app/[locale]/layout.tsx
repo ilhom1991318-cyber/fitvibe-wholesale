@@ -100,7 +100,7 @@ export default async function RootLayout({
             <UserProvider>
                 <SystemProvider>
                     <UserInitializer/>
-                    <ToastContainer theme={"colored"} />
+                    <ToastContainer theme={"light"} autoClose={2000}/>
                     <div className="flex min-h-screen flex-col">
                         <HeaderTop/>
                         <Header/>

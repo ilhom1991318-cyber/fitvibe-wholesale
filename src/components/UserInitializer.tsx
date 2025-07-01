@@ -1,32 +1,63 @@
 "use client";
 
-import { useUser } from "@/context/user-context";
-import { getWithoutPagination } from "@/lib/api/api";
-import { User } from "@/types/user";
-import { useEffect } from "react";
+import {useUser} from "@/context/user-context";
+import {getWithoutPagination} from "@/lib/api/api";
+import {User} from "@/types/user";
+import {useEffect} from "react";
+import {useSystem} from "@/context/system-context";
+
+type CartItem = {
+    product_id: number;
+    quantity: number;
+};
 
 export default function UserInitializer() {
-  const { setUser } = useUser();
+    const {setUser, user} = useUser();
+    const {setSystem} = useSystem();
 
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (!token) return;
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+        if (!token) return;
 
-    getWithoutPagination<{ success: User }>(
-      "/profile/auth/get-me?include=file,addresses",
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      }
-    )
-      .then((data) => {
-        setUser(data.success); // Save user + token to context
-      })
-      .catch(() => {
-        localStorage.removeItem("token");
-      });
-  }, []);
+        getWithoutPagination<{ success: User }>(
+            "/profile/auth/get-me?include=file,addresses",
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            }
+        )
+            .then((data) => {
+                setUser(data.success); // Save user + token to context
+            })
+            .catch(() => {
+                localStorage.removeItem("token");
+            });
+    }, []);
 
-  return null; // no UI
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+        if(user){
+            getWithoutPagination(
+                "/profile/cart?include=product.productFiles.file,product.categories,product.file,product.translate",
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                }
+            )
+                .then((data: CartItem[]) => {
+                    setSystem(prev => {
+                        return{
+                            ...prev,
+                            cart: data
+                        }
+                    })
+                })
+                .catch(() => {
+                });
+        }
+    }, [user])
+
+    return null; // no UI
 }

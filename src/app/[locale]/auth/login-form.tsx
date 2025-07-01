@@ -24,7 +24,7 @@ type LoginFormValues = {
   password: string;
 };
 
-export default function LoginForm({onSuccess, setCurrentStep}: { onSuccess: (user: User) => void; setCurrentStep: (type: string) => void; }) {
+export default function LoginForm({onSuccess, setCurrentStep}: { onSuccess: (user: User) => void; setCurrentStep: (step: "auth" | "forgot" | "verification" | "verification-password") => void; }) {
   const router = useRouter()
   const t = useTranslations("");
   const [loading, setLoading] = useState(false);
