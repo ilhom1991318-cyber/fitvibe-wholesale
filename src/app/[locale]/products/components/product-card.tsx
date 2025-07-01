@@ -82,7 +82,6 @@ const ProductCard = ({
       setLoading(false)
     }
   }
-
   function detach() {
     setLoading(true)
     try {

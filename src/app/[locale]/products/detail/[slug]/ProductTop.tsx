@@ -16,16 +16,28 @@ import axios from "axios";
 import { useRouter } from "next/navigation";
 import ProductVariationRow from "./ProductVariationRow";
 import helpers from "@/helpers";
+import api from "@/lib/api/axios";
+import {toast} from "react-toastify";
+import {getWithoutPagination} from "@/lib/api/api";
+import {useSystem} from "@/context/system-context";
+import {useUser} from "@/context/user-context";
 
 interface IProps {
   productData: Product | null;
 }
+type CartItem = {
+  product_id: number;
+  quantity: number;
+};
 
 const ProductTop = (props: IProps) => {
+  const {system, setSystem} = useSystem();
+  const {user} = useUser();
   const { productData } = props;
   const t = useTranslations("");
   const locale = useLocale();
   const router = useRouter();
+  const [loading, setLoading] = useState(false)
 
   const [quantity, setQuantity] = useState(1);
   const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | null>(null);
@@ -49,12 +61,100 @@ const ProductTop = (props: IProps) => {
         })
   }
 
-  const incrementQuantity = () => setQuantity((prev) => prev + 1);
+  const incrementQuantity = () => {
+    if(quantity + 1 <= productQuantity){
+      setQuantity((prev) => prev + 1)
+    }
+  };
   const decrementQuantity = () =>
     setQuantity((prev) => (prev > 1 ? prev - 1 : 1));
 
+
+  const cartItems = system.cart;
+  const onCart = cartItems.find(c => c.product_id === productData?.id);
+
+  const handleClickOnCart = () => {
+    if(user){
+      if(onCart){
+        detach()
+      }else{
+        attach()
+      }
+    }else{
+      router.push('/auth')
+    }
+  }
+
+  function attach() {
+    setLoading(true)
+    try {
+      api.post("/profile/cart/attach", {
+        product_id: productData.id,
+        quantity: quantity,
+      })
+          .then(r => {
+            toast.success("Успешно добавлено в корзину!");
+            loadCartProducts()
+            setLoading(false)
+          })
+          .catch(e => {
+            const errorMessage = get(e, 'response.data.errorMessage');
+            const message = get(e, 'response.data.message');
+            toast.error(errorMessage ? errorMessage : message);
+            setLoading(false)
+          });
+    } catch (e) {
+      toast.error("Произошла ошибка при выполнении запроса.");
+      setLoading(false)
+    }
+  }
+  function detach() {
+    setLoading(true)
+    try {
+      api.post("/profile/cart/detach", {
+        product_id: productData.id,
+      })
+          .then(r => {
+            toast.warning("Товар удалён из корзины!");
+            loadCartProducts()
+            setLoading(false)
+          })
+          .catch(e => {
+            const errorMessage = get(e, 'response.data.errorMessage');
+            const message = get(e, 'response.data.message');
+            toast.error(errorMessage ? errorMessage : message);
+            setLoading(false)
+          });
+    } catch (e) {
+      toast.error("Произошла ошибка при выполнении запроса.");
+      setLoading(false)
+    }
+  }
+
+  const loadCartProducts = () => {
+    const token = localStorage.getItem("token");
+    getWithoutPagination(
+        "/profile/cart?include=product.productFiles.file,product.categories,product.file,product.translate",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+    )
+        .then((data: CartItem[]) => {
+          setSystem(prev => {
+            return{
+              ...prev,
+              cart: data
+            }
+          })
+        })
+        .catch(() => {
+        });
+  }
+
   const name = get(productData, 'translate.name', "")
-  const productQuantity = get(productData, 'quantity')
+  const productQuantity = get(productData, 'quantity') ? Number(productData.quantity) : 0
   const options = get(productData, 'options', []).slice(0,2).sort((a,b) => a.option_id - b.option_id)
 
   const currentTimestamp = Math.floor(Date.now() / 1000);
@@ -246,7 +346,16 @@ const ProductTop = (props: IProps) => {
       </div>
 
       {/* Price and Actions Section */}
-      <div className="product-single-top__right">
+      <div className="product-single-top__right relative">
+        {loading && (
+            <div className="absolute inset-0 flex justify-center items-center bg-[rgba(255,255,255,0.5)] z-10">
+              <div
+                  className="w-8 h-8 border-4 border-t-transparent rounded-full animate-spin"
+                  style={{ borderColor: 'var(--third-color)', borderTopColor: 'transparent' }}
+              ></div>
+            </div>
+        )}
+
         <div className="flex flex-col gap-5">
           <div>
             <div className="text-[#1a1a1a] font-medium mb-1">{t("Price")}:</div>
@@ -266,32 +375,46 @@ const ProductTop = (props: IProps) => {
             )}
           </div>
 
-          {/* Quantity Selector */}
-          <div className="flex items-center border border-[#e0e0e0] rounded-full w-full">
-            <button
-              className="w-12 h-12 flex items-center justify-center text-[#7d7d7d]"
-              onClick={decrementQuantity}
-            >
-              <Minus className="w-5 h-5" />
-            </button>
-            <div className="flex-1 text-center font-medium">
-              {quantity.toString().padStart(2, "0")}
+          <div>
+            {(productQuantity === quantity) && (
+                <div className='text-[#1a1a1a] font-medium mb-1'>Максимум {productQuantity} ед. в заказе</div>
+            )}
+
+            {/* Quantity Selector */}
+            <div className="flex items-center border border-[#e0e0e0] rounded-full w-full">
+              <button
+                  className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
+                  onClick={decrementQuantity}
+              >
+                <Minus className="w-5 h-5" />
+              </button>
+              <div className="flex-1 text-center font-medium">
+                {quantity.toString().padStart(2, "0")}
+              </div>
+              <button
+                  className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
+                  onClick={incrementQuantity}
+              >
+                <Plus className="w-5 h-5" />
+              </button>
             </div>
-            <button
-              className="w-12 h-12 flex items-center justify-center text-[#7d7d7d]"
-              onClick={incrementQuantity}
-            >
-              <Plus className="w-5 h-5" />
-            </button>
           </div>
 
           {/* Add to Cart Button */}
-          <button className="bg-[#ff4d6d] hover:bg-[#ff3a5f] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors">
-            <ShoppingBag className="w-5 h-5" />
-            {t("Add to cart")}
-          </button>
+          {onCart ? (
+              <button onClick={handleClickOnCart} className="cursor-pointer border border-[#e0e0e0] hover:bg-[#f5f5f5] text-[#1a1a1a] font-medium py-3 px-6 rounded-full transition-colors flex items-center justify-center gap-2">
+                <ShoppingBag className="w-5 h-5" />
+                {t("Remove from cart")}
+              </button>
+          ) : (
+              <button onClick={handleClickOnCart} className="cursor-pointer bg-[#ff4d6d] hover:bg-[#ff3a5f] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors">
+                <ShoppingBag className="w-5 h-5" />
+                {t("Add to cart")}
+              </button>
+          )}
 
-          {/* Checkout Button */}
+
+          {/* Checkout Button*/}
           {/*<button className="border border-[#e0e0e0] hover:bg-[#f5f5f5] text-[#1a1a1a] font-medium py-3 px-6 rounded-full transition-colors">*/}
           {/*  Proceed to checkout*/}
           {/*</button>*/}
