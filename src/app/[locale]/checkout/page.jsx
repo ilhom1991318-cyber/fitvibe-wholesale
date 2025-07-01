@@ -28,11 +28,11 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
-import Image from "next/image";
 import {useTranslations} from "next-intl";
 import {useUser} from "@/context/user-context";
-import { cn } from "@/lib/utils"
 import Aside from "./aside";
+import BuyerInfo from "./buyerInfo";
+import PaymentMethod from "./paymentMethod";
 
 const formSchema = z.object({
     name: z.string().min(1, "Name is required"),
@@ -50,14 +50,13 @@ const formSchema = z.object({
     smsCode: z.string().optional(),
 });
 
-type FormData = z.infer<typeof formSchema>;
 
 export default function CheckoutPage() {
-    const [openAccordion, setOpenAccordion] = useState<string[]>(["buyerinfo", "delivery", "payment"]);
+    const [openAccordion, setOpenAccordion] = useState(["buyerinfo", "delivery", "payment"]);
     const t = useTranslations("");
     const {user} = useUser();
 
-    const form = useForm<FormData>({
+    const form = useForm({
         resolver: zodResolver(formSchema),
         defaultValues: {
             name: "",
@@ -68,7 +67,7 @@ export default function CheckoutPage() {
         },
     });
 
-    const onSubmit = (data: FormData) => {
+    const onSubmit = (data) => {
         console.log(data);
     };
 
@@ -76,11 +75,11 @@ export default function CheckoutPage() {
         if(user){
             form.reset({
                 name: user.name || "",
-                surname: "Jalilov",
+                surname: "",
                 phone: user.phone || "",
                 addressType: "new",
-                deliveryMethod: "delivery",
-                paymentMethod: "card",
+                deliveryMethod: 1,
+                paymentMethod: 1,
             });
         }
     }, [user])
@@ -105,49 +104,8 @@ export default function CheckoutPage() {
                                         onValueChange={setOpenAccordion}
                                         className="space-y-6"
                                     >
-                                        {/* Buyer's Info */}
-                                        <AccordionItem value="buyerinfo" className="mb-5 pb-0">
-                                            <AccordionTrigger
-                                                className="mb-5 px-5 py-3 items-center hover:no-underline text-left bg-[#F7F8F7]">
-                                                <span className="text-lg font-medium">
-                                                  {t("Buyer`s info")}
-                                                </span>
-                                            </AccordionTrigger>
-                                            <AccordionContent className="px-0 pb-0">
-                                                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                                    <FormField
-                                                        control={form.control}
-                                                        name="name"
-                                                        render={({field}) => (
-                                                            <FormItem className="ga-[5px]">
-                                                                <FormLabel className="text-sm text-[#11111180] font-normal">
-                                                                    {t("Name")}
-                                                                </FormLabel>
-                                                                <FormControl>
-                                                                    <Input {...field} className="h-[45px]"/>
-                                                                </FormControl>
-                                                                <FormMessage/>
-                                                            </FormItem>
-                                                        )}
-                                                    />
-                                                    <FormField
-                                                        control={form.control}
-                                                        name="phone"
-                                                        render={({field}) => (
-                                                            <FormItem>
-                                                                <FormLabel className="text-sm text-gray-500 font-normal">
-                                                                    {t("Phone number")}
-                                                                </FormLabel>
-                                                                <FormControl>
-                                                                    <Input {...field} className="h-[45px]"/>
-                                                                </FormControl>
-                                                                <FormMessage/>
-                                                            </FormItem>
-                                                        )}
-                                                    />
-                                                </div>
-                                            </AccordionContent>
-                                        </AccordionItem>
+                                        <BuyerInfo {...{form}}/>
+                                        <PaymentMethod {...{form}}/>
 
                                         {/* Delivery */}
                                         <AccordionItem value="delivery" className="mb-5 pb-0">
@@ -207,110 +165,7 @@ export default function CheckoutPage() {
                                             </AccordionContent>
                                         </AccordionItem>
 
-                                        {/* Payment Option */}
-                                        <AccordionItem value="payment" className="mb-5 pb-0">
-                                            <AccordionTrigger
-                                                className="mb-5 px-5 py-3 items-center hover:no-underline text-left bg-[#F7F8F7]">
-                        <span className="text-lg font-medium">
-                          {t("Payment methods")}
-                        </span>
-                                            </AccordionTrigger>
-                                            <AccordionContent className="px-0 pb-0">
-                                                <FormField
-                                                    control={form.control}
-                                                    name="paymentMethod"
-                                                    render={({field}) => {
-                                                        const isPaymeDisabled = true;
-                                                        return(
-                                                            <FormItem className="mt-4">
-                                                                <FormControl>
-                                                                    <RadioGroup
-                                                                        onValueChange={field.onChange}
-                                                                        defaultValue={field.value}
-                                                                        className="max-w-[500px] w-full p-6 flex border border-[#E4E7E9] rounded-[8px]"
-                                                                    >
-                                                                        <div className="max-w-[160px] w-full mr-0 flex flex-col items-center space-x-2">
-                                                                            <Label
-                                                                                htmlFor="cash"
-                                                                                className="mb-4 flex flex-col items-center text-sm font-medium text-[#191C1F] cursor-pointer"
-                                                                            >
-                                                                                <Image
-                                                                                    src="/images/Payme.png"
-                                                                                    width={83}
-                                                                                    height={50}
-                                                                                    alt="Payme"
-                                                                                />
-                                                                                <span>Наличные</span>
-                                                                            </Label>
-                                                                            <RadioGroupItem
-                                                                                value={1}
-                                                                                id="cash"
-                                                                                className="border border-[#C9CFD2] text-[#C9CFD2] [&_svg]:fill-white data-[state=checked]:border-4 data-[state=checked]:border-[#FA8232] data-[state=checked]:text-[#FA8232] cursor-pointer"
-                                                                            />
-                                                                        </div>
-                                                                        <div className="w-[2px] bg-[#E4E7E9]"></div>
-                                                                        <div className="max-w-[160px] w-full mr-0 flex flex-col items-center space-x-2">
-                                                                            <Label
-                                                                                htmlFor="payme"
-                                                                                className={`mb-4 flex flex-col items-center text-sm font-medium cursor-pointer text-[#191C1F] ${
-                                                                                    isPaymeDisabled ? "opacity-50 cursor-not-allowed" : ""
-                                                                                }`}
-                                                                            >
-                                                                                <Image
-                                                                                    src="/images/Payme.png"
-                                                                                    width={83}
-                                                                                    height={50}
-                                                                                    alt="Payme"
-                                                                                />
-                                                                                <span>Payme</span>
-                                                                            </Label>
 
-                                                                            <RadioGroupItem
-                                                                                value={3}
-                                                                                id="payme"
-                                                                                disabled={isPaymeDisabled} // 👈 disabled flag
-                                                                                className={cn(
-                                                                                    "border border-[#C9CFD2] text-[#C9CFD2] [&_svg]:fill-white data-[state=checked]:border-4 data-[state=checked]:border-[#FA8232] data-[state=checked]:text-[#FA8232] cursor-pointer",
-                                                                                    isPaymeDisabled && "opacity-50 cursor-not-allowed pointer-events-none"
-                                                                                )}
-                                                                            />
-                                                                        </div>
-                                                                        <div className="w-[2px] bg-[#E4E7E9]"></div>
-                                                                        <div className="max-w-[160px] w-full mr-0 flex flex-col items-center space-x-2">
-                                                                            <Label
-                                                                                htmlFor="click"
-                                                                                className={`mb-4 flex flex-col items-center text-sm font-medium cursor-pointer text-[#191C1F] ${
-                                                                                    isPaymeDisabled ? "opacity-50 cursor-not-allowed" : ""
-                                                                                }`}
-                                                                            >
-                                                                                <Image
-                                                                                    src="/images/Click.png"
-                                                                                    width={83}
-                                                                                    height={50}
-                                                                                    alt="Payme"
-                                                                                />
-                                                                                <span>Click</span>
-                                                                            </Label>
-
-                                                                            <RadioGroupItem
-                                                                                value={4}
-                                                                                id="click"
-                                                                                disabled={isPaymeDisabled} // 👈 disabled flag
-                                                                                className={cn(
-                                                                                    "border border-[#C9CFD2] text-[#C9CFD2] [&_svg]:fill-white data-[state=checked]:border-4 data-[state=checked]:border-[#FA8232] data-[state=checked]:text-[#FA8232] cursor-pointer",
-                                                                                    isPaymeDisabled && "opacity-50 cursor-not-allowed pointer-events-none"
-                                                                                )}
-                                                                            />
-                                                                        </div>
-                                                                    </RadioGroup>
-                                                                </FormControl>
-                                                                <FormMessage/>
-                                                            </FormItem>
-                                                        )
-                                                    }}
-                                                />
-                                            </AccordionContent>
-                                        </AccordionItem>
 
                                         {/* Address */}
                                         <AccordionItem value="address" className="mb-5 pb-0">
