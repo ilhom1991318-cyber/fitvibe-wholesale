@@ -5,6 +5,7 @@ import {useTranslations} from "next-intl";
 import {useSystem} from "@/context/system-context";
 import CartItem from "./cart-item";
 import helpers from "@/helpers";
+import Link from "next/link";
 
 export default function ShoppingCartPage() {
   const t = useTranslations("");
@@ -72,10 +73,12 @@ export default function ShoppingCartPage() {
             </div>
 
             {/* Checkout Button */}
-            <button className="w-full bg-[#FF385C] hover:bg-[#ff3a5f] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors">
-              {t("Оформить заказ")}
-              <ArrowRight className="w-5 h-5" />
-            </button>
+            <Link href={'/checkout'}>
+              <button className="cursor-pointer w-full bg-[#FF385C] hover:bg-[#ff3a5f] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors">
+                {t("Оформить заказ")}
+                <ArrowRight className="w-5 h-5" />
+              </button>
+            </Link>
           </div>
         </div>
       </div>
