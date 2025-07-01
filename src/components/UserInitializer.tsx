@@ -39,7 +39,7 @@ export default function UserInitializer() {
         const token = localStorage.getItem("token");
         if(user){
             getWithoutPagination(
-                "/profile/cart?include=product.productFiles.file,product.categories,product.file,product.translate",
+                "/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate",
                 {
                     headers: {
                         Authorization: `Bearer ${token}`,

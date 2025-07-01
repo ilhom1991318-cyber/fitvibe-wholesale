@@ -1,3 +1,5 @@
+import get from "lodash/get";
+
 function convertToReadable(number, fixedRoom=0) {
 
     if(fixedRoom > 0){
@@ -21,6 +23,29 @@ function convertToReadable(number, fixedRoom=0) {
     return newValue
 }
 
+function calcProductPriceAndSalePrice(item){
+    const currentTimestamp = Math.floor(Date.now() / 1000);
+    const promotion_group = get(item, "product.promotion_group") || { status: 0 };
+    const promotion_group_percent = Number(
+        get(item, "product.promotion_group.percent", 0)
+    );
+    const is_active_promotion_group =
+        promotion_group.status === 1 &&
+        promotion_group.start_date < currentTimestamp &&
+        promotion_group.end_date > currentTimestamp;
+
+    const price = get(item, "product.price") ? Number(item.product.price) : 0;
+
+
+    return {
+        price: price,
+        salePrice: is_active_promotion_group ? ((price * promotion_group_percent) / 100) : 0,
+        percent: promotion_group_percent,
+        hasSale: is_active_promotion_group
+    }
+}
+
 export default {
     convertToReadable,
+    calcProductPriceAndSalePrice
 }
