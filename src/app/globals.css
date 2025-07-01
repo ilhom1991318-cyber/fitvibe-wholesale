@@ -308,3 +308,11 @@
     display: block;
     text-align: center;
 }
+
+.fake-inputs{
+    pointer-events: none;
+    opacity: 0;
+    position: absolute;
+    left: 0;
+    top: 0;
+}

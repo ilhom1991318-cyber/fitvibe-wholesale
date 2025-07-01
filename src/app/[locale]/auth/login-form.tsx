@@ -15,19 +15,20 @@ import { useForm } from "react-hook-form";
 import api from "@/lib/api/axios";
 import { get } from "lodash";
 import { User } from "@/types/user";
+import { toast } from 'react-toastify';
+import {useTranslations} from "next-intl";
+import { useRouter } from 'next/navigation'
 
 type LoginFormValues = {
   phone: string;
   password: string;
 };
 
-export default function LoginForm({
-  onSuccess,
-}: {
-  onSuccess: (user: User) => void;
-}) {
+export default function LoginForm({onSuccess}: { onSuccess: (user: User) => void; }) {
+  const router = useRouter()
+  const t = useTranslations("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+
   const form = useForm<LoginFormValues>({
     defaultValues: {
       phone: "",
@@ -36,7 +37,6 @@ export default function LoginForm({
   });
 
   async function onSubmit(values: LoginFormValues) {
-    setError(null);
     setLoading(true);
     try {
       const res = await api.post<User>("/profile/auth/sign-in", {
@@ -46,7 +46,9 @@ export default function LoginForm({
       localStorage.setItem("token", res.data.token);
       onSuccess(res.data);
     } catch (e: unknown) {
-      setError(get(e, "response.data.message") || "Login failed");
+      const errorMessage = get(e, 'response.data.errorMessage')
+      const message = get(e, 'response.data.message')
+      toast.error(errorMessage ? errorMessage : message);
     } finally {
       setLoading(false);
     }
@@ -55,21 +57,24 @@ export default function LoginForm({
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+        <div className='fake-inputs'>
+          <input type="tel" name="phone"/>
+          <input type="password" name="password"/>
+        </div>
         <FormField
           control={form.control}
           name="phone"
           render={({ field }) => (
             <FormItem>
               <FormLabel className="text-gray-600 font-normal">
-                Phone number
+                {t("Phone number")}
               </FormLabel>
               <FormControl>
                 <div className="relative">
                   <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
                   <Input
                     {...field}
-                    id="login-phone"
-                    type="tel"
+                    type="text"
                     placeholder="+99899 123 4455"
                     className="border-gray-200 focus:border-gray-300 focus:ring-0 h-12 pl-10"
                   />
@@ -86,16 +91,15 @@ export default function LoginForm({
           render={({ field }) => (
             <FormItem>
               <FormLabel className="text-gray-600 font-normal">
-                Password
+                {t("Password")}
               </FormLabel>
               <FormControl>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
                   <Input
                     {...field}
-                    id="login-password"
                     type="password"
-                    placeholder="Enter your password"
+                    placeholder={t("Enter your password")}
                     className="border-gray-200 focus:border-gray-300 focus:ring-0 h-12 pl-10"
                   />
                 </div>
@@ -105,24 +109,27 @@ export default function LoginForm({
           )}
         />
 
-        {error && <div className="text-red-500 text-sm">{error}</div>}
+        {/*{error && <div className="text-red-500 text-sm">{error}</div>}*/}
 
         <div className="flex gap-4 pt-4">
           <Button
             variant="outline"
             className="flex-1 h-12 rounded-full border-gray-300 font-medium text-base text-[#141721] hover:bg-gray-50"
             type="button"
-            onClick={() => form.reset()}
+            onClick={() => {
+              form.reset()
+              router.back()
+            }}
             disabled={loading}
           >
-            Cancel
+            {t("Назад")}
           </Button>
           <Button
-            className="flex-1 h-12 rounded-[27px] bg-[#FF385C] hover:bg-red-600 font-medium text-base text-white"
+            className="flex-1 h-12 items-center rounded-[27px] bg-[#FF385C] hover:bg-red-600 font-medium text-base text-white"
             type="submit"
             disabled={loading}
           >
-            {loading ? "Logging in..." : "Login"}
+            {loading ? t("Logging in") : t("Login")}
           </Button>
         </div>
       </form>

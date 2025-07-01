@@ -77,10 +77,10 @@ const HeaderBody = () => {
             </Link>
           )}
           {!user && (
-            <button className="h-[49px] pl-4 pr-5 py-3 rounded-[27px] md:flex items-center gap-2.5 transition-colors font-medium text-[21px] leading-[23px] border border-[#1417214d] cursor-pointer">
+            <Link href={'/auth'} className="h-[49px] pl-4 pr-5 py-3 rounded-[27px] md:flex items-center gap-2.5 transition-colors font-medium text-[21px] leading-[23px] border border-[#1417214d] cursor-pointer">
               <Avatar size={16} color="#141721" />
               <span>{t("Sign in")}</span>
-            </button>
+            </Link>
           )}
         </div>
       </div>

@@ -14,7 +14,9 @@ import HeaderTop from "@/components/header/header-top";
 import {UserProvider} from "@/context/user-context";
 import {SystemProvider} from "@/context/system-context";
 import UserInitializer from "@/components/UserInitializer";
+import { ToastContainer } from "react-toastify";
 import "../globals.css";
+import 'react-toastify/dist/ReactToastify.css';
 
 const gilroy = localFont({
     src: [
@@ -98,6 +100,7 @@ export default async function RootLayout({
             <UserProvider>
                 <SystemProvider>
                     <UserInitializer/>
+                    <ToastContainer theme={"colored"} />
                     <div className="flex min-h-screen flex-col">
                         <HeaderTop/>
                         <Header/>

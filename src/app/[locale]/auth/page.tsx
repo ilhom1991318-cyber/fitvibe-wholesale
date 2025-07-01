@@ -1,100 +1,108 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {useState} from "react";
+import {useRouter} from "next/navigation";
+import {Card, CardContent, CardHeader} from "@/components/ui/card";
+import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/ui/tabs";
 import LoginForm from "./login-form";
 import RegisterForm from "./register-form";
 import PhoneConfirmForm from "./phone-confirm";
-import { useUser } from "@/context/user-context";
+import {useUser} from "@/context/user-context";
+import {useTranslations} from "next-intl";
 
 export default function AuthorizationPage() {
-  const router = useRouter();
-  const { setUser } = useUser();
-  const [activeTab, setActiveTab] = useState("register");
-  const [currentStep, setCurrentStep] = useState<"auth" | "verification">(
-    "auth"
-  );
-  const [phoneNumber, setPhoneNumber] = useState("");
+    const t = useTranslations("");
+    const router = useRouter();
+    const {setUser} = useUser();
+    const [activeTab, setActiveTab] = useState("login");
+    const [currentStep, setCurrentStep] = useState<"auth" | "verification">(
+        "auth"
+    );
+    const [phoneNumber, setPhoneNumber] = useState("");
 
-  return (
-    <div
-      className="min-h-screen flex items-center justify-center p-4"
-      style={{
-        backgroundImage: "url('/images/auth-bg.png')",
-        backgroundSize: "contain",
-        backgroundPosition: "top",
-        backgroundRepeat: "no-repeat",
-      }}
-    >
-      {currentStep === "auth" ? (
-        <Card className="max-w-full w-[490px] p-7.5 bg-white shadow-xl rounded-[20px] gap-7.5">
-          <CardHeader className="text-center p-0">
-            <h1 className="text-[32px] font-bold text-[#000000]">
-              Authorization
-            </h1>
-          </CardHeader>
-          <CardContent className="p-0">
-            <Tabs
-              value={activeTab}
-              onValueChange={setActiveTab}
-              className="w-full"
-            >
-              <TabsList className="grid w-full grid-cols-2 mb-7.5 bg-[#F7F8F7] p-2.5 h-auto rounded-[12px]">
-                <TabsTrigger
-                  value="login"
-                  className="data-[state=active]:bg-white font-semibold text-[21px] text-[#000000] data-[state=active]:text-[#FF385C] data-[state=active]:shadow-none border-b-2 border-transparent rounded-[10px] pb-2 cursor-pointer"
-                >
-                  Login
-                </TabsTrigger>
-                <TabsTrigger
-                  value="register"
-                  className="data-[state=active]:bg-white font-semibold text-[21px] text-[#000000] data-[state=active]:text-[#FF385C] data-[state=active]:shadow-none border-b-2 border-transparent rounded-[10px] pb-2 cursor-pointer"
-                >
-                  Register
-                </TabsTrigger>
-              </TabsList>
+    return (
+        <div
+            className="flex items-center justify-center py-20"
+            style={{
+                backgroundImage: "url('/images/auth-bg.png')",
+                backgroundSize: "contain",
+                backgroundPosition: "top",
+                backgroundRepeat: "no-repeat",
+            }}
+        >
+            {currentStep === "auth" ? (
+                <Card className="max-w-full w-[490px] p-7.5 bg-white shadow-xl rounded-[20px] gap-7.5">
+                    <CardHeader className="text-center p-0">
+                        <h1 className="text-[26px] font-bold text-[#000000]">
+                            {t("Войти в систему или создать учетную запись")}
+                        </h1>
+                    </CardHeader>
+                    <CardContent className="p-0">
+                        <Tabs
+                            value={activeTab}
+                            onValueChange={setActiveTab}
+                            className="w-full"
+                        >
+                            <TabsList
+                                className="grid w-full grid-cols-2 mb-7.5 bg-[#F7F8F7] p-2.5 h-auto rounded-[12px]">
+                                <TabsTrigger
+                                    value="login"
+                                    className="data-[state=active]:bg-white font-semibold text-[21px] text-[#000000] data-[state=active]:text-[#FF385C] data-[state=active]:shadow-none border-b-2 border-transparent rounded-[10px] pb-2 cursor-pointer"
+                                >
+                                    {t("Login")}
+                                </TabsTrigger>
+                                <TabsTrigger
+                                    value="register"
+                                    className="data-[state=active]:bg-white font-semibold text-[21px] text-[#000000] data-[state=active]:text-[#FF385C] data-[state=active]:shadow-none border-b-2 border-transparent rounded-[10px] pb-2 cursor-pointer"
+                                >
+                                    {t("Register")}
+                                </TabsTrigger>
+                            </TabsList>
 
-              <TabsContent value="login" className="space-y-6">
-                <LoginForm
-                  onSuccess={(data) => {
-                    setUser(data);
-                    router.push("/");
-                  }}
-                />
-              </TabsContent>
+                            <TabsContent value="login" className="space-y-6">
+                                <LoginForm
+                                    onSuccess={(data) => {
+                                        if(data.status === 1){
+                                            setUser(data);
+                                            router.push("/");
+                                        }else{
+                                            setPhoneNumber(data.phone);
+                                            setCurrentStep("verification");
+                                        }
+                                    }}
+                                />
+                            </TabsContent>
 
-              <TabsContent value="register" className="space-y-6">
-                <RegisterForm
-                  onSuccess={(phone) => {
-                    setPhoneNumber(phone);
-                    setCurrentStep("verification");
-                  }}
-                />
-              </TabsContent>
-            </Tabs>
-          </CardContent>
-        </Card>
-      ) : (
-        <Card className="max-w-full w-[490px] p-7.5 bg-white shadow-xl rounded-[20px] gap-7.5">
-          <CardHeader className="text-center p-0">
-            <h1 className="text-[32px] font-bold text-[#000000]">
-              Authorization
-            </h1>
-          </CardHeader>
-          <CardContent className="px-8 pb-8">
-            <PhoneConfirmForm
-              phone={phoneNumber}
-              onSuccess={() => {
-                // handle success (e.g., redirect or show success message)
-                router.push("/");
-              }}
-              onBack={() => setCurrentStep("auth")}
-            />
-          </CardContent>
-        </Card>
-      )}
-    </div>
-  );
+                            <TabsContent value="register" className="space-y-6">
+                                <RegisterForm
+                                    onSuccess={(phone) => {
+                                        setPhoneNumber(phone);
+                                        setCurrentStep("verification");
+                                    }}
+                                />
+                            </TabsContent>
+                        </Tabs>
+                    </CardContent>
+                </Card>
+            ) : (
+                <Card className="max-w-full w-[490px] p-7.5 bg-white shadow-xl rounded-[20px] gap-7.5">
+                    <CardHeader className="text-center p-0">
+                        <h1 className="text-[32px] font-bold text-[#000000]">
+                            {t("Confirm")}
+                        </h1>
+                    </CardHeader>
+                    <CardContent className="px-8 pb-8">
+                        <PhoneConfirmForm
+                            phone={phoneNumber}
+                            onSuccess={() => {
+                                // handle success (e.g., redirect or show success message)
+                                router.push("/");
+                            }}
+                            onBack={() => setCurrentStep("auth")}
+                        />
+                    </CardContent>
+                </Card>
+            )}
+        </div>
+    );
 }
