@@ -24,7 +24,7 @@ type LoginFormValues = {
   password: string;
 };
 
-export default function LoginForm({onSuccess}: { onSuccess: (user: User) => void; }) {
+export default function LoginForm({onSuccess, setCurrentStep}: { onSuccess: (user: User) => void; setCurrentStep: (type: string) => void; }) {
   const router = useRouter()
   const t = useTranslations("");
   const [loading, setLoading] = useState(false);
@@ -109,7 +109,15 @@ export default function LoginForm({onSuccess}: { onSuccess: (user: User) => void
           )}
         />
 
-        {/*{error && <div className="text-red-500 text-sm">{error}</div>}*/}
+        <div className="text-right mb-0">
+          <button
+              type={"button"}
+              onClick={() => setCurrentStep('forgot')}
+              className="text-sm text-blue-600 hover:text-blue-800 underline underline-offset-2 cursor-pointer"
+          >
+            Забыли пароль?
+          </button>
+        </div>
 
         <div className="flex gap-4 pt-4">
           <Button

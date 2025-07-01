@@ -7,6 +7,8 @@ import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/ui/tabs";
 import LoginForm from "./login-form";
 import RegisterForm from "./register-form";
 import PhoneConfirmForm from "./phone-confirm";
+import ForgotForm from "./forgot-form";
+import PhoneConfirmPassword from "./phone-confirm-password";
 import {useUser} from "@/context/user-context";
 import {useTranslations} from "next-intl";
 
@@ -15,7 +17,7 @@ export default function AuthorizationPage() {
     const router = useRouter();
     const {setUser} = useUser();
     const [activeTab, setActiveTab] = useState("login");
-    const [currentStep, setCurrentStep] = useState<"auth" | "verification">(
+    const [currentStep, setCurrentStep] = useState<"auth" | "verification" | "verification-password" | "forgot">(
         "auth"
     );
     const [phoneNumber, setPhoneNumber] = useState("");
@@ -30,7 +32,27 @@ export default function AuthorizationPage() {
                 backgroundRepeat: "no-repeat",
             }}
         >
-            {currentStep === "auth" ? (
+
+            {currentStep === 'verification' && (
+                <Card className="max-w-full w-[490px] p-7.5 bg-white shadow-xl rounded-[20px] gap-7.5">
+                    <CardHeader className="text-center p-0">
+                        <h1 className="text-[32px] font-bold text-[#000000]">
+                            {t("Confirm")}
+                        </h1>
+                    </CardHeader>
+                    <CardContent className="px-8 pb-8">
+                        <PhoneConfirmForm
+                            phone={phoneNumber}
+                            onSuccess={() => {
+                                // handle success (e.g., redirect or show success message)
+                                router.push("/");
+                            }}
+                            onBack={() => setCurrentStep("auth")}
+                        />
+                    </CardContent>
+                </Card>
+            )}
+            {currentStep === 'auth' && (
                 <Card className="max-w-full w-[490px] p-7.5 bg-white shadow-xl rounded-[20px] gap-7.5">
                     <CardHeader className="text-center p-0">
                         <h1 className="text-[26px] font-bold text-[#000000]">
@@ -61,8 +83,9 @@ export default function AuthorizationPage() {
 
                             <TabsContent value="login" className="space-y-6">
                                 <LoginForm
+                                    setCurrentStep={setCurrentStep}
                                     onSuccess={(data) => {
-                                        if(data.status === 1){
+                                        if(data.status === 10){
                                             setUser(data);
                                             router.push("/");
                                         }else{
@@ -84,21 +107,40 @@ export default function AuthorizationPage() {
                         </Tabs>
                     </CardContent>
                 </Card>
-            ) : (
+            )}
+            {currentStep === 'forgot' && (
                 <Card className="max-w-full w-[490px] p-7.5 bg-white shadow-xl rounded-[20px] gap-7.5">
                     <CardHeader className="text-center p-0">
                         <h1 className="text-[32px] font-bold text-[#000000]">
-                            {t("Confirm")}
+                            {t("Восстановить пароль")}
                         </h1>
                     </CardHeader>
                     <CardContent className="px-8 pb-8">
-                        <PhoneConfirmForm
+                        <ForgotForm
+                            setCurrentStep={setCurrentStep}
+                            onSuccess={(data) => {
+                                setPhoneNumber(data.phone);
+                                setCurrentStep("verification-password");
+                            }}
+                        />
+                    </CardContent>
+                </Card>
+            )}
+            {currentStep === 'verification-password' && (
+                <Card className="max-w-full w-[490px] p-7.5 bg-white shadow-xl rounded-[20px] gap-7.5">
+                    <CardHeader className="text-center p-0">
+                        <h1 className="text-[32px] font-bold text-[#000000]">
+                            {t("Восстановить пароль")}
+                        </h1>
+                    </CardHeader>
+                    <CardContent className="px-8 pb-8">
+                        <PhoneConfirmPassword
                             phone={phoneNumber}
-                            onSuccess={() => {
-                                // handle success (e.g., redirect or show success message)
+                            setCurrentStep={setCurrentStep}
+                            onSuccess={(data) => {
+                                setUser(data);
                                 router.push("/");
                             }}
-                            onBack={() => setCurrentStep("auth")}
                         />
                     </CardContent>
                 </Card>
