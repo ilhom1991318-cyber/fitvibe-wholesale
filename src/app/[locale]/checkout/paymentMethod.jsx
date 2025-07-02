@@ -30,7 +30,7 @@ const PaymentMethod = ({form}) => {
         <AccordionContent className="px-0 pb-0">
             <FormField
                 control={form.control}
-                name="paymentMethod"
+                name="payment_type"
                 render={({field}) => {
                     const isPaymeDisabled = true;
                     return(
@@ -42,16 +42,10 @@ const PaymentMethod = ({form}) => {
                                     className="max-w-[500px] w-full p-6 flex border border-[#E4E7E9] rounded-[8px]"
                                 >
                                     <div className="max-w-[160px] w-full mr-0 flex flex-col items-center space-x-2">
-                                        <Label
-                                            htmlFor="cash"
+                                        <Label htmlFor="cash"
                                             className="mb-4 flex flex-col items-center text-sm font-medium text-[#191C1F] cursor-pointer"
                                         >
-                                            <Image
-                                                src="/icons/cash.svg"
-                                                width={50}
-                                                height={40}
-                                                alt="Payme"
-                                            />
+                                            <Image src="/icons/cash.svg" width={50} height={40} alt="Payme"/>
                                             <span>Наличные</span>
                                         </Label>
                                         <RadioGroupItem

@@ -56,6 +56,25 @@ export default function UserInitializer() {
                 })
                 .catch(() => {
                 });
+
+            getWithoutPagination(
+                "/profile/addresses",
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                }
+            )
+                .then((data) => {
+                    setSystem(prev => {
+                        return{
+                            ...prev,
+                            addresses: data.data
+                        }
+                    })
+                })
+                .catch(() => {
+                });
         }
     }, [user])
 

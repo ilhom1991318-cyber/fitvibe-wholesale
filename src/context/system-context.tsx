@@ -15,10 +15,16 @@ type CartItem = {
   quantity: number;
 };
 
+type AddressItem = {
+  address: string;
+  is_default: number | null;
+};
+
 type SystemType = {
   cart?: CartItem[];
   favorites?: Favorite[];
   parent_categories?: Category[];
+  addresses?: AddressItem[];
 };
 
 type SystemContextType = {
@@ -30,7 +36,8 @@ const defaultValue: SystemContextType = {
   system: {
     cart: [],
     favorites: [],
-    parent_categories: []
+    parent_categories: [],
+    addresses: []
   },
   setSystem: () => {},
 };
