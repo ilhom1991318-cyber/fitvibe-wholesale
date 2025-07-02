@@ -218,41 +218,6 @@ const Page = () => {
                             </div>
                           );
                         })}
-                      <div className="flex items-start space-x-3 p-4 border border-[#dcdcdc] rounded-[8px]">
-                        <RadioGroupItem
-                          value="new"
-                          id="new"
-                          className="mr-[31px] size-5 border-[#49454F] border-[2px] data-[state=checked]:border-[#FF385C]"
-                        />
-                        <Label
-                          htmlFor="new"
-                          className="flex flex-col items-start text-base font-normal flex-1 text-[#000]"
-                        >
-                          <span>New address</span>
-
-                          <div className="w-full mt-6 space-y-4">
-                            <FormField
-                              control={form.control}
-                              name="address"
-                              render={({ field }) => (
-                                <FormItem>
-                                  <FormLabel className="text-sm text-gray-500 font-normal">
-                                    Address
-                                  </FormLabel>
-                                  <FormControl>
-                                    <Input
-                                      {...field}
-                                      placeholder="Ahmad Yasaviy 27.."
-                                      className="h-[45px]"
-                                    />
-                                  </FormControl>
-                                  <FormMessage />
-                                </FormItem>
-                              )}
-                            />
-                          </div>
-                        </Label>
-                      </div>
                     </RadioGroup>
                   </FormControl>
                   <FormMessage />
