@@ -28,15 +28,20 @@ import { useSystem } from "../../../context/system-context";
 import get from "lodash/get";
 import DeliveryMethod from "./deliveryMethod";
 import AddressForm from "../profile/address-form";
+import { getStoreAddresses } from "@/lib/api/contacts";
+import helpers from "@/helpers";
+import api from "@/lib/api/axios";
+import { toast } from "react-toastify";
+import { useRouter, useParams } from "next/navigation";
 
 const formSchema = z.object({
   name: z.string().min(1, "Name is required"),
   phone: z.string().min(1, "Phone number is required"),
-  address_id: z.enum(["existing1", "existing2", "new"]),
-  branch_id: z.number().optional(),
+  address_id: z.number().nullable().optional(),
+  branch_id: z.number().nullable().optional(),
   delivery_type: z.number().optional(),
   payment_type: z.number().optional(),
-  price: z.string().optional(),
+  price: z.number(),
 });
 
 export default function CheckoutPage() {
@@ -49,144 +54,234 @@ export default function CheckoutPage() {
   const t = useTranslations("");
   const { user } = useUser();
   const { system } = useSystem();
+  const cartProducts = system.cart;
+  const [storeAddresses, setStoreAddresses] = useState(null);
   const addresses = get(system, "addresses", []);
-  const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
+  const params = useParams();
+  const locale = params.locale; // This gets the current locale from the URL
 
   const form = useForm({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: "",
       phone: "",
-      branch_id: "",
-      address_id: "",
+      branch_id: null,
+      address_id: null,
       delivery_type: 1,
       payment_type: 1,
     },
   });
 
-  const onSubmit = (data) => {
-    console.log(data);
+  const onSubmit = async (data) => {
+    try {
+      // Add loading state
+      setLoading(true);
+
+      // Remove null values from data
+      const cleanedData = Object.fromEntries(
+        Object.entries(data).filter(([_, value]) => value !== null)
+      );
+
+      // Send POST request to create order
+      await api.post("/profile/orders", cleanedData);
+
+      toast.success("Order created successfully!");
+
+      // Redirect to my-orders page with current locale
+      router.push(`/${locale}/profile/my-orders`);
+    } catch (error) {
+      console.error("Error creating order:", error);
+      const errorMessage =
+        error.response?.data?.message || "Failed to create order";
+      toast.error(errorMessage);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
+    getStoreAddresses()
+      .then((response) => {
+        setStoreAddresses(response.data);
+      })
+      .catch((error) => {
+        console.error("Error fetching addresses:", error);
+      });
+  }, []);
+
+  useEffect(() => {
     if (user) {
+      let totalProducts = 0;
+      let totalSale = 0;
+
+      cartProducts.forEach((item) => {
+        const quantity = item.quantity;
+        const { price, salePrice } = helpers.calcProductPriceAndSalePrice(item);
+        totalProducts += price * quantity;
+        totalSale += salePrice * quantity;
+      });
+
+      const sum = totalProducts - totalSale;
       form.reset({
         name: user.name || "",
         phone: user.phone || "",
-        branch_id: "",
-        address_id: "",
+        branch_id: null,
+        address_id: null,
         delivery_type: 1,
         payment_type: 1,
+        price: sum,
       });
     }
-  }, [user]);
+  }, [user, cartProducts]);
 
   const deliveryType = form.watch("delivery_type");
+  // Add this useEffect after your existing useEffects
+  useEffect(() => {
+    // Clear address_id and branch_id when delivery_type changes
+    form.setValue("address_id", null);
+    form.setValue("branch_id", null);
+  }, [deliveryType]);
   return (
-    <section className="pt-7.5">
-      <div className="min-h-screen bg-white">
-        <div className="container mx-auto px-4 py-8">
-          <div className="flex gap-12">
-            {/* Left Column - Form */}
-            <div className="grow">
-              <h1 className="text-[32px] font-bold mb-7.5">{t("Checkout")}</h1>
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)}>
+        <section className="pt-7.5">
+          <div className="min-h-screen bg-white">
+            <div className="container mx-auto px-4 py-8">
+              <div className="flex gap-12">
+                {/* Left Column - Form */}
+                <div className="grow">
+                  <h1 className="text-[32px] font-bold mb-7.5">
+                    {t("Checkout")}
+                  </h1>
 
-              <Form {...form}>
-                <form
-                  onSubmit={form.handleSubmit(onSubmit)}
-                  className="space-y-6"
-                >
-                  <Accordion
-                    type="multiple"
-                    value={openAccordion}
-                    onValueChange={setOpenAccordion}
-                    className="space-y-6"
-                  >
-                    <BuyerInfo {...{ form }} />
-                    <PaymentMethod {...{ form }} />
-                    <DeliveryMethod {...{ form }} />
+                  <div className="space-y-6">
+                    <Accordion
+                      type="multiple"
+                      value={openAccordion}
+                      onValueChange={setOpenAccordion}
+                      className="space-y-6"
+                    >
+                      <BuyerInfo {...{ form }} />
+                      <PaymentMethod {...{ form }} />
+                      <DeliveryMethod {...{ form }} />
 
-                    {/* Address */}
+                      {/* Address */}
 
-                    {deliveryType === 1 && (
-                      <AccordionItem value="address" className="mb-5 pb-0">
-                        <AccordionTrigger className="mb-5 px-5 py-3 items-center hover:no-underline text-left bg-[#F7F8F7]">
-                          <span className="text-lg font-medium">
-                            {t("Address")}
-                          </span>
-                        </AccordionTrigger>
-                        <AccordionContent className="px-0 pb-0">
-                          <FormField
-                            control={form.control}
-                            name="address_id"
-                            render={({ field }) => (
-                              <FormItem className="mt-4">
-                                <FormControl>
-                                  <RadioGroup
-                                    onValueChange={field.onChange}
-                                    defaultValue={field.value}
-                                    className="space-y-4"
-                                  >
-                                    {addresses.map((address) => {
-                                      return (
-                                        <div
-                                          key={address.id}
-                                          className="cursor-pointer h-[58px] flex items-center space-x-3 p-4 border border-[#dcdcdc] rounded-[8px]"
-                                        >
-                                          <RadioGroupItem
-                                            value={address.id}
-                                            id={address.id}
-                                            className="mr-[31px] size-5 border-[#49454F] border-[2px] data-[state=checked]:border-[#FF385C]"
-                                          />
-                                          <Label
-                                            htmlFor={address.id}
-                                            className="text-base font-normal flex-1 text-[#000]"
+                      {deliveryType === 1 && (
+                        <AccordionItem value="address" className="mb-5 pb-0">
+                          <AccordionTrigger className="mb-5 px-5 py-3 items-center hover:no-underline text-left bg-[#F7F8F7]">
+                            <span className="text-lg font-medium">
+                              {t("Address")}
+                            </span>
+                          </AccordionTrigger>
+                          <AccordionContent className="px-0 pb-0">
+                            <FormField
+                              control={form.control}
+                              name="address_id"
+                              render={({ field }) => (
+                                <FormItem className="mt-4">
+                                  <FormControl>
+                                    <RadioGroup
+                                      onValueChange={field.onChange}
+                                      defaultValue={field.value}
+                                      className="space-y-4"
+                                    >
+                                      {addresses.map((address) => {
+                                        return (
+                                          <div
+                                            key={address.id}
+                                            className="cursor-pointer h-[58px] flex items-center space-x-3 p-4 border border-[#dcdcdc] rounded-[8px]"
                                           >
-                                            {address.address}
-                                          </Label>
-                                        </div>
-                                      );
-                                    })}
+                                            <RadioGroupItem
+                                              value={address.id}
+                                              id={address.id}
+                                              className="mr-[31px] size-5 border-[#49454F] border-[2px] data-[state=checked]:border-[#FF385C]"
+                                            />
+                                            <Label
+                                              htmlFor={address.id}
+                                              className="text-base font-normal flex-1 text-[#000]"
+                                            >
+                                              {address.address}
+                                            </Label>
+                                          </div>
+                                        );
+                                      })}
 
-                                    {/* <div className="flex items-start space-x-3 p-4 border border-[#dcdcdc] rounded-[8px]" onClick={() => {
-                                                                            setOpen(true)
-                                                                        }}>
-                                                                            <RadioGroupItem
-                                                                                value="new"
-                                                                                id="new"
-                                                                                className="mr-[31px] size-5 border-[#49454F] border-[2px] data-[state=checked]:border-[#FF385C]"
-                                                                            />
-                                                                            <Label
-                                                                                htmlFor="new"
-                                                                                className="flex flex-col items-start text-base font-normal flex-1 text-[#000]"
-                                                                            >
-                                                                                <span>{t("New address")}</span>
-                                                                            </Label>
-                                                                        </div> */}
-                                    <AddressForm />
-                                  </RadioGroup>
-                                </FormControl>
-                                <FormMessage />
-                              </FormItem>
-                            )}
-                          />
-                        </AccordionContent>
-                      </AccordionItem>
-                    )}
-                  </Accordion>
-                </form>
-              </Form>
-            </div>
+                                      <AddressForm />
+                                    </RadioGroup>
+                                  </FormControl>
+                                  <FormMessage />
+                                </FormItem>
+                              )}
+                            />
+                          </AccordionContent>
+                        </AccordionItem>
+                      )}
+                      {deliveryType === 2 && (
+                        <AccordionItem value="address" className="mb-5 pb-0">
+                          <AccordionTrigger className="mb-5 px-5 py-3 items-center hover:no-underline text-left bg-[#F7F8F7]">
+                            <span className="text-lg font-medium">
+                              {t("Branches")}
+                            </span>
+                          </AccordionTrigger>
+                          <AccordionContent className="px-0 pb-0">
+                            <FormField
+                              control={form.control}
+                              name="branch_id"
+                              render={({ field }) => (
+                                <FormItem className="mt-4">
+                                  <FormControl>
+                                    <RadioGroup
+                                      onValueChange={field.onChange}
+                                      defaultValue={field.value}
+                                      className="space-y-4"
+                                    >
+                                      {storeAddresses.map((branch) => {
+                                        return (
+                                          <div
+                                            key={branch.id}
+                                            className="cursor-pointer h-[58px] flex items-center space-x-3 p-4 border border-[#dcdcdc] rounded-[8px]"
+                                          >
+                                            <RadioGroupItem
+                                              value={branch.id}
+                                              id={branch.id}
+                                              className="mr-[31px] size-5 border-[#49454F] border-[2px] data-[state=checked]:border-[#FF385C]"
+                                            />
+                                            <Label
+                                              htmlFor={branch.id}
+                                              className="text-base font-normal flex-1 text-[#000]"
+                                            >
+                                              {branch.address_ru}
+                                            </Label>
+                                          </div>
+                                        );
+                                      })}
+                                    </RadioGroup>
+                                  </FormControl>
+                                  <FormMessage />
+                                </FormItem>
+                              )}
+                            />
+                          </AccordionContent>
+                        </AccordionItem>
+                      )}
+                    </Accordion>
+                  </div>
+                </div>
 
-            {/* Right Column - Order Summary (Sticky) */}
-            <div className="max-w-[622px] w-full">
-              <div className="sticky top-8">
-                <Aside />
+                {/* Right Column - Order Summary (Sticky) */}
+                <div className="max-w-[622px] w-full">
+                  <div className="sticky top-8">
+                    <Aside />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
+      </form>
+    </Form>
   );
 }

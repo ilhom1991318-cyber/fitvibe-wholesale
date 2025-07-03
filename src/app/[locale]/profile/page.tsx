@@ -181,7 +181,7 @@ const Page = () => {
               <h3 className="font-semibold text-[21px] leading-normal">
                 Address
               </h3>
-              <AddressForm />
+              <AddressForm onSuccess={() => {}} />
             </div>
 
             {/* Address */}

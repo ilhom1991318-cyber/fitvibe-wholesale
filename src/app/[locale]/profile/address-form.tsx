@@ -32,7 +32,11 @@ const formSchema = z.object({
   lng: z.string().min(2).max(150),
 });
 
-const AddressForm = () => {
+interface IProps {
+  onSuccess?: () => void;
+}
+
+const AddressForm = ({ onSuccess = () => {} }: IProps) => {
   const user = useUser();
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
@@ -91,7 +95,7 @@ const AddressForm = () => {
       const response = await api.post("/profile/addresses", values);
       toast.success("Address added successfully!");
       console.log("Address created:", response.data);
-
+      onSuccess();
       // Reset form and close dialog
       form.reset();
       setOpen(false);
