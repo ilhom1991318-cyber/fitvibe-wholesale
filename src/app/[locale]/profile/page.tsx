@@ -26,6 +26,16 @@ import { updateUser } from "@/lib/api/user";
 import AddressForm from "./address-form";
 import { toast } from "react-toastify";
 import { useSystem } from "@/context/system-context";
+import { Trash2 } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import api from "@/lib/api/axios";
 
 const uzbekPhoneSchema = z
   .string()
@@ -45,9 +55,12 @@ export type ProfileFormData = z.infer<typeof profileSchema>;
 
 const Page = () => {
   const { user } = useUser();
-  const { system } = useSystem();
+  const { system, setSystem } = useSystem();
   const userId = get(user, "id", null);
   const [file, setFile] = useState<UploadedFile | null>(null);
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [addressToDelete, setAddressToDelete] = useState<number | null>(null);
+  const [deleteLoading, setDeleteLoading] = useState(false);
 
   const form = useForm<ProfileFormData>({
     resolver: zodResolver(profileSchema),
@@ -71,6 +84,44 @@ const Page = () => {
     updateUser(data).then(() => {
       toast.success("Profile updated successfully");
     });
+  };
+
+  const handleDeleteClick = (addressId: number) => {
+    setAddressToDelete(addressId);
+    setDeleteModalOpen(true);
+  };
+
+  const handleDeleteConfirm = async () => {
+    if (!addressToDelete) return;
+
+    setDeleteLoading(true);
+    try {
+      await api.delete(`/profile/addresses/${addressToDelete}`);
+
+      // Remove the address from the system context
+      setSystem({
+        ...system,
+        addresses: system.addresses.filter(
+          (addr) => addr.id !== addressToDelete
+        ),
+      });
+
+      toast.success("Address deleted successfully");
+      setDeleteModalOpen(false);
+      setAddressToDelete(null);
+    } catch (error) {
+      console.error("Error deleting address:", error);
+      const errorMessage =
+        error.response?.data?.message || "Failed to delete address";
+      toast.error(errorMessage);
+    } finally {
+      setDeleteLoading(false);
+    }
+  };
+
+  const handleDeleteCancel = () => {
+    setDeleteModalOpen(false);
+    setAddressToDelete(null);
   };
 
   return (
@@ -109,13 +160,11 @@ const Page = () => {
                 }}
               >
                 <FaRegTrashAlt />
-
                 <span>Remove</span>
               </Button>
               <Label htmlFor="picture">
                 <div className="h-[39px] p-[10px_20px] flex items-center gap-[5px] rounded-[27px] cursor-pointer bg-[#ff385c] text-white">
                   <AiOutlineEdit />
-
                   <span>Edit</span>
                 </div>
               </Label>
@@ -126,8 +175,8 @@ const Page = () => {
                 onChange={(event) => {
                   if (event.target.files && event.target.files[0]) {
                     uploadFile(event.target.files[0]).then((res) => {
-                      form.setValue("file_id", res.id);
-                      setFile(res);
+                      form.setValue("file_id", res[0].id);
+                      setFile(res[0]);
                     });
                   }
                 }}
@@ -165,7 +214,7 @@ const Page = () => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="text-sm text-gray-500 font-normal">
-                      Name
+                      Phone Number
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -218,6 +267,14 @@ const Page = () => {
                               >
                                 {adr.address}
                               </Label>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                className="cursor-pointer"
+                                onClick={() => handleDeleteClick(adr.id)}
+                              >
+                                <Trash2 />
+                              </Button>
                             </div>
                           );
                         })}
@@ -236,6 +293,35 @@ const Page = () => {
           </div>
         </form>
       </Form>
+
+      {/* Delete Address Modal */}
+      <Dialog open={deleteModalOpen} onOpenChange={setDeleteModalOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Delete Address</DialogTitle>
+            <DialogDescription>
+              Are you sure you want to delete this address? This action cannot
+              be undone.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={handleDeleteCancel}
+              disabled={deleteLoading}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="destructive"
+              onClick={handleDeleteConfirm}
+              disabled={deleteLoading}
+            >
+              {deleteLoading ? "Deleting..." : "Delete"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 };
