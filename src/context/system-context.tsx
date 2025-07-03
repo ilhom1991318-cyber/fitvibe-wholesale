@@ -1,5 +1,5 @@
-'use client'
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+"use client";
+import React, { createContext, useContext, useState, ReactNode } from "react";
 
 type Category = {
   id: number;
@@ -15,16 +15,23 @@ type CartItem = {
   quantity: number;
 };
 
-type AddressItem = {
-  address: string;
-  is_default: number | null;
-};
+export type Addresses = Address[];
 
+export interface Address {
+  id: number;
+  user_id: number;
+  address: string;
+  lat: string;
+  lng: string;
+  is_default: number;
+  created_at: string;
+  updated_at: string;
+}
 type SystemType = {
   cart?: CartItem[];
   favorites?: Favorite[];
   parent_categories?: Category[];
-  addresses?: AddressItem[];
+  addresses?: Address[];
 };
 
 type SystemContextType = {
@@ -37,7 +44,7 @@ const defaultValue: SystemContextType = {
     cart: [],
     favorites: [],
     parent_categories: [],
-    addresses: []
+    addresses: [],
   },
   setSystem: () => {},
 };
@@ -48,16 +55,16 @@ export const SystemProvider = ({ children }: { children: ReactNode }) => {
   const [system, setSystem] = useState<SystemType>(defaultValue.system);
 
   return (
-      <SystemContext.Provider value={{ system, setSystem }}>
-        {children}
-      </SystemContext.Provider>
+    <SystemContext.Provider value={{ system, setSystem }}>
+      {children}
+    </SystemContext.Provider>
   );
 };
 
 export const useSystem = () => {
   const context = useContext(SystemContext);
   if (!context) {
-    throw new Error('useSystem must be used inside a SystemProvider');
+    throw new Error("useSystem must be used inside a SystemProvider");
   }
   return context;
 };

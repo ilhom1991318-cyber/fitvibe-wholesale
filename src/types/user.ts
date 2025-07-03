@@ -1,3 +1,4 @@
+import { Addresses } from "@/context/system-context";
 import { File } from "./system";
 
 export type Role = {
@@ -22,16 +23,3 @@ export type User = {
   token: string;
   role: Role;
 };
-
-export type Addresses = Address[];
-
-export interface Address {
-  id: number;
-  user_id: number;
-  address: string;
-  lat: string;
-  lng: string;
-  is_default: number;
-  created_at: string;
-  updated_at: string;
-}

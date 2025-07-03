@@ -24,6 +24,8 @@ import { get } from "lodash";
 import { UploadedFile, uploadFile } from "@/lib/api/file";
 import { updateUser } from "@/lib/api/user";
 import AddressForm from "./address-form";
+import { toast } from "react-toastify";
+import { useSystem } from "@/context/system-context";
 
 const uzbekPhoneSchema = z
   .string()
@@ -43,6 +45,7 @@ export type ProfileFormData = z.infer<typeof profileSchema>;
 
 const Page = () => {
   const { user } = useUser();
+  const { system } = useSystem();
   const userId = get(user, "id", null);
   const [file, setFile] = useState<UploadedFile | null>(null);
 
@@ -65,8 +68,8 @@ const Page = () => {
   }, [userId]);
 
   const onSubmit = (data: ProfileFormData) => {
-    updateUser(data).then((data) => {
-      console.log(data);
+    updateUser(data).then(() => {
+      toast.success("Profile updated successfully");
     });
   };
 
@@ -196,9 +199,9 @@ const Page = () => {
                       defaultValue={field.value}
                       className="space-y-4"
                     >
-                      {user?.addresses &&
-                        user.addresses.length > 0 &&
-                        user.addresses.map((adr) => {
+                      {system?.addresses &&
+                        system.addresses.length > 0 &&
+                        system.addresses.map((adr) => {
                           return (
                             <div
                               key={adr.id}

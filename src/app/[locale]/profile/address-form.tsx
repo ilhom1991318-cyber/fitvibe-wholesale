@@ -21,9 +21,12 @@ import {
 import { Input } from "@/components/ui/input";
 import { useUser } from "@/context/user-context";
 import { Label } from "@/components/ui/label";
-import { YMaps, Map, Placemark } from "@pbe/react-yandex-maps";
+import { YMaps, Map, Placemark, SearchControl } from "@pbe/react-yandex-maps";
 import api from "@/lib/api/axios";
 import { toast } from "react-toastify";
+import { getAll } from "@/lib/api/api";
+import { Address, useSystem } from "@/context/system-context";
+import { useTranslations } from "next-intl";
 
 const formSchema = z.object({
   user_id: z.number(),
@@ -38,6 +41,8 @@ interface IProps {
 
 const AddressForm = ({ onSuccess = () => {} }: IProps) => {
   const user = useUser();
+  const { setSystem } = useSystem();
+  const t = useTranslations();
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const defaultCoords: [number, number] = [41.311081, 69.240562]; // Fallback: Tashkent
@@ -87,14 +92,43 @@ const AddressForm = ({ onSuccess = () => {} }: IProps) => {
     setMarkerCoords(coords);
     form.setValue("lat", coords[0].toString());
     form.setValue("lng", coords[1].toString());
+    const url = `https://geocode-maps.yandex.ru/1.x/?apikey=43382640-2035-4242-982b-4ebea8775427&geocode=${coords[1].toString()},${coords[0].toString()}&format=json`;
+
+    api
+      .get(url)
+      .then((response) => {
+        const result =
+          response.data.response.GeoObjectCollection.featureMember[0].GeoObject
+            .metaDataProperty.GeocoderMetaData.text;
+        if (result.includes("Узбекистан, Ташкент,")) {
+          form.setValue("address", result);
+        } else {
+          toast.error(t("Please select a location in Uzbekistan, Tashkent"));
+        }
+      })
+      .catch((error) => console.error("Error:", error));
   };
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     setLoading(true);
     try {
-      const response = await api.post("/profile/addresses", values);
+      await api.post("/profile/addresses", values);
       toast.success("Address added successfully!");
-      console.log("Address created:", response.data);
+      const token = localStorage.getItem("token");
+      getAll<Address>("/profile/addresses", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      })
+        .then((data) => {
+          setSystem((prev) => {
+            return {
+              ...prev,
+              addresses: data.data,
+            };
+          });
+        })
+        .catch(() => {});
       onSuccess();
       // Reset form and close dialog
       form.reset();
@@ -125,20 +159,6 @@ const AddressForm = ({ onSuccess = () => {} }: IProps) => {
                 onSubmit={form.handleSubmit(onSubmit)}
                 className="space-y-6"
               >
-                <FormField
-                  control={form.control}
-                  name="address"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Address</FormLabel>
-                      <FormControl>
-                        <Input placeholder="Your address" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
                 <div>
                   <Label htmlFor="map">Select Location</Label>
                   <YMaps
@@ -151,32 +171,23 @@ const AddressForm = ({ onSuccess = () => {} }: IProps) => {
                         height="100%"
                         onClick={handleMapClick}
                       >
+                        <SearchControl options={{ float: "right" }} />
                         <Placemark geometry={markerCoords} />
                       </Map>
                     </div>
                   </YMaps>
                 </div>
 
-                {/* Hidden Inputs to submit lat/lng */}
                 <FormField
                   control={form.control}
-                  name="lat"
+                  name="address"
                   render={({ field }) => (
-                    <FormItem className="hidden">
+                    <FormItem>
+                      <FormLabel>Address</FormLabel>
                       <FormControl>
-                        <Input {...field} readOnly />
+                        <Input placeholder="Your address" {...field} />
                       </FormControl>
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="lng"
-                  render={({ field }) => (
-                    <FormItem className="hidden">
-                      <FormControl>
-                        <Input {...field} readOnly />
-                      </FormControl>
+                      <FormMessage />
                     </FormItem>
                   )}
                 />
