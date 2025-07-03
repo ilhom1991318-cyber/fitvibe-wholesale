@@ -21,7 +21,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { useUser } from "@/context/user-context";
 import { Label } from "@/components/ui/label";
-import { YMaps, Map, Placemark, SearchControl } from "@pbe/react-yandex-maps";
+import { YMaps, Map, Placemark, SearchControl, GeolocationControl } from "@pbe/react-yandex-maps";
 import api from "@/lib/api/axios";
 import { toast } from "react-toastify";
 import { getAll } from "@/lib/api/api";
@@ -148,7 +148,7 @@ const AddressForm = ({ onSuccess = () => {} }: IProps) => {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger>
           <div className="h-[40px] px-6 rounded-[8px] flex items-center justify-center bg-[#456558] text-white font-medium text-sm cursor-pointer">
-            + Add new address
+            + {t("Add new address")}
           </div>
         </DialogTrigger>
         <DialogContent className="z-100">
@@ -172,6 +172,7 @@ const AddressForm = ({ onSuccess = () => {} }: IProps) => {
                         onClick={handleMapClick}
                       >
                         <SearchControl options={{ float: "right" }} />
+                        <GeolocationControl options={{ float: "left" }} />
                         <Placemark geometry={markerCoords} />
                       </Map>
                     </div>

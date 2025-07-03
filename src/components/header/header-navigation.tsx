@@ -1,7 +1,6 @@
 import React from "react";
 import { getTranslations } from "next-intl/server";
 import { getCategories } from "@/lib/api/getCategories";
-import Image from "next/image";
 import { getLocale } from "next-intl/server";
 import { get } from "lodash";
 import { Link } from "@/i18n/navigation";

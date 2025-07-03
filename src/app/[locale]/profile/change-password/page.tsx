@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import {useTranslations} from "next-intl";
 
 const passwordSchema = z
   .object({
@@ -27,7 +28,9 @@ const passwordSchema = z
 type PasswordFormData = z.infer<typeof passwordSchema>;
 
 const Page = () => {
-  const form = useForm<PasswordFormData>({
+    const t = useTranslations();
+
+    const form = useForm<PasswordFormData>({
     resolver: zodResolver(passwordSchema),
     defaultValues: {
       newPassword: "",
@@ -49,13 +52,13 @@ const Page = () => {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="text-sm text-gray-500 font-normal">
-                    New password
+                      {t("New password")}
                   </FormLabel>
                   <FormControl>
                     <Input
                       {...field}
                       type="password"
-                      placeholder="Jalilov.."
+                      placeholder={t("password")}
                       className="h-[45px] border-[#DCDCDC]"
                     />
                   </FormControl>
@@ -69,13 +72,13 @@ const Page = () => {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="text-sm text-gray-500 font-normal">
-                    Repeat password
+                      {t("Repeat password")}
                   </FormLabel>
                   <FormControl>
                     <Input
                       {...field}
                       type="password"
-                      placeholder="BeFit Pro LLC.."
+                      placeholder={t("password")}
                       className="h-[45px] border-[#DCDCDC]"
                     />
                   </FormControl>
@@ -87,7 +90,7 @@ const Page = () => {
               type="submit"
               className="w-full h-12 bg-black text-white hover:bg-gray-800 rounded-md"
             >
-              Update Password
+                {t("Update Password")}
             </Button>
           </form>
         </Form>

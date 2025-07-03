@@ -12,8 +12,11 @@ import {
 import { getOrders } from "@/lib/api/orders";
 import { Order } from "@/types/orders";
 import { ApiResponse } from "@/types/api";
+import {useTranslations} from "next-intl";
 
 const Page = () => {
+  const t = useTranslations("");
+
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [openAccordion, setOpenAccordion] = useState<string[]>([]);
@@ -21,6 +24,7 @@ const Page = () => {
   useEffect(() => {
     setLoading(true);
     getOrders({
+      sort: "-id",
       include: "goods.product.file,branch,address",
     })
       .then((response: ApiResponse<Order>) => {
@@ -35,19 +39,19 @@ const Page = () => {
     switch (status) {
       case 1: // STATUS_CREATED
         return {
-          text: "Created",
+          text: t("Created"),
           color: "text-[#ff9211]",
           bg: "bg-[#f7f8f7]",
         };
       case 10: // STATUS_COMPLETED
         return {
-          text: "Completed",
+          text: t("Completed"),
           color: "text-[#00b050]",
           bg: "bg-[#f0f8f0]",
         };
       case 11: // STATUS_REJECTED
         return {
-          text: "Rejected",
+          text: t("Rejected"),
           color: "text-[#ff0000]",
           bg: "bg-[#fff0f0]",
         };
@@ -65,7 +69,7 @@ const Page = () => {
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
+    return new Date(dateString).toLocaleDateString("ru-RU", {
       year: "numeric",
       month: "long",
       day: "numeric",
@@ -73,14 +77,14 @@ const Page = () => {
   };
 
   if (loading) {
-    return <div className="flex justify-center p-8">Loading orders...</div>;
+    return <div className="flex justify-center p-8">{t("Loading orders")}...</div>;
   }
 
   return (
-    <section className="space-y-5">
+    <section className="space-y-5 mb-[30px]">
       {orders.length === 0 ? (
         <div className="text-center p-8">
-          <p className="text-gray-500">No orders found</p>
+          <p className="text-gray-500">{t("No orders found")}</p>
         </div>
       ) : (
         orders.map((order) => {
@@ -92,7 +96,7 @@ const Page = () => {
             >
               <div className="flex items-center gap-[70px] mb-3.5">
                 <strong className="font-semibold text-[21px] leading-[1] text-black">
-                  Order ID:
+                  {t("Order")} ID:
                 </strong>
                 <strong className="font-semibold text-[21px] leading-[1] text-black">
                   {order.id}
@@ -102,21 +106,18 @@ const Page = () => {
               <div className="mb-[15px]">
                 <div className="flex items-center gap-5.5">
                   <span className="w-[135px] text-[#11111180] text-base">
-                    Status:
+                    {t("Status")}:
                   </span>
                   <div className="flex items-center gap-2.5">
-                    <Badge
-                      variant="default"
-                      className={`py-2 px-[15px] rounded-[50px] ${statusInfo.bg} text-[18px] font-medium leading-normal ${statusInfo.color}`}
-                    >
-                      {statusInfo.text}
-                    </Badge>
-                    <p>Updated {formatDate(order.updated_at)}</p>
+                    <div className={`${statusInfo.color}`}>
+                      # {statusInfo.text}
+                    </div>
+                    <p>{t("Updated")} {formatDate(order.updated_at)}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-5.5">
                   <span className="w-[135px] text-[#11111180] text-base">
-                    Order date:
+                    {t("Date")}:
                   </span>
                   <p className="font-medium text-base">
                     {formatDate(order.created_at)}
@@ -125,8 +126,8 @@ const Page = () => {
                 <div className="flex items-center gap-5.5">
                   <span className="w-[135px] text-[#11111180] text-base">
                     {order.delivery_type === 1
-                      ? "Delivery address:"
-                      : "Pickup point:"}
+                      ? `${t("Delivery address")}:`
+                      : `${t("Pickup point")}:`}
                   </span>
                   <p className="font-medium text-base">
                     {order.delivery_type === 1
@@ -136,7 +137,7 @@ const Page = () => {
                 </div>
                 <div className="flex items-center gap-5.5">
                   <span className="w-[135px] text-[#11111180] text-base">
-                    Total price:
+                    {t("Total price")}:
                   </span>
                   <p className="font-medium text-base">
                     {formatPrice(order.total_price)}
@@ -153,8 +154,7 @@ const Page = () => {
                 <AccordionItem value={order.id.toString()} className="pb-0">
                   <AccordionTrigger className="px-5 py-3 items-center hover:no-underline text-left bg-[#F7F8F7]">
                     <span className="text-lg font-medium">
-                      {order.goods.length} product
-                      {order.goods.length > 1 ? "s" : ""}
+                      {t("Products")} - {order.goods.length}
                     </span>
                   </AccordionTrigger>
                   <AccordionContent className="pt-5 px-0 pb-0">
@@ -172,9 +172,9 @@ const Page = () => {
                         />
                         <div className="flex justify-between items-center grow">
                           <div>
-                            <div className="flex items-center gap-5.5">
-                              <span className="w-[135px] text-[#11111180] text-base">
-                                Product name:
+                            <div className="flex gap-5.5">
+                              <span className="w-[135px] text-[#11111180] text-base whitespace-nowrap">
+                                {t("Product name")}:
                               </span>
                               <p className="font-medium text-base">
                                 {good.product.name}
@@ -182,7 +182,7 @@ const Page = () => {
                             </div>
                             <div className="flex items-center gap-5.5">
                               <span className="w-[135px] text-[#11111180] text-base">
-                                Quantity:
+                                {t("Quantity")}:
                               </span>
                               <p className="font-medium text-base">
                                 {good.quantity}
@@ -190,7 +190,7 @@ const Page = () => {
                             </div>
                             <div className="flex items-center gap-5.5">
                               <span className="w-[135px] text-[#11111180] text-base">
-                                UPC:
+                                {t("UPC")}:
                               </span>
                               <p className="font-medium text-base">
                                 {good.product.upc}
@@ -198,7 +198,7 @@ const Page = () => {
                             </div>
                             <div className="flex items-center gap-5.5">
                               <span className="w-[135px] text-[#11111180] text-base">
-                                Price:
+                                {t("Price")}:
                               </span>
                               <p className="font-medium text-base">
                                 {formatPrice(good.price)}
