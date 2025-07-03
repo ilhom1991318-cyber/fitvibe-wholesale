@@ -19,7 +19,7 @@ const Bestsellers = () => {
   const locale = useLocale();
 
   const loadProducts = () => {
-    axios.get(`${process.env.NEXT_PUBLIC_API_URL}/products?categories=${activeCategory}&include=file,translate,promotionGroup&_f=json&_l=${locale}&_t=${Date.now()}`)
+    axios.get(`${process.env.NEXT_PUBLIC_API_URL}/products?sort=bestsellers&categories=${activeCategory}&include=file,translate,promotionGroup&_f=json&_l=${locale}&_t=${Date.now()}`)
         .then(({data}) => {
           const items = data.data;
           setProducts(items)
