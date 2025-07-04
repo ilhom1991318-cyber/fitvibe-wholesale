@@ -25,8 +25,8 @@ import { UploadedFile, uploadFile } from "@/lib/api/file";
 import { updateUser } from "@/lib/api/user";
 import AddressForm from "./address-form";
 import { toast } from "react-toastify";
-import { useSystem } from "@/context/system-context";
-import { Trash2 } from "lucide-react";
+import { Address, useSystem } from "@/context/system-context";
+import { Eye, Trash2 } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -36,6 +36,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import api from "@/lib/api/axios";
+import { YMaps, Map, Placemark } from "@pbe/react-yandex-maps";
 
 const uzbekPhoneSchema = z
   .string()
@@ -61,6 +62,8 @@ const Page = () => {
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [addressToDelete, setAddressToDelete] = useState<number | null>(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
+  const [viewModalOpen, setViewModalOpen] = useState(false);
+  const [addressToView, setAddressToView] = useState<Address>(null);
 
   const form = useForm<ProfileFormData>({
     resolver: zodResolver(profileSchema),
@@ -122,6 +125,11 @@ const Page = () => {
   const handleDeleteCancel = () => {
     setDeleteModalOpen(false);
     setAddressToDelete(null);
+  };
+
+  const handleViewClick = (address) => {
+    setAddressToView(address);
+    setViewModalOpen(true);
   };
 
   return (
@@ -271,6 +279,14 @@ const Page = () => {
                                 type="button"
                                 variant="ghost"
                                 className="cursor-pointer"
+                                onClick={() => handleViewClick(adr)}
+                              >
+                                <Eye />
+                              </Button>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                className="cursor-pointer"
                                 onClick={() => handleDeleteClick(adr.id)}
                               >
                                 <Trash2 />
@@ -293,6 +309,60 @@ const Page = () => {
           </div>
         </form>
       </Form>
+
+      {/* View Address Modal */}
+      <Dialog open={viewModalOpen} onOpenChange={setViewModalOpen}>
+        <DialogContent className="max-w-2xl z-100">
+          <DialogHeader>
+            <DialogTitle>View Address</DialogTitle>
+          </DialogHeader>
+          {addressToView && (
+            <div className="space-y-6">
+              <div>
+                <Label>Location</Label>
+                <YMaps
+                  query={{ apikey: "96fc546a-9f42-4bea-bcf5-834dbb489e9d" }}
+                >
+                  <div className="h-[300px] rounded-xl overflow-hidden border mt-2">
+                    <Map
+                      state={{
+                        center: [
+                          parseFloat(addressToView.lat),
+                          parseFloat(addressToView.lng),
+                        ],
+                        zoom: 15,
+                      }}
+                      width="100%"
+                      height="100%"
+                    >
+                      <Placemark
+                        geometry={[
+                          parseFloat(addressToView.lat),
+                          parseFloat(addressToView.lng),
+                        ]}
+                      />
+                    </Map>
+                  </div>
+                </YMaps>
+              </div>
+
+              <div>
+                <Label>Address</Label>
+                <Input
+                  value={addressToView.address}
+                  readOnly
+                  className="mt-2 bg-gray-50"
+                />
+              </div>
+            </div>
+          )}
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setViewModalOpen(false)}>
+              Close
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* Delete Address Modal */}
       <Dialog open={deleteModalOpen} onOpenChange={setDeleteModalOpen}>
