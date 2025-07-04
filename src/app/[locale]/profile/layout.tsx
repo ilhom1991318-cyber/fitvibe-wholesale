@@ -2,37 +2,40 @@
 import {UserRoundPen, LockKeyhole, Heart, LogOut} from "lucide-react";
 import Link from "next/link";
 import PassportIcon from "@/assets/icons/passport";
+import {useTranslations} from "next-intl";
 
 export default function ProfileLayout({children,}: Readonly<{ children: React.ReactNode; }>) {
+    const t = useTranslations("");
+
     const menuItems = [
         {
             id: "",
-            label: "Edit Profile",
+            label: t("Edit Profile"),
             icon: UserRoundPen,
             section: "Account",
         },
         {
             id: "change-password",
-            label: "Change Password",
+            label: t("Change Password"),
             icon: LockKeyhole,
             section: "Account",
             isActive: true,
         },
         {
             id: "my-orders",
-            label: "My orders",
+            label: t("My orders"),
             icon: PassportIcon,
             section: "Orders",
         },
-        {
-            id: "wishlist",
-            label: "Wishlist",
-            icon: Heart,
-            section: "Orders",
-        },
+        // {
+        //     id: "wishlist",
+        //     label: "Wishlist",
+        //     icon: Heart,
+        //     section: "Orders",
+        // },
         {
             id: "logout",
-            label: "Log out",
+            label: t("Log out"),
             icon: LogOut,
             section: "Action",
         },
@@ -41,7 +44,7 @@ export default function ProfileLayout({children,}: Readonly<{ children: React.Re
     return (
         <div className="min-h-screen pt-7.5 bg-white">
             <div className="container">
-                <h1 className="mb-7.5 text-[32px] font-bold leading-8">My profile</h1>
+                <h1 className="mb-7.5 text-[32px] font-bold leading-8">{t("My profile")}</h1>
 
                 <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
                     {/* Left Sidebar */}
@@ -50,7 +53,7 @@ export default function ProfileLayout({children,}: Readonly<{ children: React.Re
                             {/* Account Section */}
                             <div>
                                 <h3 className="mb-5 text-[21px] leading-normal text-[#111] font-bold">
-                                    Account
+                                    {t("Account")}
                                 </h3>
                                 <div className="space-y-2">
                                     {menuItems
@@ -75,7 +78,7 @@ export default function ProfileLayout({children,}: Readonly<{ children: React.Re
 
                             {/* Orders Section */}
                             <div>
-                                <h3 className="text-lg font-medium mb-4">Orders</h3>
+                                <h3 className="text-lg font-medium mb-4">{t("Orders")}</h3>
                                 <div className="space-y-2">
                                     {menuItems
                                         .filter((item) => item.section === "Orders")
@@ -107,7 +110,7 @@ export default function ProfileLayout({children,}: Readonly<{ children: React.Re
                                     className={`cursor-pointer flex items-center space-x-2.5 w-full text-left py-[5px] px-2.5 rounded-md transition-colors text-[#323232] hover:text-[#FF385C] hover:bg-[#f7f8f7]`}
                                 >
                                     <LogOut className="w-5 h-5 rotate-180"/>
-                                    <span className="font-normal">Log out</span>
+                                    <span className="font-normal">{t("Log out")}</span>
                                 </button>
                             </div>
                         </nav>

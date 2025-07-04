@@ -37,6 +37,7 @@ import {
 } from "@/components/ui/dialog";
 import api from "@/lib/api/axios";
 import { YMaps, Map, Placemark } from "@pbe/react-yandex-maps";
+import { useTranslations } from "next-intl";
 
 const uzbekPhoneSchema = z
   .string()
@@ -55,6 +56,7 @@ const profileSchema = z.object({
 export type ProfileFormData = z.infer<typeof profileSchema>;
 
 const Page = () => {
+  const t = useTranslations("");
   const { user } = useUser();
   const { system, setSystem } = useSystem();
   const userId = get(user, "id", null);
@@ -168,12 +170,12 @@ const Page = () => {
                 }}
               >
                 <FaRegTrashAlt />
-                <span>Remove</span>
+                <span>{t("Remove")}</span>
               </Button>
               <Label htmlFor="picture">
                 <div className="h-[39px] p-[10px_20px] flex items-center gap-[5px] rounded-[27px] cursor-pointer bg-[#ff385c] text-white">
                   <AiOutlineEdit />
-                  <span>Edit</span>
+                  <span>{t("Edit")}</span>
                 </div>
               </Label>
               <Input
@@ -194,7 +196,7 @@ const Page = () => {
 
           <div className="grow">
             <h3 className="mb-5 font-semibold text-[21px] leading-normal">
-              About me
+              {t("About me")}
             </h3>
             <div className="mb-5 grid grid-cols-3 gap-5">
               <FormField
@@ -203,12 +205,12 @@ const Page = () => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="text-sm text-gray-500 font-normal">
-                      Name
+                      {t("Name")}
                     </FormLabel>
                     <FormControl>
                       <Input
                         {...field}
-                        placeholder="Jalilov.."
+                        placeholder=""
                         className="h-[45px] border-[#DCDCDC]"
                       />
                     </FormControl>
@@ -222,7 +224,7 @@ const Page = () => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="text-sm text-gray-500 font-normal">
-                      Phone Number
+                      {t("Phone number")}
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -239,7 +241,7 @@ const Page = () => {
 
             <div className="mb-5 flex items-center justify-between">
               <h3 className="font-semibold text-[21px] leading-normal">
-                Address
+                {t("My addresses")}
               </h3>
               <AddressForm onSuccess={() => {}} />
             </div>
@@ -303,7 +305,7 @@ const Page = () => {
 
             <div className="mb-10 flex justify-end">
               <Button type="submit" className="w-full cursor-pointer">
-                Save
+                {t("Save")}
               </Button>
             </div>
           </div>
@@ -368,10 +370,11 @@ const Page = () => {
       <Dialog open={deleteModalOpen} onOpenChange={setDeleteModalOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Delete Address</DialogTitle>
+            <DialogTitle></DialogTitle>
             <DialogDescription>
-              Are you sure you want to delete this address? This action cannot
-              be undone.
+              {t(
+                "Are you sure you want to delete this address? This action cannot be undone"
+              )}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -380,14 +383,14 @@ const Page = () => {
               onClick={handleDeleteCancel}
               disabled={deleteLoading}
             >
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button
               variant="destructive"
               onClick={handleDeleteConfirm}
               disabled={deleteLoading}
             >
-              {deleteLoading ? "Deleting..." : "Delete"}
+              {deleteLoading ? "Deleting" : "Delete"}
             </Button>
           </DialogFooter>
         </DialogContent>

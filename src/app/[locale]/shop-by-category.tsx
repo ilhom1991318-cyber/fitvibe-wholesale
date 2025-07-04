@@ -14,7 +14,7 @@ const ShopByCategory = ({locale}) => {
     const {setSystem} = useSystem();
 
     const loadCategories = () => {
-        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/categories?include=file&root=1&_f=json`)
+        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/categories?include=file&sort=sort&root=1&_f=json`)
             .then(({data}) => {
                 const items = data.data;
                 setCategories(items)
