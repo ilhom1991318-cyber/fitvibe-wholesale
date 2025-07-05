@@ -1,7 +1,7 @@
 'use client'
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import axios from "axios";
-import {useLocale} from "next-intl";
+import { useLocale } from "next-intl";
 import Link from "next/link";
 
 // Kirill → Lotin transliteratsiyasi
@@ -47,17 +47,19 @@ const Page = () => {
     const [brands, setBrands] = useState([]);
 
     useEffect(() => {
-        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/brands?include=file&per_page=1000&sort=name_${locale}&_f=json`)
+        axios
+            .get(`${process.env.NEXT_PUBLIC_API_URL}/brands?include=file&per_page=1000&sort=name_${locale}&_f=json`)
             .then(({ data }) => setBrands(data))
             .catch(console.error);
     }, [locale]);
 
     const grouped = groupByAlphabet(brands);
+    const keysWithBrands = new Set(grouped.map(g => g.key));
 
     const handleScrollTo = (key) => {
         const el = document.getElementById(`group-${key}`);
         if (el) {
-            const yOffset = -160; // sticky header balandligi
+            const yOffset = -160; // sticky header offset
             const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
 
             window.scrollTo({ top: y, behavior: 'smooth' });
@@ -71,24 +73,32 @@ const Page = () => {
             <div className="py-6 space-y-8">
                 {/* Alphabet Navigation */}
                 <div>
-                    <h2 className="text-2xl font-bold mb-2">Бренды A-Z</h2>
+                    <h2 className="text-2xl font-bold mb-2">Бренды A–Z</h2>
                     <div className="border-y py-2 flex flex-wrap justify-between">
-                        {alphabet.map(letter => (
-                            <button
-                                key={letter}
-                                onClick={() => handleScrollTo(letter)}
-                                className="cursor-pointer text-third font-semibold hover:underline text-md"
-                            >
-                                {letter}
-                            </button>
-                        ))}
+                        {alphabet.map(letter => {
+                            const isActive = keysWithBrands.has(letter);
+                            return (
+                                <button
+                                    key={letter}
+                                    onClick={() => isActive && handleScrollTo(letter)}
+                                    disabled={!isActive}
+                                    className={`text-md font-semibold px-2 py-1 transition-all duration-150 ${
+                                        isActive
+                                            ? 'text-orange-500 hover:underline cursor-pointer'
+                                            : 'text-gray-400 cursor-not-allowed'
+                                    }`}
+                                >
+                                    {letter}
+                                </button>
+                            );
+                        })}
                     </div>
                 </div>
 
                 {/* Brand Groups */}
                 {grouped.map(({ key, items }) => (
                     <div key={key} id={`group-${key}`} className="pb-6 mb-6 border-b border-gray-200">
-                        <h3 className="text-2xl font-bold text-third mb-4">{key}</h3>
+                        <h3 className="text-2xl font-bold text-orange-500 mb-4">{key}</h3>
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
                             {items.map((brand) => (
                                 <Link
