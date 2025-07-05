@@ -84,7 +84,7 @@ const Page = () => {
                                     disabled={!isActive}
                                     className={`text-md font-semibold px-2 py-1 transition-all duration-150 ${
                                         isActive
-                                            ? 'text-orange-500 hover:underline cursor-pointer'
+                                            ? 'text-third hover:underline cursor-pointer'
                                             : 'text-gray-400 cursor-not-allowed'
                                     }`}
                                 >
@@ -98,7 +98,7 @@ const Page = () => {
                 {/* Brand Groups */}
                 {grouped.map(({ key, items }) => (
                     <div key={key} id={`group-${key}`} className="pb-6 mb-6 border-b border-gray-200">
-                        <h3 className="text-2xl font-bold text-orange-500 mb-4">{key}</h3>
+                        <h3 className="text-2xl font-bold text-third mb-4">{key}</h3>
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
                             {items.map((brand) => (
                                 <Link

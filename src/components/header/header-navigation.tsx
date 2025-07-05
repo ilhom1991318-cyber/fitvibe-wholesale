@@ -8,8 +8,9 @@ import { Link } from "@/i18n/navigation";
 const HeaderNavigation = async () => {
   const t = await getTranslations("header");
   const categories = await getCategories({
-    include: "file",
+    include: "children.children",
     sort: 'sort',
+    limit: 2,
     extra: { root: 1 },
   });
   const locale = await getLocale();
