@@ -2,46 +2,22 @@ import React from "react";
 import { getTranslations } from "next-intl/server";
 import { getCategories } from "@/lib/api/getCategories";
 import { getLocale } from "next-intl/server";
-import { get } from "lodash";
 import { Link } from "@/i18n/navigation";
+import HeaderNavigationDropdown from "./header-navigation-dropdown";
 
 const HeaderNavigation = async () => {
   const t = await getTranslations("header");
   const categories = await getCategories({
     include: "children.children",
     sort: 'sort',
-    limit: 2,
     extra: { root: 1 },
   });
-  const locale = await getLocale();
 
   return (
-    <div className="h-[74px] bg-primary">
+    <div className="h-[74px] bg-primary relative">
       <div className="container h-full">
         <div className="h-full flex items-center justify-between">
-          <ul className="flex items-center gap-2.5 flex-1">
-            <li className="h-[49px] p-[15px] flex items-center gap-2 cursor-pointer rounded-[60px] hover:bg-[#ffffff33] transition-colors">
-              <Link href="/products">
-                <span className="font-medium text-base text-secondary">
-                  {t("All categories")}
-                </span>
-              </Link>
-            </li>
-            {categories.data?.map((ct) => {
-              return (
-                <li key={ct.id}>
-                  <Link
-                    href={`/products/${ct.slug}`}
-                    className="h-[49px] p-[15px] flex items-center gap-2 cursor-pointer rounded-[60px] hover:bg-[#ffffff33] transition-colors"
-                  >
-                    <span className="font-medium text-base text-secondary">
-                      {get(ct, `name_${locale}`, ct.name_ru)}
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          <HeaderNavigationDropdown categories={categories}/>
           <span className="w-0.5 h-6.5 bg-[#ffffff80] mr-5" />
           <Link
             href="/brands"

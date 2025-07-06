@@ -344,3 +344,21 @@
     left: 0;
     top: 0;
 }
+
+.header-navigation-dropdown{
+    position: absolute;
+    left: 0;
+    background-color: #ffffff;
+    box-shadow: 0 5px 10px 0 rgba(0,0,0,.1);
+    content: "";
+    width: 100%;
+    min-height: 300px;
+    top: 100%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.header-navigation-dropdown.--opened{
+    opacity: 1;
+    pointer-events: auto;
+}
