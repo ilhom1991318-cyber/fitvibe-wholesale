@@ -24,6 +24,7 @@ const ProductsList = () => {
   const searchParams = useSearchParams();
   const params = useParams<{ slug: string; locale: "uz" | "ru" | "en" }>();
 
+  const search = searchParams.get("_search");
   const categoryId = searchParams.get("filter[category_id]");
   const brandIds = searchParams.get("filter[brand_ids]");
   const price = searchParams.get("filter[price]");
@@ -41,6 +42,7 @@ const ProductsList = () => {
         min_price: price ? price.split(",")[0] : undefined,
         max_price: price ? price.split(",")[1] : undefined,
         category: categorySlug,
+        search:search
       },
       include: "file,brand,promotionGroup,categories,translate",
       limit: 16,
@@ -56,7 +58,7 @@ const ProductsList = () => {
         })
       })
       .finally(() => setLoading(false));
-  }, [categoryId, brandIds, price, categorySlug]);
+  }, [categoryId, brandIds, price, categorySlug, search]);
 
   useEffect(() => {
     if(page > 1){
@@ -70,6 +72,7 @@ const ProductsList = () => {
           min_price: price ? price.split(",")[0] : undefined,
           max_price: price ? price.split(",")[1] : undefined,
           category: categorySlug,
+          search:search
         },
         include: "file,brand,promotionGroup,categories,translate",
         limit: 16,
