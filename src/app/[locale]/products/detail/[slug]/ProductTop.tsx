@@ -21,6 +21,7 @@ import {toast} from "react-toastify";
 import {getWithoutPagination} from "@/lib/api/api";
 import {useSystem} from "@/context/system-context";
 import {useUser} from "@/context/user-context";
+import ProductVariationItem from "@/app/[locale]/products/detail/[slug]/ProductVariationItem";
 
 interface IProps {
   productData: Product | null;
@@ -277,26 +278,37 @@ const ProductTop = (props: IProps) => {
           </div>
         </div>
 
-        {options.length === 2 && (
+        {options.length > 1 && (
             <>
-              {(variations && options[0]) && (
-                  <ProductVariationRow
-                      locale={locale}
-                      option={options[0]}
-                      secondOption={options[1] ? options[1] :null}
-                      variations={variations[options[0].option_id]}
-                      secondVariations={options[1] ? variations[options[1].option_id] : null}
-                  />
-              )}
-              {(variations && options[1]) && (
-                  <ProductVariationRow
-                      locale={locale}
-                      option={options[1]}
-                      secondOption={options[0]}
-                      variations={variations[options[1].option_id]}
-                      secondVariations={options[0] ? variations[options[0].option_id] : null}
-                  />
-              )}
+              {options.map((option, i) => {
+                return(
+                    <ProductVariationItem
+                        key={option.option_id}
+                        {...{option, variations, locale}}
+                        otherOption={i === 0 ? options[1] : options[0]}
+                        index={i}
+                    />
+                )
+              })}
+
+              {/*{(variations && options[0]) && (*/}
+              {/*    <ProductVariationRow*/}
+              {/*        locale={locale}*/}
+              {/*        option={options[0]}*/}
+              {/*        secondOption={options[1] ? options[1] :null}*/}
+              {/*        variations={variations[options[0].option_id]}*/}
+              {/*        secondVariations={options[1] ? variations[options[1].option_id] : null}*/}
+              {/*    />*/}
+              {/*)}*/}
+              {/*{(variations && options[1]) && (*/}
+              {/*    <ProductVariationRow*/}
+              {/*        locale={locale}*/}
+              {/*        option={options[1]}*/}
+              {/*        secondOption={options[0]}*/}
+              {/*        variations={variations[options[1].option_id]}*/}
+              {/*        secondVariations={options[0] ? variations[options[0].option_id] : null}*/}
+              {/*    />*/}
+              {/*)}*/}
             </>
         )}
 

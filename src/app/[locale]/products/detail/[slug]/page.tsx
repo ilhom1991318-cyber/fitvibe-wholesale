@@ -62,7 +62,7 @@ export default function ProductDetail() {
 
           {categories.map(category => {
             return(
-                <CategoryBreadcrumbs category={category} locale={locale} />
+                <CategoryBreadcrumbs key={category.id} category={category} locale={locale} />
             )
           })}
 
