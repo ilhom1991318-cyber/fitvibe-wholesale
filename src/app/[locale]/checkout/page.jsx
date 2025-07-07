@@ -33,6 +33,7 @@ import helpers from "@/helpers";
 import api from "@/lib/api/axios";
 import { toast } from "react-toastify";
 import { useRouter, useParams } from "next/navigation";
+import {getWithoutPagination} from "../../../lib/api/api";
 
 const formSchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -53,7 +54,7 @@ export default function CheckoutPage() {
   ]);
   const t = useTranslations("");
   const { user } = useUser();
-  const { system } = useSystem();
+  const { system, setSystem } = useSystem();
   const cartProducts = system.cart;
   const [storeAddresses, setStoreAddresses] = useState(null);
   const addresses = get(system, "addresses", []);
@@ -73,6 +74,28 @@ export default function CheckoutPage() {
       payment_type: 1,
     },
   });
+
+  const loadCartProducts = () => {
+    const token = localStorage.getItem("token");
+    getWithoutPagination(
+        "/profile/cart?include=product.promotionGroup,product.productFiles.file,product.categories,product.file,product.translate",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+    )
+        .then((data) => {
+          setSystem(prev => {
+            return{
+              ...prev,
+              cart: data
+            }
+          })
+        })
+        .catch(() => {
+        });
+  }
 
   const onSubmit = async (data) => {
     try {
@@ -98,6 +121,7 @@ export default function CheckoutPage() {
       toast.error(errorMessage);
     } finally {
       setLoading(false);
+      loadCartProducts()
     }
   };
 

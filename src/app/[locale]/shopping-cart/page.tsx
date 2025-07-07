@@ -1,6 +1,6 @@
 "use client";
 import {useEffect, useState} from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ShoppingCart } from "lucide-react";
 import {useTranslations} from "next-intl";
 import {useSystem} from "@/context/system-context";
 import CartItem from "./cart-item";
@@ -32,9 +32,11 @@ export default function ShoppingCartPage() {
     <div className="container !py-8">
       <h1 className="text-2xl font-bold text-[#1a1a1a] mb-8">
         {t("Shopping Cart")}
-        <span className="text-[#7d7d7d] ml-[5px]">
-          ({cartProducts.length.toString().padStart(2, "0")})
-        </span>
+        {cartProducts.length > 0 && (
+            <span className="text-[#7d7d7d] ml-[5px]">
+              ({cartProducts.length.toString().padStart(2, "0")})
+            </span>
+        )}
       </h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -45,6 +47,22 @@ export default function ShoppingCartPage() {
                 <CartItem key={item.product_id} item={item}/>
             )
           })}
+
+          {cartProducts.length < 1 && (
+              <div className="flex flex-col items-center justify-center min-h-[300px] text-center bg-gray-50 rounded-xl p-8 shadow-sm">
+                <ShoppingCart className="w-12 h-12 text-gray-400 mb-4" />
+                <div className="text-xl font-semibold text-gray-800 mb-2">Корзина пуста</div>
+                <div className="text-gray-600 mb-6">
+                  Товары в корзине отсутствуют, <br /> перейдите в каталог чтобы добавить товары
+                </div>
+                <Link
+                    href="/products"
+                    className="px-6 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white transition-colors"
+                >
+                  Перейти в каталог
+                </Link>
+              </div>
+          )}
         </div>
 
         {/* Order Summary */}

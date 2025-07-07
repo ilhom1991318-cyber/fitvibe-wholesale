@@ -14,7 +14,6 @@ import Favorite from "@/app/[locale]/products/components/favorite";
 import {useLocale, useTranslations} from "next-intl";
 import axios from "axios";
 import { useRouter } from "next/navigation";
-import ProductVariationRow from "./ProductVariationRow";
 import helpers from "@/helpers";
 import api from "@/lib/api/axios";
 import {toast} from "react-toastify";
@@ -290,25 +289,6 @@ const ProductTop = (props: IProps) => {
                     />
                 )
               })}
-
-              {/*{(variations && options[0]) && (*/}
-              {/*    <ProductVariationRow*/}
-              {/*        locale={locale}*/}
-              {/*        option={options[0]}*/}
-              {/*        secondOption={options[1] ? options[1] :null}*/}
-              {/*        variations={variations[options[0].option_id]}*/}
-              {/*        secondVariations={options[1] ? variations[options[1].option_id] : null}*/}
-              {/*    />*/}
-              {/*)}*/}
-              {/*{(variations && options[1]) && (*/}
-              {/*    <ProductVariationRow*/}
-              {/*        locale={locale}*/}
-              {/*        option={options[1]}*/}
-              {/*        secondOption={options[0]}*/}
-              {/*        variations={variations[options[1].option_id]}*/}
-              {/*        secondVariations={options[0] ? variations[options[0].option_id] : null}*/}
-              {/*    />*/}
-              {/*)}*/}
             </>
         )}
 
@@ -319,8 +299,8 @@ const ProductTop = (props: IProps) => {
               return(
                   <div className='mb-6' key={option.option_id}>
                     <div className="flex items-center gap-2 mb-2 text-[18px] leading-[1]">
-                      <span className="text-[#1a1a1a] font-bold">{get(option, `option.name_${locale}`)}:</span>
-                      <span className="text-[#1a1a1a]">{activeValue}</span>
+                      <span className="text-[#1a1a1a]">{get(option, `option.name_${locale}`)}:</span>
+                      <span className="text-[#1a1a1a] font-bold">{activeValue}</span>
                     </div>
                     {Array.isArray(variationSlugs) && variationSlugs.length > 0 && (
                         <div className="flex flex-wrap gap-3 text-[18px] font-semibold text-[#000000]">

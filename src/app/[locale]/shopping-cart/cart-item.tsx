@@ -176,17 +176,17 @@ const CartItem = ({item}) => {
             {is_active_promotion_group ? (
                 <div className="text-right">
                     {price > 0 && (
-                        <div className="text-sm text-[#7d7d7d] line-through mb-1">
+                        <div className="text-sm text-third line-through mb-1">
                             {helpers.convertToReadable(price * quantity)} сум
                         </div>
                     )}
-                    <div className="text-lg font-bold text-[#1a1a1a]">
+                    <div className="text-lg font-bold text-[#3AB57C]">
                         {helpers.convertToReadable((price - (price * promotion_group_percent) / 100) * quantity)} сум
                     </div>
                 </div>
             ) : (
                 <div className="text-right">
-                    <div className="text-lg font-bold text-[#1a1a1a]">
+                    <div className="text-lg font-bold text-[#3AB57C]">
                         {helpers.convertToReadable(price * quantity)} сум
                     </div>
                 </div>
