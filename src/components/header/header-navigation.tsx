@@ -1,7 +1,6 @@
 import React from "react";
 import { getTranslations } from "next-intl/server";
 import { getCategories } from "@/lib/api/getCategories";
-import { getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import HeaderNavigationDropdown from "./header-navigation-dropdown";
 

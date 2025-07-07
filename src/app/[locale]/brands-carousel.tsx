@@ -19,7 +19,7 @@ const BrandsCarousel = () => {
 
   useEffect(() => {
     setLoading(true);
-    getBrends({include: 'file'})
+    getBrends({include: 'file', limit: 100})
       .then((res) => setBrands(res.data))
       .catch((err) => {
         console.error(err);
@@ -37,9 +37,9 @@ const BrandsCarousel = () => {
               loop: true,
             }}
             plugins={[
-              Autoplay({
-                delay: 2000,
-              }),
+              // Autoplay({
+              //   delay: 2000,
+              // }),
             ]}
             className="w-full"
           >
@@ -59,7 +59,7 @@ const BrandsCarousel = () => {
                             <img
                                 src={brend.file?.thumbnails?.small?.src}
                                 alt={brend.name_en || brend.name_ru || "Brand"}
-                                className="object-contain max-w-[70%]"
+                                className="object-contain max-w-[70%] max-h-[100%]"
                             />
                         ) : (
                             <span className='max-w-[70%] items-center'>

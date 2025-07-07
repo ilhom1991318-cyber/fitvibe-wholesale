@@ -16,18 +16,13 @@ const HeaderSearch = () => {
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
 
-        const params = new URLSearchParams(Array.from(searchParams.entries()));
+        const params = new URLSearchParams();
 
-        if (search) {
-            params.set("_search", search);
-        } else {
-            params.delete("_search");
+        if (search.trim()) {
+            params.set("_search", search.trim());
         }
 
         router.replace(`/products/?${params.toString()}`);
-        setSearch("");
-
-        inputRef.current?.blur(); // 👈 Submitdan so‘ng blur
     };
 
     return (

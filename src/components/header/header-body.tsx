@@ -33,8 +33,8 @@ const HeaderBody = () => {
         {/* Navigation - Desktop */}
         <nav className="ml-[63px] hidden md:flex items-center space-x-10 text-third font-semibold">
           <Link href="/">{t("Home")}</Link>
-          <Link href="/pages/about-us">{t("About")}</Link>
-          <Link href="/pages/contacts">{t("Contact")}</Link>
+          <Link href="/pages/about-pages">{t("About")}</Link>
+          <Link href="/pages/contact-pages">{t("Contact")}</Link>
         </nav>
 
         {/* Search Bar */}

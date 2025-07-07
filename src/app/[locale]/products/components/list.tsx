@@ -2,7 +2,7 @@
 import { Button } from "@/components/ui/button";
 import React, { useEffect, useState } from "react";
 import ProductCard from "./product-card";
-import Search from "@/components/ui/search";
+// import Search from "@/components/ui/search";
 import { getProducts } from "@/lib/api/getProducts";
 import { Product } from "@/types/products";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -95,7 +95,19 @@ const ProductsList = () => {
 
   return (
     <div className='mb-[30px]'>
-      <Search className="mb-5" />
+
+      {search && (
+          <div className="bg-white border border-gray-200 rounded-lg p-4 mb-6 shadow-sm flex items-center justify-between">
+            <div className="text-gray-700 text-md">
+              <span className="font-semibold text-gray-900">Поиск по:</span> <span className="italic">{search}</span>
+            </div>
+            <div className="text-gray-700 text-md">
+              Найдено результатов: <span className="font-semibold text-gray-900">{products.length}</span>
+            </div>
+          </div>
+      )}
+
+      {/*<Search className="mb-5" />*/}
 
       <div className="flex items-center justify-between mb-5">
         {locale === 'uz' && (

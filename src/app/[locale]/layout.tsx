@@ -1,4 +1,4 @@
-import type {Metadata} from "next";
+import type {Metadata, Viewport} from "next";
 import localFont from "next/font/local";
 // Import Swiper styles
 import "swiper/css";
@@ -74,6 +74,14 @@ const gilroy = localFont({
     variable: "--font-gilroy",
     display: "swap",
 });
+
+export const viewport: Viewport = {
+    width: '1400',
+    initialScale: 0,
+    maximumScale: 1,
+    // Also supported but less commonly used
+    // interactiveWidget: 'resizes-visual',
+}
 
 export const metadata: Metadata = {
     title: "FitVibe | это витамины, добавки и натуральные полезные продукты",
