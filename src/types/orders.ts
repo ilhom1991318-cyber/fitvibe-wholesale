@@ -1,5 +1,6 @@
 export interface Order {
   id: number;
+  billz_cashback: string;
   user_id: number;
   phone: string;
   name: string;

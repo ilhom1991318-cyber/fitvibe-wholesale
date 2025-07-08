@@ -94,8 +94,8 @@ const Page = () => {
               key={order.id}
               className="p-[15px] shadow-none border-[#DCDCDC] gap-0"
             >
-              <div className="flex items-center gap-[70px] mb-3.5">
-                <strong className="font-semibold text-[21px] leading-[1] text-black">
+              <div className="flex items-center gap-5.5 mb-3.5">
+                <strong className="w-[200px] font-semibold text-[21px] leading-[1] text-black">
                   {t("Order")} ID:
                 </strong>
                 <strong className="font-semibold text-[21px] leading-[1] text-black">
@@ -105,7 +105,7 @@ const Page = () => {
 
               <div className="mb-[15px]">
                 <div className="flex items-center gap-5.5">
-                  <span className="w-[135px] text-[#11111180] text-base">
+                  <span className="w-[200px] text-[#11111180] text-base">
                     {t("Status")}:
                   </span>
                   <div className="flex items-center gap-2.5">
@@ -116,7 +116,7 @@ const Page = () => {
                   </div>
                 </div>
                 <div className="flex items-center gap-5.5">
-                  <span className="w-[135px] text-[#11111180] text-base">
+                  <span className="w-[200px] text-[#11111180] text-base">
                     {t("Date")}:
                   </span>
                   <p className="font-medium text-base">
@@ -124,7 +124,7 @@ const Page = () => {
                   </p>
                 </div>
                 <div className="flex items-center gap-5.5">
-                  <span className="w-[135px] text-[#11111180] text-base">
+                  <span className="w-[200px] text-[#11111180] text-base">
                     {order.delivery_type === 1
                       ? `${t("Delivery address")}:`
                       : `${t("Pickup point")}:`}
@@ -136,13 +136,23 @@ const Page = () => {
                   </p>
                 </div>
                 <div className="flex items-center gap-5.5">
-                  <span className="w-[135px] text-[#11111180] text-base">
+                  <span className="w-[200px] text-[#11111180] text-base">
                     {t("Total price")}:
                   </span>
                   <p className="font-medium text-base">
                     {formatPrice(order.total_price)}
                   </p>
                 </div>
+                {order.billz_cashback && (
+                    <div className="flex items-center gap-5.5">
+                      <span className="w-[200px] text-[#11111180] text-base">
+                        {t("Использованный кэшбэк")}:
+                      </span>
+                      <p className="font-medium text-base">
+                        {formatPrice(order.billz_cashback)}
+                      </p>
+                    </div>
+                )}
               </div>
 
               <Accordion
