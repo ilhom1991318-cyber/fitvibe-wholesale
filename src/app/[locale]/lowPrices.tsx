@@ -20,7 +20,7 @@ const LowPrices = ({items}) => {
               {t("Самые низкие цены")}
             </h2>
             <Link
-                href="/"
+                href="/products?sort=low_prices"
                 className="flex items-center gap-[5px] text-[#FF385C] text-[21px] font-semibold"
             >
               <span>{t("See all")}</span>

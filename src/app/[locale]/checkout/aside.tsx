@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight } from "lucide-react";
 import { useSystem } from "@/context/system-context";
+import { useUser } from "@/context/user-context";
 import get from "lodash/get";
 import Image from "next/image";
 import helpers from "@/helpers";
@@ -14,6 +15,7 @@ type CartItem = {
 
 const Aside = () => {
   const { system } = useSystem();
+  const { user } = useUser();
   const cartProducts = system.cart;
   const t = useTranslations("");
 
@@ -33,6 +35,7 @@ const Aside = () => {
     setTotalSale(totalSale);
   }, [cartProducts]);
 
+  const billz_balance = get(user, 'billz_balance', 0);
   return (
     <Card className="p-5 border border-gray-200 rounded-[18px] shadow-none">
       <CardContent className="p-0">

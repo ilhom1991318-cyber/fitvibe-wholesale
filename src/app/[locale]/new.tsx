@@ -20,7 +20,7 @@ const New = ({ items }: { items: any[] }) => {
               {t("Новые поступления")}
             </h2>
             <Link
-                href="/"
+                href="/products?sort=last_arrives"
                 className="flex items-center gap-[5px] text-[#FF385C] text-[21px] font-semibold"
             >
               <span>{t("See all")}</span>

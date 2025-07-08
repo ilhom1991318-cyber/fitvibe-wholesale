@@ -20,7 +20,7 @@ const Recommended = ({items}) => {
               {t("Рекомендовано для вас")}
             </h2>
             <Link
-                href="/"
+                href="/products?sort=recommended"
                 className="flex items-center gap-[5px] text-[#FF385C] text-[21px] font-semibold"
             >
               <span>{t("See all")}</span>

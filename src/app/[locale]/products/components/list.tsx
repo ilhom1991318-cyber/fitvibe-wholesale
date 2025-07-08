@@ -2,12 +2,12 @@
 import { Button } from "@/components/ui/button";
 import React, { useEffect, useState } from "react";
 import ProductCard from "./product-card";
-// import Search from "@/components/ui/search";
 import { getProducts } from "@/lib/api/getProducts";
 import { Product } from "@/types/products";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useParams, useSearchParams } from "next/navigation";
 import {useLocale, useTranslations} from "next-intl";
+import SortDropdown from "./sort-dropdown";
 
 const ProductsList = () => {
   const t = useTranslations("");
@@ -28,6 +28,7 @@ const ProductsList = () => {
   const categoryId = searchParams.get("filter[category_id]");
   const brandIds = searchParams.get("filter[brand_ids]");
   const price = searchParams.get("filter[price]");
+  const sort = searchParams.get("sort");
   const categorySlug = params.slug;
 
   useEffect(() => {
@@ -46,7 +47,7 @@ const ProductsList = () => {
       },
       include: "file,brand,promotionGroup,categories,translate",
       limit: 16,
-      sort: "-id",
+      sort: sort ? sort : "-id",
       page: 1
     })
       .then((res) => {
@@ -58,7 +59,7 @@ const ProductsList = () => {
         })
       })
       .finally(() => setLoading(false));
-  }, [categoryId, brandIds, price, categorySlug, search]);
+  }, [categoryId, brandIds, price, categorySlug, search, sort]);
 
   useEffect(() => {
     if(page > 1){
@@ -76,7 +77,7 @@ const ProductsList = () => {
         },
         include: "file,brand,promotionGroup,categories,translate",
         limit: 16,
-        sort: "-id",
+        sort: sort ? sort : "-id",
         page: page
       })
           .then((res) => {
@@ -131,6 +132,10 @@ const ProductsList = () => {
                   : t("No results")}
             </span>
         )}
+
+        <div>
+          <SortDropdown />
+        </div>
       </div>
 
       <ul className="grid grid-cols-4 max-[1400px]:grid-cols-3 gap-[21px_27px]">
