@@ -57,6 +57,7 @@ export default function CheckoutPage() {
   const { system, setSystem } = useSystem();
   const cartProducts = system.cart;
   const [storeAddresses, setStoreAddresses] = useState(null);
+  const [cashbackAmount, setCashbackAmount] = useState(0);
   const addresses = get(system, "addresses", []);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -108,7 +109,7 @@ export default function CheckoutPage() {
       );
 
       // Send POST request to create order
-      await api.post("/profile/orders", cleanedData);
+      await api.post("/profile/orders", {...cleanedData, billz_cashback: cashbackAmount});
 
       toast.success("Order created successfully!");
 
@@ -298,7 +299,7 @@ export default function CheckoutPage() {
                 {/* Right Column - Order Summary (Sticky) */}
                 <div className="max-w-[622px] w-full">
                   <div className="sticky top-8">
-                    <Aside />
+                    <Aside {...{loading, cashbackAmount, setCashbackAmount}}/>
                   </div>
                 </div>
               </div>
