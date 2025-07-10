@@ -1,6 +1,6 @@
 export interface Order {
   id: number;
-  billz_cashback: string;
+  billz_cashback: number;
   user_id: number;
   phone: string;
   name: string;
@@ -11,7 +11,7 @@ export interface Order {
   delivery_price: string;
   discount_price: string;
   promotion_code_price: string;
-  total_price: string;
+  total_price: number;
   type: number;
   is_payed: number;
   status: number;

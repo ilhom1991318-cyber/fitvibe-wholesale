@@ -70,7 +70,7 @@ const AddressForm = ({ onSuccess = () => {} }: IProps) => {
       address: "",
       lat: "41.311081",
       lng: "69.240562",
-      region_id: "",
+      region_id: null,
     },
   });
 
@@ -226,7 +226,6 @@ const AddressForm = ({ onSuccess = () => {} }: IProps) => {
                               <FormLabel>Region</FormLabel>
                               <FormControl>
                                 <Select
-                                    modal={false}
                                     onValueChange={(val) => {
                                       const selectedId = Number(val);
                                       field.onChange(selectedId);

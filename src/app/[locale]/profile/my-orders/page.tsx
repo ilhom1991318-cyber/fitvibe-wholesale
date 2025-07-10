@@ -1,7 +1,6 @@
 "use client";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import {
   Accordion,
@@ -92,6 +91,9 @@ const Page = () => {
           const statusInfo = getStatusBadge(order.status);
           const goods = order.goods.filter(g => g.product.upc !== "00000000");
           const hasDelivery = order.goods.find(g => g.product.upc === "00000000");
+
+          const billz_cashback = order.billz_cashback ? Number(order.billz_cashback) : 0;
+          const total_price = order.total_price ? Number(order.total_price) : 0;
           return (
             <Card
               key={order.id}
@@ -139,7 +141,7 @@ const Page = () => {
                   </p>
                 </div>
 
-                {order.billz_cashback && (
+                {order.goods_price && (
                     <div className="flex items-center gap-5.5 my-1">
                       <span className="w-[200px] text-[#11111180] text-base">
                         {t("Стоимость товаров")}:
@@ -155,7 +157,7 @@ const Page = () => {
                         {t("Использованный кэшбэк")}:
                       </span>
                       <p className="font-medium text-base">
-                        {helpers.convertToReadable(order.billz_cashback)} сум
+                        {helpers.convertToReadable(billz_cashback)} сум
                       </p>
                     </div>
                 )}
@@ -174,7 +176,7 @@ const Page = () => {
                     {t("Total price")}:
                   </span>
                   <p className="font-medium text-base">
-                    {helpers.convertToReadable(order.total_price - order.billz_cashback)} сум
+                    {helpers.convertToReadable(total_price - billz_cashback)} сум
                   </p>
                 </div>
               </div>
