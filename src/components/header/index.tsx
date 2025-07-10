@@ -4,7 +4,7 @@ import HeaderNavigation from "./header-navigation";
 
 const Header = () => {
   return (
-    <header className="sticky top-0 w-full z-100">
+    <header className="sticky top-0 w-full z-50">
       <HeaderBody />
       <HeaderNavigation />
     </header>

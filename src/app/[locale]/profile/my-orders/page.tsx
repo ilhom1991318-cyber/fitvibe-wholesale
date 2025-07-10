@@ -13,6 +13,7 @@ import { getOrders } from "@/lib/api/orders";
 import { Order } from "@/types/orders";
 import { ApiResponse } from "@/types/api";
 import {useTranslations} from "next-intl";
+import helpers from "@/helpers";
 
 const Page = () => {
   const t = useTranslations("");
@@ -89,6 +90,8 @@ const Page = () => {
       ) : (
         orders.map((order) => {
           const statusInfo = getStatusBadge(order.status);
+          const goods = order.goods.filter(g => g.product.upc !== "00000000");
+          const hasDelivery = order.goods.find(g => g.product.upc === "00000000");
           return (
             <Card
               key={order.id}
@@ -104,7 +107,7 @@ const Page = () => {
               </div>
 
               <div className="mb-[15px]">
-                <div className="flex items-center gap-5.5">
+                <div className="flex items-center gap-5.5 my-1">
                   <span className="w-[200px] text-[#11111180] text-base">
                     {t("Status")}:
                   </span>
@@ -115,7 +118,7 @@ const Page = () => {
                     <p>{t("Updated")} {formatDate(order.updated_at)}</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-5.5">
+                <div className="flex items-center gap-5.5 my-1">
                   <span className="w-[200px] text-[#11111180] text-base">
                     {t("Date")}:
                   </span>
@@ -123,8 +126,8 @@ const Page = () => {
                     {formatDate(order.created_at)}
                   </p>
                 </div>
-                <div className="flex items-center gap-5.5">
-                  <span className="w-[200px] text-[#11111180] text-base">
+                <div className="flex items-center gap-5.5 my-1">
+                  <span className="w-[200px] min-w-[200px] text-[#11111180] text-base">
                     {order.delivery_type === 1
                       ? `${t("Delivery address")}:`
                       : `${t("Pickup point")}:`}
@@ -135,24 +138,45 @@ const Page = () => {
                       : order.branch?.address_ru || "N/A"}
                   </p>
                 </div>
-                <div className="flex items-center gap-5.5">
-                  <span className="w-[200px] text-[#11111180] text-base">
-                    {t("Total price")}:
-                  </span>
-                  <p className="font-medium text-base">
-                    {formatPrice(order.total_price)}
-                  </p>
-                </div>
+
                 {order.billz_cashback && (
-                    <div className="flex items-center gap-5.5">
+                    <div className="flex items-center gap-5.5 my-1">
+                      <span className="w-[200px] text-[#11111180] text-base">
+                        {t("Стоимость товаров")}:
+                      </span>
+                      <p className="font-medium text-base">
+                        {helpers.convertToReadable(order.goods_price)} сум
+                      </p>
+                    </div>
+                )}
+                {order.billz_cashback && (
+                    <div className="flex items-center gap-5.5 my-1">
                       <span className="w-[200px] text-[#11111180] text-base">
                         {t("Использованный кэшбэк")}:
                       </span>
                       <p className="font-medium text-base">
-                        {formatPrice(order.billz_cashback)}
+                        {helpers.convertToReadable(order.billz_cashback)} сум
                       </p>
                     </div>
                 )}
+                {hasDelivery && (
+                    <div className="flex items-center gap-5.5 my-1">
+                      <span className="w-[200px] text-[#11111180] text-base">
+                        {t("Доставка")}:
+                      </span>
+                      <p className="font-medium text-base">
+                        {helpers.convertToReadable(order.delivery_price)} сум
+                      </p>
+                    </div>
+                )}
+                <div className="flex items-center gap-5.5 my-1">
+                  <span className="w-[200px] text-[#11111180] text-base">
+                    {t("Total price")}:
+                  </span>
+                  <p className="font-medium text-base">
+                    {helpers.convertToReadable(order.total_price - order.billz_cashback)} сум
+                  </p>
+                </div>
               </div>
 
               <Accordion
@@ -164,11 +188,11 @@ const Page = () => {
                 <AccordionItem value={order.id.toString()} className="pb-0">
                   <AccordionTrigger className="px-5 py-3 items-center hover:no-underline text-left bg-[#F7F8F7]">
                     <span className="text-lg font-medium">
-                      {t("Products")} - {order.goods.length}
+                      {t("Products")} - {goods.length}
                     </span>
                   </AccordionTrigger>
                   <AccordionContent className="pt-5 px-0 pb-0">
-                    {order.goods.map((good) => (
+                    {goods.map((good) => (
                       <div key={good.id} className="mb-5 flex space-x-4">
                         <Image
                           src={

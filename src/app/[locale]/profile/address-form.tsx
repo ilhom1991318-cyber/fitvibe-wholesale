@@ -18,6 +18,15 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+
+import {
+  Select,
+      SelectContent,
+      SelectItem,
+      SelectTrigger,
+      SelectValue,
+} from "@/components/ui/select";
+
 import { Input } from "@/components/ui/input";
 import { useUser } from "@/context/user-context";
 import { Label } from "@/components/ui/label";
@@ -27,12 +36,14 @@ import { toast } from "react-toastify";
 import { getAll } from "@/lib/api/api";
 import { Address, useSystem } from "@/context/system-context";
 import { useTranslations } from "next-intl";
+import axios from "axios";
 
 const formSchema = z.object({
   user_id: z.number(),
   address: z.string().min(2).max(150),
   lat: z.string().min(2).max(150),
   lng: z.string().min(2).max(150),
+  region_id: z.coerce.number().min(1, "Region is required"),
 });
 
 interface IProps {
@@ -45,6 +56,7 @@ const AddressForm = ({ onSuccess = () => {} }: IProps) => {
   const t = useTranslations();
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
+  const [regions, setRegions] = useState([])
   const defaultCoords: [number, number] = [41.311081, 69.240562]; // Fallback: Tashkent
 
   const [markerCoords, setMarkerCoords] =
@@ -58,6 +70,7 @@ const AddressForm = ({ onSuccess = () => {} }: IProps) => {
       address: "",
       lat: "41.311081",
       lng: "69.240562",
+      region_id: "",
     },
   });
 
@@ -100,10 +113,10 @@ const AddressForm = ({ onSuccess = () => {} }: IProps) => {
         const result =
           response.data.response.GeoObjectCollection.featureMember[0].GeoObject
             .metaDataProperty.GeocoderMetaData.text;
-        if (result.includes("Узбекистан, Ташкент,")) {
+        if (result.includes("Узбекистан")) {
           form.setValue("address", result);
         } else {
-          toast.error(t("Please select a location in Uzbekistan, Tashkent"));
+          toast.error(t("Please select a location in Uzbekistan"));
         }
       })
       .catch((error) => console.error("Error:", error));
@@ -143,6 +156,47 @@ const AddressForm = ({ onSuccess = () => {} }: IProps) => {
     }
   };
 
+  const loadRegions = () => {
+    axios
+        .get(`${process.env.NEXT_PUBLIC_API_URL}/regions?_f=json`)
+        .then(({ data }) => {
+          const rawItems = data.data;
+
+          // frontendda region markazlari qo‘shiladi
+          const withCenters = rawItems.map((region) => {
+            const centerMap: Record<string, [number, number]> = {
+              "Андижанская область": [40.7830, 72.3500],
+              "Ферганская область": [40.3894, 71.7870],
+              "Ташкентская область": [41.3111, 69.2797],
+              "Самаркандская область": [39.6542, 66.9597],
+              "Бухарская область": [39.7675, 64.4234],
+              "Навоийская область": [40.0844, 65.3792],
+              "Кашкадарьинская область": [38.8333, 66.0833],
+              "Хорезмская область": [41.5500, 60.6333],
+              "Сурхандарьинская область": [37.9400, 67.5700],
+              "Наманганская область": [41.0000, 71.6726],
+              "Джизакская область": [40.1250, 67.8250],
+              "Сырдарьинская область": [40.8468, 68.6616],
+              "Каракалпакстан": [43.7683, 59.0015],
+            };
+
+            return {
+              ...region,
+              center: centerMap[region.name_ru] ?? [41.311081, 69.240562], // fallback: Tashkent
+            };
+          });
+
+          setRegions(withCenters);
+        })
+        .catch((error) => {
+          console.error("Error fetching regions", error);
+        });
+  };
+
+  useEffect(() => {
+    loadRegions()
+  }, [])
+
   return (
     <div>
       <Dialog open={open} onOpenChange={setOpen}>
@@ -151,7 +205,7 @@ const AddressForm = ({ onSuccess = () => {} }: IProps) => {
             + {t("Add new address")}
           </div>
         </DialogTrigger>
-        <DialogContent className="z-100">
+        <DialogContent className="z-50">
           <DialogHeader>
             <DialogTitle>Add New Address</DialogTitle>
             <Form {...form}>
@@ -161,12 +215,56 @@ const AddressForm = ({ onSuccess = () => {} }: IProps) => {
               >
                 <div>
                   <Label htmlFor="map">Select Location</Label>
+
+
+                  <div className='mt-5 mb-5'>
+                    <FormField
+                        control={form.control}
+                        name="region_id"
+                        render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Region</FormLabel>
+                              <FormControl>
+                                <Select
+                                    modal={false}
+                                    onValueChange={(val) => {
+                                      const selectedId = Number(val);
+                                      field.onChange(selectedId);
+
+                                      const selectedRegion = regions.find((r) => r.id === selectedId);
+                                      if (selectedRegion?.center) {
+                                        setMapCenter(selectedRegion.center);
+                                        setMarkerCoords(selectedRegion.center);
+                                        form.setValue("lat", selectedRegion.center[0].toString());
+                                        form.setValue("lng", selectedRegion.center[1].toString());
+                                      }
+                                    }}
+                                    value={field.value?.toString()}
+                                >
+                                  <SelectTrigger className="w-full">
+                                    <SelectValue placeholder="Select region" />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    {regions.map((region) => (
+                                        <SelectItem key={region.id} value={region.id.toString()}>
+                                          {region.name_ru}
+                                        </SelectItem>
+                                    ))}
+                                  </SelectContent>
+                                </Select>
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                  </div>
+
                   <YMaps
                     query={{ apikey: "96fc546a-9f42-4bea-bcf5-834dbb489e9d" }}
                   >
                     <div className="h-[300px] rounded-xl overflow-hidden border mt-2">
                       <Map
-                        defaultState={{ center: mapCenter, zoom: 12 }}
+                        state={{ center: mapCenter, zoom: 12 }}
                         width="100%"
                         height="100%"
                         onClick={handleMapClick}
@@ -193,7 +291,12 @@ const AddressForm = ({ onSuccess = () => {} }: IProps) => {
                   )}
                 />
 
-                <Button type="submit" className="w-full" disabled={loading}>
+                <Button
+                    type="button"
+                    onClick={form.handleSubmit(onSubmit)}
+                    className="w-full"
+                    disabled={loading}
+                >
                   {loading ? "Adding..." : "Submit"}
                 </Button>
               </form>

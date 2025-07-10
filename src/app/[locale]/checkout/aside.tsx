@@ -13,7 +13,7 @@ type CartItem = {
     quantity: number;
 };
 
-const Aside = ({cashbackAmount, setCashbackAmount, loading}) => {
+const Aside = ({deliveryPriceStandard, cashbackAmount, setCashbackAmount, loading, address}) => {
     const {system} = useSystem();
     const {user} = useUser();
     const cartProducts = system.cart;
@@ -37,6 +37,8 @@ const Aside = ({cashbackAmount, setCashbackAmount, loading}) => {
     }, [cartProducts]);
 
     const billz_balance = get(user, 'billz_balance', 0);
+    const hasDeliveryPrice = get(address, 'region_id') === 12;
+    const deliveryPrice = hasDeliveryPrice ? deliveryPriceStandard : 0
     return (
         <Card className="p-5 border border-gray-200 rounded-[18px] shadow-none">
             <CardContent className="p-0">
@@ -75,21 +77,44 @@ const Aside = ({cashbackAmount, setCashbackAmount, loading}) => {
                     <div className="space-y-3">
                         <div className="flex justify-between items-center">
                             <span className="font-medium text-[#141721]">{t("Товары")}:</span>
-                            <span className="font-bold text-[#ff4d6d] text-lg">
-                {helpers.convertToReadable(totalProducts)} сум
-              </span>
+                            <span className="">
+                                {helpers.convertToReadable(totalProducts)} сум
+                              </span>
                         </div>
                         <div className="flex justify-between items-center">
-                            <span className="font-medium text-[#141721]">{t("Скидка")}:</span>
-                            <span className="text-[#000000]">
-                {helpers.convertToReadable(totalSale)} сум
-              </span>
+                            <span className="font-medium text-[#141721]">{t("Скидки")}:</span>
+                            <span className="text-third">
+                                - {helpers.convertToReadable(totalSale)} сум
+                              </span>
+                        </div>
+                        <div className="flex justify-between items-center font-bold border-t border-gray-200 pt-2">
+                            <span className="text-[#141721]">{t("Предварительная стоимость")}:</span>
+                            <span className="">
+                                {helpers.convertToReadable(totalProducts - totalSale)} сум
+                              </span>
                         </div>
                         <div className="flex justify-between items-center">
-                            <span className="font-medium text-[#141721]">{t("Всего")}:</span>
-                            <span className="text-[#000000]">
-                {helpers.convertToReadable(totalProducts - totalSale)} сум
-              </span>
+                            <span className="font-medium text-[#141721]">{t("Доставка")}:</span>
+                            <span className="text-[#141721] text-right">
+                                {hasDeliveryPrice ? (
+                                    <>
+                                        {helpers.convertToReadable(deliveryPrice)} сум
+                                    </>
+                                ) : <> Доставка почтой — <br/> отдельное оформление и оплата </>}
+                              </span>
+                        </div>
+                        <div className="flex justify-between items-center">
+                            <span className="font-medium text-[#141721]">{t("Использованный кэшбэк")}:</span>
+                            <span className="text-third text-right">
+                                {cashbackAmount > 0 ? `- ${helpers.convertToReadable(cashbackAmount)}` : 0} сум
+                            </span>
+                        </div>
+
+                        <div className="flex justify-between pt-2 items-center font-bold text-lg border-t border-gray-200">
+                            <span className="text-[#141721]">{t("Всего")}:</span>
+                            <span className="">
+                                {helpers.convertToReadable(totalProducts - totalSale - cashbackAmount + deliveryPrice)} сум
+                              </span>
                         </div>
                     </div>
 
@@ -98,8 +123,8 @@ const Aside = ({cashbackAmount, setCashbackAmount, loading}) => {
                             <div className="flex justify-between items-center">
                                 <span className="text-[#111] font-semibold">Кешбэк:</span>
                                 <span className="text-[#FF385C] font-bold text-lg">
-        {helpers.convertToReadable(billz_balance)} сум
-      </span>
+                                    {helpers.convertToReadable(billz_balance)} сум
+                                  </span>
                             </div>
 
                             {!useCashback ? (
@@ -113,9 +138,8 @@ const Aside = ({cashbackAmount, setCashbackAmount, loading}) => {
                                 <div className="space-y-2">
                                     <input
                                         type="number"
-                                        min={0}
                                         max={billz_balance}
-                                        value={cashbackAmount}
+                                        value={cashbackAmount > 0 ? cashbackAmount : ''}
                                         onChange={(e) => {
                                             const value = Number(e.target.value);
                                             if (value <= billz_balance) {

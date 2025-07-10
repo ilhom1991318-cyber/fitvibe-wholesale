@@ -57,7 +57,8 @@ export default function CheckoutPage() {
   const { system, setSystem } = useSystem();
   const cartProducts = system.cart;
   const [storeAddresses, setStoreAddresses] = useState(null);
-  const [cashbackAmount, setCashbackAmount] = useState(0);
+  const [cashbackAmount, setCashbackAmount] = useState('');
+  const [deliveryPriceStandard, setDeliveryPriceStandard] = useState(0)
   const addresses = get(system, "addresses", []);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -98,6 +99,23 @@ export default function CheckoutPage() {
         });
   }
 
+  const loadDeliveryProduct = () => {
+    const token = localStorage.getItem("token");
+    getWithoutPagination(
+        "/profile/get-delivery-price",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+    )
+        .then((data) => {
+          setDeliveryPriceStandard(data ? data : 0)
+        })
+        .catch(() => {
+        });
+  }
+
   const onSubmit = async (data) => {
     try {
       // Add loading state
@@ -112,7 +130,7 @@ export default function CheckoutPage() {
       await api.post("/profile/orders", {...cleanedData, billz_cashback: cashbackAmount});
 
       toast.success("Order created successfully!");
-
+      loadCartProducts()
       // Redirect to my-orders page with current locale
       router.push(`/${locale}/profile/my-orders`);
     } catch (error) {
@@ -122,11 +140,12 @@ export default function CheckoutPage() {
       toast.error(errorMessage);
     } finally {
       setLoading(false);
-      loadCartProducts()
+
     }
   };
 
   useEffect(() => {
+    loadDeliveryProduct()
     getStoreAddresses()
       .then((response) => {
         setStoreAddresses(response.data);
@@ -162,6 +181,8 @@ export default function CheckoutPage() {
   }, [user, cartProducts]);
 
   const deliveryType = form.watch("delivery_type");
+  const addressId = form.watch("address_id");
+  const address = addresses.find(a => a.id === addressId)
   // Add this useEffect after your existing useEffects
   useEffect(() => {
     // Clear address_id and branch_id when delivery_type changes
@@ -299,7 +320,7 @@ export default function CheckoutPage() {
                 {/* Right Column - Order Summary (Sticky) */}
                 <div className="max-w-[622px] w-full">
                   <div className="sticky top-8">
-                    <Aside {...{loading, cashbackAmount, setCashbackAmount}}/>
+                    <Aside {...{deliveryPriceStandard, address, loading, cashbackAmount, setCashbackAmount}}/>
                   </div>
                 </div>
               </div>
