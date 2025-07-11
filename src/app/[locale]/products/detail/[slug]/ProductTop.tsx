@@ -277,6 +277,19 @@ const ProductTop = (props: IProps) => {
           </div>
         </div>
 
+        {get(productData, "translate.details") && (
+            <div
+                className="editor-content"
+                dangerouslySetInnerHTML={{
+                  __html: get(
+                      productData,
+                      "translate.details",
+                      "There is no description"
+                  ),
+                }}
+            ></div>
+        )}
+
         {options.length > 1 && (
             <>
               {options.map((option, i) => {

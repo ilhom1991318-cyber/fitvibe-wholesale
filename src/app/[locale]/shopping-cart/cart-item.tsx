@@ -1,12 +1,13 @@
 import React, {useState} from 'react';
 import get from "lodash/get";
 import Image from "next/image";
-import { Minus, Plus, Heart, X } from "lucide-react";
+import { Minus, Plus, X } from "lucide-react";
 import api from "@/lib/api/axios";
 import {toast} from "react-toastify";
 import {getWithoutPagination} from "@/lib/api/api";
 import {useSystem} from "@/context/system-context";
 import helpers from "@/helpers";
+import Link from "next/link";
 
 type CartItem = {
     product_id: number;
@@ -128,9 +129,9 @@ const CartItem = ({item}) => {
             </div>
 
             <div className="flex-1">
-                <h3 className="font-semibold text-[18px] text-[#000000] mb-5">
+                <Link href={`/products/detail/${item.product.slug}`} className="block hover:text-third font-semibold text-[18px] text-[#000000] mb-5">
                     {get(item, 'product.translate.name')}
-                </h3>
+                </Link>
 
                 <div className="flex items-center gap-4">
                     <div className="p-2 flex items-center border-2 border-[#e0e0e0] rounded-full">

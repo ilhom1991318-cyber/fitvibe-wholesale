@@ -7,10 +7,14 @@ import get from "lodash/get";
 import Image from "next/image";
 import helpers from "@/helpers";
 import {useTranslations} from "next-intl";
+import Link from "next/link"
 
 type CartItem = {
     product_id: number;
     quantity: number;
+    product: {
+        slug: string
+    }
 };
 
 const Aside = ({deliveryPriceStandard, cashbackAmount, setCashbackAmount, loading, address}) => {
@@ -57,9 +61,9 @@ const Aside = ({deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadin
                                     className="block border border-[#00000026] rounded-[8px] h-[100px] w-[100px] p-2"
                                 />
                                 <div className="flex justify-between items-center grow">
-                                    <h3 className="max-w-[300px] w-full text-[18px] font-semibold text-gray-900 leading-normal">
+                                    <Link href={`/products/detail/${item.product.slug}`} className="block hover:text-third max-w-[300px] w-full text-[18px] font-semibold text-gray-900 leading-normal">
                                         {get(item, "product.translate.name")}
-                                    </h3>
+                                    </Link>
                                     <div className="flex items-center justify-between mt-2">
                     <span className="text-[18px] leading-normal font-medium text-[#FF385C]">
                       {item.quantity} x

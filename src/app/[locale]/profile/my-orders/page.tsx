@@ -13,6 +13,7 @@ import { Order } from "@/types/orders";
 import { ApiResponse } from "@/types/api";
 import {useTranslations} from "next-intl";
 import helpers from "@/helpers";
+import Link from "next/link";
 
 const Page = () => {
   const t = useTranslations("");
@@ -212,9 +213,9 @@ const Page = () => {
                               <span className="w-[135px] text-[#11111180] text-base whitespace-nowrap">
                                 {t("Product name")}:
                               </span>
-                              <p className="font-medium text-base">
+                              <Link href={`/products/detail/${good.product.slug}`} className="font-medium text-base hover:text-third">
                                 {good.product.name}
-                              </p>
+                              </Link>
                             </div>
                             <div className="flex items-center gap-5.5">
                               <span className="w-[135px] text-[#11111180] text-base">
