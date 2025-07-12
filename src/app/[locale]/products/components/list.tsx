@@ -46,7 +46,7 @@ const ProductsList = () => {
         search:search
       },
       include: "file,brand,promotionGroup,categories,translate",
-      limit: 16,
+      limit: 32,
       sort: sort ? sort : "-id",
       page: 1
     })
@@ -76,7 +76,7 @@ const ProductsList = () => {
           search:search
         },
         include: "file,brand,promotionGroup,categories,translate",
-        limit: 16,
+        limit: 32,
         sort: sort ? sort : "-id",
         page: page
       })
