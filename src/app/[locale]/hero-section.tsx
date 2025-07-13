@@ -15,6 +15,7 @@ import { useParams } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getBanners } from "@/lib/api/banners";
 import { Banner, BannerFile } from "@/types/banners";
+import Link from "next/link";
 
 const getBannerImage = (banner: Banner, locale: string) => {
   let file: BannerFile | null | undefined = null;
@@ -23,10 +24,16 @@ const getBannerImage = (banner: Banner, locale: string) => {
   else if (locale === "en") file = banner.file_en;
   if (!file) file = banner.file_ru || banner.file_en || banner.file_uz;
 
-  if (file?.thumbnails?.normal?.src) return file.thumbnails.normal.src;
   if (file?.domain && file?.folder && file?.file)
     return `${file.domain}${file.folder}${file.file}`;
   return "";
+};
+
+const getBannerLink = (banner: Banner, locale: string) => {
+  if (locale === "uz") return banner.link_uz;
+  else if (locale === "ru") return banner.link_ru;
+  else if (locale === "en") return banner.link_en;
+  return banner.link_ru || banner.link_en || banner.link_uz;
 };
 
 const SkeletonBanner = () => (
@@ -122,22 +129,45 @@ const HeroSection = () => {
         <CarouselContent>
           {banners.map((banner, index) => {
             const imgSrc = getBannerImage(banner, locale);
+            const bannerLink = getBannerLink(banner, locale);
             return (
               <CarouselItem key={banner.id} className="pl-0 relative" style={{paddingBottom: '35%'}}>
-                {imgSrc ? (
-                  <Image
-                    src={imgSrc}
-                    alt={`Banner ${index + 1}`}
-                    width={1920}
-                    height={622}
-                    className="w-full h-full object-cover absolute left-0 top-0 "
-                    priority={index === 0}
-                    quality={100}
-                  />
+                {bannerLink ? (
+                  <Link href={bannerLink} className="block w-full h-full">
+                    {imgSrc ? (
+                      <Image
+                        src={imgSrc}
+                        alt={`Banner ${index + 1}`}
+                        width={1920}
+                        height={622}
+                        className="w-full h-full object-cover absolute left-0 top-0"
+                        priority={index === 0}
+                        quality={100}
+                      />
+                    ) : (
+                      <div className="w-full h-[622px] bg-gray-200 flex items-center justify-center">
+                        No image
+                      </div>
+                    )}
+                  </Link>
                 ) : (
-                  <div className="w-full h-[622px] bg-gray-200 flex items-center justify-center">
-                    No image
-                  </div>
+                  <>
+                    {imgSrc ? (
+                      <Image
+                        src={imgSrc}
+                        alt={`Banner ${index + 1}`}
+                        width={1920}
+                        height={622}
+                        className="w-full h-full object-cover absolute left-0 top-0"
+                        priority={index === 0}
+                        quality={100}
+                      />
+                    ) : (
+                      <div className="w-full h-[622px] bg-gray-200 flex items-center justify-center">
+                        No image
+                      </div>
+                    )}
+                  </>
                 )}
               </CarouselItem>
             );

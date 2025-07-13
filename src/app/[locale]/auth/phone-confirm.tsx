@@ -47,7 +47,7 @@ export default function PhoneConfirmForm({
     <form onSubmit={onSubmit}>
       <div className="text-center mb-8">
         <p className="text-[#414141] leading-relaxed">
-          {t('EnterSMSCodeToNumber', { phone: '+998935985544' })}
+          {t('EnterSMSCodeToNumber', { phone: phone })}
         </p>
       </div>
       <div className="space-y-6">

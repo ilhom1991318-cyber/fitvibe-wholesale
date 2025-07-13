@@ -50,7 +50,7 @@ const ShopByCategory = ({locale}) => {
                             <div
                                 className="transition-transform duration-200 group-hover:scale-110 flex justify-center">
                                 {category.file && (
-                                    <img className='mb-3' src={get(category, 'file.thumbnails.small.src', '')} alt=""/>
+                                    <img width={50} className='mb-3' src={get(category, 'file.thumbnails.small.src', '')} alt=""/>
                                 )}
                             </div>
                             <span className="text-primary text-sm md:text-base font-medium text-center px-5">

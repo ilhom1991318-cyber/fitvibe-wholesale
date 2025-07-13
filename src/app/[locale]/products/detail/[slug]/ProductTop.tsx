@@ -21,6 +21,7 @@ import {getWithoutPagination} from "@/lib/api/api";
 import {useSystem} from "@/context/system-context";
 import {useUser} from "@/context/user-context";
 import ProductVariationItem from "@/app/[locale]/products/detail/[slug]/ProductVariationItem";
+import OrderTogether from "./OrderTogether";
 
 interface IProps {
   productData: Product | null;
@@ -277,19 +278,6 @@ const ProductTop = (props: IProps) => {
           </div>
         </div>
 
-        {get(productData, "translate.details") && (
-            <div
-                className="editor-content"
-                dangerouslySetInnerHTML={{
-                  __html: get(
-                      productData,
-                      "translate.details",
-                      "There is no description"
-                  ),
-                }}
-            ></div>
-        )}
-
         {options.length > 1 && (
             <>
               {options.map((option, i) => {
@@ -348,6 +336,20 @@ const ProductTop = (props: IProps) => {
               )
             })
         )}
+
+        {get(productData, "translate.details") && (
+            <div
+                className="editor-content"
+                dangerouslySetInnerHTML={{
+                  __html: get(
+                      productData,
+                      "translate.details",
+                      "There is no description"
+                  ),
+                }}
+            ></div>
+        )}
+
       </div>
 
       {/* Price and Actions Section */}
