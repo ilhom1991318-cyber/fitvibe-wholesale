@@ -11,7 +11,7 @@ import {
 import { getOrders } from "@/lib/api/orders";
 import { Order } from "@/types/orders";
 import { ApiResponse } from "@/types/api";
-import {useTranslations} from "next-intl";
+import { useTranslations } from "next-intl";
 import helpers from "@/helpers";
 import Link from "next/link";
 
@@ -41,7 +41,7 @@ const Page = () => {
       case 1: // STATUS_CREATED
         return {
           text: t("Заказ собирается"),
-          color: "text-[##2196f3]",
+          color: "text-[#2196f3]",
           bg: "bg-[#f7f8f7]",
         };
       case 9:
@@ -84,7 +84,9 @@ const Page = () => {
   };
 
   if (loading) {
-    return <div className="flex justify-center p-8">{t("Loading orders")}...</div>;
+    return (
+      <div className="flex justify-center p-8">{t("Loading orders")}...</div>
+    );
   }
 
   return (
@@ -96,10 +98,14 @@ const Page = () => {
       ) : (
         orders.map((order) => {
           const statusInfo = getStatusBadge(order.status);
-          const goods = order.goods.filter(g => g.product.upc !== "00000000");
-          const hasDelivery = order.goods.find(g => g.product.upc === "00000000");
+          const goods = order.goods.filter((g) => g.product.upc !== "00000000");
+          const hasDelivery = order.goods.find(
+            (g) => g.product.upc === "00000000"
+          );
 
-          const billz_cashback = order.billz_cashback ? Number(order.billz_cashback) : 0;
+          const billz_cashback = order.billz_cashback
+            ? Number(order.billz_cashback)
+            : 0;
           const total_price = order.total_price ? Number(order.total_price) : 0;
           return (
             <Card
@@ -124,7 +130,9 @@ const Page = () => {
                     <div className={`${statusInfo.color}`}>
                       # {statusInfo.text}
                     </div>
-                    <p>{t("Updated")} {formatDate(order.updated_at)}</p>
+                    <p>
+                      {t("Updated")} {formatDate(order.updated_at)}
+                    </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-5.5 my-1">
@@ -149,41 +157,42 @@ const Page = () => {
                 </div>
 
                 {order.goods_price && (
-                    <div className="flex items-center gap-5.5 my-1">
-                      <span className="w-[200px] text-[#11111180] text-base">
-                        {t("Стоимость товаров")}:
-                      </span>
-                      <p className="font-medium text-base">
-                        {helpers.convertToReadable(order.goods_price)} сум
-                      </p>
-                    </div>
+                  <div className="flex items-center gap-5.5 my-1">
+                    <span className="w-[200px] text-[#11111180] text-base">
+                      {t("Стоимость товаров")}:
+                    </span>
+                    <p className="font-medium text-base">
+                      {helpers.convertToReadable(order.goods_price)} сум
+                    </p>
+                  </div>
                 )}
                 {order.billz_cashback && (
-                    <div className="flex items-center gap-5.5 my-1">
-                      <span className="w-[200px] text-[#11111180] text-base">
-                        {t("Использованный кэшбэк")}:
-                      </span>
-                      <p className="font-medium text-base">
-                        {helpers.convertToReadable(billz_cashback)} сум
-                      </p>
-                    </div>
+                  <div className="flex items-center gap-5.5 my-1">
+                    <span className="w-[200px] text-[#11111180] text-base">
+                      {t("Использованный кэшбэк")}:
+                    </span>
+                    <p className="font-medium text-base">
+                      {helpers.convertToReadable(billz_cashback)} сум
+                    </p>
+                  </div>
                 )}
                 {hasDelivery && (
-                    <div className="flex items-center gap-5.5 my-1">
-                      <span className="w-[200px] text-[#11111180] text-base">
-                        {t("Доставка")}:
-                      </span>
-                      <p className="font-medium text-base">
-                        {helpers.convertToReadable(order.delivery_price)} сум
-                      </p>
-                    </div>
+                  <div className="flex items-center gap-5.5 my-1">
+                    <span className="w-[200px] text-[#11111180] text-base">
+                      {t("Доставка")}:
+                    </span>
+                    <p className="font-medium text-base">
+                      {helpers.convertToReadable(order.delivery_price)} сум
+                    </p>
+                  </div>
                 )}
                 <div className="flex items-center gap-5.5 my-1">
                   <span className="w-[200px] text-[#11111180] text-base">
                     {t("Total price")}:
                   </span>
                   <p className="font-medium text-base">
-                    {helpers.convertToReadable(total_price - billz_cashback)} сум
+                    {helpers.convertToReadable(total_price - billz_cashback)}{" "}
+                    сум
                   </p>
                 </div>
               </div>
@@ -219,7 +228,10 @@ const Page = () => {
                               <span className="w-[135px] text-[#11111180] text-base whitespace-nowrap">
                                 {t("Product name")}:
                               </span>
-                              <Link href={`/products/detail/${good.product.slug}`} className="font-medium text-base hover:text-third">
+                              <Link
+                                href={`/products/detail/${good.product.slug}`}
+                                className="font-medium text-base hover:text-third"
+                              >
                                 {good.product.name}
                               </Link>
                             </div>
