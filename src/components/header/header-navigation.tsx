@@ -1,22 +1,33 @@
-import React from "react";
-import { getTranslations } from "next-intl/server";
+"use client";
+import React, { useEffect, useState } from "react";
 import { getCategories } from "@/lib/api/getCategories";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import HeaderNavigationDropdown from "./header-navigation-dropdown";
+import { Category } from "@/types/categories";
+import { useTranslations } from "next-intl";
 
-const HeaderNavigation = async () => {
-  const t = await getTranslations("header");
-  const categories = await getCategories({
-    include: "children.children",
-    sort: 'sort',
-    extra: { root: 1 },
-  });
+const HeaderNavigation = () => {
+  const t = useTranslations();
+  const pathname = usePathname();
+  const [categories, setCategories] = useState<Category[]>([]);
+
+  useEffect(() => {
+    getCategories({
+      include: "children.children",
+      sort: "sort",
+      extra: { root: 1 },
+    }).then((data) => {
+      setCategories(data.data);
+    });
+  }, []);
+
+  if (pathname === "/auth") return null;
 
   return (
-    <div className="h-[74px] bg-primary relative">
+    <div className="h-[74px] bg-primary relative max-[1100px]:hidden">
       <div className="container h-full">
         <div className="h-full flex items-center justify-between">
-          <HeaderNavigationDropdown categories={categories}/>
+          <HeaderNavigationDropdown categories={categories} />
           <span className="w-0.5 h-6.5 bg-[#ffffff80] mr-5" />
           <Link
             href="/brands"

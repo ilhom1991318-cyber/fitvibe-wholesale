@@ -33,42 +33,41 @@ const Why = async ({ locale }: WhyProps) => {
     advantages = [];
   }
 
-  return advantages.length > 0 && (
-    <section className="pb-[77px]">
-      <div className="container">
-        <h2 className="mb-6 text-center font-bold text-[32px]">
-          {t("Why FitVibe?")}
-        </h2>
-        <div className="grid grid-cols-4 gap-5">
-          {/* Dynamic advantages */}
-          {advantages.map((adv) => (
-            <div
-              key={adv.id}
-              className="py-7.5 flex flex-col items-center border border-[#e4e4e4] rounded-[20px] text-center"
-            >
-              <Image
-                src={
-                  adv.file?.thumbnails?.small?.src ||
-                  "/icons/reward.svg"
-                }
-                alt={getTitle(adv, lang)}
-                width={48}
-                height={48}
-                className="mb-[33px]"
-              />
-              <div className="max-w-[231px] w-full">
-                <h3 className="mb-3 font-bold text-[22px] leading-tight">
-                  {getTitle(adv, lang)}
-                </h3>
-                <p className="text-[16px] leading-normal text-[#414141]">
-                  {getDescription(adv, lang)}
-                </p>
+  return (
+    advantages.length > 0 && (
+      <section className="pb-[77px]">
+        <div className="container">
+          <h2 className="mb-6 text-center font-bold text-[32px]">
+            {t("Why FitVibe?")}
+          </h2>
+          <div className="grid grid-cols-4 gap-5">
+            {/* Dynamic advantages */}
+            {advantages.map((adv) => (
+              <div
+                key={adv.id}
+                className="py-7.5 flex flex-col items-center border border-[#e4e4e4] rounded-[20px] text-center"
+              >
+                <Image
+                  src={adv.file?.thumbnails?.small?.src || "/icons/reward.svg"}
+                  alt={getTitle(adv, lang) || "Alt text"}
+                  width={48}
+                  height={48}
+                  className="mb-[33px]"
+                />
+                <div className="max-w-[231px] w-full">
+                  <h3 className="mb-3 font-bold text-[22px] leading-tight">
+                    {getTitle(adv, lang)}
+                  </h3>
+                  <p className="text-[16px] leading-normal text-[#414141]">
+                    {getDescription(adv, lang)}
+                  </p>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    )
   );
 };
 

@@ -1,5 +1,6 @@
-import type {Metadata, Viewport} from "next";
+import type { Metadata } from "next";
 import localFont from "next/font/local";
+
 // Import Swiper styles
 import "swiper/css";
 import "swiper/css/navigation";
@@ -7,118 +8,113 @@ import "swiper/css/pagination";
 import "swiper/css/autoplay";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import {NextIntlClientProvider, hasLocale} from "next-intl";
-import {notFound} from "next/navigation";
-import {routing} from "@/i18n/routing";
+import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { notFound } from "next/navigation";
+import { routing } from "@/i18n/routing";
 import HeaderTop from "@/components/header/header-top";
-import {UserProvider} from "@/context/user-context";
-import {SystemProvider} from "@/context/system-context";
+import { UserProvider } from "@/context/user-context";
+import { SystemProvider } from "@/context/system-context";
 import UserInitializer from "@/components/UserInitializer";
 import { ToastContainer } from "react-toastify";
 import "../globals.css";
-import 'react-toastify/dist/ReactToastify.css';
+import "react-toastify/dist/ReactToastify.css";
+import FooterMobile from "@/components/footer/footer-mobile";
 
 const gilroy = localFont({
-    src: [
-        {
-            path: "../../fonts/Gilroy-Thin.woff2",
-            weight: "100",
-            style: "normal",
-        },
-        {
-            path: "../../fonts/Gilroy-UltraLight.woff2",
-            weight: "200",
-            style: "normal",
-        },
-        {
-            path: "../../fonts/Gilroy-Light.woff2",
-            weight: "300",
-            style: "normal",
-        },
-        {
-            path: "../../fonts/Gilroy-Regular.woff2",
-            weight: "400",
-            style: "normal",
-        },
-        {
-            path: "../../fonts/Gilroy-Medium.woff2",
-            weight: "500",
-            style: "normal",
-        },
-        {
-            path: "../../fonts/Gilroy-SemiBold.woff2",
-            weight: "600",
-            style: "normal",
-        },
-        {
-            path: "../../fonts/Gilroy-Bold.woff2",
-            weight: "700",
-            style: "normal",
-        },
-        {
-            path: "../../fonts/Gilroy-ExtraBold.woff2",
-            weight: "800",
-            style: "normal",
-        },
-        {
-            path: "../../fonts/Gilroy-Heavy.woff2",
-            weight: "900",
-            style: "normal",
-        },
-        {
-            path: "../../fonts/Gilroy-Black.woff2",
-            weight: "950",
-            style: "normal",
-        },
-    ],
-    variable: "--font-gilroy",
-    display: "swap",
+  src: [
+    {
+      path: "../../fonts/Gilroy-Thin.woff2",
+      weight: "100",
+      style: "normal",
+    },
+    {
+      path: "../../fonts/Gilroy-UltraLight.woff2",
+      weight: "200",
+      style: "normal",
+    },
+    {
+      path: "../../fonts/Gilroy-Light.woff2",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "../../fonts/Gilroy-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../fonts/Gilroy-Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../../fonts/Gilroy-SemiBold.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../../fonts/Gilroy-Bold.woff2",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../../fonts/Gilroy-ExtraBold.woff2",
+      weight: "800",
+      style: "normal",
+    },
+    {
+      path: "../../fonts/Gilroy-Heavy.woff2",
+      weight: "900",
+      style: "normal",
+    },
+    {
+      path: "../../fonts/Gilroy-Black.woff2",
+      weight: "950",
+      style: "normal",
+    },
+  ],
+  variable: "--font-gilroy",
+  display: "swap",
 });
 
-export const viewport: Viewport = {
-    width: '1400',
-    initialScale: 0,
-    maximumScale: 1,
-    // Also supported but less commonly used
-    // interactiveWidget: 'resizes-visual',
-}
-
 export const metadata: Metadata = {
-    title: "FitVibe | это витамины, добавки и натуральные полезные продукты",
-    description: "Более 50 000 топовых товаров для здоровья и хорошего самочувствия от проверенных брендов. Заказывайте их по лучшим ценам в рамках еженедельных предложений, с быстрой и доступной доставкой, а также с вознаграждениями",
+  title: "FitVibe | это витамины, добавки и натуральные полезные продукты",
+  description:
+    "Более 50 000 топовых товаров для здоровья и хорошего самочувствия от проверенных брендов. Заказывайте их по лучшим ценам в рамках еженедельных предложений, с быстрой и доступной доставкой, а также с вознаграждениями",
 };
 
 export default async function RootLayout({
-                                             children,
-                                             params,
-                                         }: Readonly<{
-    children: React.ReactNode;
-    params: Promise<{ locale: string }>;
+  children,
+  params,
+}: Readonly<{
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }>) {
-    // Ensure that the incoming `locale` is valid
-    const {locale} = await params;
-    if (!hasLocale(routing.locales, locale)) {
-        notFound();
-    }
+  // Ensure that the incoming `locale` is valid
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
 
-    return (
-        <html lang={locale}>
-        <body className={`${gilroy.className} antialiased overflow-x-hidden`}>
+  return (
+    <html lang={locale}>
+      <body className={`${gilroy.className} antialiased overflow-x-hidden`}>
         <NextIntlClientProvider>
-            <UserProvider>
-                <SystemProvider>
-                    <UserInitializer/>
-                    <ToastContainer theme={"light"} autoClose={2000}/>
-                    <div className="flex min-h-screen flex-col">
-                        <HeaderTop/>
-                        <Header/>
-                        <main className="grow">{children}</main>
-                        <Footer/>
-                    </div>
-                </SystemProvider>
-            </UserProvider>
+          <UserProvider>
+            <SystemProvider>
+              <UserInitializer />
+              <ToastContainer theme={"light"} autoClose={2000} />
+              <div className="flex min-h-screen flex-col">
+                <HeaderTop />
+                <Header />
+                <main className="grow max-[1100px]:pb-[76px]">{children}</main>
+                <Footer />
+                <FooterMobile />
+              </div>
+            </SystemProvider>
+          </UserProvider>
         </NextIntlClientProvider>
-        </body>
-        </html>
-    );
+      </body>
+    </html>
+  );
 }

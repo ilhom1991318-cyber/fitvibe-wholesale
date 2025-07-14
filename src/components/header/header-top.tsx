@@ -1,13 +1,13 @@
 import React from "react";
 import Link from "next/link";
-import {FaInstagram, FaTelegram,} from "react-icons/fa";
-import {useTranslations} from "next-intl";
+import { FaInstagram, FaTelegram } from "react-icons/fa";
+import { useTranslations } from "next-intl";
 
 const HeaderTop = () => {
   const t = useTranslations("header");
 
   return (
-    <div className="bg-[#f7f8f7]">
+    <div className="bg-[#f7f8f7] max-[1100px]:hidden">
       <div className="container h-11 flex justify-between items-center text-[#111] shadow-[inset_0px_-1px_0px_0px_rgba(255,255,255,0.16)]">
         <p className="opacity-50">
           {t("Welcome to FitVibe online ecommerce store")}
@@ -23,7 +23,10 @@ const HeaderTop = () => {
                 </Link>
               </li>
               <li>
-                <Link href="https://www.instagram.com/fitvibe.uz/" target={"_blank"}>
+                <Link
+                  href="https://www.instagram.com/fitvibe.uz/"
+                  target={"_blank"}
+                >
                   <FaInstagram />
                 </Link>
               </li>

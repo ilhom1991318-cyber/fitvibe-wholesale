@@ -7,8 +7,9 @@ import Avatar from "@/assets/icons/avatar";
 import { useTranslations } from "next-intl";
 import { useUser } from "@/context/user-context";
 import { Link } from "@/i18n/navigation";
-import {useSystem} from "@/context/system-context";
+import { useSystem } from "@/context/system-context";
 import HeaderSearch from "./header-search";
+import { cn } from "@/lib/utils";
 
 const HeaderBody = () => {
   const t = useTranslations("header");
@@ -17,10 +18,10 @@ const HeaderBody = () => {
   const cartProducts = system.cart.length;
 
   return (
-    <div className="h-[80px] bg-white">
-      <div className="container h-full flex items-center">
+    <div className="h-[80px] bg-white max-[1100px]:bg-primary max-md:h-[74px]">
+      <div className="container h-full flex items-center max-[1100px]:!pl-4 max-[1100px]:!pr-5.5">
         {/* Logo */}
-        <Link href="/">
+        <Link href="/" className="max-[1100px]:hidden">
           <Image
             src="/icons/Logo.svg"
             alt="Fitvibe Logo"
@@ -31,42 +32,65 @@ const HeaderBody = () => {
         </Link>
 
         {/* Navigation - Desktop */}
-        <nav className="ml-[63px] hidden md:flex items-center space-x-10 text-third font-semibold">
+        <nav className="ml-[63px] hidden min-[1100px]:flex items-center space-x-10 text-third font-semibold">
           <Link href="/">{t("Home")}</Link>
           <Link href="/pages/about-pages">{t("About")}</Link>
           <Link href="/pages/contact-pages">{t("Contact")}</Link>
         </nav>
 
         {/* Search Bar */}
-        <HeaderSearch/>
+        <HeaderSearch />
 
         {/* Action Icons */}
-        <div className="ml-9.5 flex items-center space-x-[15px]">
-          <Link href={user ? '/profile/wishlist' : '/auth'}>
-            <button className="w-[50px] h-[49px] flex items-center justify-center md:flex p-2 bg-[#efefef] rounded-full cursor-pointer">
-              <GoHeart size={20} color="#000000" />
+        <div className="ml-9.5 flex items-center space-x-[15px] max-[1100px]:ml-[15px]">
+          <Link
+            href={user ? "/profile/wishlist" : "/auth"}
+            className="max-[1100px]:mr-0"
+          >
+            <button
+              className={cn(
+                "w-[50px] h-[49px] max-[1100px]:size-[24px] flex items-center justify-center md:flex p-2 max-[1100px]:p-0 bg-[#efefef] rounded-full cursor-pointer",
+                "max-[1100px]:bg-transparent"
+              )}
+            >
+              <GoHeart
+                size={20}
+                color="#000000"
+                className="max-[1100px]:hidden"
+              />
+              <GoHeart
+                size={24}
+                color="#ffffff"
+                className="min-[1100px]:hidden"
+              />
             </button>
           </Link>
-          <Link href={user ? '/shopping-cart' : '/auth'}>
+          <Link
+            href={user ? "/shopping-cart" : "/auth"}
+            className="max-[1100px]:hidden"
+          >
             <button className="w-[50px] h-[49px] relative flex items-center justify-center md:flex p-2 bg-[#efefef] rounded-full cursor-pointer">
               <ShoppingBag />
               {cartProducts > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-third text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
-                    {cartProducts}
-                  </span>
+                <span className="absolute -top-1 -right-1 bg-third text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+                  {cartProducts}
+                </span>
               )}
             </button>
           </Link>
           {user && (
             <Link
               href={"/profile"}
-              className="w-[50px] h-[49px] flex items-center justify-center md:flex p-2 bg-[#db4444] rounded-full cursor-pointer"
+              className="w-[50px] h-[49px] flex items-center justify-center md:flex p-2 bg-[#db4444] rounded-full cursor-pointer max-[1100px]:hidden"
             >
               <Avatar />
             </Link>
           )}
           {!user && (
-            <Link href={'/auth'} className="h-[49px] pl-4 pr-5 py-3 rounded-[27px] md:flex items-center gap-2.5 transition-colors font-medium text-[21px] leading-[23px] border border-[#1417214d] cursor-pointer">
+            <Link
+              href={"/auth"}
+              className="h-[49px] pl-4 pr-5 py-3 rounded-[27px] flex items-center gap-2.5 transition-colors font-medium text-[21px] leading-[23px] border border-[#1417214d] cursor-pointer max-[1100px]:hidden"
+            >
               <Avatar size={16} color="#141721" />
               <span>{t("Sign in")}</span>
             </Link>

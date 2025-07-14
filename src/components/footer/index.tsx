@@ -13,7 +13,7 @@ const Footer: FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-primary text-white pt-11 pb-7.5">
+    <footer className="bg-primary text-white pt-11 pb-7.5 max-[1100px]:hidden">
       <div className="container">
         <div className="flex flex-col md:flex-row mb-12">
           {/* Logo */}

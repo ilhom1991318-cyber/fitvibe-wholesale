@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
     ignoreDuringBuilds: true,
   },
   reactStrictMode: false,
+  devIndicators: false,
   images: {
     domains: [
       "cdn.fitvibe.uz",

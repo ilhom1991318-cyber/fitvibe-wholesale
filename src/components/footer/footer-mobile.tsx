@@ -1,0 +1,32 @@
+import { Link } from "@/i18n/navigation";
+import { House, Search, ShoppingCart, User } from "lucide-react";
+import { useTranslations } from "next-intl";
+import React from "react";
+
+const FooterMobile = () => {
+  const t = useTranslations();
+  return (
+    <footer className="fixed bottom-0 left-0 right-0 z-10 w-full bg-white shadow-[0px_-10px_25px_0px_#00000014] border-t border-[#e6e6e6]">
+      <div className="flex justify-between pt-3 px-[28px] pb-[25px] text-[#888888]">
+        <Link href={"/"} className="flex flex-col items-center text-[#ff385c]">
+          <House size={20} className="mb-[3px]" />
+          <span className="text-xs">{t("Home")}</span>
+        </Link>
+        <Link href={"/"} className="flex flex-col items-center">
+          <Search size={20} className="mb-[3px]" />
+          <span className="text-xs">{t("Explore")}</span>
+        </Link>
+        <Link href={"/"} className="flex flex-col items-center">
+          <ShoppingCart size={20} className="mb-[3px]" />
+          <span className="text-xs">{t("Cart")}</span>
+        </Link>
+        <Link href={"/profile"} className="flex flex-col items-center">
+          <User size={20} className="mb-[3px]" />
+          <span className="text-xs">{t("Profile")}</span>
+        </Link>
+      </div>
+    </footer>
+  );
+};
+
+export default FooterMobile;

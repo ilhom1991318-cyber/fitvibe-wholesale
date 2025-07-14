@@ -127,5 +127,9 @@
     "customerServiceDescription": "Mijozlarga xizmat ko'rsatish bir klik masofasida.",
     "Genuine reviews": "Haqiqiy sharhlar",
     "verifiedReviews": "Tasdiqlangan mijoz sharhlari sizga aqlli xarid qilish qarorlarini qabul qilishda yordam beradi."
-  }
+  },
+  "Home": "Asosiy",
+  "Explore": "Kashf etish",
+  "Cart": "Savat",
+  "Profile": "Profil"
 }

@@ -15,6 +15,8 @@ import { useParams } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getBanners } from "@/lib/api/banners";
 import { Banner, BannerFile } from "@/types/banners";
+import Autoplay from "embla-carousel-autoplay";
+
 import Link from "next/link";
 
 const getBannerImage = (banner: Banner, locale: string) => {
@@ -122,16 +124,28 @@ const HeroSection = () => {
 
   return (
     <section className="relative">
-      <Carousel setApi={setApi} className="w-full">
+      <Carousel
+        setApi={setApi}
+        className="w-full"
+        plugins={[
+          Autoplay({
+            delay: 2000,
+          }),
+        ]}
+      >
         {banners.length > 1 && (
-            <CarouselPrevious className="size-18 [&_svg]:!size-8 translate-x-20 z-20 cursor-pointer" />
+          <CarouselPrevious className="size-18 [&_svg]:!size-8 translate-x-20 z-20 cursor-pointer max-[1100px]:hidden" />
         )}
         <CarouselContent>
           {banners.map((banner, index) => {
             const imgSrc = getBannerImage(banner, locale);
             const bannerLink = getBannerLink(banner, locale);
             return (
-              <CarouselItem key={banner.id} className="pl-0 relative" style={{paddingBottom: '35%'}}>
+              <CarouselItem
+                key={banner.id}
+                className="pl-0 relative max-[768px]:h-[200px]"
+                style={{ paddingBottom: "35%" }}
+              >
                 {bannerLink ? (
                   <Link href={bannerLink} className="block w-full h-full">
                     {imgSrc ? (
@@ -140,7 +154,7 @@ const HeroSection = () => {
                         alt={`Banner ${index + 1}`}
                         width={1920}
                         height={622}
-                        className="w-full h-full object-cover absolute left-0 top-0"
+                        className="w-full h-full object-cover absolute left-0 top-0 max-[768px]:h-[200px]"
                         priority={index === 0}
                         quality={100}
                       />
@@ -174,18 +188,18 @@ const HeroSection = () => {
           })}
         </CarouselContent>
         {banners.length > 1 && (
-            <CarouselNext className="size-18 [&_svg]:!size-8 -translate-x-20 z-20 cursor-pointer" />
+          <CarouselNext className="size-18 [&_svg]:!size-8 -translate-x-20 z-20 cursor-pointer max-[1100px]:hidden" />
         )}
       </Carousel>
 
       {/* Pagination Dots */}
-      <div className="absolute bottom-[54px] left-[50%] translate-x-[-50%] flex justify-center mt-4 space-x-2">
+      <div className="absolute bottom-[54px] left-[50%] translate-x-[-50%] flex justify-center mt-4 space-x-2 max-md:bottom-4">
         {banners.map((_, index) => (
           <button
             key={index}
             onClick={() => api?.scrollTo(index)}
             className={cn(
-              "w-3 h-3 rounded-full transition-colors border",
+              "w-3 h-3 rounded-full transition-colors border max-[1100px]:size-2.5",
               selectedIndex === index
                 ? "bg-[#ff385c] border-[#f385c]"
                 : "bg-white border-[#d5d5d5]"

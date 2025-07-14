@@ -8,7 +8,6 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import Autoplay from "embla-carousel-autoplay";
 import { getBrends } from "@/lib/api/brends";
 import { Brend } from "@/types/brends";
 
@@ -19,7 +18,7 @@ const BrandsCarousel = () => {
 
   useEffect(() => {
     setLoading(true);
-    getBrends({include: 'file', limit: 100})
+    getBrends({ include: "file", limit: 100 })
       .then((res) => setBrands(res.data))
       .catch((err) => {
         console.error(err);
@@ -29,18 +28,20 @@ const BrandsCarousel = () => {
   }, []);
 
   return (
-    <section>
+    <section className="max-[1100px]:hidden">
       <div className="container">
         <div>
           <Carousel
             opts={{
               loop: true,
             }}
-            plugins={[
-              // Autoplay({
-              //   delay: 2000,
-              // }),
-            ]}
+            plugins={
+              [
+                // Autoplay({
+                //   delay: 2000,
+                // }),
+              ]
+            }
             className="w-full"
           >
             <CarouselContent className="ml-1 !pt-[63px] !pb-[50px] [&_div]:mr-5">
@@ -54,17 +55,20 @@ const BrandsCarousel = () => {
                 ? null
                 : brends.map((brend) => (
                     <CarouselItem className="basis-[150px] pl-0" key={brend.id}>
-                      <Link href={`/products?filter[brand_ids]=${brend.id}`} className="flex text-center items-center justify-center w-[150px] h-[72px] bg-white shadow-[0px_13px_25px_0px_#00000014] rounded-[8px]">
+                      <Link
+                        href={`/products?filter[brand_ids]=${brend.id}`}
+                        className="flex text-center items-center justify-center w-[150px] h-[72px] bg-white shadow-[0px_13px_25px_0px_#00000014] rounded-[8px]"
+                      >
                         {brend.file ? (
-                            <img
-                                src={brend.file?.thumbnails?.small?.src}
-                                alt={brend.name_en || brend.name_ru || "Brand"}
-                                className="object-contain max-w-[70%] max-h-[100%]"
-                            />
+                          <img
+                            src={brend.file?.thumbnails?.small?.src}
+                            alt={brend.name_en || brend.name_ru || "Brand"}
+                            className="object-contain max-w-[70%] max-h-[100%]"
+                          />
                         ) : (
-                            <span className='max-w-[70%] items-center'>
-                              {brend.name_ru}
-                            </span>
+                          <span className="max-w-[70%] items-center">
+                            {brend.name_ru}
+                          </span>
                         )}
                       </Link>
                     </CarouselItem>
