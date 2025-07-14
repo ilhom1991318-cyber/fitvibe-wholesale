@@ -17,7 +17,8 @@ interface Product {
     selected: boolean,
     translate: {
         name: string
-    }
+    },
+    file: any
 }
 
 export default function OrderTogether() {
