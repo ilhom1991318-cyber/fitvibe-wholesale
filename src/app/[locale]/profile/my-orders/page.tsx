@@ -40,19 +40,25 @@ const Page = () => {
     switch (status) {
       case 1: // STATUS_CREATED
         return {
-          text: t("Created"),
-          color: "text-[#ff9211]",
+          text: t("Заказ собирается"),
+          color: "text-[##2196f3]",
           bg: "bg-[#f7f8f7]",
+        };
+      case 9:
+        return {
+          text: t("В пути"),
+          color: "text-[#ff9211]",
+          bg: "bg-[#f0f8f0]",
         };
       case 10: // STATUS_COMPLETED
         return {
-          text: t("Completed"),
+          text: t("Доставлено"),
           color: "text-[#00b050]",
           bg: "bg-[#f0f8f0]",
         };
       case 11: // STATUS_REJECTED
         return {
-          text: t("Rejected"),
+          text: t("Отменено"),
           color: "text-[#ff0000]",
           bg: "bg-[#fff0f0]",
         };

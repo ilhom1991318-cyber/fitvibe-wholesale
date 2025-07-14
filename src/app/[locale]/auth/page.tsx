@@ -21,6 +21,8 @@ export default function AuthorizationPage() {
         "auth"
     );
     const [phoneNumber, setPhoneNumber] = useState("");
+    const [name, setName] = useState('');
+    const [password, setPassword] = useState('');
 
     return (
         <div
@@ -42,9 +44,10 @@ export default function AuthorizationPage() {
                     </CardHeader>
                     <CardContent className="px-8 pb-8">
                         <PhoneConfirmForm
+                            {...{name,password}}
                             phone={phoneNumber}
-                            onSuccess={() => {
-                                // handle success (e.g., redirect or show success message)
+                            onSuccess={(data) => {
+                                setUser(data);
                                 router.push("/");
                             }}
                             onBack={() => setCurrentStep("auth")}
@@ -98,8 +101,10 @@ export default function AuthorizationPage() {
 
                             <TabsContent value="register" className="space-y-6">
                                 <RegisterForm
-                                    onSuccess={(phone) => {
+                                    onSuccess={(phone, name, password) => {
                                         setPhoneNumber(phone);
+                                        setName(name);
+                                        setPassword(password);
                                         setCurrentStep("verification");
                                     }}
                                 />
@@ -135,6 +140,7 @@ export default function AuthorizationPage() {
                     </CardHeader>
                     <CardContent className="px-8 pb-8">
                         <PhoneConfirmPassword
+                            {...{password, name, setName, setPassword}}
                             phone={phoneNumber}
                             setCurrentStep={setCurrentStep}
                             onSuccess={(data) => {
