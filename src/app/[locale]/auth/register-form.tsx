@@ -27,7 +27,7 @@ type RegisterFormValues = {
 export default function RegisterForm({
                                          onSuccess,
                                      }: {
-    onSuccess: (phone: string) => void;
+    onSuccess: (phone: string, name: string, password: string) => void;
 }) {
     const t = useTranslations("");
 
@@ -55,7 +55,7 @@ export default function RegisterForm({
                 phone: values.phone,
                 password: values.password,
             });
-            onSuccess(values.phone);
+            onSuccess(values.phone, values.name, values.password);
         } catch (e: any) {
             const errorMessage = get(e, 'response.data.errorMessage')
             const message = get(e, 'response.data.message')
