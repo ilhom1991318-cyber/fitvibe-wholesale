@@ -81,12 +81,12 @@ export default async function Home(props: Props) {
       <HeroSection />
       <BrandsCarousel />
       <Recommended items={recommendedProducts} />
-      {/* <LowPrices items={lowPriceProducts} /> */}
-      {/* <ShopByCategory locale={locale}/> */}
-      {/* <Trending items={trendingNowProducts}/> */}
-      {/* <Bestsellers/> */}
-      {/* <New items={newProducts}/> */}
-      {/* <Why locale={locale}/> */}
+      <LowPrices items={lowPriceProducts} />
+      <ShopByCategory locale={locale} />
+      <Trending items={trendingNowProducts} />
+      <Bestsellers />
+      <New items={newProducts} />
+      {/* <Why locale={locale} /> */}
       {/*<Essentials/>*/}
       {/*<Reviews/>*/}
       {/*<MobileApp/>*/}

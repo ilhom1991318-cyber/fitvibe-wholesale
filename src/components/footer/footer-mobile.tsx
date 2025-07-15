@@ -6,7 +6,7 @@ import React from "react";
 const FooterMobile = () => {
   const t = useTranslations();
   return (
-    <footer className="fixed bottom-0 left-0 right-0 z-10 w-full bg-white shadow-[0px_-10px_25px_0px_#00000014] border-t border-[#e6e6e6]">
+    <footer className={"fixed bottom-0 left-0 right-0 z-10 w-full bg-white shadow-[0px_-10px_25px_0px_#00000014] border-t border-[#e6e6e6] min-[1100px]:hidden"}>
       <div className="flex justify-between pt-3 px-[28px] pb-[25px] text-[#888888]">
         <Link href={"/"} className="flex flex-col items-center text-[#ff385c]">
           <House size={20} className="mb-[3px]" />

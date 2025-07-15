@@ -153,7 +153,12 @@ const ProductCard = ({
       ></Link>
       <div className="relative p-2.5 pr-[11px]">
         {is_active_promotion_group && (
-          <Badge className="absolute top-2.5 left-2.5 w-[53px] h-[40px] p-0 bg-[#0ba95a] text-base  font-bold">
+          <Badge
+            className={cn(
+              "absolute top-2.5 left-2.5 w-[53px] h-[40px] p-0 bg-[#0ba95a] text-base font-bold",
+              "max-[768px]:w-[33px] max-[768px]:h-[25px] max-[768px]:text-[10px] rounded-[8px]"
+            )}
+          >
             -{promotion_group_percent}%
           </Badge>
         )}
