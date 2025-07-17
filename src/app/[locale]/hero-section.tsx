@@ -50,6 +50,8 @@ const HeroSection = () => {
   const [banners, setBanners] = useState<Banner[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [current, setCurrent] = useState(0);
+  const [count, setCount] = useState(0);
 
   const params = useParams();
   const locale = typeof params?.locale === "string" ? params.locale : "ru";
@@ -67,11 +69,23 @@ const HeroSection = () => {
 
   useEffect(() => {
     if (!api) return;
-    const onSelect = () => setSelectedIndex(api.selectedScrollSnap());
-    api.on("select", onSelect);
-    onSelect();
+    setCount(api.slideNodes().length);
+    setCurrent(api.selectedScrollSnap());
+    setSelectedIndex(api.selectedScrollSnap());
+    const onSelect = () => {
+      setCurrent(api.selectedScrollSnap());
+      setSelectedIndex(api.selectedScrollSnap());
+    };
+    const onReInit = () => {
+      setCount(api.slideNodes().length);
+      setCurrent(api.selectedScrollSnap());
+      setSelectedIndex(api.selectedScrollSnap());
+    };
+    api.on('select', onSelect);
+    api.on('reInit', onReInit);
     return () => {
-      api.off("select", onSelect);
+      api.off('select', onSelect);
+      api.off('reInit', onReInit);
     };
   }, [api]);
 
@@ -127,14 +141,20 @@ const HeroSection = () => {
       <Carousel
         setApi={setApi}
         className="w-full"
+        opts={{ loop: true }}
         plugins={[
           Autoplay({
-            delay: 3000,
+            delay: 5000,
           }),
         ]}
       >
         {banners.length > 1 && (
-          <CarouselPrevious className="size-18 [&_svg]:!size-8 translate-x-20 z-20 cursor-pointer max-[1100px]:hidden" />
+          <CarouselPrevious
+            className="size-18 [&_svg]:!size-8 translate-x-20 z-20 cursor-pointer max-[1100px]:hidden"
+            onClick={() => {
+              api?.scrollPrev();
+            }}
+          />
         )}
         <CarouselContent>
           {banners.map((banner, index) => {
@@ -188,7 +208,12 @@ const HeroSection = () => {
           })}
         </CarouselContent>
         {banners.length > 1 && (
-          <CarouselNext className="size-18 [&_svg]:!size-8 -translate-x-20 z-20 cursor-pointer max-[1100px]:hidden" />
+          <CarouselNext
+            className="size-18 [&_svg]:!size-8 -translate-x-20 z-20 cursor-pointer max-[1100px]:hidden"
+            onClick={() => {
+              api?.scrollNext();
+            }}
+          />
         )}
       </Carousel>
 

@@ -38,7 +38,7 @@ const BrandsCarousel = () => {
             }}
             plugins={[
               Autoplay({
-                delay: 2000,
+                delay: 6000,
               }),
             ]}
             className="w-full"
