@@ -16,6 +16,7 @@ const HeaderBody = () => {
   const { user } = useUser();
   const { system } = useSystem();
   const cartProducts = system.cart.length;
+  const favorites = system.favorites.length;
 
   return (
     <div className="h-[80px] bg-white max-[1100px]:bg-primary max-md:h-[74px]">
@@ -50,9 +51,14 @@ const HeaderBody = () => {
             <button
               className={cn(
                 "w-[50px] h-[49px] max-[1100px]:size-[24px] flex items-center justify-center md:flex p-2 max-[1100px]:p-0 bg-[#efefef] rounded-full cursor-pointer",
-                "max-[1100px]:bg-transparent"
+                "max-[1100px]:bg-transparent relative"
               )}
             >
+              {favorites > 0 && (
+                <span className="absolute -top-1 -right-1 bg-third text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+                  {favorites}
+                </span>
+              )}
               <GoHeart
                 size={20}
                 color="#000000"

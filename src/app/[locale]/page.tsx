@@ -88,7 +88,7 @@ export default async function Home(props: Props) {
       <New items={newProducts} />
       <Why locale={locale} />
       {/* <Essentials /> */}
-      <Reviews />
+      {/*<Reviews />*/}
       {/*<MobileApp/>*/}
     </div>
   );

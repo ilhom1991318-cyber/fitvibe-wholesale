@@ -52,7 +52,25 @@ const defaultValue: SystemContextType = {
 const SystemContext = createContext<SystemContextType>(defaultValue);
 
 export const SystemProvider = ({ children }: { children: ReactNode }) => {
-  const [system, setSystem] = useState<SystemType>(defaultValue.system);
+  // localStorage-dan favorites-ni olish
+  const getInitialFavorites = () => {
+    if (typeof window !== "undefined") {
+      const stored = localStorage.getItem("favorites");
+      if (stored) {
+        try {
+          return JSON.parse(stored);
+        } catch {
+          return [];
+        }
+      }
+    }
+    return [];
+  };
+
+  const [system, setSystem] = useState<SystemType>({
+    ...defaultValue.system,
+    favorites: getInitialFavorites(),
+  });
 
   return (
     <SystemContext.Provider value={{ system, setSystem }}>

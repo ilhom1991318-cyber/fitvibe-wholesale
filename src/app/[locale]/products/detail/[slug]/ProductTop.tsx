@@ -22,6 +22,10 @@ import {useSystem} from "@/context/system-context";
 import {useUser} from "@/context/user-context";
 import ProductVariationItem from "@/app/[locale]/products/detail/[slug]/ProductVariationItem";
 import OrderTogether from "./OrderTogether";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
+import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
+import "yet-another-react-lightbox/plugins/thumbnails.css";
 
 interface IProps {
   productData: Product | null;
@@ -45,6 +49,8 @@ const ProductTop = (props: IProps) => {
   const [activeThumb, setActiveThumb] = useState(0);
   const [images, setImages] = useState([]);
   const [variations, setVariations] = useState<any>(null);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
 
   useEffect(() => {
     loadVariations()
@@ -164,6 +170,11 @@ const ProductTop = (props: IProps) => {
   const is_active_promotion_group = promotion_group.status === 1 && promotion_group.start_date < currentTimestamp && promotion_group.end_date > currentTimestamp;
   const price = get(productData, 'price') ? Number(productData.price) : 0;
 
+  const lightboxSlides = images?.map((img) => ({
+    src: img.src,
+    alt: name,
+  })) || [];
+
   return (
     <div className="product-single-top">
       {/* Product Images Section */}
@@ -196,8 +207,12 @@ const ProductTop = (props: IProps) => {
                       alt={name}
                       width={493}
                       height={466}
-                      className="h-[400px] object-contain"
+                      className="h-[400px] object-contain cursor-pointer"
                       priority={idx === 0}
+                      onClick={() => {
+                        setLightboxIndex(idx);
+                        setLightboxOpen(true);
+                      }}
                     />
                   </SwiperSlide>
                 ))}
@@ -427,6 +442,15 @@ const ProductTop = (props: IProps) => {
           {/*</button>*/}
         </div>
       </div>
+      {lightboxOpen && (
+        <Lightbox
+          open={lightboxOpen}
+          close={() => setLightboxOpen(false)}
+          slides={lightboxSlides}
+          index={lightboxIndex}
+          plugins={[Thumbnails]}
+        />
+      )}
     </div>
   );
 };
