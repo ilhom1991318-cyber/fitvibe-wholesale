@@ -16,15 +16,24 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { getBanners } from "@/lib/api/banners";
 import { Banner, BannerFile } from "@/types/banners";
 import Autoplay from "embla-carousel-autoplay";
-
+import { get } from "lodash";
 import Link from "next/link";
 
-const getBannerImage = (banner: Banner, locale: string) => {
-  let file: BannerFile | null | undefined = null;
-  if (locale === "uz") file = banner.file_uz;
-  else if (locale === "ru") file = banner.file_ru;
-  else if (locale === "en") file = banner.file_en;
-  if (!file) file = banner.file_ru || banner.file_en || banner.file_uz;
+const getBannerImage = (banner: Banner, locale: string, isMobile: boolean) => {
+  // Use mobile file for screens less than 768px
+
+  const fileKey = isMobile ? `mobile_file_${locale}` : `file_${locale}`;
+
+  let file: BannerFile | null | undefined = get(banner, fileKey);
+
+  // Fallback logic
+  if (!file) {
+    const fallbackPrefix = isMobile ? "mobile_file_" : "file_";
+    file =
+      get(banner, `${fallbackPrefix}ru`) ||
+      get(banner, `${fallbackPrefix}en`) ||
+      get(banner, `${fallbackPrefix}uz`);
+  }
 
   if (file?.domain && file?.folder && file?.file)
     return `${file.domain}${file.folder}${file.file}`;
@@ -32,15 +41,17 @@ const getBannerImage = (banner: Banner, locale: string) => {
 };
 
 const getBannerLink = (banner: Banner, locale: string) => {
-  if (locale === "uz") return banner.link_uz;
-  else if (locale === "ru") return banner.link_ru;
-  else if (locale === "en") return banner.link_en;
-  return banner.link_ru || banner.link_en || banner.link_uz;
+  return (
+    get(banner, `link_${locale}`) ||
+    get(banner, "link_ru") ||
+    get(banner, "link_en") ||
+    get(banner, "link_uz")
+  );
 };
 
 const SkeletonBanner = () => (
   <div className="p-3 pl-7">
-    <Skeleton className="w-full h-[622px] rounded-3xl" />
+    <Skeleton className="w-full h-[622px] rounded-3xl max-md:h-[200px]" />
   </div>
 );
 
@@ -50,9 +61,18 @@ const HeroSection = () => {
   const [banners, setBanners] = useState<Banner[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [windowWidth, setWindowWidth] = useState(0);
 
   const params = useParams();
   const locale = typeof params?.locale === "string" ? params.locale : "ru";
+
+  // Track window width for mobile detection
+  useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    handleResize(); // Set initial width
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   useEffect(() => {
     setLoading(true);
@@ -75,11 +95,13 @@ const HeroSection = () => {
     };
   }, [api]);
 
+  const isMobile = windowWidth < 768;
+
   if (loading) {
     return (
       <section className="relative">
         <Carousel className="w-full">
-          <CarouselPrevious className="size-18 [&_svg]:!size-8 translate-x-20 z-20 cursor-pointer" />
+          <CarouselPrevious className="size-18 [&_svg]:!size-8 translate-x-20 z-20 cursor-pointer max-[1100px]:hidden" />
           <CarouselContent>
             {Array.from({ length: 3 }).map((_, idx) => (
               <CarouselItem key={idx} className="pl-0">
@@ -87,14 +109,14 @@ const HeroSection = () => {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselNext className="size-18 [&_svg]:!size-8 -translate-x-20 z-20 cursor-pointer" />
+          <CarouselNext className="size-18 [&_svg]:!size-8 -translate-x-20 z-20 cursor-pointer max-[1100px]:hidden" />
         </Carousel>
-        <div className="absolute bottom-[54px] left-[50%] translate-x-[-50%] flex justify-center mt-4 space-x-2">
+        <div className="absolute bottom-[54px] left-[50%] translate-x-[-50%] flex justify-center mt-4 space-x-2 max-md:bottom-4">
           {Array.from({ length: 3 }).map((_, idx) => (
             <span
               key={idx}
               className={cn(
-                "w-3 h-3 rounded-full transition-colors border",
+                "w-3 h-3 rounded-full transition-colors border max-md:size-2.5",
                 idx === 0
                   ? "bg-[#ff385c] border-[#f385c]"
                   : "bg-white border-[#d5d5d5]"
@@ -108,7 +130,7 @@ const HeroSection = () => {
 
   if (error) {
     return (
-      <section className="h-[622px] flex items-center justify-center">
+      <section className="h-[622px] flex items-center justify-center max-md:h-[200px]">
         <span>{error}</span>
       </section>
     );
@@ -116,7 +138,7 @@ const HeroSection = () => {
 
   if (!banners.length) {
     return (
-      <section className="h-[622px] flex items-center justify-center">
+      <section className="h-[622px] flex items-center justify-center max-md:h-[200px]">
         <span>No banners found</span>
       </section>
     );
@@ -129,7 +151,7 @@ const HeroSection = () => {
         className="w-full"
         plugins={[
           Autoplay({
-            delay: 2000,
+            delay: 4000,
           }),
         ]}
       >
@@ -138,14 +160,10 @@ const HeroSection = () => {
         )}
         <CarouselContent>
           {banners.map((banner, index) => {
-            const imgSrc = getBannerImage(banner, locale);
+            const imgSrc = getBannerImage(banner, locale, isMobile);
             const bannerLink = getBannerLink(banner, locale);
             return (
-              <CarouselItem
-                key={banner.id}
-                className="pl-0 relative max-[768px]:h-[200px]"
-                style={{ paddingBottom: "35%" }}
-              >
+              <CarouselItem key={banner.id} className="pl-0 relative">
                 {bannerLink ? (
                   <Link href={bannerLink} className="block w-full h-full">
                     {imgSrc ? (
@@ -154,12 +172,12 @@ const HeroSection = () => {
                         alt={`Banner ${index + 1}`}
                         width={1920}
                         height={622}
-                        className="w-full h-full object-cover absolute left-0 top-0 max-[768px]:h-[200px]"
+                        className="w-full h-[622px] object-cover max-md:h-[200px]"
                         priority={index === 0}
                         quality={100}
                       />
                     ) : (
-                      <div className="w-full h-[622px] bg-gray-200 flex items-center justify-center">
+                      <div className="w-full h-[622px] bg-gray-200 flex items-center justify-center max-md:h-[200px]">
                         No image
                       </div>
                     )}
@@ -172,12 +190,12 @@ const HeroSection = () => {
                         alt={`Banner ${index + 1}`}
                         width={1920}
                         height={622}
-                        className="w-full h-full object-cover absolute left-0 top-0"
+                        className="w-full h-[622px] object-cover max-md:h-[200px]"
                         priority={index === 0}
                         quality={100}
                       />
                     ) : (
-                      <div className="w-full h-[622px] bg-gray-200 flex items-center justify-center">
+                      <div className="w-full h-[622px] bg-gray-200 flex items-center justify-center max-md:h-[200px]">
                         No image
                       </div>
                     )}

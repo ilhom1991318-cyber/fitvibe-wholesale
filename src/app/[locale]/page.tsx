@@ -7,10 +7,10 @@ import New from "./new";
 import Trending from "./trending";
 import Why from "./why";
 import LowPrices from "@/app/[locale]/lowPrices";
+// import Essentials from "./essentials";
 
 // import MobileApp from "./mobile-app";
-// import Essentials from "./essentials";
-// import Reviews from "./reviews";
+import Reviews from "./reviews";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -86,9 +86,9 @@ export default async function Home(props: Props) {
       <Trending items={trendingNowProducts} />
       <Bestsellers />
       <New items={newProducts} />
-      {/* <Why locale={locale} /> */}
-      {/*<Essentials/>*/}
-      {/*<Reviews/>*/}
+      <Why locale={locale} />
+      {/* <Essentials /> */}
+      <Reviews />
       {/*<MobileApp/>*/}
     </div>
   );
