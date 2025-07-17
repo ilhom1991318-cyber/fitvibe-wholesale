@@ -4,15 +4,24 @@ import React, { useRef, useState } from "react";
 import { FiSearch } from "react-icons/fi";
 import { useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 import { cn } from "@/lib/utils";
 
 const HeaderSearch = () => {
   const t = useTranslations("header");
   const router = useRouter();
   const searchParams = useSearchParams();
+  const pathname = usePathname();
 
   const [search, setSearch] = useState(searchParams.get("_search") || "");
   const inputRef = useRef<HTMLInputElement>(null); // 👈 Ref yaratildi
+
+  useEffect(() => {
+    if (pathname !== "/products") {
+      setSearch("");
+    }
+  }, [pathname]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,6 +49,20 @@ const HeaderSearch = () => {
               "w-full h-12 pl-5 pr-16 py-2 border border-gray-300 rounded-[50px] focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all placeholder:text-base"
             )}
           />
+          {search && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearch("");
+                inputRef.current?.focus();
+              }}
+              className="absolute top-2 right-10 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-red-500 focus:outline-none cursor-pointer"
+              tabIndex={-1}
+              aria-label={t("Clear search")}
+            >
+              &#10005;
+            </button>
+          )}
           <button
             type="submit"
             className={cn(
@@ -60,6 +83,20 @@ const HeaderSearch = () => {
               "w-full h-12 pl-[41px] pr-16 py-2 border border-gray-300 rounded-[50px] focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all placeholder:text-base bg-white"
             )}
           />
+          {search && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearch("");
+                inputRef.current?.focus();
+              }}
+              className="absolute top-2 left-10 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-red-500 focus:outline-none cursor-pointer"
+              tabIndex={-1}
+              aria-label={t("Clear search")}
+            >
+              &#10005;
+            </button>
+          )}
           <button
             type="submit"
             className={cn(

@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/carousel";
 import { getBrends } from "@/lib/api/brends";
 import { Brend } from "@/types/brends";
+import Autoplay from "embla-carousel-autoplay";
 
 const BrandsCarousel = () => {
   const [brends, setBrands] = useState<Brend[]>([]);
@@ -35,13 +36,11 @@ const BrandsCarousel = () => {
             opts={{
               loop: true,
             }}
-            plugins={
-              [
-                // Autoplay({
-                //   delay: 2000,
-                // }),
-              ]
-            }
+            plugins={[
+              Autoplay({
+                delay: 6000,
+              }),
+            ]}
             className="w-full"
           >
             <CarouselContent className="ml-1 !pt-[63px] !pb-[50px] [&_div]:mr-5">
