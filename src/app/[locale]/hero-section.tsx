@@ -50,8 +50,6 @@ const HeroSection = () => {
   const [banners, setBanners] = useState<Banner[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [current, setCurrent] = useState(0);
-  const [count, setCount] = useState(0);
 
   const params = useParams();
   const locale = typeof params?.locale === "string" ? params.locale : "ru";
@@ -69,16 +67,11 @@ const HeroSection = () => {
 
   useEffect(() => {
     if (!api) return;
-    setCount(api.slideNodes().length);
-    setCurrent(api.selectedScrollSnap());
     setSelectedIndex(api.selectedScrollSnap());
     const onSelect = () => {
-      setCurrent(api.selectedScrollSnap());
       setSelectedIndex(api.selectedScrollSnap());
     };
     const onReInit = () => {
-      setCount(api.slideNodes().length);
-      setCurrent(api.selectedScrollSnap());
       setSelectedIndex(api.selectedScrollSnap());
     };
     api.on('select', onSelect);
@@ -88,6 +81,7 @@ const HeroSection = () => {
       api.off('reInit', onReInit);
     };
   }, [api]);
+
 
   if (loading) {
     return (
@@ -144,7 +138,7 @@ const HeroSection = () => {
         opts={{ loop: true }}
         plugins={[
           Autoplay({
-            delay: 5000,
+            delay: 6000,
           }),
         ]}
       >
