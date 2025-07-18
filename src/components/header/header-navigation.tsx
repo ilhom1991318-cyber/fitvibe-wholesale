@@ -1,14 +1,13 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { getCategories } from "@/lib/api/getCategories";
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import HeaderNavigationDropdown from "./header-navigation-dropdown";
 import { Category } from "@/types/categories";
 import { useTranslations } from "next-intl";
 
 const HeaderNavigation = () => {
   const t = useTranslations();
-  const pathname = usePathname();
   const [categories, setCategories] = useState<Category[]>([]);
 
   useEffect(() => {
@@ -20,8 +19,6 @@ const HeaderNavigation = () => {
       setCategories(data.data);
     });
   }, []);
-
-  if (pathname === "/auth") return null;
 
   return (
     <div className="h-[74px] bg-primary relative max-[1100px]:hidden">

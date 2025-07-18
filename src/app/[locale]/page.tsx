@@ -9,8 +9,8 @@ import Why from "./why";
 import LowPrices from "@/app/[locale]/lowPrices";
 // import Essentials from "./essentials";
 
-// import MobileApp from "./mobile-app";
-import Reviews from "./reviews";
+import MobileApp from "./mobile-app";
+// import Reviews from "./reviews";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -89,7 +89,7 @@ export default async function Home(props: Props) {
       <Why locale={locale} />
       {/* <Essentials /> */}
       {/*<Reviews />*/}
-      {/*<MobileApp/>*/}
+      <MobileApp />
     </div>
   );
 }
