@@ -13,6 +13,7 @@ import { useRouter } from "next/navigation";
 import api from "@/lib/api/axios";
 import { toast } from "react-toastify";
 import { getWithoutPagination } from "@/lib/api/api";
+import {Clock} from "lucide-react";
 
 type CartItem = {
   product_id: number;
@@ -162,6 +163,14 @@ const ProductCard = ({
             -{promotion_group_percent}%
           </Badge>
         )}
+
+        {item.shelf_life && (
+            <div style={{maxWidth: "calc(100% - 40px)"}} className="absolute bottom-[-15px] left-[20px] flex items-center gap-1 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded-md animate-pulse">
+              <Clock className="h-3 w-3 min-w-3" />
+              <span>Срок на подходе {helpers.formatDate(item.shelf_life)}</span>
+            </div>
+        )}
+
         {item && <Favorite item={item} />}
         <Image
           src={get(item, "file.thumbnails.small.src") || "/images/product.png"}

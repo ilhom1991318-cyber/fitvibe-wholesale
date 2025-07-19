@@ -44,8 +44,20 @@ function calcProductPriceAndSalePrice(item){
         hasSale: is_active_promotion_group
     }
 }
+const formatDate = (timestamp=null, format="DD-MM-YYYY") => {
+    const date = new Date(timestamp * 1000);
+
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+    const year = date.getFullYear();
+
+    return `${day}.${month}.${year}`
+};
+
+
 
 export default {
     convertToReadable,
-    calcProductPriceAndSalePrice
+    calcProductPriceAndSalePrice,
+    formatDate
 }
