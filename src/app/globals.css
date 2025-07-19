@@ -380,6 +380,29 @@
   text-align: center;
 }
 
+@media only screen and (max-width: 768px) {
+  .editor-content h3,
+  .editor-content li,
+  .editor-content p {
+    font-size: 14px;
+  }
+
+  /* 1-qator: sarlavha */
+  .editor-content-supplement-table tr:nth-child(1) td {
+    font-size: 16px;
+  }
+
+  /* 2-qator: porsiya */
+  .editor-content-supplement-table tr:nth-child(2) td {
+    font-size: 14px;
+  }
+
+  /* 3-qator: ustun nomlari */
+  .editor-content-supplement-table tr:nth-child(3) td {
+    font-size: 14px;
+  }
+}
+
 .fake-inputs {
   pointer-events: none;
   opacity: 0;

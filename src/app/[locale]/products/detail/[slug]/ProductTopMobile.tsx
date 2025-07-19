@@ -20,7 +20,6 @@ import { getWithoutPagination } from "@/lib/api/api";
 import { useSystem } from "@/context/system-context";
 import { useUser } from "@/context/user-context";
 import ProductVariationItem from "@/app/[locale]/products/detail/[slug]/ProductVariationItem";
-import OrderTogether from "./OrderTogether";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
@@ -196,7 +195,7 @@ const ProductTopMobile = (props: IProps) => {
       alt: name,
     })) || [];
   return (
-    <div>
+    <div className="min-md:hidden mb-5">
       <h1 className="text-sm font-semibold text-[#1a1a1a] leading-tight mb-2.5 min-[1000px]:hidden">
         {name}
       </h1>
@@ -228,7 +227,7 @@ const ProductTopMobile = (props: IProps) => {
                       alt={name}
                       width={334}
                       height={316}
-                      className="h-[300px] object-contain cursor-pointer"
+                      className="h-[300px] object-contain cursor-pointer mx-auto"
                       priority={idx === 0}
                       onClick={() => {
                         setLightboxIndex(idx);
@@ -327,7 +326,7 @@ const ProductTopMobile = (props: IProps) => {
         {/*</button>*/}
       </div>
 
-      <div>
+      <div className="pb-5 border-b border-[#E4E7E9]">
         {options.length > 1 && (
           <>
             {options.map((option, i) => {
@@ -392,6 +391,19 @@ const ProductTopMobile = (props: IProps) => {
               </div>
             );
           })}
+
+        {get(productData, "translate.details") && (
+          <div
+            className="editor-content [&_li]:!text-[14px]"
+            dangerouslySetInnerHTML={{
+              __html: get(
+                productData,
+                "translate.details",
+                "There is no description"
+              ),
+            }}
+          ></div>
+        )}
       </div>
 
       {lightboxOpen && (

@@ -53,7 +53,7 @@ export default function ProductDetail() {
       <div className="container">
         <div className="mb-5">
           {brand && (
-            <div className="flex items-center gap-[5px]">
+            <div className="mb-2.5 flex items-center gap-[5px]">
               <p className="text-base font-medium text-[#888888] max-md:text-sm">
                 {t("Brands A-Z")}
               </p>
@@ -190,6 +190,89 @@ export default function ProductDetail() {
               </AccordionContent>
             </AccordionItem>
           </Accordion>
+        </div>
+
+        <div className="min-md:hidden">
+          <h2 className="mb-5 text-[21px] font-semibold">
+            {t("Products Overview")}
+          </h2>
+          <div className="editor-content">
+            {get(productData, "translate.description") && (
+              <>
+                <h3>Описание</h3>
+                <div
+                  className=""
+                  dangerouslySetInnerHTML={{
+                    __html: get(
+                      productData,
+                      "translate.description",
+                      "There is no description"
+                    ),
+                  }}
+                ></div>
+              </>
+            )}
+            {get(productData, "translate.recommendations_for_use") && (
+              <>
+                <h3>Рекомендации по применению</h3>
+                <div
+                  className=""
+                  dangerouslySetInnerHTML={{
+                    __html: get(
+                      productData,
+                      "translate.recommendations_for_use",
+                      "There is no description"
+                    ),
+                  }}
+                ></div>
+              </>
+            )}
+            {get(productData, "translate.ingredients") && (
+              <>
+                <h3>Ингредиенты</h3>
+                <div
+                  className=""
+                  dangerouslySetInnerHTML={{
+                    __html: get(
+                      productData,
+                      "translate.ingredients",
+                      "There is no description"
+                    ),
+                  }}
+                ></div>
+              </>
+            )}
+            {get(productData, "translate.warnings") && (
+              <>
+                <h3>Предупреждения</h3>
+                <div
+                  className=""
+                  dangerouslySetInnerHTML={{
+                    __html: get(
+                      productData,
+                      "translate.warnings",
+                      "There is no description"
+                    ),
+                  }}
+                ></div>
+              </>
+            )}
+          </div>
+
+          <div className="">
+            {get(productData, "translate.supplement_facts") && (
+              <div
+                className="editor-content-supplement-table"
+                dangerouslySetInnerHTML={{
+                  __html: get(
+                    productData,
+                    "translate.supplement_facts",
+                    "There is no description"
+                  ),
+                }}
+              ></div>
+            )}
+          </div>
         </div>
 
         {/* Customer Reviews Section */}
