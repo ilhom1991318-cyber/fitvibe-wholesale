@@ -199,46 +199,84 @@ const ProductTop = (props: IProps) => {
     })) || [];
 
   return (
-    <div className="product-single-top">
-      {/* Product Images Section */}
+    <div className="max-md:hidden">
       <h1 className="text-sm font-semibold text-[#1a1a1a] leading-tight mb-2.5 min-[1000px]:hidden">
         {name}
       </h1>
-      <div className="product-single-top__left">
-        <div className="relative border border-[#e0e0e0] rounded-lg p-4 mb-4">
-          {/* Discount Badge */}
-          {is_active_promotion_group && (
-            <div className="absolute top-4 left-4 bg-[#00b050] text-white font-bold text-sm py-1 px-2 rounded-md z-10">
-              -{promotion_group_percent}%
+
+      <div className="product-single-top">
+        {/* Product Images Section */}
+
+        <div className="product-single-top__left">
+          <div className="relative border border-[#e0e0e0] rounded-lg p-4 mb-4">
+            {/* Discount Badge */}
+            {is_active_promotion_group && (
+              <div className="absolute top-4 left-4 bg-[#00b050] text-white font-bold text-sm py-1 px-2 rounded-md z-10">
+                -{promotion_group_percent}%
+              </div>
+            )}
+
+            {/* Wishlist Button */}
+            <Favorite item={productData} />
+
+            {/* Main Product Image Carousel */}
+            <div className="flex justify-center">
+              {images && (
+                <Swiper
+                  className="w-full"
+                  thumbs={{ swiper: thumbsSwiper }}
+                  modules={[Navigation, Thumbs]}
+                  onSlideChange={(swiper) => setActiveThumb(swiper.activeIndex)} // <-- track active
+                >
+                  {images.map((img, idx) => (
+                    <SwiperSlide key={idx}>
+                      <Image
+                        src={img.src}
+                        alt={name}
+                        width={493}
+                        height={466}
+                        className="h-[400px] object-contain cursor-pointer"
+                        priority={idx === 0}
+                        onClick={() => {
+                          setLightboxIndex(idx);
+                          setLightboxOpen(true);
+                        }}
+                      />
+                    </SwiperSlide>
+                  ))}
+                </Swiper>
+              )}
             </div>
-          )}
+          </div>
 
-          {/* Wishlist Button */}
-          <Favorite item={productData} />
-
-          {/* Main Product Image Carousel */}
-          <div className="flex justify-center">
+          {/* Thumbnail Images Carousel */}
+          <div className="flex gap-5">
             {images && (
               <Swiper
+                onSwiper={setThumbsSwiper}
+                spaceBetween={20}
+                slidesPerView={4}
+                watchSlidesProgress={true}
+                modules={[Thumbs]}
                 className="w-full"
-                thumbs={{ swiper: thumbsSwiper }}
-                modules={[Navigation, Thumbs]}
-                onSlideChange={(swiper) => setActiveThumb(swiper.activeIndex)} // <-- track active
               >
                 {images.map((img, idx) => (
                   <SwiperSlide key={idx}>
-                    <Image
-                      src={img.src}
-                      alt={name}
-                      width={493}
-                      height={466}
-                      className="h-[400px] object-contain cursor-pointer"
-                      priority={idx === 0}
-                      onClick={() => {
-                        setLightboxIndex(idx);
-                        setLightboxOpen(true);
-                      }}
-                    />
+                    <div
+                      className={`border ${
+                        activeThumb === idx
+                          ? "border-[#ff4d6d]"
+                          : "border-[#e0e0e0]"
+                      } rounded-lg p-2 flex items-center justify-center cursor-pointer`}
+                    >
+                      <Image
+                        src={img.src}
+                        alt={name}
+                        width={109}
+                        height={109}
+                        className="object-contain"
+                      />
+                    </div>
                   </SwiperSlide>
                 ))}
               </Swiper>
@@ -246,265 +284,234 @@ const ProductTop = (props: IProps) => {
           </div>
         </div>
 
-        {/* Thumbnail Images Carousel */}
-        <div className="flex gap-5">
-          {images && (
-            <Swiper
-              onSwiper={setThumbsSwiper}
-              spaceBetween={20}
-              slidesPerView={4}
-              watchSlidesProgress={true}
-              modules={[Thumbs]}
-              className="w-full"
-            >
-              {images.map((img, idx) => (
-                <SwiperSlide key={idx}>
-                  <div
-                    className={`border ${
-                      activeThumb === idx
-                        ? "border-[#ff4d6d]"
-                        : "border-[#e0e0e0]"
-                    } rounded-lg p-2 flex items-center justify-center cursor-pointer`}
-                  >
-                    <Image
-                      src={img.src}
-                      alt={name}
-                      width={109}
-                      height={109}
-                      className="object-contain"
-                    />
-                  </div>
-                </SwiperSlide>
-              ))}
-            </Swiper>
-          )}
-        </div>
-      </div>
+        {/* Product Details Section */}
+        <div className="product-single-top__center">
+          {/* Ratings */}
+          {/*<div className="flex items-center gap-2 mb-3">*/}
+          {/*  <div className="flex">*/}
+          {/*    {[1, 2, 3, 4, 5].map((star) => (*/}
+          {/*      <svg*/}
+          {/*        key={star}*/}
+          {/*        className="w-5 h-5 text-[#ff9017]"*/}
+          {/*        fill="currentColor"*/}
+          {/*        viewBox="0 0 20 20"*/}
+          {/*      >*/}
+          {/*        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />*/}
+          {/*      </svg>*/}
+          {/*    ))}*/}
+          {/*  </div>*/}
+          {/*  <span className="text-[#ff9017] font-medium">4.7</span>*/}
+          {/*  <span className="text-[#7d7d7d] text-sm">(171)</span>*/}
+          {/*</div>*/}
 
-      {/* Product Details Section */}
-      <div className="product-single-top__center">
-        {/* Ratings */}
-        {/*<div className="flex items-center gap-2 mb-3">*/}
-        {/*  <div className="flex">*/}
-        {/*    {[1, 2, 3, 4, 5].map((star) => (*/}
-        {/*      <svg*/}
-        {/*        key={star}*/}
-        {/*        className="w-5 h-5 text-[#ff9017]"*/}
-        {/*        fill="currentColor"*/}
-        {/*        viewBox="0 0 20 20"*/}
-        {/*      >*/}
-        {/*        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />*/}
-        {/*      </svg>*/}
-        {/*    ))}*/}
-        {/*  </div>*/}
-        {/*  <span className="text-[#ff9017] font-medium">4.7</span>*/}
-        {/*  <span className="text-[#7d7d7d] text-sm">(171)</span>*/}
-        {/*</div>*/}
+          {/* Product Title */}
+          <h1 className="text-2xl font-semibold text-[#1a1a1a] leading-tight mb-2.5 max-[1000px]:hidden">
+            {name}
+          </h1>
 
-        {/* Product Title */}
-        <h1 className="text-2xl font-semibold text-[#1a1a1a] leading-tight mb-2.5 max-[1000px]:hidden">
-          {name}
-        </h1>
-
-        {/* Availability */}
-        <div className="mb-6 mt-6">
-          <div className="flex items-center gap-2 text-[18px] leading-[1]">
-            <span className="text-[#000000] font-bold">
-              {t("Availability")}:
-            </span>
-            {productQuantity > 0 ? (
-              <span className="text-[#0ba95a]">{t("In stock")}</span>
-            ) : (
-              <span className="text-[#db4444]">{t("Out of stock")}</span>
-            )}
-          </div>
-        </div>
-
-        {options.length > 1 && (
-          <>
-            {options.map((option, i) => {
-              return (
-                <ProductVariationItem
-                  key={option.option_id}
-                  {...{ option, variations, locale }}
-                  otherOption={i === 0 ? options[1] : options[0]}
-                  index={i}
-                />
-              );
-            })}
-          </>
-        )}
-
-        {options.length === 1 &&
-          options.map((option) => {
-            const variationSlugs = variations
-              ? Object.keys(variations[option.option_id])
-              : [];
-            const activeValue = get(option, "value");
-            return (
-              <div className="mb-6" key={option.option_id}>
-                <div className="flex items-center gap-2 mb-2 text-[18px] leading-[1]">
-                  <span className="text-[#1a1a1a]">
-                    {get(option, `option.name_${locale}`)}:
-                  </span>
-                  <span className="text-[#1a1a1a] font-bold">
-                    {activeValue}
-                  </span>
-                </div>
-                {Array.isArray(variationSlugs) && variationSlugs.length > 0 && (
-                  <div className="flex flex-wrap gap-3 text-[18px] font-semibold text-[#000000]">
-                    {variationSlugs.map((slug, index) => {
-                      const value = variations[option.option_id][slug];
-                      return (
-                        <button
-                          onClick={() =>
-                            router.push(`/products/detail/${slug}`)
-                          }
-                          key={index}
-                          className={`px-5 py-[10px] rounded-[18px] border cursor-pointer ${
-                            activeValue === value
-                              ? "border-[#ff4d6d]"
-                              : "border-[#e0e0e0]"
-                          } text-center`}
-                        >
-                          <div
-                            className={
-                              activeValue === value
-                                ? "text-[#1a1a1a]"
-                                : "text-[#1a1a1a]"
-                            }
-                          >
-                            {value}
-                          </div>
-                          {/*<div*/}
-                          {/*    className={`text-[18px] leading-[1.5] font-medium text-[#ff385c] ${*/}
-                          {/*        selectedPackage === index*/}
-                          {/*            ? "text-[#ff4d6d]"*/}
-                          {/*            : "text-[#7d7d7d]"*/}
-                          {/*    }`}*/}
-                          {/*>*/}
-                          {/*  432,046 UZS*/}
-                          {/*</div>*/}
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-
-        {get(productData, "translate.details") && (
-          <div
-            className="editor-content"
-            dangerouslySetInnerHTML={{
-              __html: get(
-                productData,
-                "translate.details",
-                "There is no description"
-              ),
-            }}
-          ></div>
-        )}
-      </div>
-
-      {/* Price and Actions Section */}
-      <div className="product-single-top__right relative">
-        {loading && (
-          <div className="absolute inset-0 flex justify-center items-center bg-[rgba(255,255,255,0.5)] z-10">
-            <div
-              className="w-8 h-8 border-4 border-t-transparent rounded-full animate-spin"
-              style={{
-                borderColor: "var(--third-color)",
-                borderTopColor: "transparent",
-              }}
-            ></div>
-          </div>
-        )}
-
-        <div className="flex flex-col gap-5">
-          <div>
-            <div className="text-[#1a1a1a] font-medium mb-1">{t("Price")}:</div>
-            {is_active_promotion_group ? (
-              <div className="flex items-center gap-2">
-                <span className="text-[#7d7d7d] line-through">
-                  {helpers.convertToReadable(price)} сум
-                </span>
-                <span className="text-[#00b050] text-2xl font-bold">
-                  {helpers.convertToReadable(
-                    price - (price * promotion_group_percent) / 100
-                  )}{" "}
-                  сум
-                </span>
-              </div>
-            ) : (
-              <span className="text-[#00b050] text-2xl font-bold">
-                {helpers.convertToReadable(price)} сум
+          {/* Availability */}
+          <div className="mb-6 mt-6">
+            <div className="flex items-center gap-2 text-[18px] leading-[1]">
+              <span className="text-[#000000] font-bold">
+                {t("Availability")}:
               </span>
-            )}
-          </div>
-
-          <div>
-            {productQuantity === quantity && (
-              <div className="text-[#1a1a1a] font-medium mb-1">
-                Максимум {productQuantity} ед. в заказе
-              </div>
-            )}
-
-            {/* Quantity Selector */}
-            <div className="flex items-center border border-[#e0e0e0] rounded-full w-full">
-              <button
-                className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
-                onClick={decrementQuantity}
-              >
-                <Minus className="w-5 h-5" />
-              </button>
-              <div className="flex-1 text-center font-medium">
-                {quantity.toString().padStart(2, "0")}
-              </div>
-              <button
-                className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
-                onClick={incrementQuantity}
-              >
-                <Plus className="w-5 h-5" />
-              </button>
+              {productQuantity > 0 ? (
+                <span className="text-[#0ba95a]">{t("In stock")}</span>
+              ) : (
+                <span className="text-[#db4444]">{t("Out of stock")}</span>
+              )}
             </div>
           </div>
 
-          {/* Add to Cart Button */}
-          {onCart ? (
-            <button
-              onClick={handleClickOnCart}
-              className="cursor-pointer border border-[#e0e0e0] hover:bg-[#f5f5f5] text-[#1a1a1a] font-medium py-3 px-6 rounded-full transition-colors flex items-center justify-center gap-2"
-            >
-              <ShoppingBag className="w-5 h-5" />
-              {t("Remove from cart")}
-            </button>
-          ) : (
-            <button
-              onClick={handleClickOnCart}
-              className="cursor-pointer bg-[#ff4d6d] hover:bg-[#ff3a5f] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors"
-            >
-              <ShoppingBag className="w-5 h-5" />
-              {t("Add to cart")}
-            </button>
+          {options.length > 1 && (
+            <>
+              {options.map((option, i) => {
+                return (
+                  <ProductVariationItem
+                    key={option.option_id}
+                    {...{ option, variations, locale }}
+                    otherOption={i === 0 ? options[1] : options[0]}
+                    index={i}
+                  />
+                );
+              })}
+            </>
           )}
 
-          {/* Checkout Button*/}
-          {/*<button className="border border-[#e0e0e0] hover:bg-[#f5f5f5] text-[#1a1a1a] font-medium py-3 px-6 rounded-full transition-colors">*/}
-          {/*  Proceed to checkout*/}
-          {/*</button>*/}
+          {options.length === 1 &&
+            options.map((option) => {
+              const variationSlugs = variations
+                ? Object.keys(variations[option.option_id])
+                : [];
+              const activeValue = get(option, "value");
+              return (
+                <div className="mb-6" key={option.option_id}>
+                  <div className="flex items-center gap-2 mb-2 text-[18px] leading-[1]">
+                    <span className="text-[#1a1a1a]">
+                      {get(option, `option.name_${locale}`)}:
+                    </span>
+                    <span className="text-[#1a1a1a] font-bold">
+                      {activeValue}
+                    </span>
+                  </div>
+                  {Array.isArray(variationSlugs) &&
+                    variationSlugs.length > 0 && (
+                      <div className="flex flex-wrap gap-3 text-[18px] font-semibold text-[#000000]">
+                        {variationSlugs.map((slug, index) => {
+                          const value = variations[option.option_id][slug];
+                          return (
+                            <button
+                              onClick={() =>
+                                router.push(`/products/detail/${slug}`)
+                              }
+                              key={index}
+                              className={`px-5 py-[10px] rounded-[18px] border cursor-pointer ${
+                                activeValue === value
+                                  ? "border-[#ff4d6d]"
+                                  : "border-[#e0e0e0]"
+                              } text-center`}
+                            >
+                              <div
+                                className={
+                                  activeValue === value
+                                    ? "text-[#1a1a1a]"
+                                    : "text-[#1a1a1a]"
+                                }
+                              >
+                                {value}
+                              </div>
+                              {/*<div*/}
+                              {/*    className={`text-[18px] leading-[1.5] font-medium text-[#ff385c] ${*/}
+                              {/*        selectedPackage === index*/}
+                              {/*            ? "text-[#ff4d6d]"*/}
+                              {/*            : "text-[#7d7d7d]"*/}
+                              {/*    }`}*/}
+                              {/*>*/}
+                              {/*  432,046 UZS*/}
+                              {/*</div>*/}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                </div>
+              );
+            })}
+
+          {get(productData, "translate.details") && (
+            <div
+              className="editor-content"
+              dangerouslySetInnerHTML={{
+                __html: get(
+                  productData,
+                  "translate.details",
+                  "There is no description"
+                ),
+              }}
+            ></div>
+          )}
         </div>
+
+        {/* Price and Actions Section */}
+        <div className="product-single-top__right relative">
+          {loading && (
+            <div className="absolute inset-0 flex justify-center items-center bg-[rgba(255,255,255,0.5)] z-10">
+              <div
+                className="w-8 h-8 border-4 border-t-transparent rounded-full animate-spin"
+                style={{
+                  borderColor: "var(--third-color)",
+                  borderTopColor: "transparent",
+                }}
+              ></div>
+            </div>
+          )}
+
+          <div className="flex flex-col gap-5">
+            <div>
+              <div className="text-[#1a1a1a] font-medium mb-1">
+                {t("Price")}:
+              </div>
+              {is_active_promotion_group ? (
+                <div className="flex items-center gap-2">
+                  <span className="text-[#7d7d7d] line-through">
+                    {helpers.convertToReadable(price)} сум
+                  </span>
+                  <span className="text-[#00b050] text-2xl font-bold">
+                    {helpers.convertToReadable(
+                      price - (price * promotion_group_percent) / 100
+                    )}{" "}
+                    сум
+                  </span>
+                </div>
+              ) : (
+                <span className="text-[#00b050] text-2xl font-bold">
+                  {helpers.convertToReadable(price)} сум
+                </span>
+              )}
+            </div>
+
+            <div>
+              {productQuantity === quantity && (
+                <div className="text-[#1a1a1a] font-medium mb-1">
+                  Максимум {productQuantity} ед. в заказе
+                </div>
+              )}
+
+              {/* Quantity Selector */}
+              <div className="flex items-center border border-[#e0e0e0] rounded-full w-full">
+                <button
+                  className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
+                  onClick={decrementQuantity}
+                >
+                  <Minus className="w-5 h-5" />
+                </button>
+                <div className="flex-1 text-center font-medium">
+                  {quantity.toString().padStart(2, "0")}
+                </div>
+                <button
+                  className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
+                  onClick={incrementQuantity}
+                >
+                  <Plus className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+
+            {/* Add to Cart Button */}
+            {onCart ? (
+              <button
+                onClick={handleClickOnCart}
+                className="cursor-pointer border border-[#e0e0e0] hover:bg-[#f5f5f5] text-[#1a1a1a] font-medium py-3 px-6 rounded-full transition-colors flex items-center justify-center gap-2"
+              >
+                <ShoppingBag className="w-5 h-5" />
+                {t("Remove from cart")}
+              </button>
+            ) : (
+              <button
+                onClick={handleClickOnCart}
+                className="cursor-pointer bg-[#ff4d6d] hover:bg-[#ff3a5f] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors"
+              >
+                <ShoppingBag className="w-5 h-5" />
+                {t("Add to cart")}
+              </button>
+            )}
+
+            {/* Checkout Button*/}
+            {/*<button className="border border-[#e0e0e0] hover:bg-[#f5f5f5] text-[#1a1a1a] font-medium py-3 px-6 rounded-full transition-colors">*/}
+            {/*  Proceed to checkout*/}
+            {/*</button>*/}
+          </div>
+        </div>
+        {lightboxOpen && (
+          <Lightbox
+            open={lightboxOpen}
+            close={() => setLightboxOpen(false)}
+            slides={lightboxSlides}
+            index={lightboxIndex}
+            plugins={[Thumbnails]}
+          />
+        )}
       </div>
-      {lightboxOpen && (
-        <Lightbox
-          open={lightboxOpen}
-          close={() => setLightboxOpen(false)}
-          slides={lightboxSlides}
-          index={lightboxIndex}
-          plugins={[Thumbnails]}
-        />
-      )}
     </div>
   );
 };

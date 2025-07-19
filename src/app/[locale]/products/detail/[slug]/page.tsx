@@ -16,10 +16,12 @@ import { useParams } from "next/navigation";
 import ProductTop from "./ProductTop";
 import { get } from "lodash";
 import ProductTopSkeleton from "@/app/[locale]/products/detail/[slug]/ProductTop.skeleton";
-import {useLocale, useTranslations} from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import CategoryBreadcrumbs from "./CategoryBreadcrumbs"
+import CategoryBreadcrumbs from "./CategoryBreadcrumbs";
+import ProductTopMobileSkeleton from "./ProductTopMobile.skeleton";
+import ProductTopMobile from "./ProductTopMobile";
 // import RecentlyViewed from "../../[slug]/recently-viewed";
 
 export default function ProductDetail() {
@@ -44,37 +46,51 @@ export default function ProductDetail() {
       });
   }, []);
 
-  const brand = get(productData, 'brand');
-  const categories = get(productData, 'categories', []);
+  const brand = get(productData, "brand");
+  const categories = get(productData, "categories", []);
   return (
     <section className="py-6">
       <div className="container">
         <div className="mb-5">
           {brand && (
-              <div className="flex items-center gap-[5px]">
-                <p className="text-base font-medium text-[#888888]">{t("Brands A-Z")}</p>
-                <ChevronRight size={16} className="text-[#888]" />
-                <Link href={`/products?filter[brand_ids]=${brand.id}`} className="text-base font-medium text-[#888888]">
-                  {get(brand, `name_${locale}`)}
-                </Link>
-              </div>
+            <div className="flex items-center gap-[5px]">
+              <p className="text-base font-medium text-[#888888] max-md:text-sm">
+                {t("Brands A-Z")}
+              </p>
+              <ChevronRight size={16} className="text-[#888]" />
+              <Link
+                href={`/products?filter[brand_ids]=${brand.id}`}
+                className="text-base font-medium text-[#888888] max-md:text-sm"
+              >
+                {get(brand, `name_${locale}`)}
+              </Link>
+            </div>
           )}
 
-          {categories.map(category => {
-            return(
-                <CategoryBreadcrumbs key={category.id} category={category} locale={locale} />
-            )
+          {categories.map((category) => {
+            return (
+              <CategoryBreadcrumbs
+                key={category.id}
+                category={category}
+                locale={locale}
+              />
+            );
           })}
-
         </div>
 
         {loading ? (
-          <ProductTopSkeleton />
+          <>
+            <ProductTopSkeleton />
+            <ProductTopMobileSkeleton />
+          </>
         ) : (
-          <ProductTop productData={productData} />
+          <>
+            <ProductTop productData={productData} />
+            <ProductTopMobile productData={productData} />
+          </>
         )}
 
-        <div className="mb-7.5">
+        <div className="max-md:hidden mb-7.5">
           <Accordion
             type="single"
             collapsible
