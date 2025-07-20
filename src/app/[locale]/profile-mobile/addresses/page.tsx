@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { z } from "zod";
 import {
@@ -14,12 +14,17 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ArrowLeft, Eye, Trash2 } from "lucide-react";
 
 import AddressForm from "../../profile/address-form";
-import { useSystem } from "@/context/system-context";
+import { Address, useSystem } from "@/context/system-context";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { ProfileFormData } from "../edit/page";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "@/i18n/navigation";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { YMaps, Map, Placemark } from "@pbe/react-yandex-maps";
+import api from "@/lib/api/axios";
+import { toast } from "react-toastify";
 
 const uzbekPhoneSchema = z
     .string()
@@ -44,7 +49,57 @@ const Addresses = () => {
     });
     const t = useTranslations()
 
-    const { system } = useSystem();
+    const { system, setSystem } = useSystem();
+    const [addressToView, setAddressToView] = useState<Address>(null);
+    const [viewModalOpen, setViewModalOpen] = useState(false);
+
+    const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+    const [addressToDelete, setAddressToDelete] = useState<number | null>(null);
+    const [deleteLoading, setDeleteLoading] = useState(false);
+
+    const handleViewClick = (address) => {
+        setAddressToView(address);
+        setViewModalOpen(true);
+    };
+
+    const handleDeleteClick = (addressId: number) => {
+        setAddressToDelete(addressId);
+        setDeleteModalOpen(true);
+    };
+
+    const handleDeleteCancel = () => {
+        setDeleteModalOpen(false);
+        setAddressToDelete(null);
+    };
+
+    const handleDeleteConfirm = async () => {
+        if (!addressToDelete) return;
+
+        setDeleteLoading(true);
+        try {
+            await api.delete(`/profile/addresses/${addressToDelete}`);
+
+            // Remove the address from the system context
+            setSystem({
+                ...system,
+                addresses: system.addresses.filter(
+                    (addr) => addr.id !== addressToDelete
+                ),
+            });
+
+            toast.success(t("Address deleted successfully"));
+            setDeleteModalOpen(false);
+            setAddressToDelete(null);
+        } catch (error) {
+            console.error("Error deleting address:", error);
+            const errorMessage =
+                error.response?.data?.message || t("Failed to delete address");
+            toast.error(errorMessage);
+        } finally {
+            setDeleteLoading(false);
+        }
+    };
+
     return (
         <Form {...form}>
             <div>
@@ -88,16 +143,16 @@ const Addresses = () => {
                                                         {adr.address}
                                                     </Label>
                                                     <div className="flex gap-2">
-                                                        {/* <Button type="button" variant="ghost" onClick={() => handleViewClick(adr)}>
-                                                    <Eye />
-                                                </Button> */}
-                                                        {/* <Button
-                                                    type="button"
-                                                    variant="ghost"
-                                                    onClick={() => handleDeleteClick(adr.id)}
-                                                >
-                                                    <Trash2 />
-                                                </Button> */}
+                                                        <Button type="button" variant="ghost" onClick={() => handleViewClick(adr)}>
+                                                            <Eye />
+                                                        </Button>
+                                                        <Button
+                                                            type="button"
+                                                            variant="ghost"
+                                                            onClick={() => handleDeleteClick(adr.id)}
+                                                        >
+                                                            <Trash2 />
+                                                        </Button>
                                                     </div>
                                                 </div>
                                             ))}
@@ -108,13 +163,95 @@ const Addresses = () => {
                         )}
                     />
 
-                    <div className="mb-10 flex justify-end">
-                        <Button type="submit" className="w-full md:w-[200px] cursor-pointer">
-                            {t("Save")}
-                        </Button>
-                    </div>
+
                 </div>
-            </div></Form>
+            </div>
+
+            {/* View Address Modal */}
+            <Dialog open={viewModalOpen} onOpenChange={setViewModalOpen}>
+                <DialogContent className="max-w-2xl z-100">
+                    <DialogHeader>
+                        <DialogTitle>View Address</DialogTitle>
+                    </DialogHeader>
+                    {addressToView && (
+                        <div className="space-y-6">
+                            <div>
+                                <Label>Location</Label>
+                                <YMaps
+                                    query={{ apikey: "96fc546a-9f42-4bea-bcf5-834dbb489e9d" }}
+                                >
+                                    <div className="h-[300px] rounded-xl overflow-hidden border mt-2">
+                                        <Map
+                                            state={{
+                                                center: [
+                                                    parseFloat(addressToView.lat),
+                                                    parseFloat(addressToView.lng),
+                                                ],
+                                                zoom: 15,
+                                            }}
+                                            width="100%"
+                                            height="100%"
+                                        >
+                                            <Placemark
+                                                geometry={[
+                                                    parseFloat(addressToView.lat),
+                                                    parseFloat(addressToView.lng),
+                                                ]}
+                                            />
+                                        </Map>
+                                    </div>
+                                </YMaps>
+                            </div>
+
+                            <div>
+                                <Label>Address</Label>
+                                <Input
+                                    value={addressToView.address}
+                                    readOnly
+                                    className="mt-2 bg-gray-50"
+                                />
+                            </div>
+                        </div>
+                    )}
+                    <DialogFooter>
+                        <Button variant="outline" onClick={() => setViewModalOpen(false)}>
+                            Close
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
+
+            {/* Delete Address Modal */}
+            <Dialog open={deleteModalOpen} onOpenChange={setDeleteModalOpen}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle></DialogTitle>
+                        <DialogDescription>
+                            {t(
+                                "Are you sure you want to delete this address? This action cannot be undone"
+                            )}
+                        </DialogDescription>
+                    </DialogHeader>
+                    <DialogFooter>
+                        <Button
+                            variant="outline"
+                            onClick={handleDeleteCancel}
+                            disabled={deleteLoading}
+                        >
+                            {t("Cancel")}
+                        </Button>
+                        <Button
+                            variant="destructive"
+                            onClick={handleDeleteConfirm}
+                            disabled={deleteLoading}
+                        >
+                            {deleteLoading ? t("Deleting") : t("Delete")}
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
+
+        </Form>
     )
 }
 

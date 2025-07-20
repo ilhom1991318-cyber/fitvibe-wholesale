@@ -8,8 +8,6 @@ const FooterMobile = () => {
   const t = useTranslations();
   const pathname = usePathname();
 
-  console.log(pathname === "/auth", pathname);
-
   if (pathname === "/auth") return null;
 
   return (
@@ -31,7 +29,7 @@ const FooterMobile = () => {
           <ShoppingCart size={20} className="mb-[3px]" />
           <span className="text-xs">{t("Cart")}</span>
         </Link>
-        <Link href={"/profile"} className="flex flex-col items-center">
+        <Link href={"/profile-mobile"} className="flex flex-col items-center">
           <User size={20} className="mb-[3px]" />
           <span className="text-xs">{t("Profile")}</span>
         </Link>

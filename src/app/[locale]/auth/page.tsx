@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import LoginForm from "./login-form";
@@ -14,13 +14,16 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
 export default function AuthorizationPage() {
+  const searchParams = useSearchParams();
+  const defaultTab = (searchParams.get("type") as "auth" | "verification" | "verification-password" | "forgot") || "auth"
+
   const t = useTranslations("");
   const router = useRouter();
   const { setUser } = useUser();
   const [activeTab, setActiveTab] = useState("login");
   const [currentStep, setCurrentStep] = useState<
     "auth" | "verification" | "verification-password" | "forgot"
-  >("auth");
+  >(defaultTab);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
@@ -127,13 +130,13 @@ export default function AuthorizationPage() {
         </Card>
       )}
       {currentStep === "forgot" && (
-        <Card className="max-w-full w-[490px] p-7.5 bg-white shadow-xl rounded-[20px] gap-7.5">
+        <Card className="max-w-full w-[490px] p-7.5 bg-white shadow-xl rounded-[20px] gap-7.5 max-md:shadow-none max-md:border-none max-md:p-[30px_20px]">
           <CardHeader className="text-center p-0">
-            <h1 className="text-[32px] font-bold text-[#000000]">
+            <h1 className="text-[32px] font-bold text-[#000000] max-md:text-[26px]">
               {t("Восстановить пароль")}
             </h1>
           </CardHeader>
-          <CardContent className="px-8 pb-8">
+          <CardContent className="px-8 pb-8 max-md:p-0">
             <ForgotForm
               setCurrentStep={setCurrentStep}
               onSuccess={(data) => {

@@ -10,6 +10,8 @@ import React from 'react'
 
 const ProfileMobile = () => {
     const { user } = useUser()
+    console.log(user);
+
 
     const t = useTranslations()
     return (
@@ -37,7 +39,7 @@ const ProfileMobile = () => {
                         <span>{t("My addresses")}</span> <ChevronRight /> </Link>
                 </div>
                 <div className='mb-2.5'>
-                    <Link href='/profile-mobile/change-password' className='py-2.5 flex items-center justify-between text-[21px] font-medium'>
+                    <Link href='/auth?type=forgot' className='py-2.5 flex items-center justify-between text-[21px] font-medium'>
                         <span>{t("Change Password")}</span> <ChevronRight /> </Link>
                 </div>
 
