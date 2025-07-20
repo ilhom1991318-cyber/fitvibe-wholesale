@@ -9,7 +9,9 @@ import Why from "./why";
 import LowPrices from "@/app/[locale]/lowPrices";
 // import Essentials from "./essentials";
 
-import MobileApp from "./mobile-app";
+// import MobileApp from "./mobile-app";
+import FooterMobile from "@/components/footer/footer-mobile";
+import HeaderMobile from "@/components/header/header-mobile";
 // import Reviews from "./reviews";
 
 type Props = {
@@ -78,6 +80,7 @@ export default async function Home(props: Props) {
 
   return (
     <div>
+      <HeaderMobile />
       <HeroSection />
       <BrandsCarousel />
       <Recommended items={recommendedProducts} />
@@ -89,7 +92,8 @@ export default async function Home(props: Props) {
       <Why locale={locale} />
       {/* <Essentials /> */}
       {/*<Reviews />*/}
-      <MobileApp />
+      {/* <MobileApp /> */}
+      <FooterMobile />
     </div>
   );
 }

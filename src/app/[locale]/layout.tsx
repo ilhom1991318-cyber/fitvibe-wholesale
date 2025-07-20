@@ -18,7 +18,6 @@ import UserInitializer from "@/components/UserInitializer";
 import { ToastContainer } from "react-toastify";
 import "../globals.css";
 import "react-toastify/dist/ReactToastify.css";
-import FooterMobile from "@/components/footer/footer-mobile";
 
 const gilroy = localFont({
   src: [
@@ -109,7 +108,6 @@ export default async function RootLayout({
                 <Header />
                 <main className="grow max-[1100px]:pb-[76px]">{children}</main>
                 <Footer />
-                <FooterMobile />
               </div>
             </SystemProvider>
           </UserProvider>

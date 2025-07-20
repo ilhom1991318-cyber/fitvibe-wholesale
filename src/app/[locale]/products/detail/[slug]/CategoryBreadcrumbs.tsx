@@ -27,7 +27,7 @@ const CategoryBreadcrumbs = ({ category, locale = "ru" }) => {
   const t = useTranslations("");
 
   return (
-    <div className="flex items-center gap-[5px]">
+    <div className="flex items-center gap-[5px] flex-wrap">
       <Link
         href={`/products`}
         className="text-base font-medium text-[#888888] max-md:text-sm"

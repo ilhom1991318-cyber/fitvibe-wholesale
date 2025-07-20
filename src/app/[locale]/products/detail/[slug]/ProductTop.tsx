@@ -22,10 +22,8 @@ import { useSystem } from "@/context/system-context";
 import { useUser } from "@/context/user-context";
 import ProductVariationItem from "@/app/[locale]/products/detail/[slug]/ProductVariationItem";
 import OrderTogether from "./OrderTogether";
-import Lightbox from "yet-another-react-lightbox";
-import "yet-another-react-lightbox/styles.css";
-import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
-import "yet-another-react-lightbox/plugins/thumbnails.css";
+import { Gallery, Item } from "react-photoswipe-gallery";
+import "photoswipe/style.css";
 
 interface IProps {
   productData: Product | null;
@@ -49,8 +47,6 @@ const ProductTop = (props: IProps) => {
   const [activeThumb, setActiveThumb] = useState(0);
   const [images, setImages] = useState([]);
   const [variations, setVariations] = useState<any>(null);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [lightboxIndex, setLightboxIndex] = useState(0);
 
   useEffect(() => {
     loadVariations();
@@ -220,33 +216,51 @@ const ProductTop = (props: IProps) => {
             <Favorite item={productData} />
 
             {/* Main Product Image Carousel */}
-            <div className="flex justify-center">
-              {images && (
-                <Swiper
-                  className="w-full"
-                  thumbs={{ swiper: thumbsSwiper }}
-                  modules={[Navigation, Thumbs]}
-                  onSlideChange={(swiper) => setActiveThumb(swiper.activeIndex)} // <-- track active
-                >
-                  {images.map((img, idx) => (
-                    <SwiperSlide key={idx}>
-                      <Image
-                        src={img.src}
-                        alt={name}
-                        width={493}
-                        height={466}
-                        className="h-[400px] object-contain cursor-pointer"
-                        priority={idx === 0}
-                        onClick={() => {
-                          setLightboxIndex(idx);
-                          setLightboxOpen(true);
-                        }}
-                      />
-                    </SwiperSlide>
-                  ))}
-                </Swiper>
-              )}
-            </div>
+            <Gallery>
+              <div className="flex justify-center">
+                {images && (
+                  <Swiper
+                    className="w-full"
+                    thumbs={{ swiper: thumbsSwiper }}
+                    modules={[Navigation, Thumbs]}
+                    onSlideChange={(swiper) =>
+                      setActiveThumb(swiper.activeIndex)
+                    } // <-- track active
+                  >
+                    {images.map((img, idx) => (
+                      <SwiperSlide key={idx}>
+                        <Item
+                          key={idx}
+                          original={img.src}
+                          thumbnail={img.src}
+                          width={493}
+                          height={466}
+                        >
+                          {({ ref, open }) => {
+                            return (
+                              <Image
+                                ref={ref as any}
+                                onClick={open}
+                                src={img.src}
+                                alt={name}
+                                width={493}
+                                height={466}
+                                className="h-[400px] object-contain cursor-pointer"
+                                priority={idx === 0}
+                                // onClick={() => {
+                                //   setLightboxIndex(idx);
+                                //   setLightboxOpen(true);
+                                // }}
+                              />
+                            );
+                          }}
+                        </Item>
+                      </SwiperSlide>
+                    ))}
+                  </Swiper>
+                )}
+              </div>
+            </Gallery>
           </div>
 
           {/* Thumbnail Images Carousel */}
@@ -502,15 +516,6 @@ const ProductTop = (props: IProps) => {
             {/*</button>*/}
           </div>
         </div>
-        {lightboxOpen && (
-          <Lightbox
-            open={lightboxOpen}
-            close={() => setLightboxOpen(false)}
-            slides={lightboxSlides}
-            index={lightboxIndex}
-            plugins={[Thumbnails]}
-          />
-        )}
       </div>
     </div>
   );

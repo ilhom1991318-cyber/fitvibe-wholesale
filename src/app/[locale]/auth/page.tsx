@@ -20,7 +20,7 @@ export default function AuthorizationPage() {
   const [activeTab, setActiveTab] = useState("login");
   const [currentStep, setCurrentStep] = useState<
     "auth" | "verification" | "verification-password" | "forgot"
-  >("verification");
+  >("auth");
   const [phoneNumber, setPhoneNumber] = useState("");
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");

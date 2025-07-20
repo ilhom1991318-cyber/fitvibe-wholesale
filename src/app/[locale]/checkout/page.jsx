@@ -33,7 +33,8 @@ import helpers from "@/helpers";
 import api from "@/lib/api/axios";
 import { toast } from "react-toastify";
 import { useRouter, useParams } from "next/navigation";
-import {getWithoutPagination} from "../../../lib/api/api";
+import { getWithoutPagination } from "../../../lib/api/api";
+import { ArrowLeft } from "lucide-react";
 
 const formSchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -57,8 +58,8 @@ export default function CheckoutPage() {
   const { system, setSystem } = useSystem();
   const cartProducts = system.cart;
   const [storeAddresses, setStoreAddresses] = useState(null);
-  const [cashbackAmount, setCashbackAmount] = useState('');
-  const [deliveryPriceStandard, setDeliveryPriceStandard] = useState(0)
+  const [cashbackAmount, setCashbackAmount] = useState("");
+  const [deliveryPriceStandard, setDeliveryPriceStandard] = useState(0);
   const addresses = get(system, "addresses", []);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -80,41 +81,36 @@ export default function CheckoutPage() {
   const loadCartProducts = () => {
     const token = localStorage.getItem("token");
     getWithoutPagination(
-        "/profile/cart?include=product.promotionGroup,product.productFiles.file,product.categories,product.file,product.translate",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
+      "/profile/cart?include=product.promotionGroup,product.productFiles.file,product.categories,product.file,product.translate",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
     )
-        .then((data) => {
-          setSystem(prev => {
-            return{
-              ...prev,
-              cart: data
-            }
-          })
-        })
-        .catch(() => {
+      .then((data) => {
+        setSystem((prev) => {
+          return {
+            ...prev,
+            cart: data,
+          };
         });
-  }
+      })
+      .catch(() => {});
+  };
 
   const loadDeliveryProduct = () => {
     const token = localStorage.getItem("token");
-    getWithoutPagination(
-        "/profile/get-delivery-price",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-    )
-        .then((data) => {
-          setDeliveryPriceStandard(data ? data : 0)
-        })
-        .catch(() => {
-        });
-  }
+    getWithoutPagination("/profile/get-delivery-price", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    })
+      .then((data) => {
+        setDeliveryPriceStandard(data ? data : 0);
+      })
+      .catch(() => {});
+  };
 
   const onSubmit = async (data) => {
     try {
@@ -127,10 +123,13 @@ export default function CheckoutPage() {
       );
 
       // Send POST request to create order
-      await api.post("/profile/orders", {...cleanedData, billz_cashback: cashbackAmount});
+      await api.post("/profile/orders", {
+        ...cleanedData,
+        billz_cashback: cashbackAmount,
+      });
 
       toast.success("Order created successfully!");
-      loadCartProducts()
+      loadCartProducts();
       // Redirect to my-orders page with current locale
       router.push(`/${locale}/profile/my-orders`);
     } catch (error) {
@@ -140,12 +139,11 @@ export default function CheckoutPage() {
       toast.error(errorMessage);
     } finally {
       setLoading(false);
-
     }
   };
 
   useEffect(() => {
-    loadDeliveryProduct()
+    loadDeliveryProduct();
     getStoreAddresses()
       .then((response) => {
         setStoreAddresses(response.data);
@@ -182,7 +180,7 @@ export default function CheckoutPage() {
 
   const deliveryType = form.watch("delivery_type");
   const addressId = form.watch("address_id");
-  const address = addresses.find(a => a.id === addressId)
+  const address = addresses.find((a) => a.id === addressId);
   // Add this useEffect after your existing useEffects
   useEffect(() => {
     // Clear address_id and branch_id when delivery_type changes
@@ -190,144 +188,158 @@ export default function CheckoutPage() {
     form.setValue("branch_id", null);
   }, [deliveryType]);
   return (
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)}>
-        <section className="pt-7.5">
-          <div className="min-h-screen bg-white">
-            <div className="container mx-auto px-4 py-8">
-              <div className="flex gap-12">
-                {/* Left Column - Form */}
-                <div className="grow">
-                  <h1 className="text-[32px] font-bold mb-7.5">
-                    {t("Checkout")}
-                  </h1>
+    <div>
+      <div className="sticky top-0 w-full z-10 min-[1100px]:hidden flex gap-6 items-center p-[13px_16px] bg-primary">
+        <ArrowLeft size={24} color="white" onClick={() => router.back()} />
+        <h2 className="text-base font-bold text-white">Checkout</h2>
+      </div>
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <section className="pt-7.5">
+            <div className="min-h-screen bg-white">
+              <div className="container mx-auto px-4 py-8">
+                <div className="flex gap-12">
+                  {/* Left Column - Form */}
+                  <div className="grow">
+                    <h1 className="text-[32px] font-bold mb-7.5">
+                      {t("Checkout")}
+                    </h1>
 
-                  <div className="space-y-6">
-                    <Accordion
-                      type="multiple"
-                      value={openAccordion}
-                      onValueChange={setOpenAccordion}
-                      className="space-y-6"
-                    >
-                      <BuyerInfo {...{ form }} />
-                      <PaymentMethod {...{ form }} />
-                      <DeliveryMethod {...{ form }} />
+                    <div className="space-y-6">
+                      <Accordion
+                        type="multiple"
+                        value={openAccordion}
+                        onValueChange={setOpenAccordion}
+                        className="space-y-6"
+                      >
+                        <BuyerInfo {...{ form }} />
+                        <PaymentMethod {...{ form }} />
+                        <DeliveryMethod {...{ form }} />
 
-                      {/* Address */}
+                        {/* Address */}
 
-                      {deliveryType === 1 && (
-                        <AccordionItem value="address" className="mb-5 pb-0">
-                          <AccordionTrigger className="mb-5 px-5 py-3 items-center hover:no-underline text-left bg-[#F7F8F7]">
-                            <span className="text-lg font-medium">
-                              {t("Address")}
-                            </span>
-                          </AccordionTrigger>
-                          <AccordionContent className="px-0 pb-0">
-                            <FormField
-                              control={form.control}
-                              name="address_id"
-                              render={({ field }) => (
-                                <FormItem className="mt-4">
-                                  <FormControl>
-                                    <RadioGroup
-                                      onValueChange={field.onChange}
-                                      defaultValue={field.value}
-                                      className="space-y-4"
-                                    >
-                                      {addresses.map((address) => {
-                                        return (
-                                          <div
-                                            key={address.id}
-                                            className="cursor-pointer h-[58px] flex items-center space-x-3 p-4 border border-[#dcdcdc] rounded-[8px]"
-                                          >
-                                            <RadioGroupItem
-                                              value={address.id}
-                                              id={address.id}
-                                              className="mr-[31px] size-5 border-[#49454F] border-[2px] data-[state=checked]:border-[#FF385C]"
-                                            />
-                                            <Label
-                                              htmlFor={address.id}
-                                              className="text-base font-normal flex-1 text-[#000]"
+                        {deliveryType === 1 && (
+                          <AccordionItem value="address" className="mb-5 pb-0">
+                            <AccordionTrigger className="mb-5 px-5 py-3 items-center hover:no-underline text-left bg-[#F7F8F7]">
+                              <span className="text-lg font-medium">
+                                {t("Address")}
+                              </span>
+                            </AccordionTrigger>
+                            <AccordionContent className="px-0 pb-0">
+                              <FormField
+                                control={form.control}
+                                name="address_id"
+                                render={({ field }) => (
+                                  <FormItem className="mt-4">
+                                    <FormControl>
+                                      <RadioGroup
+                                        onValueChange={field.onChange}
+                                        defaultValue={field.value}
+                                        className="space-y-4"
+                                      >
+                                        {addresses.map((address) => {
+                                          return (
+                                            <div
+                                              key={address.id}
+                                              className="cursor-pointer h-[58px] flex items-center space-x-3 p-4 border border-[#dcdcdc] rounded-[8px]"
                                             >
-                                              {address.address}
-                                            </Label>
-                                          </div>
-                                        );
-                                      })}
+                                              <RadioGroupItem
+                                                value={address.id}
+                                                id={address.id}
+                                                className="mr-[31px] size-5 border-[#49454F] border-[2px] data-[state=checked]:border-[#FF385C]"
+                                              />
+                                              <Label
+                                                htmlFor={address.id}
+                                                className="text-base font-normal flex-1 text-[#000]"
+                                              >
+                                                {address.address}
+                                              </Label>
+                                            </div>
+                                          );
+                                        })}
 
-                                      <AddressForm />
-                                    </RadioGroup>
-                                  </FormControl>
-                                  <FormMessage />
-                                </FormItem>
-                              )}
-                            />
-                          </AccordionContent>
-                        </AccordionItem>
-                      )}
-                      {deliveryType === 2 && (
-                        <AccordionItem value="address" className="mb-5 pb-0">
-                          <AccordionTrigger className="mb-5 px-5 py-3 items-center hover:no-underline text-left bg-[#F7F8F7]">
-                            <span className="text-lg font-medium">
-                              {t("Branches")}
-                            </span>
-                          </AccordionTrigger>
-                          <AccordionContent className="px-0 pb-0">
-                            <FormField
-                              control={form.control}
-                              name="branch_id"
-                              render={({ field }) => (
-                                <FormItem className="mt-4">
-                                  <FormControl>
-                                    <RadioGroup
-                                      onValueChange={field.onChange}
-                                      defaultValue={field.value}
-                                      className="space-y-4"
-                                    >
-                                      {storeAddresses.map((branch) => {
-                                        return (
-                                          <div
-                                            key={branch.id}
-                                            className="cursor-pointer h-[58px] flex items-center space-x-3 p-4 border border-[#dcdcdc] rounded-[8px]"
-                                          >
-                                            <RadioGroupItem
-                                              value={branch.id}
-                                              id={branch.id}
-                                              className="mr-[31px] size-5 border-[#49454F] border-[2px] data-[state=checked]:border-[#FF385C]"
-                                            />
-                                            <Label
-                                              htmlFor={branch.id}
-                                              className="text-base font-normal flex-1 text-[#000]"
+                                        <AddressForm />
+                                      </RadioGroup>
+                                    </FormControl>
+                                    <FormMessage />
+                                  </FormItem>
+                                )}
+                              />
+                            </AccordionContent>
+                          </AccordionItem>
+                        )}
+                        {deliveryType === 2 && (
+                          <AccordionItem value="address" className="mb-5 pb-0">
+                            <AccordionTrigger className="mb-5 px-5 py-3 items-center hover:no-underline text-left bg-[#F7F8F7]">
+                              <span className="text-lg font-medium">
+                                {t("Branches")}
+                              </span>
+                            </AccordionTrigger>
+                            <AccordionContent className="px-0 pb-0">
+                              <FormField
+                                control={form.control}
+                                name="branch_id"
+                                render={({ field }) => (
+                                  <FormItem className="mt-4">
+                                    <FormControl>
+                                      <RadioGroup
+                                        onValueChange={field.onChange}
+                                        defaultValue={field.value}
+                                        className="space-y-4"
+                                      >
+                                        {storeAddresses.map((branch) => {
+                                          return (
+                                            <div
+                                              key={branch.id}
+                                              className="cursor-pointer h-[58px] flex items-center space-x-3 p-4 border border-[#dcdcdc] rounded-[8px]"
                                             >
-                                              {branch.address_ru}
-                                            </Label>
-                                          </div>
-                                        );
-                                      })}
-                                    </RadioGroup>
-                                  </FormControl>
-                                  <FormMessage />
-                                </FormItem>
-                              )}
-                            />
-                          </AccordionContent>
-                        </AccordionItem>
-                      )}
-                    </Accordion>
+                                              <RadioGroupItem
+                                                value={branch.id}
+                                                id={branch.id}
+                                                className="mr-[31px] size-5 border-[#49454F] border-[2px] data-[state=checked]:border-[#FF385C]"
+                                              />
+                                              <Label
+                                                htmlFor={branch.id}
+                                                className="text-base font-normal flex-1 text-[#000]"
+                                              >
+                                                {branch.address_ru}
+                                              </Label>
+                                            </div>
+                                          );
+                                        })}
+                                      </RadioGroup>
+                                    </FormControl>
+                                    <FormMessage />
+                                  </FormItem>
+                                )}
+                              />
+                            </AccordionContent>
+                          </AccordionItem>
+                        )}
+                      </Accordion>
+                    </div>
                   </div>
-                </div>
 
-                {/* Right Column - Order Summary (Sticky) */}
-                <div className="max-w-[622px] w-full">
-                  <div className="sticky top-8">
-                    <Aside {...{deliveryPriceStandard, address, loading, cashbackAmount, setCashbackAmount}}/>
+                  {/* Right Column - Order Summary (Sticky) */}
+                  <div className="max-w-[622px] w-full">
+                    <div className="sticky top-8">
+                      <Aside
+                        {...{
+                          deliveryPriceStandard,
+                          address,
+                          loading,
+                          cashbackAmount,
+                          setCashbackAmount,
+                        }}
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
-      </form>
-    </Form>
+          </section>
+        </form>
+      </Form>
+    </div>
   );
 }

@@ -20,11 +20,8 @@ import { getWithoutPagination } from "@/lib/api/api";
 import { useSystem } from "@/context/system-context";
 import { useUser } from "@/context/user-context";
 import ProductVariationItem from "@/app/[locale]/products/detail/[slug]/ProductVariationItem";
-import OrderTogether from "./OrderTogether";
-import Lightbox from "yet-another-react-lightbox";
-import "yet-another-react-lightbox/styles.css";
-import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
-import "yet-another-react-lightbox/plugins/thumbnails.css";
+import { Gallery, Item } from "react-photoswipe-gallery";
+import "photoswipe/style.css";
 
 interface IProps {
   productData: Product | null;
@@ -45,8 +42,6 @@ const ProductTopMobile = (props: IProps) => {
   const [quantity, setQuantity] = useState(1);
   const [images, setImages] = useState([]);
   const [variations, setVariations] = useState<any>(null);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [lightboxIndex, setLightboxIndex] = useState(0);
 
   useEffect(() => {
     loadVariations();
@@ -196,7 +191,7 @@ const ProductTopMobile = (props: IProps) => {
       alt: name,
     })) || [];
   return (
-    <div>
+    <div className="min-md:hidden mb-5">
       <h1 className="text-sm font-semibold text-[#1a1a1a] leading-tight mb-2.5 min-[1000px]:hidden">
         {name}
       </h1>
@@ -214,32 +209,48 @@ const ProductTopMobile = (props: IProps) => {
           <Favorite item={productData} />
 
           {/* Main Product Image Carousel */}
-          <div className="flex justify-center">
-            {images && (
-              <Swiper
-                className="w-full [&_.swiper-pagination-bullet-active]:!bg-[#ff385c] [&_.swiper-pagination-bullet]:border [&_.swiper-pagination-bullet]:border-[#575656] [&_.swiper-pagination-bullet]:!bg-white"
-                pagination={true}
-                modules={[Navigation, Pagination]}
-              >
-                {images.map((img, idx) => (
-                  <SwiperSlide key={idx}>
-                    <Image
-                      src={img.src}
-                      alt={name}
-                      width={334}
-                      height={316}
-                      className="h-[300px] object-contain cursor-pointer"
-                      priority={idx === 0}
-                      onClick={() => {
-                        setLightboxIndex(idx);
-                        setLightboxOpen(true);
-                      }}
-                    />
-                  </SwiperSlide>
-                ))}
-              </Swiper>
-            )}
-          </div>
+          <Gallery>
+            <div className="flex justify-center">
+              {images && (
+                <Swiper
+                  className="w-full [&_.swiper-pagination-bullet-active]:!bg-[#ff385c] [&_.swiper-pagination-bullet]:border [&_.swiper-pagination-bullet]:border-[#575656] [&_.swiper-pagination-bullet]:!bg-white"
+                  pagination={true}
+                  modules={[Navigation, Pagination]}
+                >
+                  {images.map((img, idx) => (
+                    <SwiperSlide key={idx}>
+                      <Item
+                        key={idx}
+                        original={img.src}
+                        thumbnail={img.src}
+                        width={334}
+                        height={316}
+                      >
+                        {({ ref, open }) => {
+                          return (
+                            <Image
+                              ref={ref as any}
+                              onClick={open}
+                              src={img.src}
+                              alt={name}
+                              width={334}
+                              height={316}
+                              className="h-[300px] object-contain cursor-pointer mx-auto"
+                              priority={idx === 0}
+                              // onClick={() => {
+                              //   setLightboxIndex(idx);
+                              //   setLightboxOpen(true);
+                              // }}
+                            />
+                          );
+                        }}
+                      </Item>
+                    </SwiperSlide>
+                  ))}
+                </Swiper>
+              )}
+            </div>
+          </Gallery>
         </div>
       </div>
 
@@ -327,7 +338,7 @@ const ProductTopMobile = (props: IProps) => {
         {/*</button>*/}
       </div>
 
-      <div>
+      <div className="pb-5 border-b border-[#E4E7E9]">
         {options.length > 1 && (
           <>
             {options.map((option, i) => {
@@ -392,17 +403,20 @@ const ProductTopMobile = (props: IProps) => {
               </div>
             );
           })}
-      </div>
 
-      {lightboxOpen && (
-        <Lightbox
-          open={lightboxOpen}
-          close={() => setLightboxOpen(false)}
-          slides={lightboxSlides}
-          index={lightboxIndex}
-          plugins={[Thumbnails]}
-        />
-      )}
+        {get(productData, "translate.details") && (
+          <div
+            className="editor-content [&_li]:!text-[14px]"
+            dangerouslySetInnerHTML={{
+              __html: get(
+                productData,
+                "translate.details",
+                "There is no description"
+              ),
+            }}
+          ></div>
+        )}
+      </div>
     </div>
   );
 };
