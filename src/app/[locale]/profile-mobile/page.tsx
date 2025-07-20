@@ -1,19 +1,27 @@
+"use client"
 import FooterMobile from '@/components/footer/footer-mobile'
+import { useUser } from '@/context/user-context'
 import { Link } from '@/i18n/navigation'
+import { get } from 'lodash'
 import { ChevronRight, LogOut } from 'lucide-react'
 import { useTranslations } from 'next-intl'
+import Image from 'next/image'
 import React from 'react'
 
 const ProfileMobile = () => {
+    const { user } = useUser()
+
     const t = useTranslations()
     return (
         <div className=''>
             <div className='flex gap-2.5 items-center bg-primary px-4 py-[13px]'>
-                <div className='size-12 bg-white rounded-full'></div>
+                <div className='size-12 bg-white rounded-full overflow-hidden'>
+                    <Image src={get(user, "file.thumbnails.normal.src", "/images/avatar-fallback.png")} alt='Avatar' width={48} height={48} className='rounded-full object-cover' />
+                </div>
 
                 <div>
-                    <p className='mb-[5px] text-[21px] font-bold text-white leading-none'>Avaz Jalilov</p>
-                    <p className='text-sm leading-none text-white'>+ 99897 123 4564</p>
+                    <p className='mb-[5px] text-[21px] font-bold text-white leading-none'>{get(user, "name")}</p>
+                    <p className='text-sm leading-none text-white'>{get(user, "phone")}</p>
                 </div>
             </div>
 
