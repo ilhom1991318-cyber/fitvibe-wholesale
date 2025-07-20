@@ -153,5 +153,8 @@
   "Address deleted successfully": "Manzil muvaffaqiyatli o'chirildi",
   "Failed to delete address": "Manzilni o'chirishda xatolik",
   "Please select a location in Uzbekistan": "Iltimos, O'zbekistondagi joylashuvni tanlang",
-  "Profile updated successfully": "Profil muvaffaqiyatli yangilandi"
+  "Profile updated successfully": "Profil muvaffaqiyatli yangilandi",
+  "Settings": "Sozlamalar",
+  "Language": "Til",
+  "Feedback": "Fikr-mulohaza"
 }

@@ -153,5 +153,8 @@
   "Address deleted successfully": "Адрес успешно удален",
   "Failed to delete address": "Не удалось удалить адрес",
   "Please select a location in Uzbekistan": "Пожалуйста, выберите местоположение в Узбекистане",
-  "Profile updated successfully": "Профиль успешно обновлен"
+  "Profile updated successfully": "Профиль успешно обновлен",
+  "Settings": "Настройки",
+  "Language": "Язык",
+  "Feedback": "Обратная связь"
 }
