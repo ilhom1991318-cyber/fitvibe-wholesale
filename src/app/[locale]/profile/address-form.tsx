@@ -1,4 +1,5 @@
-import { z } from "zod";
+"use client";
+
 import React, { useState, useEffect } from "react";
 import {
   Dialog,
@@ -36,6 +37,7 @@ import { toast } from "react-toastify";
 import { getAll } from "@/lib/api/api";
 import { Address, useSystem } from "@/context/system-context";
 import { useTranslations } from "next-intl";
+import * as z from "zod";
 import axios from "axios";
 
 const formSchema = z.object({
@@ -126,7 +128,7 @@ const AddressForm = ({ onSuccess = () => {} }: IProps) => {
     setLoading(true);
     try {
       await api.post("/profile/addresses", values);
-      toast.success("Address added successfully!");
+      toast.success(t("Address added successfully"));
       const token = localStorage.getItem("token");
       getAll<Address>("/profile/addresses", {
         headers: {
@@ -149,7 +151,7 @@ const AddressForm = ({ onSuccess = () => {} }: IProps) => {
     } catch (error) {
       console.error("Error creating address:", error);
       const errorMessage =
-        error.response?.data?.message || "Failed to add address";
+        error.response?.data?.message || t("Failed to add address");
       toast.error(errorMessage);
     } finally {
       setLoading(false);
@@ -207,14 +209,14 @@ const AddressForm = ({ onSuccess = () => {} }: IProps) => {
         </DialogTrigger>
         <DialogContent className="z-50">
           <DialogHeader>
-            <DialogTitle>Add New Address</DialogTitle>
+            <DialogTitle>{t("Add New Address")}</DialogTitle>
             <Form {...form}>
               <form
                 onSubmit={form.handleSubmit(onSubmit)}
                 className="space-y-6"
               >
                 <div>
-                  <Label htmlFor="map">Select Location</Label>
+                  <Label htmlFor="map">{t("Select Location")}</Label>
 
 
                   <div className='mt-5 mb-5'>
@@ -223,7 +225,7 @@ const AddressForm = ({ onSuccess = () => {} }: IProps) => {
                         name="region_id"
                         render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Region</FormLabel>
+                              <FormLabel>{t("Region")}</FormLabel>
                               <FormControl>
                                 <Select
                                     onValueChange={(val) => {
@@ -241,7 +243,7 @@ const AddressForm = ({ onSuccess = () => {} }: IProps) => {
                                     value={field.value?.toString()}
                                 >
                                   <SelectTrigger className="w-full">
-                                    <SelectValue placeholder="Select region" />
+                                    <SelectValue placeholder={t("Select region")} />
                                   </SelectTrigger>
                                   <SelectContent>
                                     {regions.map((region) => (
@@ -281,9 +283,9 @@ const AddressForm = ({ onSuccess = () => {} }: IProps) => {
                   name="address"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Address</FormLabel>
+                      <FormLabel>{t("Address")}</FormLabel>
                       <FormControl>
-                        <Input placeholder="Your address" {...field} />
+                        <Input placeholder={t("Your address")} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -296,7 +298,7 @@ const AddressForm = ({ onSuccess = () => {} }: IProps) => {
                     className="w-full"
                     disabled={loading}
                 >
-                  {loading ? "Adding..." : "Submit"}
+                  {loading ? t("Adding") : t("Submit")}
                 </Button>
               </form>
             </Form>
