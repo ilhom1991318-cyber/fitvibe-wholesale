@@ -21,7 +21,7 @@ const FooterMobile = () => {
           <House size={20} className="mb-[3px]" />
           <span className="text-xs">{t("Home")}</span>
         </Link>
-        <Link href={"/"} className="flex flex-col items-center">
+        <Link href={"/products"} className="flex flex-col items-center">
           <Search size={20} className="mb-[3px]" />
           <span className="text-xs">{t("Explore")}</span>
         </Link>
