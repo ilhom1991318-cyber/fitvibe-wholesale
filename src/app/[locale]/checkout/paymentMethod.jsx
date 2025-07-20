@@ -36,18 +36,19 @@ const PaymentMethod = ({ form }) => {
                   <RadioGroup
                     onValueChange={field.onChange}
                     defaultValue={field.value}
-                    className="max-w-max w-full p-6 flex border border-[#E4E7E9] rounded-[8px]"
+                    className="max-w-max w-full p-6 flex border border-[#E4E7E9] rounded-[8px] max-md:p-3"
                   >
-                    <div className="w-[160px] mr-0 flex flex-col items-center space-x-2">
+                    <div className="w-[160px] mr-0 flex flex-col items-center space-x-2 max-md:w-[120px]">
                       <Label
                         htmlFor="cash"
-                        className="mb-4 flex flex-col items-center text-sm font-medium text-[#191C1F] cursor-pointer"
+                        className="mb-4 flex flex-col items-center text-sm font-medium text-[#191C1F] cursor-pointer max-md:mb-2"
                       >
                         <Image
                           src="/icons/cash.svg"
                           width={50}
                           height={40}
                           alt="Payme"
+                          className="max-md:size-[30px]"
                         />
                         <span>Наличные</span>
                       </Label>

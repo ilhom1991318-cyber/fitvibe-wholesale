@@ -191,20 +191,16 @@ export default function CheckoutPage() {
     <div>
       <div className="sticky top-0 w-full z-10 min-[1100px]:hidden flex gap-6 items-center p-[13px_16px] bg-primary">
         <ArrowLeft size={24} color="white" onClick={() => router.back()} />
-        <h2 className="text-base font-bold text-white">Checkout</h2>
+        <h2 className="text-base font-bold text-white">{t("Checkout")}</h2>
       </div>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <section className="pt-7.5">
             <div className="min-h-screen bg-white">
               <div className="container mx-auto px-4 py-8">
-                <div className="flex gap-12">
+                <div className="flex gap-12 max-[900px]:flex-col">
                   {/* Left Column - Form */}
                   <div className="grow">
-                    <h1 className="text-[32px] font-bold mb-7.5">
-                      {t("Checkout")}
-                    </h1>
-
                     <div className="space-y-6">
                       <Accordion
                         type="multiple"
@@ -321,7 +317,7 @@ export default function CheckoutPage() {
                   </div>
 
                   {/* Right Column - Order Summary (Sticky) */}
-                  <div className="max-w-[622px] w-full">
+                  <div className="max-w-[622px] w-full max-[900px]:max-w-full">
                     <div className="sticky top-8">
                       <Aside
                         {...{
