@@ -87,7 +87,7 @@ const Page = () => {
 
   const onSubmit = (data: ProfileFormData) => {
     updateUser(data).then(() => {
-      toast.success("Profile updated successfully");
+      toast.success(t("Profile updated successfully"));
     });
   };
 
@@ -111,13 +111,13 @@ const Page = () => {
         ),
       });
 
-      toast.success("Address deleted successfully");
+      toast.success(t("Address deleted successfully"));
       setDeleteModalOpen(false);
       setAddressToDelete(null);
     } catch (error) {
       console.error("Error deleting address:", error);
       const errorMessage =
-        error.response?.data?.message || "Failed to delete address";
+        error.response?.data?.message || t("Failed to delete address");
       toast.error(errorMessage);
     } finally {
       setDeleteLoading(false);
@@ -390,7 +390,7 @@ const Page = () => {
               onClick={handleDeleteConfirm}
               disabled={deleteLoading}
             >
-              {deleteLoading ? "Deleting" : "Delete"}
+              {deleteLoading ? t("Deleting") : t("Delete")}
             </Button>
           </DialogFooter>
         </DialogContent>

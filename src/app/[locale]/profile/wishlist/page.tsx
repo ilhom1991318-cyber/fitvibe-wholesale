@@ -4,12 +4,14 @@ import React, { useEffect, useState } from "react";
 import ProductCard from "../../products/components/product-card";
 import { getAll } from "@/lib/api/api";
 import { useSystem } from "@/context/system-context";
+import { useTranslations } from "next-intl";
 
 const WishlistPage = () => {
   const { system } = useSystem();
   const favorites = system.favorites || [];
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const t = useTranslations();
 
   // favorites o‘zgarsa, productlarni olish
   useEffect(() => {
@@ -47,7 +49,7 @@ const WishlistPage = () => {
   if (!products.length) {
     return (
       <div className="pb-16 text-center text-gray-400 text-lg">
-        Wishlist bo‘sh
+        {t("Wishlist empty")}
       </div>
     );
   }

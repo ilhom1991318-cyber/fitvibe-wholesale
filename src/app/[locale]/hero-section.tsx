@@ -16,7 +16,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { getBanners } from "@/lib/api/banners";
 import { Banner, BannerFile } from "@/types/banners";
 import Autoplay from "embla-carousel-autoplay";
+import { useTranslations } from "next-intl";
 import { get } from "lodash";
+
 import Link from "next/link";
 
 const getBannerImage = (banner: Banner, locale: string, isMobile: boolean) => {
@@ -62,9 +64,12 @@ const HeroSection = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [windowWidth, setWindowWidth] = useState(0);
+  const [current, setCurrent] = useState(0);
+  const [count, setCount] = useState(0);
 
   const params = useParams();
   const locale = typeof params?.locale === "string" ? params.locale : "ru";
+  const t = useTranslations();
 
   // Track window width for mobile detection
   useEffect(() => {
@@ -80,10 +85,10 @@ const HeroSection = () => {
       .then((res) => setBanners(res.data))
       .catch((err) => {
         console.error(err);
-        setError("Failed to load banners.");
+        setError(t("Failed to load banners"));
       })
       .finally(() => setLoading(false));
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     if (!api) return;
@@ -145,8 +150,8 @@ const HeroSection = () => {
 
   if (!banners.length) {
     return (
-      <section className="h-[622px] flex items-center justify-center max-md:h-[200px]">
-        <span>No banners found</span>
+      <section className="h-[622px] flex items-center justify-center">
+        <span>{t("No banners found")}</span>
       </section>
     );
   }
@@ -190,8 +195,8 @@ const HeroSection = () => {
                         quality={100}
                       />
                     ) : (
-                      <div className="w-full h-[622px] bg-gray-200 flex items-center justify-center max-md:h-[200px]">
-                        No image
+                      <div className="w-full h-[622px] bg-gray-200 flex items-center justify-center">
+                        {t("No image")}
                       </div>
                     )}
                   </Link>
@@ -208,8 +213,8 @@ const HeroSection = () => {
                         quality={100}
                       />
                     ) : (
-                      <div className="w-full h-[622px] bg-gray-200 flex items-center justify-center max-md:h-[200px]">
-                        No image
+                      <div className="w-full h-[622px] bg-gray-200 flex items-center justify-center">
+                        {t("No image")}
                       </div>
                     )}
                   </>
