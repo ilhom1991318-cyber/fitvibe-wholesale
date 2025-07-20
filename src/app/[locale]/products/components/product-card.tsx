@@ -165,7 +165,7 @@ const ProductCard = ({
         )}
 
         {item.shelf_life && (
-            <div style={{maxWidth: "calc(100% - 40px)"}} className="absolute bottom-[-15px] left-[20px] flex items-center gap-1 bg-red-500 text-white text-[11px] font-semibold px-2 py-1 rounded-md animate-pulse">
+            <div style={{maxWidth: "calc(100% - 40px)"}} className="absolute bottom-[-15px] left-[20px] flex items-center gap-1 bg-third text-white text-[11px] font-semibold px-2 py-1 rounded-md animate-pulse">
               <Clock className="h-3 w-3 min-w-3" />
               <span>Срок на подходе {helpers.formatDate(item.shelf_life)}</span>
             </div>
