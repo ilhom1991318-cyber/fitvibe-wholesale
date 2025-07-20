@@ -60,10 +60,10 @@ const ProfileMobile = () => {
                     <Link href='/profile-mobile/language' className='py-2.5 flex items-center justify-between text-[21px] font-medium'>
                         <span>{t("Language")}</span> <ChevronRight /> </Link>
                 </div>
-                <div className='mb-2.5'>
+                {/* <div className='mb-2.5'>
                     <Link href='/profile-mobile/feedback' className='py-2.5 flex items-center justify-between text-[21px] font-medium'>
                         <span>{t("Feedback")}</span> <ChevronRight /> </Link>
-                </div>
+                </div> */}
                 <div className='mb-2.5'>
                     <button className='py-2.5 flex items-center gap-[15px] justify-between text-[21px] font-medium text-[#ff385c] cursor-pointer'>
                         <LogOut className='rotate-180' /> <span>{t("Log out")}</span>
