@@ -13,7 +13,7 @@ import { useRouter } from "next/navigation";
 import api from "@/lib/api/axios";
 import { toast } from "react-toastify";
 import { getWithoutPagination } from "@/lib/api/api";
-import {Clock} from "lucide-react";
+import { Clock } from "lucide-react";
 
 type CartItem = {
   product_id: number;
@@ -126,7 +126,7 @@ const ProductCard = ({
           };
         });
       })
-      .catch(() => {});
+      .catch(() => { });
   };
 
   return (
@@ -152,7 +152,7 @@ const ProductCard = ({
         href={`/products/detail/${get(item, "slug")}`}
         className={"product-card__link"}
       ></Link>
-      <div className="relative p-2.5 pr-[11px]">
+      <div className="product-image-wrapper relative p-2.5 pr-[11px]">
         {is_active_promotion_group && (
           <Badge
             className={cn(
@@ -165,10 +165,10 @@ const ProductCard = ({
         )}
 
         {item.shelf_life && (
-            <div style={{maxWidth: "calc(100% - 40px)"}} className="absolute bottom-[-15px] left-[20px] flex items-center gap-1 bg-third text-white text-[11px] font-semibold px-2 py-1 rounded-md animate-pulse">
-              <Clock className="h-3 w-3 min-w-3" />
-              <span>Срок на подходе {helpers.formatDate(item.shelf_life)}</span>
-            </div>
+          <div style={{ maxWidth: "calc(100% - 40px)" }} className="absolute bottom-[-15px] left-[20px] flex items-center gap-1 bg-third text-white text-[11px] font-semibold px-2 py-1 rounded-md animate-pulse">
+            <Clock className="h-3 w-3 min-w-3" />
+            <span>Срок на подходе {helpers.formatDate(item.shelf_life)}</span>
+          </div>
         )}
 
         {item && <Favorite item={item} />}
@@ -232,9 +232,8 @@ const ProductCard = ({
           {quantity > 0 && (
             <div
               onClick={handleClickOnCart}
-              className={`${
-                onCart ? "--active" : ""
-              } product-add-to-bag w-[42px] h-[42px] cursor-pointer !p-0 rounded-full max-md:size-[30px]`}
+              className={`${onCart ? "--active" : ""
+                } product-add-to-bag w-[42px] h-[42px] cursor-pointer !p-0 rounded-full max-md:size-[30px]`}
             >
               <Image
                 src={"/icons/bag.svg"}
