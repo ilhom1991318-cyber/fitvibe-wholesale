@@ -5,13 +5,11 @@ import { useTranslations } from "next-intl";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import get from "lodash/get";
-import { useSystem } from "@/context/system-context";
 import { cn } from "@/lib/utils";
 
 const ShopByCategory = ({ locale }) => {
   const t = useTranslations("");
   const [categories, setCategories] = useState([]);
-  const { setSystem } = useSystem();
 
   const loadCategories = () => {
     axios
@@ -21,14 +19,9 @@ const ShopByCategory = ({ locale }) => {
       .then(({ data }) => {
         const items = data.data;
         setCategories(items);
-        setSystem((prev) => {
-          return {
-            ...prev,
-            parent_categories: items,
-          };
-        });
+
       })
-      .catch((error) => {});
+      .catch((error) => { });
   };
   useEffect(() => {
     loadCategories();

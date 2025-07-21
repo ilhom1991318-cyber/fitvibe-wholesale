@@ -5,6 +5,7 @@ import { getAll, getWithoutPagination } from "@/lib/api/api";
 import { User } from "@/types/user";
 import { useEffect } from "react";
 import { Address, useSystem } from "@/context/system-context";
+import axios from "axios";
 
 type CartItem = {
   product_id: number;
@@ -35,6 +36,26 @@ export default function UserInitializer() {
       });
   }, []);
 
+  const loadCategories = () => {
+    axios
+      .get(
+        `${process.env.NEXT_PUBLIC_API_URL}/categories?include=file&sort=sort&root=1&_f=json`
+      )
+      .then(({ data }) => {
+        const items = data.data;
+        setSystem((prev) => {
+          return {
+            ...prev,
+            parent_categories: items,
+          };
+        });
+      })
+      .catch((error) => { });
+  };
+  useEffect(() => {
+    loadCategories();
+  }, []);
+
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (user) {
@@ -54,7 +75,7 @@ export default function UserInitializer() {
             };
           });
         })
-        .catch(() => {});
+        .catch(() => { });
 
       getAll<Address>("/profile/addresses", {
         headers: {
@@ -69,7 +90,7 @@ export default function UserInitializer() {
             };
           });
         })
-        .catch(() => {});
+        .catch(() => { });
     }
   }, [user]);
 
