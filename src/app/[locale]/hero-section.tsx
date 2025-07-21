@@ -64,8 +64,6 @@ const HeroSection = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [windowWidth, setWindowWidth] = useState(0);
-  const [current, setCurrent] = useState(0);
-  const [count, setCount] = useState(0);
 
   const params = useParams();
   const locale = typeof params?.locale === "string" ? params.locale : "ru";

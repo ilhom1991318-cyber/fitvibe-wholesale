@@ -28,11 +28,14 @@ const ProductsMobile = () => {
 
                 <h4>{t('Shop by category')}</h4>
 
-                <CategoryFilter
-                    items={parent_categories}
-                    {...{ activeCategory, setActiveCategory }}
-                />
 
+            </div>
+            <CategoryFilter
+                items={parent_categories}
+                {...{ activeCategory, setActiveCategory }}
+            />
+
+            <div className="container">
                 <div className='my-[15px] h-[1px] bg-[#e4e7e9]'></div>
             </div>
 
