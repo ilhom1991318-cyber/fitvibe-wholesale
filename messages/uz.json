@@ -89,6 +89,7 @@
   "Availability": "Mavjudligi",
   "Load more": "Yana yuklash",
   "No results": "Natijalar topilmadi",
+  "Results": "Natijalar",
   "more": "yana",
   "All categories": "Barcha kategoryiyalar",
   "Price": "Narx",
@@ -157,5 +158,7 @@
   "Profile updated successfully": "Profil muvaffaqiyatli yangilandi",
   "Settings": "Sozlamalar",
   "Language": "Til",
-  "Feedback": "Fikr-mulohaza"
+  "Feedback": "Fikr-mulohaza",
+  "Clear all": "Barchasini tozalash",
+  "Loading": "Yuklanmoqda..."
 }

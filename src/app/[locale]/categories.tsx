@@ -14,12 +14,14 @@ type Props = {
   items?: Category[];
   activeCategory: number | string | null;
   setActiveCategory: (id: number | null) => void;
+  onCategoryChange?: (categoryId: number | null) => void;
 };
 
 const Categories = ({
   items = [],
   activeCategory,
   setActiveCategory,
+  onCategoryChange = () => { },
 }: Props) => {
   useEffect(() => {
     if (!activeCategory) {
@@ -42,12 +44,12 @@ const Categories = ({
           variant={activeCategory === category.id ? "default" : "outline"}
           onClick={() => {
             setActiveCategory(category.id);
+            onCategoryChange(category.id);
           }}
           className={`rounded-full px-[15px] py-2 text-[21px] leading-[1.5] font-normal transition-all duration-200 whitespace-nowrap cursor-pointer
-            ${
-              activeCategory === category.id
-                ? "bg-[#ff385c] hover:bg-[#ff385c] text-white border-[#00000080]"
-                : "bg-transparent hover:bg-gray-50 text-[#111111] border-gray-300 hover:border-gray-400"
+            ${activeCategory === category.id
+              ? "bg-[#ff385c] hover:bg-[#ff385c] text-white border-[#00000080]"
+              : "bg-transparent hover:bg-gray-50 text-[#111111] border-gray-300 hover:border-gray-400"
             }
             max-md:first:ml-5 max-md:text-[14px]
           `}

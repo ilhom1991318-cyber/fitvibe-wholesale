@@ -89,6 +89,7 @@
   "Availability": "Наличие",
   "Load more": "Показать ещё",
   "No results": "Нет результатов",
+  "Results": "Результаты",
   "more": "ещё",
   "All categories": "Все категории",
   "Price": "Цена",
@@ -157,5 +158,7 @@
   "Profile updated successfully": "Профиль успешно обновлен",
   "Settings": "Настройки",
   "Language": "Язык",
-  "Feedback": "Обратная связь"
+  "Feedback": "Обратная связь",
+  "Clear all": "Очистить все",
+  "Loading": "Загрузка..."
 }

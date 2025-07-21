@@ -1,4 +1,5 @@
 "use client";
+import { useUser } from "@/context/user-context";
 import { Link, usePathname } from "@/i18n/navigation";
 import { House, Search, ShoppingCart, User } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -7,6 +8,8 @@ import React from "react";
 const FooterMobile = () => {
   const t = useTranslations();
   const pathname = usePathname();
+  const { user } = useUser()
+
 
   if (pathname === "/auth") return null;
 
@@ -29,7 +32,7 @@ const FooterMobile = () => {
           <ShoppingCart size={20} className="mb-[3px]" />
           <span className="text-xs">{t("Cart")}</span>
         </Link>
-        <Link href={"/profile-mobile"} className="flex flex-col items-center">
+        <Link href={user ? "/profile-mobile" : "/auth"} className="flex flex-col items-center">
           <User size={20} className="mb-[3px]" />
           <span className="text-xs">{t("Profile")}</span>
         </Link>

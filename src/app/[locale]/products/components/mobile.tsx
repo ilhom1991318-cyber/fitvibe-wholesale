@@ -13,9 +13,11 @@ import { Product } from "@/types/products";
 import { useParams, useSearchParams } from "next/navigation";
 import { getProducts } from "@/lib/api/getProducts";
 import ProductCard from "./product-card";
-import axios from "axios";
 import { cn } from "@/lib/utils";
 import FilterModal from "@/components/FilterModal";
+import { getWithoutPagination } from "@/lib/api/api";
+import { Brend } from "@/types/brends";
+import { get } from "lodash";
 
 const ProductsMobile = () => {
     const router = useRouter();
@@ -32,6 +34,7 @@ const ProductsMobile = () => {
         last_page: 1,
         total: 1,
     });
+
     const [loading, setLoading] = useState(true);
     const [page, setPage] = useState(1);
     const [hasMore, setHasMore] = useState(true);
@@ -132,11 +135,48 @@ const ProductsMobile = () => {
         setIsFilterModalOpen(false);
     };
 
-    const handleApplyFilters = () => {
-        // Add logic to apply filters
-        console.log("Filters applied");
-        setIsFilterModalOpen(false);
+    const handleCategoryChange = (categoryId: number | null) => {
+        setActiveCategory(categoryId);
+
+        // Update the query parameter for category
+        const params = new URLSearchParams(searchParams.toString());
+        if (categoryId) {
+            params.set("filter[category_id]", categoryId.toString());
+        } else {
+            params.delete("filter[category_id]");
+        }
+        router.push(`?${params.toString()}`);
     };
+
+
+    useEffect(() => {
+        // Sync activeCategory with query parameters
+        const categoryId = searchParams.get("filter[category_id]");
+        setActiveCategory(categoryId ? parseInt(categoryId, 10) : null);
+    }, [searchParams]);
+
+    const [brands, setBrands] = useState<Brend[]>([]);
+
+    useEffect(() => {
+        // Fetch brands from the API
+        getWithoutPagination<Brend[]>("/brands?per_page=1000&sort=name_ru&t=1753094465489").then((response) => {
+
+            setBrands(response || []);
+        })
+            .catch((error) => {
+                console.error("Error fetching brands:", error);
+            });
+    }, []);
+
+    const selectedBrandIds = searchParams.get("filter[brand_ids]")?.split(",") || [];
+    const selectedBrands = brands.filter((brand) =>
+        selectedBrandIds.includes(brand.id.toString())
+    );
+
+
+    const selectedCategory = parent_categories.find(
+        (category) => category.id === activeCategory
+    )
 
     return (
         <div className="min-[1100px]:hidden">
@@ -146,13 +186,18 @@ const ProductsMobile = () => {
             </div>
 
             <div className="container !pt-2.5">
-                <h3 className="mb-[15px] text-[21px] font-bold">Sports</h3>
+                <h3 className="mb-[15px] text-[21px] font-bold">{get(selectedCategory, `name_${locale}`, t("All categories"))}</h3>
 
-                <h4>{t("Shop by category")}</h4>
+                <h4 className="mb-[15px] font-semibold text-base leading-[1]">
+                    {t("Shop by category")}
+                </h4>
             </div>
+
             <CategoryFilter
                 items={parent_categories}
-                {...{ activeCategory, setActiveCategory }}
+                activeCategory={activeCategory}
+                setActiveCategory={setActiveCategory}
+                onCategoryChange={handleCategoryChange}
             />
 
             <div className="container">
@@ -171,7 +216,7 @@ const ProductsMobile = () => {
                     </div>
 
                     <span className="font-medium text-sm text-[#141721]">
-                        123 Results
+                        {meta.total} {t("Results")}
                     </span>
 
                     <button
@@ -179,27 +224,46 @@ const ProductsMobile = () => {
                         onClick={handleOpenFilterModal}
                     >
                         <Funnel size={16} />
-                        <span>Filters</span>
+                        <span>{t("Filters")}</span>
                     </button>
                 </div>
 
                 <div className="flex items-center flex-wrap gap-[10px] pb-[15px] border-b">
-                    <button className="text-[#FF385C] font-medium text-sm">
-                        Clear all
+                    <button
+                        className="text-[#FF385C] font-medium text-sm"
+                        onClick={() => {
+                            const params = new URLSearchParams(searchParams.toString());
+                            params.delete("filter[brand_ids]");
+                            params.delete("filter[price]");
+                            router.push(`?${params.toString()}`);
+                        }}
+                    >
+                        {t("Clear all")}
                     </button>
 
-                    <button className="p-[10px_8px] flex items-center bg-[#F7F8F7] rounded-[20px]">
-                        <span className="text-[#111111] font-medium text-[12px]">
-                            Optimum Nutrition
-                        </span>
-                        <X size={16} className="ml-[8px]" />
-                    </button>
-                    <button className="p-[10px_8px] flex items-center bg-[#F7F8F7] rounded-[20px]">
-                        <span className="text-[#111111] font-medium text-[12px]">
-                            Ascending
-                        </span>
-                        <X size={16} className="ml-[8px]" />
-                    </button>
+                    {selectedBrands.map((brand) => (
+                        <button
+                            key={brand.id}
+                            className="p-[10px_8px] flex items-center bg-[#F7F8F7] rounded-[20px]"
+                            onClick={() => {
+                                const params = new URLSearchParams(searchParams.toString());
+                                const updatedBrandIds = selectedBrandIds.filter(
+                                    (id) => id !== brand.id.toString()
+                                );
+                                if (updatedBrandIds.length > 0) {
+                                    params.set("filter[brand_ids]", updatedBrandIds.join(","));
+                                } else {
+                                    params.delete("filter[brand_ids]");
+                                }
+                                router.push(`?${params.toString()}`);
+                            }}
+                        >
+                            <span className="text-[#111111] font-medium text-[12px]">
+                                {get(brand, `name_${locale}`, brand.name_ru)}
+                            </span>
+                            <X size={16} className="ml-[8px]" />
+                        </button>
+                    ))}
                 </div>
             </div>
 
@@ -228,7 +292,7 @@ const ProductsMobile = () => {
                     >
                         <RefreshCcw size={16} />
                         <span className="text-sm text-[#141721]">
-                            {loading ? "Loading..." : "Load more"}
+                            {loading ? t("Loading") : t("Load more")}
                         </span>
                     </button>
                 )}
@@ -240,7 +304,9 @@ const ProductsMobile = () => {
             <FilterModal
                 isOpen={isFilterModalOpen}
                 onClose={handleCloseFilterModal}
-                onApply={handleApplyFilters}
+                onApply={() => {
+                    setIsFilterModalOpen(false);
+                }}
             />
         </div>
     );
