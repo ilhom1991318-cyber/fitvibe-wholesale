@@ -9,8 +9,7 @@ import React from "react";
 const FooterMobile = () => {
   const t = useTranslations();
   const pathname = usePathname();
-  const { user } = useUser()
-
+  const { user } = useUser();
 
   if (pathname === "/auth") return null;
 
@@ -21,19 +20,44 @@ const FooterMobile = () => {
       }
     >
       <div className="flex justify-between pt-3 px-[28px] pb-3 text-[#888888]">
-        <Link href={"/"} className="flex flex-col items-center text-[#ff385c]">
+        {/* Home Link */}
+        <Link
+          href={"/"}
+          className={`flex flex-col items-center ${pathname === "/" ? "text-[#ff385c]" : ""
+            }`}
+        >
           <House size={20} className="mb-[3px]" />
           <span className="text-xs">{t("Home")}</span>
         </Link>
-        <Link href={"/categories"} className="flex flex-col items-center">
+
+        {/* Categories Link */}
+        <Link
+          href={"/categories"}
+          className={`flex flex-col items-center ${pathname.startsWith("/categories") ? "text-[#ff385c]" : ""
+            }`}
+        >
           <RiMenuSearchLine size={20} className="mb-[3px]" />
           <span className="text-xs">{t("Categories")}</span>
         </Link>
-        <Link href={"/shopping-cart"} className="flex flex-col items-center">
+
+        {/* Shopping Cart Link */}
+        <Link
+          href={"/shopping-cart"}
+          className={`flex flex-col items-center ${pathname.startsWith("/shopping-cart") ? "text-[#ff385c]" : ""
+            }`}
+        >
           <ShoppingCart size={20} className="mb-[3px]" />
           <span className="text-xs">{t("Cart")}</span>
         </Link>
-        <Link href={user ? "/profile-mobile" : "/auth"} className="flex flex-col items-center">
+
+        {/* Profile Link */}
+        <Link
+          href={user ? "/profile-mobile" : "/auth"}
+          className={`flex flex-col items-center ${pathname.startsWith(user ? "/profile-mobile" : "/auth")
+            ? "text-[#ff385c]"
+            : ""
+            }`}
+        >
           <User size={20} className="mb-[3px]" />
           <span className="text-xs">{t("Profile")}</span>
         </Link>
