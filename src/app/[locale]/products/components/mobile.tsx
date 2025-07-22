@@ -5,7 +5,6 @@ import { ArrowLeft, Funnel, RefreshCcw, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import React, { useEffect, useState } from "react";
 import CategoryFilter from "../../categories";
-import { useSystem } from "@/context/system-context";
 import FooterMobile from "@/components/footer/footer-mobile";
 import { TfiMenuAlt } from "react-icons/tfi";
 import { LayoutGrid } from "lucide-react";
@@ -15,19 +14,19 @@ import { getProducts } from "@/lib/api/getProducts";
 import ProductCard from "./product-card";
 import { cn } from "@/lib/utils";
 import FilterModal from "@/components/FilterModal";
-import { getWithoutPagination } from "@/lib/api/api";
-import { Brend } from "@/types/brends";
 import { get } from "lodash";
+import SelectedBrands from "./SelectedBrands";
+import { getCategoryBySlug } from "@/lib/api/getCategories";
+import { Category } from "@/types/categories";
 
 const ProductsMobile = () => {
     const router = useRouter();
     const t = useTranslations();
-    const { system } = useSystem();
-    const parent_categories = system.parent_categories;
-    const [activeCategory, setActiveCategory] = useState<number | null>(null);
+    const [categories, setCategories] = useState([]);
 
     const locale = useLocale();
 
+    const [activeCategory, setActiveCategory] = useState<Category | null>(null);
     const [products, setProducts] = useState<Product[]>([]);
     const [meta, setMeta] = useState({
         current_page: 1,
@@ -47,6 +46,18 @@ const ProductsMobile = () => {
     const price = searchParams.get("filter[price]");
     const sort = searchParams.get("sort");
     const categorySlug = params.slug;
+
+    useEffect(() => {
+        getCategoryBySlug(categorySlug, {
+            include: "children",
+        }).then((res) => {
+            setActiveCategory(res);
+            setCategories(res.children || []);
+
+        }).catch((error) => {
+            console.error("Error fetching category by slug:", error);
+        });
+    }, [categorySlug])
 
     useEffect(() => {
         setPage(1);
@@ -135,68 +146,31 @@ const ProductsMobile = () => {
         setIsFilterModalOpen(false);
     };
 
-    const handleCategoryChange = (categoryId: number | null) => {
-        setActiveCategory(categoryId);
+    const handleCategoryChange = (category: Category) => {
 
-        // Update the query parameter for category
-        const params = new URLSearchParams(searchParams.toString());
-        if (categoryId) {
-            params.set("filter[category_id]", categoryId.toString());
-        } else {
-            params.delete("filter[category_id]");
-        }
-        router.push(`?${params.toString()}`);
+        router.push(`/products/${category.slug}`);
     };
 
 
-    useEffect(() => {
-        // Sync activeCategory with query parameters
-        const categoryId = searchParams.get("filter[category_id]");
-        setActiveCategory(categoryId ? parseInt(categoryId, 10) : null);
-    }, [searchParams]);
 
-    const [brands, setBrands] = useState<Brend[]>([]);
-
-    useEffect(() => {
-        // Fetch brands from the API
-        getWithoutPagination<Brend[]>("/brands?per_page=1000&sort=name_ru&t=1753094465489").then((response) => {
-
-            setBrands(response || []);
-        })
-            .catch((error) => {
-                console.error("Error fetching brands:", error);
-            });
-    }, []);
-
-    const selectedBrandIds = searchParams.get("filter[brand_ids]")?.split(",") || [];
-    const selectedBrands = brands.filter((brand) =>
-        selectedBrandIds.includes(brand.id.toString())
-    );
-
-
-    const selectedCategory = parent_categories.find(
-        (category) => category.id === activeCategory
-    )
 
     return (
-        <div className="min-[1100px]:hidden">
+        <div className="min-[1100px]:hidden [&_.categories-subtitle]:hidden">
             <div className="sticky top-0 w-full z-10 p-[13px_16px] flex items-center gap-[15px] bg-primary">
                 <ArrowLeft size={24} color="white" onClick={() => router.back()} />
                 <HeaderSearch />
             </div>
 
             <div className="container !pt-2.5">
-                <h3 className="mb-[15px] text-[21px] font-bold">{get(selectedCategory, `name_${locale}`, t("All categories"))}</h3>
+                <h3 className="mb-[15px] text-[21px] font-bold">{get(activeCategory, `name_${locale}`, t("All categories"))}</h3>
 
-                <h4 className="mb-[15px] font-semibold text-base leading-[1]">
+                <h4 className="categories-subtitle mb-[15px] font-semibold text-base leading-[1]">
                     {t("Shop by category")}
                 </h4>
             </div>
 
             <CategoryFilter
-                items={parent_categories}
-                activeCategory={activeCategory}
-                setActiveCategory={setActiveCategory}
+                items={categories}
                 onCategoryChange={handleCategoryChange}
             />
 
@@ -228,43 +202,7 @@ const ProductsMobile = () => {
                     </button>
                 </div>
 
-                <div className="flex items-center flex-wrap gap-[10px] pb-[15px] border-b">
-                    <button
-                        className="text-[#FF385C] font-medium text-sm"
-                        onClick={() => {
-                            const params = new URLSearchParams(searchParams.toString());
-                            params.delete("filter[brand_ids]");
-                            params.delete("filter[price]");
-                            router.push(`?${params.toString()}`);
-                        }}
-                    >
-                        {t("Clear all")}
-                    </button>
-
-                    {selectedBrands.map((brand) => (
-                        <button
-                            key={brand.id}
-                            className="p-[10px_8px] flex items-center bg-[#F7F8F7] rounded-[20px]"
-                            onClick={() => {
-                                const params = new URLSearchParams(searchParams.toString());
-                                const updatedBrandIds = selectedBrandIds.filter(
-                                    (id) => id !== brand.id.toString()
-                                );
-                                if (updatedBrandIds.length > 0) {
-                                    params.set("filter[brand_ids]", updatedBrandIds.join(","));
-                                } else {
-                                    params.delete("filter[brand_ids]");
-                                }
-                                router.push(`?${params.toString()}`);
-                            }}
-                        >
-                            <span className="text-[#111111] font-medium text-[12px]">
-                                {get(brand, `name_${locale}`, brand.name_ru)}
-                            </span>
-                            <X size={16} className="ml-[8px]" />
-                        </button>
-                    ))}
-                </div>
+                <SelectedBrands />
             </div>
 
             <div className="container">

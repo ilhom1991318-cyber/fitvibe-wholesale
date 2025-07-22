@@ -12,15 +12,15 @@ type Category = {
 
 type Props = {
   items?: Category[];
-  activeCategory: number | string | null;
-  setActiveCategory: (id: number | null) => void;
-  onCategoryChange?: (categoryId: number | null) => void;
+  activeCategory?: number | string | null;
+  setActiveCategory?: (id: number | null) => void;
+  onCategoryChange?: (category: Category) => void;
 };
 
 const Categories = ({
   items = [],
-  activeCategory,
-  setActiveCategory,
+  activeCategory = null,
+  setActiveCategory = () => { },
   onCategoryChange = () => { },
 }: Props) => {
   useEffect(() => {
@@ -30,6 +30,7 @@ const Categories = ({
       }
     }
   }, [items]);
+
 
   return (
     <div
@@ -44,7 +45,7 @@ const Categories = ({
           variant={activeCategory === category.id ? "default" : "outline"}
           onClick={() => {
             setActiveCategory(category.id);
-            onCategoryChange(category.id);
+            onCategoryChange(category);
           }}
           className={`rounded-full px-[15px] py-2 text-[21px] leading-[1.5] font-normal transition-all duration-200 whitespace-nowrap cursor-pointer
             ${activeCategory === category.id

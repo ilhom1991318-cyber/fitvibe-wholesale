@@ -60,7 +60,6 @@ const HeaderSearch = () => {
     router.replace(`/products/?${params.toString()}`);
   };
 
-  console.log(showDropdown, results);
 
 
   return (

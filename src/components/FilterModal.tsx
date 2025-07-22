@@ -1,5 +1,6 @@
 import Filter from "@/app/[locale]/products/components/filter";
 import { Funnel } from "lucide-react";
+import { useParams } from "next/navigation";
 import React from "react";
 
 interface FilterModalProps {
@@ -9,8 +10,8 @@ interface FilterModalProps {
 }
 
 const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, onApply }) => {
-
-
+    const params = useParams<{ slug: string; locale: "uz" | "ru" | "en" }>();
+    const slug = params.slug;
     return (
         isOpen && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
@@ -20,7 +21,7 @@ const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, onApply }) =
                         <h4 className="font-semibold text-[21px]">Filters</h4>
                     </div>
                     <div className="max-h-[80vh] overflow-y-auto">
-                        <Filter className="max-w-full w-full h-full px-0 [&_.filter-title]:hidden" />
+                        <Filter slug={slug} className="max-w-full w-full h-full px-0 [&_.filter-title]:hidden" />
                     </div>
 
                     <div className="grid grid-cols-2 gap-4 mt-6">

@@ -14,7 +14,7 @@ import { useTranslations } from "next-intl";
 import { useLocale } from "next-intl";
 import { cn } from "@/lib/utils";
 
-const Filter = ({ className }: { className?: string }) => {
+const Filter = ({ className, slug }: { className?: string; slug?: string }) => {
   const t = useTranslations("");
   const locale = useLocale();
 
@@ -26,7 +26,7 @@ const Filter = ({ className }: { className?: string }) => {
         <AccordionItem value="item-1">
           <AccordionTrigger>{t("Categories")}</AccordionTrigger>
           <AccordionContent>
-            <Categories locale={locale as "uz" | "ru" | "en"} />
+            <Categories locale={locale as "uz" | "ru" | "en"} slug={slug} />
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-2">
