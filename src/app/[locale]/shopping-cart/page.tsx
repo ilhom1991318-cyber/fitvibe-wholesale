@@ -41,13 +41,13 @@ export default function ShoppingCartPage() {
             <span>({cartProducts.length.toString().padStart(2, "0")})</span>
           )}
         </h1>
-        <Button
-          variant="outline"
-          className="ml-auto bg-primary text-white text-sm rounded-[52px]"
-        >
-          <X className="!size-[21px]" size={21} />
-          Empty cart
-        </Button>
+        {/*<Button*/}
+        {/*  variant="outline"*/}
+        {/*  className="ml-auto bg-primary text-white text-sm rounded-[52px]"*/}
+        {/*>*/}
+        {/*  <X className="!size-[21px]" size={21} />*/}
+        {/*  Empty cart*/}
+        {/*</Button>*/}
       </div>
       <div className="container !py-8 max-[1100px]:!py-2.5">
         <h1 className="text-2xl font-bold text-[#1a1a1a] mb-8 max-[1100px]:hidden">
