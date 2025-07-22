@@ -30,7 +30,7 @@ const Categories = async () => {
         <div>
             <HeaderMobile />
             <div className='container'>
-                <h1 className='mt-4 mb-8 text-[20px] font-bold leading-[1]'>Shop by category</h1>
+                <h1 className='mt-4 mb-8 text-[20px] font-bold leading-[1]'>Товары по категориям</h1>
                 <Accordion
                     type="single"
                     collapsible
@@ -40,11 +40,11 @@ const Categories = async () => {
                     {
                         get(categories, 'data', []).map((category) => {
 
-                            return <AccordionItem key={category.id} value={`item-${category.id}`} className='pb-5'>
+                            return <AccordionItem key={category.id} value={`item-${category.id}`} className='pb-8'>
                                 <AccordionTrigger>
-                                    <div className='flex items-center gap-2'>
+                                    <div className='flex items-center gap-5'>
                                         {get(category, `file.thumbnails.normal.src`) && <Image src={get(category, `file.thumbnails.normal.src`)} alt={get(category, `name_${locale}`, "Icon")} width={24} height={24} />}
-                                        <p className='text-base'>{get(category, `name_${locale}`)}</p>
+                                        <p className='text-base font-medium'>{get(category, `name_${locale}`)}</p>
                                     </div>
                                 </AccordionTrigger>
                                 <AccordionContent className="pt-3 pl-12 flex flex-col gap-4 text-balance">
