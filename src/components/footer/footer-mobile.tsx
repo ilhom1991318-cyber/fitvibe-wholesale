@@ -1,7 +1,8 @@
 "use client";
 import { useUser } from "@/context/user-context";
 import { Link, usePathname } from "@/i18n/navigation";
-import { House, Search, ShoppingCart, User } from "lucide-react";
+import { House, ShoppingCart, User } from "lucide-react";
+import { RiMenuSearchLine } from "react-icons/ri";
 import { useTranslations } from "next-intl";
 import React from "react";
 
@@ -24,9 +25,9 @@ const FooterMobile = () => {
           <House size={20} className="mb-[3px]" />
           <span className="text-xs">{t("Home")}</span>
         </Link>
-        <Link href={"/products"} className="flex flex-col items-center">
-          <Search size={20} className="mb-[3px]" />
-          <span className="text-xs">{t("Explore")}</span>
+        <Link href={"/categories"} className="flex flex-col items-center">
+          <RiMenuSearchLine size={20} className="mb-[3px]" />
+          <span className="text-xs">{t("Categories")}</span>
         </Link>
         <Link href={"/shopping-cart"} className="flex flex-col items-center">
           <ShoppingCart size={20} className="mb-[3px]" />
