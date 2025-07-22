@@ -34,7 +34,7 @@ const SelectedBrands = () => {
     );
 
     return (
-        <div>
+        <div className={selectedBrands.length > 0 ? 'mt-[15px]' : ''}>
             <div className="flex items-center flex-wrap gap-[10px] pb-[15px] border-b">
                 {selectedBrands.length > 0 && (
                     <button

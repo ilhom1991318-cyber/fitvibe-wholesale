@@ -177,7 +177,7 @@ const ProductsMobile = () => {
             <div className="container">
                 <div className="my-[15px] h-[1px] bg-[#e4e7e9]"></div>
 
-                <div className="mb-[15px] flex items-center gap-[15px]">
+                <div className="flex items-center gap-[15px]">
                     <div
                         className="size-[37px] flex items-center justify-center rounded-full bg-[#f7f8f7] cursor-pointer"
                         onClick={handleIconToggle} // Add click handler
