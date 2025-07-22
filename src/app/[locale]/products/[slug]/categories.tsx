@@ -1,19 +1,18 @@
 import { getCategoryBySlug } from "@/lib/api/getCategories";
 import { cn } from "@/lib/utils";
-import { Category } from "@/types/categories";
 import { ChevronLeft } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { useUpdateFilterQuery } from "@/lib/useUpdateFilterQuery";
+import get from "lodash/get";
+import Link from "next/link";
+import {useTranslations} from "next-intl";
 
 const Categories = ({ locale }: { locale: "uz" | "ru" | "en" }) => {
-  const updateQuery = useUpdateFilterQuery();
   const params = useParams<{ slug: string; locale: "uz" | "ru" | "en" }>();
-  const updateFilterQuery = useUpdateFilterQuery();
-  // Current categories to display
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [selectedCategories, setSelectedCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
+  const [category, setCategory] = useState(null)
+  const [parents, setParents] = useState([]);
+  const t = useTranslations("");
 
   const categorySlug = params.slug;
 
@@ -21,7 +20,7 @@ const Categories = ({ locale }: { locale: "uz" | "ru" | "en" }) => {
   useEffect(() => {
     setLoading(true);
     getCategoryBySlug(categorySlug, {
-      include: "children.file,file,children.children.children",
+      include: "children,parent.parent.parent",
       limit: 100,
       extra: {
         root: 1,
@@ -30,88 +29,88 @@ const Categories = ({ locale }: { locale: "uz" | "ru" | "en" }) => {
       sort: "sort",
     })
       .then((res) => {
-        setCategories(res.children || []);
-        setSelectedCategories(res ? [res] : []);
+        setCategory(res)
+        let parents = [];
+        const parent = get(res, 'parent');
+        if(parent){
+          parents = [...parents, parent];
+          const pp = get(parent, 'parent');
+          if(pp){
+            const ppp = get(pp, 'parent');
+            parents = [...parents, pp]
+            if(ppp){
+              parents = [...parents, ppp]
+            }
+          }
+        }
+        setParents(parents)
       })
       .finally(() => setLoading(false));
   }, [categorySlug]);
-
-  // Update categories when navigating deeper
-  useEffect(() => {
-    if (selectedCategories.length > 0) {
-      setCategories(selectedCategories.at(-1)?.children || []);
-    }
-  }, [selectedCategories]);
-
-  // Handle selecting a category from the list
-  function handleSelectCategory(category: Category) {
-    const newSelected = [...selectedCategories, category];
-    setSelectedCategories(newSelected);
-    updateQuery("category_id", category.id);
-  }
-
-  // Handle breadcrumb/back navigation
-  function handleCategoryClick(category: Category) {
-    let isSelectedShowed = false;
-    const filteredCategories = selectedCategories.filter((ca) => {
-      if (isSelectedShowed) return false;
-      if (ca.id === category.id) {
-        isSelectedShowed = true;
-      }
-      return true;
-    });
-    setSelectedCategories(filteredCategories);
-
-    // Update query
-    if (filteredCategories.length > 0) {
-      updateFilterQuery("category_id", filteredCategories.at(-1)?.id);
-    } else {
-      updateFilterQuery("category_id", undefined);
-    }
-  }
 
   return (
     <div className="flex flex-col gap-2 pt-[15px]">
       {/* Breadcrumb navigation */}
       <ul>
-        {/* Show selected categories as breadcrumbs */}
-        {selectedCategories.length > 0 &&
-          selectedCategories.map((category) => (
-            <li
-              key={category.id}
-              className="flex items-center gap-2 cursor-pointer text-[#666]"
-              onClick={() => handleCategoryClick(category)}
-            >
-              {category.children && <ChevronLeft size={18} />}
-              <span
+        <li className="cursor-pointer text-[#666]">
+          <Link href={`/products`} className='flex items-center gap-2'>
+            <ChevronLeft size={18} />
+            <span
                 className={cn(
-                  "text-[#000000e0] font-semibold",
-                  !category.children && "text-[#2c7500]"
+                    "text-[#000000e0] font-semibold"
                 )}
+            >
+                  {t("Все категории")}
+                </span>
+          </Link>
+        </li>
+        {parents.map(category => {
+          return category && (
+              <li key={category.id} className="cursor-pointer text-[#666]">
+                <Link href={`/products/${category.slug}`} className='flex items-center gap-2'>
+                  <ChevronLeft size={18} />
+                  <span
+                      className={cn(
+                          "text-[#000000e0] font-semibold"
+                      )}
+                  >
+                  {category[`name_${locale}`]}
+                </span>
+                </Link>
+              </li>
+          )
+        })}
+        {category && (
+            <>
+              <li
+                  key={category.id}
+                  className="cursor-pointer text-[#666]"
               >
+                <Link href={`/products/${category.slug}`} className='flex items-center gap-2'>
+                  {category.children && <ChevronLeft size={18} />}
+                  <span
+                      className={cn(
+                          "text-[#000000e0] font-semibold",
+                          !category.children && "text-[#2c7500]"
+                      )}
+                  >
                 {category[`name_${locale}`]}
               </span>
-            </li>
-          ))}
+                </Link>
+              </li>
+            </>
+        )}
       </ul>
-      {/* Category list */}
-      {loading ? (
-        <span>Loading...</span>
-      ) : (
-        categories.map((category) => (
-          <p
-            key={category.id}
-            className="cursor-pointer"
-            onClick={() => handleSelectCategory(category)}
-          >
-            {category[`name_${locale}`]}{" "}
-            {category.children && (
-              <span className="text-[#666666]">
-                ({category.children.length})
-              </span>
-            )}
-          </p>
-        ))
+      {get(category, 'children', []).length > 0 && (
+          category.children.map((category) => (
+              <Link
+                  href={`/products/${category.slug}`}
+                  key={category.id}
+                  className="cursor-pointer"
+              >
+                {category[`name_${locale}`]}
+              </Link>
+          ))
       )}
     </div>
   );

@@ -79,7 +79,7 @@ const HeaderNavigationDropdown = ({ categories }) => {
                   <div key={j}>
                     <Link
                       onClick={() => setVisible(false)}
-                      href={`/products?filter[category_id]=${item.id}`}
+                      href={`/products/${item.slug}`}
                       className="hover:underline font-bold mb-1"
                     >
                       {item[`name_${locale}`]}
@@ -93,7 +93,7 @@ const HeaderNavigationDropdown = ({ categories }) => {
                             onClick={() => setVisible(false)}
                           >
                             <Link
-                              href={`/products?filter[category_id]=${child.id}`}
+                              href={`/products/${child.slug}`}
                             >
                               {child[`name_${locale}`]}
                             </Link>
