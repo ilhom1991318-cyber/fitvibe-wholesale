@@ -1,5 +1,4 @@
 import { getCategoryBySlug } from "@/lib/api/getCategories";
-import { cn } from "@/lib/utils";
 import { ChevronLeft } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
