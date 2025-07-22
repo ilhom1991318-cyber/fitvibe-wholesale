@@ -35,7 +35,7 @@ const Categories = ({
   return (
     <div
       className={cn(
-        "flex flex-wrap gap-3 justify-center",
+        "flex flex-wrap gap-3 justify-center scrollbar-none",
         "max-md:flex-nowrap max-md:justify-start max-md:overflow-x-auto"
       )}
     >

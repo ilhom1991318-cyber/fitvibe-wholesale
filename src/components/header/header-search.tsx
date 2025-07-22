@@ -190,7 +190,7 @@ const HeaderSearch = () => {
                         ) : (
                           <div className="w-8 h-8 bg-gray-200 rounded" />
                         )}
-                        <span className="truncate">{get(item, 'translate.name')}</span>
+                        <span className="truncate text-sm">{get(item, 'translate.name')}</span>
                       </Link>
                     </li>
                   ))}

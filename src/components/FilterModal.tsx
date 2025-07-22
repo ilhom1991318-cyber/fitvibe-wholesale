@@ -1,7 +1,7 @@
 import Filter from "@/app/[locale]/products/components/filter";
 import { Funnel } from "lucide-react";
 import { useParams } from "next/navigation";
-import React from "react";
+import React, { useEffect } from "react";
 
 interface FilterModalProps {
     isOpen: boolean;
@@ -12,15 +12,31 @@ interface FilterModalProps {
 const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, onApply }) => {
     const params = useParams<{ slug: string; locale: "uz" | "ru" | "en" }>();
     const slug = params.slug;
+
+    useEffect(() => {
+        if (isOpen) {
+            // Disable body scrolling
+            document.body.style.overflow = "hidden";
+        } else {
+            // Enable body scrolling
+            document.body.style.overflow = "";
+        }
+
+        // Cleanup on unmount
+        return () => {
+            document.body.style.overflow = "";
+        };
+    }, [isOpen]);
+
     return (
         isOpen && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-                <div className="bg-white w-full max-w-md p-6 rounded-lg shadow-lg">
+                <div className="h-full bg-white w-full max-w-md p-6 shadow-lg">
                     <div className="flex items-center justify-center gap-[5px] mb-6 text-[#456558]">
                         <Funnel size={24} />
                         <h4 className="font-semibold text-[21px]">Filters</h4>
                     </div>
-                    <div className="max-h-[80vh] overflow-y-auto">
+                    <div className="max-h-[75vh] overflow-y-auto scrollbar-none">
                         <Filter slug={slug} className="max-w-full w-full h-full px-0 [&_.filter-title]:hidden" />
                     </div>
 

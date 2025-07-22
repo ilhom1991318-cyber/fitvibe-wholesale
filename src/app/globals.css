@@ -428,3 +428,13 @@
   opacity: 1;
   pointer-events: auto;
 }
+
+/* Hide scrollbar for all elements with class .scrollbar-none */
+.scrollbar-none {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
