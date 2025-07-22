@@ -32,7 +32,7 @@ export default function AuthorizationPage() {
     <div
       className={cn(
         "flex items-center justify-center py-20",
-        "max-md:pt-[145px] max-md:pb-0 max-md:!bg-[url('/images/auth-bg-mobile.png')]"
+        "max-md:pt-[100px] max-md:pb-0 max-md:!bg-[url('/images/auth-bg-mobile.png')]"
       )}
       style={{
         backgroundImage: "url('/images/auth-bg.png')",

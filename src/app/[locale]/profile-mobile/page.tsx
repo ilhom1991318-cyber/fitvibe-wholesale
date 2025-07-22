@@ -31,33 +31,33 @@ const ProfileMobile = () => {
                 <h2 className='mb-2.5 text-sm opacity-50'>{t("Account")}</h2>
 
                 <div className='mb-2.5'>
-                    <Link href='/profile-mobile/edit' className='py-2.5 flex items-center justify-between text-[21px] font-medium'>
+                    <Link href='/profile-mobile/edit' className='py-2 flex items-center justify-between text-[18px] font-medium'>
                         <span>{t("Profile")}</span> <ChevronRight /> </Link>
                 </div>
                 <div className='mb-2.5'>
-                    <Link href='/profile-mobile/addresses' className='py-2.5 flex items-center justify-between text-[21px] font-medium'>
+                    <Link href='/profile-mobile/addresses' className='py-2 flex items-center justify-between text-[18px] font-medium'>
                         <span>{t("My addresses")}</span> <ChevronRight /> </Link>
                 </div>
                 <div className='mb-2.5'>
-                    <Link href='/auth?type=forgot' className='py-2.5 flex items-center justify-between text-[21px] font-medium'>
+                    <Link href='/auth?type=forgot' className='py-2 flex items-center justify-between text-[18px] font-medium'>
                         <span>{t("Change Password")}</span> <ChevronRight /> </Link>
                 </div>
 
                 <h2 className='mb-2.5 text-sm opacity-50'>{t("Orders")}</h2>
 
                 <div className='mb-2.5'>
-                    <Link href='/profile-mobile/orders' className='py-2.5 flex items-center justify-between text-[21px] font-medium'>
+                    <Link href='/profile-mobile/orders' className='py-2 flex items-center justify-between text-[18px] font-medium'>
                         <span>{t("My orders")}</span> <ChevronRight /> </Link>
                 </div>
                 <div className='mb-2.5'>
-                    <Link href='/profile-mobile/wishlist' className='py-2.5 flex items-center justify-between text-[21px] font-medium'>
+                    <Link href='/profile-mobile/wishlist' className='py-2 flex items-center justify-between text-[18px] font-medium'>
                         <span>{t("Wishlist")}</span> <ChevronRight /> </Link>
                 </div>
 
                 <h2 className='mb-2.5 text-sm opacity-50'>{t("Settings")}</h2>
 
                 <div className='mb-2.5'>
-                    <Link href='/profile-mobile/language' className='py-2.5 flex items-center justify-between text-[21px] font-medium'>
+                    <Link href='/profile-mobile/language' className='py-2 flex items-center justify-between text-[18px] font-medium'>
                         <span>{t("Language")}</span> <ChevronRight /> </Link>
                 </div>
                 {/* <div className='mb-2.5'>
@@ -65,7 +65,10 @@ const ProfileMobile = () => {
                         <span>{t("Feedback")}</span> <ChevronRight /> </Link>
                 </div> */}
                 <div className='mb-2.5'>
-                    <button className='py-2.5 flex items-center gap-[15px] justify-between text-[21px] font-medium text-[#ff385c] cursor-pointer'>
+                    <button onClick={() => {
+                        localStorage.removeItem("token");
+                        window.location.href = "/";
+                    }} className='py-2 flex items-center gap-[15px] justify-between text-[18px] font-medium text-[#ff385c] cursor-pointer'>
                         <LogOut className='rotate-180' /> <span>{t("Log out")}</span>
                     </button>
                 </div>
