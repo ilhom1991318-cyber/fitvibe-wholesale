@@ -7,6 +7,11 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { cn } from "@/lib/utils";
+import useDebounce from "@/hooks/useDebounce";
+import { getAll } from "@/lib/api/api";
+import Link from "next/link";
+import Image from "next/image";
+import get from "lodash/get";
 
 const HeaderSearch = () => {
   const t = useTranslations("header");
@@ -14,7 +19,11 @@ const HeaderSearch = () => {
   const searchParams = useSearchParams();
   const pathname = usePathname();
 
-  const [search, setSearch] = useState(searchParams.get("_search") || "");
+  const [search, setSearch] = useState("");
+  const [results, setResults] = useState<any[]>([]);
+  const [showDropdown, setShowDropdown] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const debouncedSearch = useDebounce(search, 400);
   const inputRef = useRef<HTMLInputElement>(null); // 👈 Ref yaratildi
 
   useEffect(() => {
@@ -22,6 +31,22 @@ const HeaderSearch = () => {
       setSearch("");
     }
   }, [pathname]);
+
+  useEffect(() => {
+    if (!debouncedSearch) {
+      setResults([]);
+      setShowDropdown(false);
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    getAll<any>(`/products?include=translate,file&search=${encodeURIComponent(debouncedSearch)}`)
+      .then((data) => {
+        setResults(data?.data || []);
+        setShowDropdown(true);
+      })
+      .finally(() => setLoading(false));
+  }, [debouncedSearch]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,6 +70,8 @@ const HeaderSearch = () => {
             placeholder={t("Search")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
+            onFocus={() => { if (results.length) setShowDropdown(true); }}
+            onBlur={() => setTimeout(() => setShowDropdown(false), 150)}
             className={cn(
               "w-full h-12 pl-5 pr-16 py-2 border border-gray-300 rounded-[50px] focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all placeholder:text-base"
             )}
@@ -54,6 +81,8 @@ const HeaderSearch = () => {
               type="button"
               onClick={() => {
                 setSearch("");
+                setResults([]);
+                setShowDropdown(false);
                 inputRef.current?.focus();
               }}
               className="absolute top-2 right-10 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-red-500 focus:outline-none cursor-pointer"
@@ -71,6 +100,37 @@ const HeaderSearch = () => {
           >
             <FiSearch size={16} color="#fff" />
           </button>
+          {/* Dropdown */}
+          {showDropdown && (
+            <div className="absolute left-0 right-0 top-14 bg-white border border-gray-200 rounded-xl shadow-lg z-50 max-h-80 overflow-auto">
+              {loading ? (
+                <div className="p-4 text-center text-gray-400">{t("Loading")}</div>
+              ) : results.length ? (
+                <ul>
+                  {results.map((item) => (
+                    <li key={item.id} className="px-4 py-2 hover:bg-gray-100 cursor-pointer flex items-center gap-2">
+                      <Link href={`/products/detail/${item.slug}`} className="flex items-center gap-2 text-gray-700 w-full">
+                        {item.file ? (
+                          <Image
+                            src={get(item, 'file.thumbnails.small.src')}
+                            alt={get(item, 'translate.name')}
+                            width={32}
+                            height={32}
+                            className="rounded object-cover"
+                          />
+                        ) : (
+                          <div className="w-8 h-8 bg-gray-200 rounded" />
+                        )}
+                        <span className="truncate">{get(item, 'translate.name')}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="p-4 text-center text-gray-400">{t("No results")}</div>
+              )}
+            </div>
+          )}
         </div>
         <div className="relative min-[1100px]:hidden">
           <input
