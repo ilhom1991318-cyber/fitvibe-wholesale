@@ -35,8 +35,8 @@ const SelectedBrands = () => {
 
     return (
         <div className={selectedBrands.length > 0 ? 'mt-[15px]' : ''}>
-            <div className="flex items-center flex-wrap gap-[10px] pb-[15px] border-b">
-                {selectedBrands.length > 0 && (
+            {selectedBrands.length > 0 && (
+                <div className="flex items-center flex-wrap gap-[10px] pb-[15px] border-b">
                     <button
                         className="text-[#FF385C] font-medium text-sm"
                         onClick={() => {
@@ -48,32 +48,33 @@ const SelectedBrands = () => {
                     >
                         {t("Clear all")}
                     </button>
-                )}
 
-                {selectedBrands.map((brand) => (
-                    <button
-                        key={brand.id}
-                        className="p-[10px_8px] flex items-center bg-[#F7F8F7] rounded-[20px]"
-                        onClick={() => {
-                            const params = new URLSearchParams(searchParams.toString());
-                            const updatedBrandIds = selectedBrandIds.filter(
-                                (id) => id !== brand.id.toString()
-                            );
-                            if (updatedBrandIds.length > 0) {
-                                params.set("filter[brand_ids]", updatedBrandIds.join(","));
-                            } else {
-                                params.delete("filter[brand_ids]");
-                            }
-                            router.push(`?${params.toString()}`);
-                        }}
-                    >
-                        <span className="text-[#111111] font-medium text-[12px]">
-                            {get(brand, `name_${locale}`, brand.name_ru)}
-                        </span>
-                        <X size={16} className="ml-[8px]" />
-                    </button>
-                ))}
-            </div>
+
+                    {selectedBrands.map((brand) => (
+                        <button
+                            key={brand.id}
+                            className="p-[10px_8px] flex items-center bg-[#F7F8F7] rounded-[20px]"
+                            onClick={() => {
+                                const params = new URLSearchParams(searchParams.toString());
+                                const updatedBrandIds = selectedBrandIds.filter(
+                                    (id) => id !== brand.id.toString()
+                                );
+                                if (updatedBrandIds.length > 0) {
+                                    params.set("filter[brand_ids]", updatedBrandIds.join(","));
+                                } else {
+                                    params.delete("filter[brand_ids]");
+                                }
+                                router.push(`?${params.toString()}`);
+                            }}
+                        >
+                            <span className="text-[#111111] font-medium text-[12px]">
+                                {get(brand, `name_${locale}`, brand.name_ru)}
+                            </span>
+                            <X size={16} className="ml-[8px]" />
+                        </button>
+                    ))}
+                </div>
+            )}
         </div>
     );
 };

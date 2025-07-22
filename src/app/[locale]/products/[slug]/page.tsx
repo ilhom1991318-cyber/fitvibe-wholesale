@@ -18,7 +18,8 @@ const ProductsListPage = () => {
         </div>
 
         <div className="container">{/* <RecentlyViewed /> */}</div>
-      </section></>
+      </section>
+    </>
   );
 };
 

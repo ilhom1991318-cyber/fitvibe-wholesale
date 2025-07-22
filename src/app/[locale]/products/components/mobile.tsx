@@ -50,14 +50,15 @@ const ProductsMobile = () => {
     useEffect(() => {
         getCategoryBySlug(categorySlug, {
             include: "children",
-        }).then((res) => {
-            setActiveCategory(res);
-            setCategories(res.children || []);
-
-        }).catch((error) => {
-            console.error("Error fetching category by slug:", error);
-        });
-    }, [categorySlug])
+        })
+            .then((res) => {
+                setActiveCategory(res);
+                setCategories(res.children || []);
+            })
+            .catch((error) => {
+                console.error("Error fetching category by slug:", error);
+            });
+    }, [categorySlug]);
 
     useEffect(() => {
         setPage(1);
@@ -147,22 +148,20 @@ const ProductsMobile = () => {
     };
 
     const handleCategoryChange = (category: Category) => {
-
         router.push(`/products/${category.slug}`);
     };
 
-
-
-
     return (
-        <div className="min-[1100px]:hidden [&_.categories-subtitle]:hidden">
+        <div className="relative min-[1100px]:hidden [&_.categories-subtitle]:hidden">
             <div className="sticky top-0 w-full z-10 p-[13px_16px] flex items-center gap-[15px] bg-primary">
                 <ArrowLeft size={24} color="white" onClick={() => router.back()} />
                 <HeaderSearch />
             </div>
 
             <div className="container !pt-2.5">
-                <h3 className="mb-[15px] text-[21px] font-bold">{get(activeCategory, `name_${locale}`, t("All categories"))}</h3>
+                <h3 className="mb-[15px] text-[21px] font-bold">
+                    {get(activeCategory, `name_${locale}`, t("All categories"))}
+                </h3>
 
                 <h4 className="categories-subtitle mb-[15px] font-semibold text-base leading-[1]">
                     {t("Shop by category")}
@@ -175,35 +174,35 @@ const ProductsMobile = () => {
             />
 
             <div className="container">
-                <div className="my-[15px] h-[1px] bg-[#e4e7e9]"></div>
+                <div className="mt-[15px] h-[1px] bg-[#e4e7e9]"></div>
+            </div>
 
-                <div className="flex items-center gap-[15px]">
-                    <div
-                        className="size-[37px] flex items-center justify-center rounded-full bg-[#f7f8f7] cursor-pointer"
-                        onClick={handleIconToggle} // Add click handler
-                    >
-                        {isGridIcon ? (
-                            <LayoutGrid size={21} strokeWidth={1} />
-                        ) : (
-                            <TfiMenuAlt size={21} strokeWidth={0.01} />
-                        )}
-                    </div>
-
-                    <span className="font-medium text-sm text-[#141721]">
-                        {meta.total} {t("Results")}
-                    </span>
-
-                    <button
-                        className="ml-auto p-[15px_16px] flex items-center gap-[5px] text-[#141721] font-medium text-sm border border-[#1417214D] rounded-[27px] leading-0"
-                        onClick={handleOpenFilterModal}
-                    >
-                        <Funnel size={16} />
-                        <span>{t("Filters")}</span>
-                    </button>
+            <div className="sticky w-full top-[74px] py-[15px] px-5 flex items-center gap-[15px] z-10 bg-white shadow-md">
+                <div
+                    className="size-[37px] flex items-center justify-center rounded-full bg-[#f7f8f7] cursor-pointer"
+                    onClick={handleIconToggle} // Add click handler
+                >
+                    {isGridIcon ? (
+                        <LayoutGrid size={21} strokeWidth={1} />
+                    ) : (
+                        <TfiMenuAlt size={21} strokeWidth={0.01} />
+                    )}
                 </div>
 
-                <SelectedBrands />
+                <span className="font-medium text-sm text-[#141721]">
+                    {meta.total} {t("Results")}
+                </span>
+
+                <button
+                    className="ml-auto p-[15px_16px] flex items-center gap-[5px] text-[#141721] font-medium text-sm border border-[#1417214D] rounded-[27px] leading-0"
+                    onClick={handleOpenFilterModal}
+                >
+                    <Funnel size={16} />
+                    <span>{t("Filters")}</span>
+                </button>
             </div>
+
+            <div className="container"><SelectedBrands /></div>
 
             <div className="container">
                 <ul className={cn("mb-[15px]", isGridIcon && "grid grid-cols-2")}>
@@ -211,11 +210,18 @@ const ProductsMobile = () => {
                         products.map((product, index) => (
                             <li
                                 key={`${product.id}-${index}`} // Combine id and index to ensure uniqueness
-                                className={cn("py-[15px] border-b", isGridIcon && "even:border-l")}
+                                className={cn(
+                                    "py-[15px] border-b",
+                                    isGridIcon && "even:border-l"
+                                )}
                             >
                                 <ProductCard
                                     item={product}
-                                    className={cn(isGridIcon ? "border-none" : "flex-row items-center border-none [&_.product-image-wrapper]:shrink-0")}
+                                    className={cn(
+                                        isGridIcon
+                                            ? "border-none"
+                                            : "flex-row items-center border-none [&_.product-image-wrapper]:shrink-0"
+                                    )}
                                 />
                             </li>
                         ))}
