@@ -60,6 +60,9 @@ const HeaderSearch = () => {
     router.replace(`/products/?${params.toString()}`);
   };
 
+  console.log(showDropdown, results);
+
+
   return (
     <div className="flex-1 ml-14 block max-[1100px]:ml-0">
       <form onSubmit={handleSubmit}>
@@ -150,7 +153,7 @@ const HeaderSearch = () => {
                 setSearch("");
                 inputRef.current?.focus();
               }}
-              className="absolute top-2 left-10 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-red-500 focus:outline-none cursor-pointer"
+              className="absolute top-2 right-2 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-red-500 focus:outline-none cursor-pointer"
               tabIndex={-1}
               aria-label={t("Clear search")}
             >
@@ -166,6 +169,38 @@ const HeaderSearch = () => {
           >
             <FiSearch size={16} color="#a0a0a0" />
           </button>
+
+          {/* Dropdown */}
+          {showDropdown && (
+            <div className="absolute left-0 right-0 top-14 bg-white border border-gray-200 rounded-xl shadow-lg z-50 max-h-80 overflow-auto">
+              {loading ? (
+                <div className="p-4 text-center text-gray-400">{t("Loading")}</div>
+              ) : results.length ? (
+                <ul>
+                  {results.map((item) => (
+                    <li key={item.id} className="px-4 py-2 hover:bg-gray-100 cursor-pointer flex items-center gap-2">
+                      <Link href={`/products/detail/${item.slug}`} className="flex items-center gap-2 text-gray-700 w-full">
+                        {item.file ? (
+                          <Image
+                            src={get(item, 'file.thumbnails.small.src')}
+                            alt={get(item, 'translate.name')}
+                            width={32}
+                            height={32}
+                            className="rounded object-cover"
+                          />
+                        ) : (
+                          <div className="w-8 h-8 bg-gray-200 rounded" />
+                        )}
+                        <span className="truncate">{get(item, 'translate.name')}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="p-4 text-center text-gray-400">{t("No results")}</div>
+              )}
+            </div>
+          )}
         </div>
       </form>
     </div>
