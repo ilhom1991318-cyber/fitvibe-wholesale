@@ -8,7 +8,7 @@ import clsx from 'clsx';
 
 const sortOptions = [
     { value: 'recommended', label: 'Рекомендовано' },
-    { value: 'low_prices', label: 'Низкие цены' },
+    { value: 'low_prices', label: 'Скидки' },
     { value: 'bestsellers', label: 'В трендах' },
     { value: 'last_arrives', label: 'Новые поступления' },
 ];

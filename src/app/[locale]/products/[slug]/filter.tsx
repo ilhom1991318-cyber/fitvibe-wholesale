@@ -17,7 +17,7 @@ const Filter = () => {
 
   return (
     <div className="w-[365px] h-[900px] px-7.5 shrink-0 sticky top-0 overflow-auto">
-      <h3 className="mb-7.5 text-4xl font-semibold text-black">Filters</h3>
+      <h3 className="mb-7.5 text-4xl font-semibold text-black">{t("Filters")}</h3>
 
       <Accordion type="multiple" defaultValue={['item-1', 'item-2', 'item-3']}>
         <AccordionItem value="item-1">

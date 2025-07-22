@@ -55,13 +55,9 @@ const Categories = ({ locale }: { locale: "uz" | "ru" | "en" }) => {
         <li className="cursor-pointer text-[#666]">
           <Link href={`/products`} className='flex items-center gap-2'>
             <ChevronLeft size={18} />
-            <span
-                className={cn(
-                    "text-[#000000e0] font-semibold"
-                )}
-            >
-                  {t("Все категории")}
-                </span>
+            <span className={"text-[#000000e0] font-semibold"}>
+              {t("Все категории")}
+            </span>
           </Link>
         </li>
         {parents.map(category => {
@@ -69,13 +65,9 @@ const Categories = ({ locale }: { locale: "uz" | "ru" | "en" }) => {
               <li key={category.id} className="cursor-pointer text-[#666]">
                 <Link href={`/products/${category.slug}`} className='flex items-center gap-2'>
                   <ChevronLeft size={18} />
-                  <span
-                      className={cn(
-                          "text-[#000000e0] font-semibold"
-                      )}
-                  >
-                  {category[`name_${locale}`]}
-                </span>
+                  <span className={"text-[#000000e0] font-semibold"}>
+                    {category[`name_${locale}`]}
+                  </span>
                 </Link>
               </li>
           )
@@ -88,14 +80,9 @@ const Categories = ({ locale }: { locale: "uz" | "ru" | "en" }) => {
               >
                 <Link href={`/products/${category.slug}`} className='flex items-center gap-2'>
                   {category.children && <ChevronLeft size={18} />}
-                  <span
-                      className={cn(
-                          "text-[#000000e0] font-semibold",
-                          !category.children && "text-[#2c7500]"
-                      )}
-                  >
-                {category[`name_${locale}`]}
-              </span>
+                  <span className="font-semibold text-[#2c7500]">
+                    {category[`name_${locale}`]}
+                  </span>
                 </Link>
               </li>
             </>
