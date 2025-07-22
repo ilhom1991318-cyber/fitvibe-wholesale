@@ -14,6 +14,7 @@ import { ApiResponse } from "@/types/api";
 import { useTranslations } from "next-intl";
 import helpers from "@/helpers";
 import Link from "next/link";
+import ReviewModal from "@/components/review-modal";
 
 const Page = () => {
   const t = useTranslations("");
@@ -259,6 +260,7 @@ const Page = () => {
                                 {formatPrice(good.price)}
                               </p>
                             </div>
+                            <ReviewModal productId={good.id} />
                           </div>
                         </div>
                       </div>

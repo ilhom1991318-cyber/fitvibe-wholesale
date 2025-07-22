@@ -1,33 +1,49 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { useState } from "react"
-import { useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
-import * as z from "zod"
-import { Star, X } from "lucide-react"
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import { Star } from "lucide-react";
 
-import { Button } from "@/components/ui/button"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
-import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form"
-import { Textarea } from "@/components/ui/textarea"
+import { Button } from "@/components/ui/button";
+import {
+    Dialog,
+    DialogContent,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+    Form,
+    FormControl,
+    FormField,
+    FormItem,
+    FormMessage,
+} from "@/components/ui/form";
+import { Textarea } from "@/components/ui/textarea";
+import api from "@/lib/api/axios";
+import { toast } from "react-toastify";
+import { useLocale, useTranslations } from "next-intl";
 
 const reviewSchema = z.object({
     rating: z.number().min(1, "Please select a rating").max(5),
     review: z.string().min(10, "Review must be at least 10 characters long"),
-})
+});
 
-type ReviewFormData = z.infer<typeof reviewSchema>
+type ReviewFormData = z.infer<typeof reviewSchema>;
 
 interface ReviewModalProps {
-    trigger?: React.ReactNode
-    onSubmit?: (data: ReviewFormData) => void
+    productId: number;
 }
 
-export default function ReviewModal({ trigger, onSubmit }: ReviewModalProps) {
-    const [open, setOpen] = useState(false)
-    const [hoveredStar, setHoveredStar] = useState<number | null>(null)
+export default function ReviewModal({ productId }: ReviewModalProps) {
+    const t = useTranslations()
+    const locale = useLocale()
+    const [open, setOpen] = useState(false);
+    const [hoveredStar, setHoveredStar] = useState<number | null>(null);
 
     const form = useForm<ReviewFormData>({
         resolver: zodResolver(reviewSchema),
@@ -35,49 +51,63 @@ export default function ReviewModal({ trigger, onSubmit }: ReviewModalProps) {
             rating: 0,
             review: "",
         },
-    })
+    });
 
-    const handleSubmit = (data: ReviewFormData) => {
-        console.log("Review submitted:", data)
-        onSubmit?.(data)
-        setOpen(false)
-        form.reset()
-    }
+    const handleSubmit = async (data: ReviewFormData) => {
+        const requestBody = {
+            order_good_id: productId,
+            review: data.review,
+            rating: data.rating,
+        };
+
+        try {
+            await api.post(
+                `/profile/add-review?&_f=json&_l=${locale}`,
+                requestBody
+            );
+            toast.success(t("Sharh muvaffaqiyatli yuborildi"));
+
+            setOpen(false);
+            form.reset();
+        } catch (error) {
+            console.error("Error submitting review:", error);
+        }
+    };
 
     const handleStarClick = (rating: number) => {
-        form.setValue("rating", rating)
-    }
+        form.setValue("rating", rating);
+    };
 
-    const currentRating = form.watch("rating")
+    const currentRating = form.watch("rating");
 
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
-                {trigger || (
-                    <Button variant="outline" className="bg-blue-500 text-white hover:bg-blue-600">
-                        Sharh yozish
-                    </Button>
-                )}
+                <Button
+                    variant="ghost"
+                    className="p-0 text-blue-500 cursor-pointer hover:bg-transparent"
+                >
+                    {t("Sharh yozish")}
+                </Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-[500px] p-0">
-                <div className="relative bg-white rounded-lg">
-                    <button
-                        onClick={() => setOpen(false)}
-                        className="absolute right-4 top-4 z-10 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                    >
-                        <X className="h-6 w-6" />
-                        <span className="sr-only">Close</span>
-                    </button>
-
+            <DialogContent className="!max-w-[600px] w-full p-0 !rounded-[24px] overflow-hidden">
+                <div className="relative bg-white">
                     <DialogHeader className="px-6 pt-6 pb-4">
-                        <DialogTitle className="text-xl font-semibold text-gray-900">Sharh yozish</DialogTitle>
+                        <DialogTitle className="text-2xl font-semibold text-gray-900">
+                            {t("Sharh yozish")}
+                        </DialogTitle>
                     </DialogHeader>
 
                     <div className="px-6 pb-6">
                         <Form {...form}>
-                            <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
+                            <form
+                                onSubmit={form.handleSubmit(handleSubmit)}
+                                className="space-y-6"
+                            >
                                 <div>
-                                    <h3 className="text-sm font-medium text-gray-700 mb-3">Baholash</h3>
+                                    <h3 className="text-sm font-medium text-gray-700 mb-3">
+                                        {t("Baholash")}
+                                    </h3>
                                     <FormField
                                         control={form.control}
                                         name="rating"
@@ -96,8 +126,8 @@ export default function ReviewModal({ trigger, onSubmit }: ReviewModalProps) {
                                                             >
                                                                 <Star
                                                                     className={`h-8 w-8 transition-colors ${star <= (hoveredStar || currentRating)
-                                                                            ? "fill-yellow-400 text-yellow-400"
-                                                                            : "fill-gray-200 text-gray-200"
+                                                                        ? "fill-yellow-400 text-yellow-400"
+                                                                        : "fill-gray-200 text-gray-200"
                                                                         }`}
                                                                 />
                                                             </button>
@@ -111,7 +141,9 @@ export default function ReviewModal({ trigger, onSubmit }: ReviewModalProps) {
                                 </div>
 
                                 <div>
-                                    <h3 className="text-sm font-medium text-gray-700 mb-3">Sharh</h3>
+                                    <h3 className="text-sm font-medium text-gray-700 mb-3">
+                                        {t("Sharh")}
+                                    </h3>
                                     <FormField
                                         control={form.control}
                                         name="review"
@@ -119,7 +151,7 @@ export default function ReviewModal({ trigger, onSubmit }: ReviewModalProps) {
                                             <FormItem>
                                                 <FormControl>
                                                     <Textarea
-                                                        placeholder="Sharhingizni yozing..."
+                                                        placeholder={t("Sharhingizni yozing")}
                                                         className="min-h-[120px] resize-none border-gray-200 focus:border-blue-500 focus:ring-blue-500"
                                                         {...field}
                                                     />
@@ -132,9 +164,10 @@ export default function ReviewModal({ trigger, onSubmit }: ReviewModalProps) {
 
                                 <Button
                                     type="submit"
-                                    className="w-full bg-blue-500 hover:bg-blue-600 text-white font-medium py-3 rounded-lg"
+                                    className="w-full h-[56px] bg-blue-500 hover:bg-blue-600 text-white font-medium text-lg py-3 rounded-[40px] cursor-pointer"
+                                    size="lg"
                                 >
-                                    Baholash
+                                    {t("Baholash")}
                                 </Button>
                             </form>
                         </Form>
@@ -142,5 +175,5 @@ export default function ReviewModal({ trigger, onSubmit }: ReviewModalProps) {
                 </div>
             </DialogContent>
         </Dialog>
-    )
+    );
 }
