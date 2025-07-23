@@ -17,12 +17,13 @@ import { useRouter } from "next/navigation";
 import helpers from "@/helpers";
 import api from "@/lib/api/axios";
 import { toast } from "react-toastify";
-import { getWithoutPagination } from "@/lib/api/api";
+import {getAll, getWithoutPagination} from "@/lib/api/api";
 import { useSystem } from "@/context/system-context";
 import { useUser } from "@/context/user-context";
 import ProductVariationItem from "@/app/[locale]/products/detail/[slug]/ProductVariationItem";
 import { Gallery, Item } from "react-photoswipe-gallery";
 import "photoswipe/style.css";
+import {WaitingProduct} from "@/types/waiting-products";
 
 interface IProps {
   productData: Product | null;
@@ -59,7 +60,6 @@ const ProductTop = (props: IProps) => {
     }
   }, []);
   const isWaiting = system.waiting_products.some((item) => item.product_id === productData?.id);
-  console.log(isWaiting);
 
   const loadVariations = () => {
     axios
@@ -96,9 +96,27 @@ const ProductTop = (props: IProps) => {
     }
   };
 
+  const loadNotifies = () => {
+    const token = localStorage.getItem("token");
+    getAll<WaitingProduct>("/profile/product-notifies", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }).then((data) => {
+      setSystem((prev) => {
+        return {
+          ...prev,
+          waiting_products: data.data || [],
+        };
+      });
+
+    }).catch(() => { });
+  };
+
   const handleClickOnNotify = () => {
     api.post(`/profile/product-notifies/${productData?.id}`).then(() => {
       toast.success("Вы успешно подписались на уведомления о товаре!");
+      loadNotifies()
     }).catch((e) => {
       const errorMessage = get(e, "response.data.errorMessage");
       const message = get(e, "response.data.message");
@@ -474,23 +492,25 @@ const ProductTop = (props: IProps) => {
               )}
 
               {/* Quantity Selector */}
-              <div className="flex items-center border border-[#e0e0e0] rounded-full w-full">
-                <button
-                  className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
-                  onClick={decrementQuantity}
-                >
-                  <Minus className="w-5 h-5" />
-                </button>
-                <div className="flex-1 text-center font-medium">
-                  {quantity.toString().padStart(2, "0")}
-                </div>
-                <button
-                  className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
-                  onClick={incrementQuantity}
-                >
-                  <Plus className="w-5 h-5" />
-                </button>
-              </div>
+              {productQuantity > 0 && (
+                  <div className="flex items-center border border-[#e0e0e0] rounded-full w-full">
+                    <button
+                        className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
+                        onClick={decrementQuantity}
+                    >
+                      <Minus className="w-5 h-5" />
+                    </button>
+                    <div className="flex-1 text-center font-medium">
+                      {quantity.toString().padStart(2, "0")}
+                    </div>
+                    <button
+                        className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
+                        onClick={incrementQuantity}
+                    >
+                      <Plus className="w-5 h-5" />
+                    </button>
+                  </div>
+              )}
             </div>
 
             {/* Add to Cart Button */}
@@ -522,7 +542,7 @@ const ProductTop = (props: IProps) => {
 
             {
               isWaiting && (
-                <div className="flex gap-2 p-4 border border-[#00800088] rounded-[8px] bg-[#0080003a]">
+                <div className="flex gap-2 p-4 border border-[#00800026] rounded-[8px]" style={{background: '#00800026'}}>
                   <CircleCheck size={20} className="shrink-0" color="green" />
                   <div>
                     <p className="font-medium">Мы сообщим вам, когда этот товар снова появится в наличии.</p>
