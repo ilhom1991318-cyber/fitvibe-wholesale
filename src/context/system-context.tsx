@@ -1,4 +1,5 @@
 "use client";
+import { WaitingProduct } from "@/types/waiting-products";
 import React, { createContext, useContext, useState, ReactNode } from "react";
 
 type Category = {
@@ -32,6 +33,7 @@ type SystemType = {
   favorites?: Favorite[];
   parent_categories?: Category[];
   addresses?: Address[];
+  waiting_products?: WaitingProduct[];
 };
 
 type SystemContextType = {
@@ -45,8 +47,9 @@ const defaultValue: SystemContextType = {
     favorites: [],
     parent_categories: [],
     addresses: [],
+    waiting_products: [],
   },
-  setSystem: () => {},
+  setSystem: () => { },
 };
 
 const SystemContext = createContext<SystemContextType>(defaultValue);

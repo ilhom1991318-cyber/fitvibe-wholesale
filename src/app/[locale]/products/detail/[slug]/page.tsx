@@ -85,6 +85,8 @@ export default function ProductDetail() {
 
   const brand = get(productData, "brand");
   const categories = get(productData, "categories", []);
+  console.log(productData?.quantity);
+
 
 
   return (

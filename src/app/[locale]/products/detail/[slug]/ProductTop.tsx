@@ -7,7 +7,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/thumbs";
 import Image from "next/image";
-import { ShoppingBag, Minus, Plus } from "lucide-react";
+import { ShoppingBag, Minus, Plus, BellPlus, CircleCheck } from "lucide-react";
 import { Product } from "@/types/products";
 import { get } from "lodash";
 import Favorite from "@/app/[locale]/products/components/favorite";
@@ -21,7 +21,6 @@ import { getWithoutPagination } from "@/lib/api/api";
 import { useSystem } from "@/context/system-context";
 import { useUser } from "@/context/user-context";
 import ProductVariationItem from "@/app/[locale]/products/detail/[slug]/ProductVariationItem";
-import OrderTogether from "./OrderTogether";
 import { Gallery, Item } from "react-photoswipe-gallery";
 import "photoswipe/style.css";
 
@@ -59,18 +58,19 @@ const ProductTop = (props: IProps) => {
       );
     }
   }, []);
+  const isWaiting = system.waiting_products.some((item) => item.product_id === productData?.id);
+  console.log(isWaiting);
 
   const loadVariations = () => {
     axios
       .get(
-        `${process.env.NEXT_PUBLIC_API_URL}/products/${
-          productData?.id
+        `${process.env.NEXT_PUBLIC_API_URL}/products/${productData?.id
         }/variations?_f=json&_l=${locale}&_t=${Date.now()}`
       )
       .then(({ data }) => {
         setVariations(data);
       })
-      .catch((error) => {});
+      .catch(() => { });
   };
 
   const incrementQuantity = () => {
@@ -95,6 +95,16 @@ const ProductTop = (props: IProps) => {
       router.push("/auth");
     }
   };
+
+  const handleClickOnNotify = () => {
+    api.post(`/profile/product-notifies/${productData?.id}`).then(() => {
+      toast.success("Вы успешно подписались на уведомления о товаре!");
+    }).catch((e) => {
+      const errorMessage = get(e, "response.data.errorMessage");
+      const message = get(e, "response.data.message");
+      toast.error(errorMessage ? errorMessage : message);
+    });
+  }
 
   function attach() {
     setLoading(true);
@@ -162,7 +172,7 @@ const ProductTop = (props: IProps) => {
           };
         });
       })
-      .catch(() => {});
+      .catch(() => { });
   };
 
   const name = get(productData, "translate.name", "");
@@ -187,12 +197,6 @@ const ProductTop = (props: IProps) => {
     promotion_group.start_date < currentTimestamp &&
     promotion_group.end_date > currentTimestamp;
   const price = get(productData, "price") ? Number(productData.price) : 0;
-
-  const lightboxSlides =
-    images?.map((img) => ({
-      src: img.src,
-      alt: name,
-    })) || [];
 
   return (
     <div className="max-md:hidden">
@@ -247,10 +251,10 @@ const ProductTop = (props: IProps) => {
                                 height={466}
                                 className="h-[400px] object-contain cursor-pointer"
                                 priority={idx === 0}
-                                // onClick={() => {
-                                //   setLightboxIndex(idx);
-                                //   setLightboxOpen(true);
-                                // }}
+                              // onClick={() => {
+                              //   setLightboxIndex(idx);
+                              //   setLightboxOpen(true);
+                              // }}
                               />
                             );
                           }}
@@ -277,11 +281,10 @@ const ProductTop = (props: IProps) => {
                 {images.map((img, idx) => (
                   <SwiperSlide key={idx}>
                     <div
-                      className={`border ${
-                        activeThumb === idx
-                          ? "border-[#ff4d6d]"
-                          : "border-[#e0e0e0]"
-                      } rounded-lg p-2 flex items-center justify-center cursor-pointer`}
+                      className={`border ${activeThumb === idx
+                        ? "border-[#ff4d6d]"
+                        : "border-[#e0e0e0]"
+                        } rounded-lg p-2 flex items-center justify-center cursor-pointer`}
                     >
                       <Image
                         src={img.src}
@@ -379,11 +382,10 @@ const ProductTop = (props: IProps) => {
                                 router.push(`/products/detail/${slug}`)
                               }
                               key={index}
-                              className={`px-5 py-[10px] rounded-[18px] border cursor-pointer ${
-                                activeValue === value
-                                  ? "border-[#ff4d6d]"
-                                  : "border-[#e0e0e0]"
-                              } text-center`}
+                              className={`px-5 py-[10px] rounded-[18px] border cursor-pointer ${activeValue === value
+                                ? "border-[#ff4d6d]"
+                                : "border-[#e0e0e0]"
+                                } text-center`}
                             >
                               <div
                                 className={
@@ -492,13 +494,21 @@ const ProductTop = (props: IProps) => {
             </div>
 
             {/* Add to Cart Button */}
-            {onCart ? (
+            {!isWaiting && (onCart ? (
               <button
                 onClick={handleClickOnCart}
                 className="cursor-pointer border border-[#e0e0e0] hover:bg-[#f5f5f5] text-[#1a1a1a] font-medium py-3 px-6 rounded-full transition-colors flex items-center justify-center gap-2"
               >
                 <ShoppingBag className="w-5 h-5" />
                 {t("Remove from cart")}
+              </button>
+            ) : get(productData, "quantity") === 0 ? (
+              <button
+                onClick={handleClickOnNotify}
+                className="cursor-pointer bg-[#00b050] hover:bg-[#00b04fd7] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors"
+              >
+                <BellPlus className="w-5 h-5" />
+                {t("Уведомить меня")}
               </button>
             ) : (
               <button
@@ -508,7 +518,18 @@ const ProductTop = (props: IProps) => {
                 <ShoppingBag className="w-5 h-5" />
                 {t("Add to cart")}
               </button>
-            )}
+            ))}
+
+            {
+              isWaiting && (
+                <div className="flex gap-2 p-4 border border-[#00800088] rounded-[8px] bg-[#0080003a]">
+                  <CircleCheck size={20} className="shrink-0" color="green" />
+                  <div>
+                    <p className="font-medium">Мы сообщим вам, когда этот товар снова появится в наличии.</p>
+                  </div>
+                </div>
+              )
+            }
 
             {/* Checkout Button*/}
             {/*<button className="border border-[#e0e0e0] hover:bg-[#f5f5f5] text-[#1a1a1a] font-medium py-3 px-6 rounded-full transition-colors">*/}

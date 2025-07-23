@@ -6,6 +6,7 @@ import { User } from "@/types/user";
 import { useEffect } from "react";
 import { Address, useSystem } from "@/context/system-context";
 import axios from "axios";
+import { WaitingProduct } from "@/types/waiting-products";
 
 type CartItem = {
   product_id: number;
@@ -91,6 +92,20 @@ export default function UserInitializer() {
           });
         })
         .catch(() => { });
+
+      getAll<WaitingProduct>("/profile/product-notifies", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }).then((data) => {
+        setSystem((prev) => {
+          return {
+            ...prev,
+            waiting_products: data.data || [],
+          };
+        });
+
+      }).catch(() => { });
     }
   }, [user]);
 
