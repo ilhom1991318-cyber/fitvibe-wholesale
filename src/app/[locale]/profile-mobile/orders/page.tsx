@@ -121,7 +121,7 @@ const Page = () => {
                                 className="p-[20px] shadow-none border-none gap-0"
                             >
                                 <div className="flex items-center gap-5.5 mb-3">
-                                    <strong className="w-[200px] font-semibold text-[14px] leading-[1] text-black">
+                                    <strong className="w-[150px] font-semibold text-[14px] leading-[1] text-black">
                                         {t("Order")} ID:
                                     </strong>
                                     <strong className="font-semibold text-[14px] leading-[1] text-black">
@@ -131,7 +131,7 @@ const Page = () => {
 
                                 <div className="mb-[15px]">
                                     <div className="flex items-stretch gap-5.5 my-1">
-                                        <span className="w-[200px] text-[#11111180] text-sm">
+                                        <span className="w-[150px] min-w-[150px] text-[#11111180] text-sm">
                                             {t("Status")}:
                                         </span>
                                         <div className="">
@@ -144,7 +144,7 @@ const Page = () => {
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-5.5 my-1">
-                                        <span className="w-[200px] text-[#11111180] text-sm">
+                                        <span className="w-[150px] min-w-[150px] text-[#11111180] text-sm">
                                             {t("Date")}:
                                         </span>
                                         <p className="font-medium text-sm">
@@ -152,7 +152,7 @@ const Page = () => {
                                         </p>
                                     </div>
                                     <div className="flex items-center gap-5.5 my-1">
-                                        <span className="w-[200px] min-w-[200px] text-[#11111180] text-sm">
+                                        <span className="w-[150px] min-w-[150px] text-[#11111180] text-sm">
                                             {order.delivery_type === 1
                                                 ? `${t("Delivery address")}:`
                                                 : `${t("Pickup point")}:`}
@@ -166,7 +166,7 @@ const Page = () => {
 
                                     {order.goods_price && (
                                         <div className="flex items-center gap-5.5 my-1">
-                                            <span className="w-[200px] text-[#11111180] text-sm">
+                                            <span className="w-[150px] min-w-[150px] text-[#11111180] text-sm">
                                                 {t("Стоимость товаров")}:
                                             </span>
                                             <p className="font-medium text-sm">
@@ -176,7 +176,7 @@ const Page = () => {
                                     )}
                                     {order.billz_cashback && (
                                         <div className="flex items-center gap-5.5 my-1">
-                                            <span className="w-[200px] text-[#11111180] text-sm">
+                                            <span className="w-[150px] min-w-[150px] text-[#11111180] text-sm">
                                                 {t("Использованный кэшбэк")}:
                                             </span>
                                             <p className="font-medium text-sm">
@@ -186,7 +186,7 @@ const Page = () => {
                                     )}
                                     {hasDelivery && (
                                         <div className="flex items-center gap-5.5 my-1">
-                                            <span className="w-[200px] text-[#11111180] text-sm">
+                                            <span className="w-[150px] min-w-[150px] text-[#11111180] text-sm">
                                                 {t("Доставка")}:
                                             </span>
                                             <p className="font-medium text-sm">
@@ -195,7 +195,7 @@ const Page = () => {
                                         </div>
                                     )}
                                     <div className="flex items-center gap-5.5 my-1">
-                                        <span className="w-[200px] text-[#11111180] text-sm">
+                                        <span className="w-[150px] min-w-[150px] text-[#11111180] text-sm">
                                             {t("Total price")}:
                                         </span>
                                         <p className="font-medium text-sm">
