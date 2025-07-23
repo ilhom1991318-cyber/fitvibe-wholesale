@@ -16,6 +16,7 @@ import helpers from "@/helpers";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
+import ReviewModal from "@/components/review-modal";
 
 const Page = () => {
     const t = useTranslations("");
@@ -266,6 +267,9 @@ const Page = () => {
                                                                 <p className="text-[12px] font-medium">
                                                                     {formatPrice(good.price)}
                                                                 </p>
+                                                            </div>
+                                                            <div>
+                                                                <ReviewModal productId={good.id} />
                                                             </div>
                                                         </div>
                                                     </div>

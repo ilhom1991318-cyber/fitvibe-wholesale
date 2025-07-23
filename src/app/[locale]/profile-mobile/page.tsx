@@ -10,7 +10,6 @@ import React from 'react'
 
 const ProfileMobile = () => {
     const { user } = useUser()
-    console.log(user);
 
 
     const t = useTranslations()

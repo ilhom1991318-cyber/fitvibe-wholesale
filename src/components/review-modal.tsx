@@ -70,7 +70,8 @@ export default function ReviewModal({ productId }: ReviewModalProps) {
             setOpen(false);
             form.reset();
         } catch (error) {
-            console.error("Error submitting review:", error);
+            console.error("Error submitting review:", error.response.data.errorMessage);
+            toast.error(t(error.response.data.errorMessage));
         }
     };
 
@@ -90,10 +91,10 @@ export default function ReviewModal({ productId }: ReviewModalProps) {
                     {t("Sharh yozish")}
                 </Button>
             </DialogTrigger>
-            <DialogContent className="!max-w-[600px] w-full p-0 !rounded-[24px] overflow-hidden">
+            <DialogContent className="!max-w-[600px] w-full max-[650px]:w-[calc(100vw-40px)] p-0 !rounded-[24px] overflow-hidden">
                 <div className="relative bg-white">
                     <DialogHeader className="px-6 pt-6 pb-4">
-                        <DialogTitle className="text-2xl font-semibold text-gray-900">
+                        <DialogTitle className="text-2xl font-semibold text-gray-900 max-[550px]:text-xl">
                             {t("Sharh yozish")}
                         </DialogTitle>
                     </DialogHeader>
@@ -164,7 +165,7 @@ export default function ReviewModal({ productId }: ReviewModalProps) {
 
                                 <Button
                                     type="submit"
-                                    className="w-full h-[56px] bg-blue-500 hover:bg-blue-600 text-white font-medium text-lg py-3 rounded-[40px] cursor-pointer"
+                                    className="w-full h-[56px] bg-blue-500 hover:bg-blue-600 text-white font-medium text-lg py-3 rounded-[40px] cursor-pointer max-[550px]:text-base max-[550px]:h-[48px]"
                                     size="lg"
                                 >
                                     {t("Baholash")}

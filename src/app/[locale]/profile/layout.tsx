@@ -1,5 +1,5 @@
 "use client";
-import { UserRoundPen, LockKeyhole, LogOut } from "lucide-react";
+import { UserRoundPen, LockKeyhole, LogOut, Heart } from "lucide-react";
 import Link from "next/link";
 import PassportIcon from "@/assets/icons/passport";
 import { useTranslations } from "next-intl";
@@ -29,12 +29,12 @@ export default function ProfileLayout({
       icon: PassportIcon,
       section: "Orders",
     },
-    // {
-    //     id: "wishlist",
-    //     label: "Wishlist",
-    //     icon: Heart,
-    //     section: "Orders",
-    // },
+    {
+      id: "wishlist",
+      label: "Wishlist",
+      icon: Heart,
+      section: "Orders",
+    },
     {
       id: "logout",
       label: t("Log out"),
