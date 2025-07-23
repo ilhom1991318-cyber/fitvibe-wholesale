@@ -74,7 +74,7 @@ const ProductReviews = () => {
 
             <div className="container">
                 {/* Customer Reviews Section */}
-                <div className="mt-12 mb-7.5 border-t border-[#e0e0e0] pt-8">
+                <div className="mb-7.5 border-t border-[#e0e0e0] pt-8">
                     <h2 className="text-xl font-bold text-[#1a1a1a] mb-6">
                         Customer reviews
                     </h2>
