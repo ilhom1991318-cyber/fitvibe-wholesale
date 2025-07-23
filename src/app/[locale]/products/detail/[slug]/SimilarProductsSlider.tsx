@@ -1,0 +1,76 @@
+import React, {useEffect, useState} from "react";
+import {Swiper, SwiperSlide} from "swiper/react";
+import {Navigation} from "swiper/modules";
+import ProductCard from "@/app/[locale]/products/components/product-card";
+import {getAll} from "@/lib/api/api";
+import get from "lodash/get";
+
+const SimilarProductsSlider = ({productData}) => {
+    console.log(productData)
+    const category = get(productData, 'categories[0]')
+    const [items, setItems] = useState([])
+
+    useEffect(() => {
+        if(productData){
+            getAll<any>(
+                `/products?per_page=50&sort=recommended&category=${get(category, 'slug', "")}&include=file,translate`
+            )
+                .then((data) => {
+                    setItems(data?.data || []);
+                })
+                .finally(() => {});
+        }
+    }, [productData]);
+    return (
+        <div className="mb-12.5 pt-5 border-t border-[#d8d8d8]">
+            <h2 className="mb-5 text-[32px] font-bold leading-[100%] text-[#000000]">
+                Похожие товары
+            </h2>
+            <div className="relative">
+                <div className="absolute top-1/2 left-0 z-10 -translate-y-1/2 max-[1100px]:hidden">
+                    <button className="swiper-button-prev-custom recommended-slider-prev">
+                        ←
+                    </button>
+                </div>
+                <div className="absolute top-1/2 right-0 z-10 -translate-y-1/2 max-[1100px]:hidden">
+                    <button className="swiper-button-next-custom recommended-slider-next">
+                        →
+                    </button>
+                </div>
+
+                <Swiper
+                    modules={[Navigation]}
+                    className={"products-slider"}
+                    spaceBetween={20}
+                    slidesPerView={5}
+                    slidesPerGroup={2}
+                    navigation={{
+                        nextEl: ".recommended-slider-next",
+                        prevEl: ".recommended-slider-prev",
+                    }}
+                    breakpoints={{
+                        320: {
+                            slidesPerView: 2,
+                        },
+                        768: {
+                            slidesPerView: 3,
+                        },
+                        992: {
+                            slidesPerView: 5,
+                        },
+                    }}
+                >
+                    {items.map((item, ind) => {
+                        return (
+                            <SwiperSlide key={ind}>
+                                <ProductCard item={item} className=""/>
+                            </SwiperSlide>
+                        );
+                    })}
+                </Swiper>
+            </div>
+        </div>
+    );
+};
+
+export default SimilarProductsSlider;
