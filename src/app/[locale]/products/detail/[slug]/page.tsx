@@ -322,11 +322,11 @@ export default function ProductDetail() {
           {/* Customer Reviews Section */}
           {reviews.length > 0 && (
             <div className="mt-12 mb-7.5 border-t border-[#e0e0e0] pt-8">
-              <h2 className="mb-5 text-[32px] font-bold leading-[100%] text-[#000000]">
-                Отзывы клиентов
+              <h2 className="text-xl font-bold text-[#1a1a1a] mb-6">
+                Customer reviews
               </h2>
 
-              <div className="flex gap-8 items-start">
+              <div className="flex gap-8 items-start max-[900px]:flex-col max-[900px]:items-stretch">
                 {/* Rating Summary */}
                 <div className="max-w-[365px] p-5 w-full shrink-0 border border-[#DCDCDC] rounded-[10px]">
                   <div className="flex items-center gap-3 mb-6">
@@ -352,7 +352,7 @@ export default function ProductDetail() {
                       const percentage = totalReviews > 0 ? (count / totalReviews) * 100 : 0; // Calculate percentage
                       return (
                         <div key={star} className="flex items-center gap-3">
-                          <span className="text-sm text-[#1a1a1a] w-16">{star} балл ({count})</span>
+                          <span className="text-sm text-[#1a1a1a] w-16">{star} stars ({count})</span>
                           <div className="flex-1 h-2 bg-[#f0f0f0] rounded-full overflow-hidden">
                             <div
                               className="bg-[#ff4d6d] h-full"
