@@ -6,17 +6,18 @@ import {getAll} from "@/lib/api/api";
 import get from "lodash/get";
 
 const SimilarProductsSlider = ({productData}) => {
-    console.log(productData)
     const category = get(productData, 'categories[0]')
     const [items, setItems] = useState([])
 
     useEffect(() => {
         if(productData){
             getAll<any>(
-                `/products?per_page=50&sort=recommended&category=${get(category, 'slug', "")}&include=file,translate`
+                `/products?per_page=30&sort=recommended&category=${get(category, 'slug', "")}&include=file,translate`
             )
                 .then((data) => {
-                    setItems(data?.data || []);
+                    const arr = get(data, 'data', []);
+                    const filteredData = arr.filter(a => a.id !== productData.id);
+                    setItems(filteredData);
                 })
                 .finally(() => {});
         }
