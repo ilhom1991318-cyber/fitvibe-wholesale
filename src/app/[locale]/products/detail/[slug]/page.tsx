@@ -17,13 +17,12 @@ import ProductTop from "./ProductTop";
 import { get } from "lodash";
 import ProductTopSkeleton from "@/app/[locale]/products/detail/[slug]/ProductTop.skeleton";
 import { useLocale, useTranslations } from "next-intl";
-import Link from "next/link";
 import { ArrowLeft, ChevronRight } from "lucide-react";
 import CategoryBreadcrumbs from "./CategoryBreadcrumbs";
 import ProductTopMobileSkeleton from "./ProductTopMobile.skeleton";
 import ProductTopMobile from "./ProductTopMobile";
 import FooterMobile from "@/components/footer/footer-mobile";
-import { useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { getReviews, getReviewsCounts } from "@/lib/api/reviews";
 import { ReviewCounts } from "@/types/reviews";
 // import RecentlyViewed from "../../[slug]/recently-viewed";
@@ -76,8 +75,13 @@ export default function ProductDetail() {
           return acc + parseInt(rating) * count;
         }, 0);
 
+
         const average = totalRating / counter;
-        setAvgRating(average);
+        if (isNaN(average)) {
+          setAvgRating(0);
+        } else {
+          setAvgRating(average);
+        }
       });
     }
   }, [productData])
@@ -85,6 +89,8 @@ export default function ProductDetail() {
 
   const brand = get(productData, "brand");
   const categories = get(productData, "categories", []);
+
+
   return (
     <>
       <div className="sticky top-0 w-full z-10 min-[1100px]:hidden flex gap-6 items-center p-[13px_16px] bg-primary">
@@ -323,7 +329,7 @@ export default function ProductDetail() {
               Customer reviews
             </h2>
 
-            <div className="flex gap-8 items-start">
+            <div className="flex gap-8 items-start max-[900px]:flex-col max-[900px]:items-stretch">
               {/* Rating Summary */}
               <div className="max-w-[365px] p-5 w-full shrink-0 border border-[#DCDCDC] rounded-[10px]">
                 <div className="flex items-center gap-3 mb-6">
@@ -391,9 +397,9 @@ export default function ProductDetail() {
                 {/* See All Reviews Button */}
                 {reviews.length > 0 && (
                   <div className="flex justify-center pt-4">
-                    <button className="text-sm text-[#7d7d7d] border border-[#e0e0e0] rounded-full px-6 py-2 hover:bg-[#f5f5f5] transition-colors">
+                    <Link href={`/reviews/${productData.slug}`} className="text-sm text-[#7d7d7d] border border-[#e0e0e0] rounded-full px-6 py-2 hover:bg-[#f5f5f5] transition-colors">
                       See all {totalReviews} reviews
-                    </button>
+                    </Link>
                   </div>
                 )}
               </div>

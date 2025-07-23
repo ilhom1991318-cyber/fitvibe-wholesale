@@ -12,6 +12,7 @@ export interface Product {
   color_id: unknown;
   price: string | number;
   status: number;
+  slug: number;
   created_at: unknown;
   updated_at: string;
   ref_id: string;
