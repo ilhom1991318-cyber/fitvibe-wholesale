@@ -125,7 +125,7 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
                         </div>
                     </div>
 
-                    {billz_balance > 0 && (
+                    {Number(billz_balance) > 0 && (
                         <div className="p-4 bg-[#FFF2F4] rounded-xl space-y-2">
                             <div className="flex justify-between items-center">
                                 <span className="text-[#111] font-semibold">Кешбэк:</span>
@@ -149,7 +149,7 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
                                         value={cashbackAmount > 0 ? cashbackAmount : ''}
                                         onChange={(e) => {
                                             const value = Number(e.target.value);
-                                            if (value <= billz_balance) {
+                                            if (value <= Number(billz_balance)) {
                                                 setCashbackAmount(value);
                                             } else {
                                                 setCashbackAmount(billz_balance);
