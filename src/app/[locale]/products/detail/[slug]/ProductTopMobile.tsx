@@ -58,14 +58,13 @@ const ProductTopMobile = (props: IProps) => {
   const loadVariations = () => {
     axios
       .get(
-        `${process.env.NEXT_PUBLIC_API_URL}/products/${
-          productData?.id
+        `${process.env.NEXT_PUBLIC_API_URL}/products/${productData?.id
         }/variations?_f=json&_l=${locale}&_t=${Date.now()}`
       )
       .then(({ data }) => {
         setVariations(data);
       })
-      .catch((error) => {});
+      .catch((error) => { });
   };
 
   const incrementQuantity = () => {
@@ -157,7 +156,7 @@ const ProductTopMobile = (props: IProps) => {
           };
         });
       })
-      .catch(() => {});
+      .catch(() => { });
   };
 
   const name = get(productData, "translate.name", "");
@@ -168,7 +167,6 @@ const ProductTopMobile = (props: IProps) => {
     .slice(0, 2)
     .sort((a, b) => a.option_id - b.option_id);
 
-  console.log(options);
 
   const currentTimestamp = Math.floor(Date.now() / 1000);
   const promotion_group = get(productData, "promotion_group") || {
@@ -185,11 +183,6 @@ const ProductTopMobile = (props: IProps) => {
     promotion_group.end_date > currentTimestamp;
   const price = get(productData, "price") ? Number(productData.price) : 0;
 
-  const lightboxSlides =
-    images?.map((img) => ({
-      src: img.src,
-      alt: name,
-    })) || [];
   return (
     <div className="min-md:hidden mb-5">
       <h1 className="text-sm font-semibold text-[#1a1a1a] leading-tight mb-2.5 min-[1000px]:hidden">
@@ -237,10 +230,10 @@ const ProductTopMobile = (props: IProps) => {
                               height={316}
                               className="h-[300px] object-contain cursor-pointer mx-auto"
                               priority={idx === 0}
-                              // onClick={() => {
-                              //   setLightboxIndex(idx);
-                              //   setLightboxOpen(true);
-                              // }}
+                            // onClick={() => {
+                            //   setLightboxIndex(idx);
+                            //   setLightboxOpen(true);
+                            // }}
                             />
                           );
                         }}
@@ -380,11 +373,10 @@ const ProductTopMobile = (props: IProps) => {
                             router.push(`/products/detail/${slug}`)
                           }
                           key={index}
-                          className={`px-5 py-[10px] rounded-[18px] border cursor-pointer ${
-                            activeValue === value
-                              ? "border-[#ff4d6d]"
-                              : "border-[#e0e0e0]"
-                          } text-center`}
+                          className={`px-5 py-[10px] rounded-[18px] border cursor-pointer ${activeValue === value
+                            ? "border-[#ff4d6d]"
+                            : "border-[#e0e0e0]"
+                            } text-center`}
                         >
                           <div
                             className={

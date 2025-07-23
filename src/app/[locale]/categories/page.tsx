@@ -1,6 +1,5 @@
 import FooterMobile from '@/components/footer/footer-mobile'
 import HeaderMobile from '@/components/header/header-mobile'
-// import { useTranslations } from 'next-intl'
 import React from 'react'
 import {
     Accordion,
@@ -10,13 +9,13 @@ import {
 } from "@/components/ui/accordion"
 import { getCategories } from '@/lib/api/getCategories'
 import { get } from 'lodash'
-import { getLocale } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 
 
 const Categories = async () => {
-    // const t = useTranslations()
+    const t = await getTranslations()
     const locale = await getLocale(); // directly get current locale
 
     const categories = await getCategories({
@@ -48,6 +47,9 @@ const Categories = async () => {
                                     </div>
                                 </AccordionTrigger>
                                 <AccordionContent className="pt-3 pl-12 flex flex-col gap-4 text-balance">
+                                    <Link href={`/products/${category.slug}`}>
+                                        {t("Все товары")}: {get(category, `name_${locale}`)}
+                                    </Link>
                                     {category.children && category.children.map((child) => (
                                         <Link href={`/products/${child.slug}`} key={child.id}>{get(child, `name_${locale}`)}</Link>
                                     ))}

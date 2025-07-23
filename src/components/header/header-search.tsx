@@ -104,7 +104,7 @@ const HeaderSearch = () => {
           </button>
           {/* Dropdown */}
           {showDropdown && (
-            <div className="absolute left-0 right-0 top-14 bg-white border border-gray-200 rounded-xl shadow-lg z-50 max-h-80 overflow-auto">
+            <div className="absolute left-0 right-0 top-14 bg-white border border-gray-200 rounded-xl shadow-lg z-[1000] max-h-80 overflow-auto">
               {loading ? (
                 <div className="p-4 text-center text-gray-400">{t("Loading")}</div>
               ) : results.length ? (
@@ -171,7 +171,7 @@ const HeaderSearch = () => {
 
           {/* Dropdown */}
           {showDropdown && (
-            <div className="absolute left-0 right-0 top-14 bg-white border border-gray-200 rounded-xl shadow-lg z-50 max-h-80 overflow-auto">
+            <div className="absolute left-0 right-0 top-14 bg-white border border-gray-200 rounded-xl shadow-lg z-[1000] max-h-80 overflow-auto">
               {loading ? (
                 <div className="p-4 text-center text-gray-400">{t("Loading")}</div>
               ) : results.length ? (
