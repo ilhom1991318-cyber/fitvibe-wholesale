@@ -24,6 +24,7 @@ import ProductVariationItem from "@/app/[locale]/products/detail/[slug]/ProductV
 import { Gallery, Item } from "react-photoswipe-gallery";
 import "photoswipe/style.css";
 import {WaitingProduct} from "@/types/waiting-products";
+import OrderTogether from "./OrderTogether"
 
 interface IProps {
   productData: Product | null;
@@ -444,6 +445,8 @@ const ProductTop = (props: IProps) => {
               }}
             ></div>
           )}
+
+          {/*<OrderTogether/>*/}
         </div>
 
         {/* Price and Actions Section */}

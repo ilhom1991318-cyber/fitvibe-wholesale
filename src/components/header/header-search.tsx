@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import { FiSearch } from "react-icons/fi";
-import { useTranslations } from "next-intl";
+import {useLocale, useTranslations} from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
@@ -16,9 +16,9 @@ import get from "lodash/get";
 const HeaderSearch = () => {
   const t = useTranslations("header");
   const router = useRouter();
-  const searchParams = useSearchParams();
   const pathname = usePathname();
 
+  const locale = useLocale();
   const [search, setSearch] = useState("");
   const [results, setResults] = useState<any[]>([]);
   const [showDropdown, setShowDropdown] = useState(false);
@@ -40,7 +40,7 @@ const HeaderSearch = () => {
       return;
     }
     setLoading(true);
-    getAll<any>(`/products?include=translate,file&search=${encodeURIComponent(debouncedSearch)}`)
+    getAll<any>(`/products?include=translate,file&search=${encodeURIComponent(debouncedSearch)}&_l=${locale}`)
       .then((data) => {
         setResults(data?.data || []);
         setShowDropdown(true);

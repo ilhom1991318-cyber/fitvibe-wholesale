@@ -4,15 +4,17 @@ import {Navigation} from "swiper/modules";
 import ProductCard from "@/app/[locale]/products/components/product-card";
 import {getAll} from "@/lib/api/api";
 import get from "lodash/get";
+import {useLocale} from "next-intl";
 
 const SimilarProductsSlider = ({productData}) => {
     const category = get(productData, 'categories[0]')
     const [items, setItems] = useState([])
+    const locale = useLocale();
 
     useEffect(() => {
         if(productData){
             getAll<any>(
-                `/products?per_page=30&sort=recommended&category=${get(category, 'slug', "")}&include=file,translate`
+                `/products?per_page=30&sort=recommended&category=${get(category, 'slug', "")}&include=file,translate&_l=${locale}`
             )
                 .then((data) => {
                     const arr = get(data, 'data', []);
