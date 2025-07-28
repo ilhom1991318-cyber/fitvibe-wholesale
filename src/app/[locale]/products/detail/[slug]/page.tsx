@@ -87,7 +87,7 @@ export default function ProductDetail() {
 
   return (
     <>
-      <div className="sticky top-0 w-full z-10 min-[1100px]:hidden flex gap-6 items-center p-[13px_16px] bg-primary">
+      <div className="sticky top-0 w-full z-20 min-[1100px]:hidden flex gap-6 items-center p-[13px_16px] bg-primary">
         <ArrowLeft size={24} color="white" onClick={() => router.back()} />
         <h2 className="text-base font-bold text-white">Обзор продукта</h2>
       </div>

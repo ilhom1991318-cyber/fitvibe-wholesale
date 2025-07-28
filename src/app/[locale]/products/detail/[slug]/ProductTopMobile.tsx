@@ -6,7 +6,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/thumbs";
 import Image from "next/image";
-import { ShoppingBag, Minus, Plus } from "lucide-react";
+import { ShoppingBag, Minus, Plus, BellPlus, CircleCheck } from "lucide-react";
 import { Product } from "@/types/products";
 import { get } from "lodash";
 import Favorite from "@/app/[locale]/products/components/favorite";
@@ -16,12 +16,13 @@ import { useRouter } from "next/navigation";
 import helpers from "@/helpers";
 import api from "@/lib/api/axios";
 import { toast } from "react-toastify";
-import { getWithoutPagination } from "@/lib/api/api";
+import { getAll, getWithoutPagination } from "@/lib/api/api";
 import { useSystem } from "@/context/system-context";
 import { useUser } from "@/context/user-context";
 import ProductVariationItem from "@/app/[locale]/products/detail/[slug]/ProductVariationItem";
 import { Gallery, Item } from "react-photoswipe-gallery";
 import "photoswipe/style.css";
+import { WaitingProduct } from "@/types/waiting-products";
 
 interface IProps {
   productData: Product | null;
@@ -38,6 +39,8 @@ const ProductTopMobile = (props: IProps) => {
   const locale = useLocale();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+
+  const isWaiting = system.waiting_products.some((item) => item.product_id === productData?.id);
 
   const [quantity, setQuantity] = useState(1);
   const [images, setImages] = useState([]);
@@ -183,6 +186,34 @@ const ProductTopMobile = (props: IProps) => {
     promotion_group.end_date > currentTimestamp;
   const price = get(productData, "price") ? Number(productData.price) : 0;
 
+  const loadNotifies = () => {
+    const token = localStorage.getItem("token");
+    getAll<WaitingProduct>("/profile/product-notifies", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }).then((data) => {
+      setSystem((prev) => {
+        return {
+          ...prev,
+          waiting_products: data.data || [],
+        };
+      });
+
+    }).catch(() => { });
+  };
+
+  const handleClickOnNotify = () => {
+    api.post(`/profile/product-notifies/${productData?.id}`).then(() => {
+      toast.success("Вы успешно подписались на уведомления о товаре!");
+      loadNotifies()
+    }).catch((e) => {
+      const errorMessage = get(e, "response.data.errorMessage");
+      const message = get(e, "response.data.message");
+      toast.error(errorMessage ? errorMessage : message);
+    });
+  }
+
   return (
     <div className="min-md:hidden mb-5">
       <h1 className="text-sm font-semibold text-[#1a1a1a] leading-tight mb-2.5 min-[1000px]:hidden">
@@ -190,7 +221,7 @@ const ProductTopMobile = (props: IProps) => {
       </h1>
 
       <div>
-        <div className="relative border border-[#e0e0e0] rounded-lg p-2 mb-4">
+        <div className="relative border border-[#e0e0e0] rounded-lg p-2 mb-2.5">
           {/* Discount Badge */}
           {is_active_promotion_group && (
             <div className="absolute top-2.5 left-2.5 bg-[#00b050] text-white font-bold text-[21px] py-1 px-2 rounded-[5px] z-10">
@@ -206,8 +237,12 @@ const ProductTopMobile = (props: IProps) => {
             <div className="flex justify-center">
               {images && (
                 <Swiper
-                  className="w-full [&_.swiper-pagination-bullet-active]:!bg-[#ff385c] [&_.swiper-pagination-bullet]:border [&_.swiper-pagination-bullet]:border-[#575656] [&_.swiper-pagination-bullet]:!bg-white"
-                  pagination={true}
+                  className="w-full"
+                  pagination={{
+                    el: ".custom-pagination",
+                    clickable: true,
+                  }}
+
                   modules={[Navigation, Pagination]}
                 >
                   {images.map((img, idx) => (
@@ -242,9 +277,13 @@ const ProductTopMobile = (props: IProps) => {
                   ))}
                 </Swiper>
               )}
+
             </div>
+
+
           </Gallery>
         </div>
+        <div className="mb-5 text-center [&_.swiper-pagination-bullet-active]:!bg-[#ff385c] [&_.swiper-pagination-bullet]:border [&_.swiper-pagination-bullet]:border-[#575656] [&_.swiper-pagination-bullet]:!bg-white"><div className="custom-pagination"></div></div>
       </div>
 
       <div className="flex flex-col mb-5 pb-5 gap-5 border-b border-[#E4E7E9]">
@@ -307,13 +346,21 @@ const ProductTopMobile = (props: IProps) => {
         </div>
 
         {/* Add to Cart Button */}
-        {onCart ? (
+        {!isWaiting && (onCart ? (
           <button
             onClick={handleClickOnCart}
             className="cursor-pointer border border-[#e0e0e0] hover:bg-[#f5f5f5] text-[#1a1a1a] font-medium py-3 px-6 rounded-full transition-colors flex items-center justify-center gap-2"
           >
             <ShoppingBag className="w-5 h-5" />
             {t("Remove from cart")}
+          </button>
+        ) : get(productData, "quantity") === 0 ? (
+          <button
+            onClick={handleClickOnNotify}
+            className="cursor-pointer bg-[#00b050] hover:bg-[#00b04fd7] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors"
+          >
+            <BellPlus className="w-5 h-5" />
+            {t("Уведомить меня")}
           </button>
         ) : (
           <button
@@ -323,7 +370,18 @@ const ProductTopMobile = (props: IProps) => {
             <ShoppingBag className="w-5 h-5" />
             {t("Add to cart")}
           </button>
-        )}
+        ))}
+
+        {
+          isWaiting && (
+            <div className="flex gap-2 p-4 border border-[#00800026] rounded-[8px]" style={{ background: '#00800026' }}>
+              <CircleCheck size={20} className="shrink-0" color="green" />
+              <div>
+                <p className="font-medium">Мы сообщим вам, когда этот товар снова появится в наличии.</p>
+              </div>
+            </div>
+          )
+        }
 
         {/* Checkout Button*/}
         {/*<button className="border border-[#e0e0e0] hover:bg-[#f5f5f5] text-[#1a1a1a] font-medium py-3 px-6 rounded-full transition-colors">*/}

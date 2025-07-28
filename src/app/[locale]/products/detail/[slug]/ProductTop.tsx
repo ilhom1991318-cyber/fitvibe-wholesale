@@ -17,13 +17,13 @@ import { useRouter } from "next/navigation";
 import helpers from "@/helpers";
 import api from "@/lib/api/axios";
 import { toast } from "react-toastify";
-import {getAll, getWithoutPagination} from "@/lib/api/api";
+import { getAll, getWithoutPagination } from "@/lib/api/api";
 import { useSystem } from "@/context/system-context";
 import { useUser } from "@/context/user-context";
 import ProductVariationItem from "@/app/[locale]/products/detail/[slug]/ProductVariationItem";
 import { Gallery, Item } from "react-photoswipe-gallery";
 import "photoswipe/style.css";
-import {WaitingProduct} from "@/types/waiting-products";
+import { WaitingProduct } from "@/types/waiting-products";
 import OrderTogether from "./OrderTogether"
 
 interface IProps {
@@ -256,8 +256,8 @@ const ProductTop = (props: IProps) => {
                           key={idx}
                           original={img.src}
                           thumbnail={img.src}
-                          width={493}
-                          height={466}
+                          width={900}
+                          height={900}
                         >
                           {({ ref, open }) => {
                             return (
@@ -496,23 +496,23 @@ const ProductTop = (props: IProps) => {
 
               {/* Quantity Selector */}
               {productQuantity > 0 && (
-                  <div className="flex items-center border border-[#e0e0e0] rounded-full w-full">
-                    <button
-                        className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
-                        onClick={decrementQuantity}
-                    >
-                      <Minus className="w-5 h-5" />
-                    </button>
-                    <div className="flex-1 text-center font-medium">
-                      {quantity.toString().padStart(2, "0")}
-                    </div>
-                    <button
-                        className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
-                        onClick={incrementQuantity}
-                    >
-                      <Plus className="w-5 h-5" />
-                    </button>
+                <div className="flex items-center border border-[#e0e0e0] rounded-full w-full">
+                  <button
+                    className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
+                    onClick={decrementQuantity}
+                  >
+                    <Minus className="w-5 h-5" />
+                  </button>
+                  <div className="flex-1 text-center font-medium">
+                    {quantity.toString().padStart(2, "0")}
                   </div>
+                  <button
+                    className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
+                    onClick={incrementQuantity}
+                  >
+                    <Plus className="w-5 h-5" />
+                  </button>
+                </div>
               )}
             </div>
 
@@ -545,7 +545,7 @@ const ProductTop = (props: IProps) => {
 
             {
               isWaiting && (
-                <div className="flex gap-2 p-4 border border-[#00800026] rounded-[8px]" style={{background: '#00800026'}}>
+                <div className="flex gap-2 p-4 border border-[#00800026] rounded-[8px]" style={{ background: '#00800026' }}>
                   <CircleCheck size={20} className="shrink-0" color="green" />
                   <div>
                     <p className="font-medium">Мы сообщим вам, когда этот товар снова появится в наличии.</p>

@@ -19,29 +19,29 @@ const HeaderMobile = () => {
           <HeaderSearch />
 
           <Link
-              href={user ? "/profile/wishlist" : "/auth"}
-              className="max-[1100px]:mr-0"
+            href={user ? "/profile-mobile/wishlist" : "/auth"}
+            className="max-[1100px]:mr-0"
           >
             <button
-                className={cn(
-                    "w-[50px] h-[49px] max-[1100px]:size-[24px] flex items-center justify-center md:flex p-2 max-[1100px]:p-0 bg-[#efefef] rounded-full cursor-pointer",
-                    "max-[1100px]:bg-transparent relative"
-                )}
+              className={cn(
+                "w-[50px] h-[49px] max-[1100px]:size-[24px] flex items-center justify-center md:flex p-2 max-[1100px]:p-0 bg-[#efefef] rounded-full cursor-pointer",
+                "max-[1100px]:bg-transparent relative"
+              )}
             >
               {favorites > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-third text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
-                {favorites}
-              </span>
+                <span className="absolute -top-1 -right-1 bg-third text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+                  {favorites}
+                </span>
               )}
               <GoHeart
-                  size={20}
-                  color="#000000"
-                  className="max-[1100px]:hidden"
+                size={20}
+                color="#000000"
+                className="max-[1100px]:hidden"
               />
               <GoHeart
-                  size={24}
-                  color="#ffffff"
-                  className="min-[1100px]:hidden"
+                size={24}
+                color="#ffffff"
+                className="min-[1100px]:hidden"
               />
             </button>
           </Link>

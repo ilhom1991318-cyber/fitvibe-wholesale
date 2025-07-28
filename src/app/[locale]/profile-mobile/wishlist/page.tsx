@@ -53,8 +53,14 @@ const WishlistPage = () => {
     // Bo‘sh bo‘lsa
     if (!products.length) {
         return (
-            <div className="pb-16 text-center text-gray-400 text-lg">
-                {t("Wishlist empty")}
+            <div>
+                <div className="sticky top-0 w-full z-10 min-[1100px]:hidden flex gap-6 items-center p-[13px_16px] bg-primary">
+                    <ArrowLeft size={24} color="white" onClick={() => router.back()} />
+                    <h2 className="text-base font-bold text-white">{t("Profile")}</h2>
+                </div>
+                <div className="mt-10 pb-16 text-center text-gray-400 text-lg">
+                    {t("Wishlist empty")}
+                </div>
             </div>
         );
     }

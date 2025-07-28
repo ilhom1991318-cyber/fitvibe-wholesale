@@ -5,11 +5,15 @@ import { House, ShoppingCart, User } from "lucide-react";
 import { RiMenuSearchLine } from "react-icons/ri";
 import { useTranslations } from "next-intl";
 import React from "react";
+import { useSystem } from "@/context/system-context";
 
 const FooterMobile = () => {
   const t = useTranslations();
   const pathname = usePathname();
   const { user } = useUser();
+  const { system } = useSystem();
+
+  const cartProducts = system?.cart?.length || 0;
 
   if (pathname === "/auth") return null;
 
@@ -43,19 +47,24 @@ const FooterMobile = () => {
         {/* Shopping Cart Link */}
         <Link
           href={"/shopping-cart"}
-          className={`flex flex-col items-center ${pathname.startsWith("/shopping-cart") ? "text-[#ff385c]" : ""
+          className={`relative flex flex-col items-center ${pathname.startsWith("/shopping-cart") ? "text-[#ff385c]" : ""
             }`}
         >
           <ShoppingCart size={20} className="mb-[3px]" />
           <span className="text-xs">{t("Cart")}</span>
+          {cartProducts > 0 && (
+            <span className="absolute -top-1 -right-1 bg-third text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+              {cartProducts}
+            </span>
+          )}
         </Link>
 
         {/* Profile Link */}
         <Link
           href={user ? "/profile-mobile" : "/auth"}
           className={`flex flex-col items-center ${pathname.startsWith(user ? "/profile-mobile" : "/auth")
-            ? "text-[#ff385c]"
-            : ""
+              ? "text-[#ff385c]"
+              : ""
             }`}
         >
           <User size={20} className="mb-[3px]" />
