@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import { FiSearch } from "react-icons/fi";
-import {useLocale, useTranslations} from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
@@ -56,6 +56,9 @@ const HeaderSearch = () => {
     if (search.trim()) {
       params.set("_search", search.trim());
     }
+
+    // Close the dropdown when form is submitted
+    setShowDropdown(false);
 
     router.replace(`/products/?${params.toString()}`);
   };
