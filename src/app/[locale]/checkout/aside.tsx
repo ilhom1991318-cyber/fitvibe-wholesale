@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight } from "lucide-react";
-import { useSystem } from "@/context/system-context";
+import { CartItem, useSystem } from "@/context/system-context";
 import { useUser } from "@/context/user-context";
 import get from "lodash/get";
 import Image from "next/image";
@@ -9,14 +9,6 @@ import helpers from "@/helpers";
 import { useTranslations } from "next-intl";
 import Link from "next/link"
 import { cn } from "@/lib/utils";
-
-type CartItem = {
-    product_id: number;
-    quantity: number;
-    product: {
-        slug: string
-    }
-};
 
 const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loading, address }) => {
     const { system } = useSystem();
