@@ -106,9 +106,9 @@ export const CartDrawer = () => {
                     </span>
                 </div>
 
-                <div className="flex gap-5">
+                <div className="flex flex-col md:flex-row gap-5">
                     <button
-                        className="cursor-pointer w-[50%] border hover:bg-[#f5f5f5] text-[#141721] font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors max-md:text-sm"
+                        className="cursor-pointer w-full md:w-[50%] border hover:bg-[#f5f5f5] text-[#141721] font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors text-sm md:text-base"
                         onClick={() => setOpenDrawer(false)}
                     >
                         {t("Продолжить покупки")}
@@ -116,10 +116,10 @@ export const CartDrawer = () => {
 
                     <Link
                         href={"/checkout"}
-                        className="w-[50%]"
+                        className="w-full md:w-[50%]"
                         onClick={() => setOpenDrawer(false)}
                     >
-                        <button className="cursor-pointer w-full bg-[#FF385C] hover:bg-[#ff3a5f] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors max-md:text-sm">
+                        <button className="cursor-pointer w-full bg-[#FF385C] hover:bg-[#ff3a5f] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors text-sm md:text-base">
                             {t("Оформить заказ")}
                             <ArrowRight className="w-5 h-5 max-md:size-4" />
                         </button>

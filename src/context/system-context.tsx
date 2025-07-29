@@ -54,7 +54,7 @@ const defaultValue: SystemContextType = {
     addresses: [],
     waiting_products: [],
   },
-  isCartDrawerOpen: true,
+  isCartDrawerOpen: false,
   setOpenDrawer: () => { },
   setSystem: () => { },
 };
