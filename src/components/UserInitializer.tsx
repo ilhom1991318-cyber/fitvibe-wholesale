@@ -4,14 +4,10 @@ import { useUser } from "@/context/user-context";
 import { getAll, getWithoutPagination } from "@/lib/api/api";
 import { User } from "@/types/user";
 import { useEffect } from "react";
-import { Address, useSystem } from "@/context/system-context";
+import { Address, CartItem, useSystem } from "@/context/system-context";
 import axios from "axios";
 import { WaitingProduct } from "@/types/waiting-products";
 
-type CartItem = {
-  product_id: number;
-  quantity: number;
-};
 
 export default function UserInitializer() {
   const { setUser, user } = useUser();

@@ -5,14 +5,9 @@ import { Minus, Plus, X } from "lucide-react";
 import api from "@/lib/api/axios";
 import { toast } from "react-toastify";
 import { getWithoutPagination } from "@/lib/api/api";
-import { useSystem } from "@/context/system-context";
+import { CartItem as CartItemType, useSystem } from "@/context/system-context";
 import helpers from "@/helpers";
 import Link from "next/link";
-
-type CartItem = {
-  product_id: number;
-  quantity: number;
-};
 
 const CartItem = ({ item }) => {
   const { setSystem } = useSystem();
@@ -92,7 +87,7 @@ const CartItem = ({ item }) => {
         },
       }
     )
-      .then((data: CartItem[]) => {
+      .then((data: CartItemType[]) => {
         setSystem((prev) => {
           return {
             ...prev,

@@ -17,7 +17,7 @@ import helpers from "@/helpers";
 import api from "@/lib/api/axios";
 import { toast } from "react-toastify";
 import { getAll, getWithoutPagination } from "@/lib/api/api";
-import { useSystem } from "@/context/system-context";
+import { CartItem, useSystem } from "@/context/system-context";
 import { useUser } from "@/context/user-context";
 import ProductVariationItem from "@/app/[locale]/products/detail/[slug]/ProductVariationItem";
 import { Gallery, Item } from "react-photoswipe-gallery";
@@ -27,10 +27,6 @@ import { WaitingProduct } from "@/types/waiting-products";
 interface IProps {
   productData: Product | null;
 }
-type CartItem = {
-  product_id: number;
-  quantity: number;
-};
 const ProductTopMobile = (props: IProps) => {
   const { system, setSystem } = useSystem();
   const { user } = useUser();

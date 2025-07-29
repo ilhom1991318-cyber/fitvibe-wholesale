@@ -7,18 +7,13 @@ import { Link } from "@/i18n/navigation";
 import get from "lodash/get";
 import Favorite from "./favorite";
 import helpers from "@/helpers";
-import { useSystem } from "@/context/system-context";
+import { CartItem, useSystem } from "@/context/system-context";
 import { useUser } from "@/context/user-context";
 import { useRouter } from "next/navigation";
 import api from "@/lib/api/axios";
 import { toast } from "react-toastify";
 import { getWithoutPagination } from "@/lib/api/api";
 import { Clock } from "lucide-react";
-
-type CartItem = {
-  product_id: number;
-  quantity: number;
-};
 
 const ProductCard = ({
   item,
