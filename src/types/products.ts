@@ -21,9 +21,21 @@ export interface Product {
   quantity: number;
   file: File;
   files: File[];
+  promotion_group: PromotionGroup;
   brand: Brend;
   categories: Category[];
   translate: Translate;
+}
+
+export interface PromotionGroup {
+  id: number;
+  name: string;
+  percent: string;
+  start_date: number;
+  end_date: number;
+  status: number;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface File {

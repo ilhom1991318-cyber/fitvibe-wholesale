@@ -18,6 +18,7 @@ import UserInitializer from "@/components/UserInitializer";
 import { ToastContainer } from "react-toastify";
 import "../globals.css";
 import "react-toastify/dist/ReactToastify.css";
+import { CartDrawer } from "@/components/CartDrawer";
 
 const gilroy = localFont({
   src: [
@@ -109,6 +110,7 @@ export default async function RootLayout({
                 <main className="grow max-[1100px]:pb-[76px]">{children}</main>
                 <Footer />
               </div>
+              <CartDrawer />
             </SystemProvider>
           </UserProvider>
         </NextIntlClientProvider>

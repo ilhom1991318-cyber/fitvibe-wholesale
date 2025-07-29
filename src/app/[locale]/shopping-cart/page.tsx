@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { ArrowRight, ShoppingCart, X } from "lucide-react";
+import { ArrowRight, ShoppingCart } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useSystem } from "@/context/system-context";
 import CartItem from "./cart-item";
@@ -8,7 +8,6 @@ import helpers from "@/helpers";
 import Link from "next/link";
 import FooterMobile from "@/components/footer/footer-mobile";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 
 export default function ShoppingCartPage() {
   const t = useTranslations("");

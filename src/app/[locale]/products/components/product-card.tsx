@@ -27,7 +27,7 @@ const ProductCard = ({
   item: any;
   className?: string;
 }) => {
-  const { system, setSystem } = useSystem();
+  const { system, setSystem, setOpenDrawer } = useSystem();
   const { user } = useUser();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -72,6 +72,7 @@ const ProductCard = ({
           toast.success("Успешно добавлено в корзину!");
           loadCartProducts();
           setLoading(false);
+          setOpenDrawer(true);
         })
         .catch((e) => {
           const errorMessage = get(e, "response.data.errorMessage");

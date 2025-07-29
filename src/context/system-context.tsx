@@ -1,4 +1,5 @@
 "use client";
+import { Product } from "@/types/products";
 import { WaitingProduct } from "@/types/waiting-products";
 import React, { createContext, useContext, useState, ReactNode } from "react";
 
@@ -11,9 +12,11 @@ type Category = {
 
 type Favorite = number;
 
-type CartItem = {
+export type CartItem = {
+  product: Product;
   product_id: number;
   quantity: number;
+  user_id: number;
 };
 
 export type Addresses = Address[];
@@ -38,7 +41,9 @@ type SystemType = {
 
 type SystemContextType = {
   system: SystemType;
+  isCartDrawerOpen: boolean;
   setSystem: React.Dispatch<React.SetStateAction<SystemType>>;
+  setOpenDrawer: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 const defaultValue: SystemContextType = {
@@ -49,6 +54,8 @@ const defaultValue: SystemContextType = {
     addresses: [],
     waiting_products: [],
   },
+  isCartDrawerOpen: true,
+  setOpenDrawer: () => { },
   setSystem: () => { },
 };
 
@@ -75,8 +82,10 @@ export const SystemProvider = ({ children }: { children: ReactNode }) => {
     favorites: getInitialFavorites(),
   });
 
+  const [isCartDrawerOpen, setOpenDrawer] = useState<boolean>(defaultValue.isCartDrawerOpen);
+
   return (
-    <SystemContext.Provider value={{ system, setSystem }}>
+    <SystemContext.Provider value={{ system, setSystem, isCartDrawerOpen, setOpenDrawer }}>
       {children}
     </SystemContext.Provider>
   );
