@@ -67,6 +67,7 @@ const ProductCard = ({
           toast.success("Успешно добавлено в корзину!");
           loadCartProducts();
           setLoading(false);
+
           setOpenDrawer(true);
         })
         .catch((e) => {

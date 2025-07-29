@@ -96,6 +96,16 @@
   padding: 0 50px;
 }
 
+/* In your main CSS file (e.g., index.css or global.css) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* For Webkit browsers (Chrome, Safari, Opera) */
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none; /* For Internet Explorer and Edge */
+  scrollbar-width: none; /* For Firefox */
+}
+
 @media screen and (max-width: 1100px) {
   .container {
     padding: 0 20px;

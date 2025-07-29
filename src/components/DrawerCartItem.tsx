@@ -105,7 +105,7 @@ const DrawerCartItem = ({ item }: { item: CartItem }) => {
             .catch(() => { });
     };
     return (
-        <div className="flex items-center gap-6.5">
+        <div className="flex items-center gap-6.5 max-md:gap-2">
             <X
                 size={21}
                 color="#929fa5"
@@ -113,13 +113,13 @@ const DrawerCartItem = ({ item }: { item: CartItem }) => {
                 onClick={() => detach()}
             />
             <div className="relative">
-                <div className="w-[100px] h-[100px] border border-[#e0e0e0] rounded-lg p-2 flex items-center justify-center max-md:size-[72px]">
+                <div className="w-[100px] h-[100px] border border-[#e0e0e0] rounded-lg p-2 flex items-center justify-center max-md:size-[60px]">
                     <Image
                         src={get(item, "product.file.thumbnails.small.src")}
                         alt={get(item, "product.translate.name", "")}
                         width={100}
                         height={100}
-                        className="object-contain max-md:size-[72px]"
+                        className="object-contain max-md:size-[60px]"
                     />
                 </div>
                 {is_active_promotion_group && (
@@ -129,23 +129,23 @@ const DrawerCartItem = ({ item }: { item: CartItem }) => {
                 )}
             </div>
 
-            <div>
+            <div className="grow">
                 <Link
                     href={`/products/detail/${item.product.slug}`}
-                    className="block w-[215px] !line-clamp-2 hover:text-third font-semibold text-[18px] text-[#000000] mb-[7px]"
+                    className="block w-[215px] !line-clamp-2 hover:text-third font-semibold text-[18px] text-[#000000] mb-[7px] max-md:text-sm max-md:mb-0.5 max-md:w-full"
                 >
                     {get(item, "product.translate.name")}
                 </Link>
 
                 <div>
                     {is_active_promotion_group ? (
-                        <div className="max-md:hidden flex items-center gap-[5px]">
+                        <div className="flex items-center gap-[5px]">
                             {price > 0 && (
-                                <div className="text-sm text-third line-through">
+                                <div className="text-sm text-third line-through max-md:text-[12px]">
                                     {helpers.convertToReadable(price * quantity)} сум
                                 </div>
                             )}
-                            <div className="text-lg font-bold text-[#3AB57C]">
+                            <div className="text-lg font-bold text-[#3AB57C] max-md:text-[14px]">
                                 {helpers.convertToReadable(
                                     (price - (price * promotion_group_percent) / 100) * quantity
                                 )}{" "}
@@ -153,7 +153,7 @@ const DrawerCartItem = ({ item }: { item: CartItem }) => {
                             </div>
                         </div>
                     ) : (
-                        <div className="max-md:hidden">
+                        <div className="">
                             <div className="text-lg font-bold text-[#3AB57C]">
                                 {helpers.convertToReadable(price * quantity)} сум
                             </div>
@@ -161,8 +161,8 @@ const DrawerCartItem = ({ item }: { item: CartItem }) => {
                     )}
                 </div>
             </div>
-            <div className="flex items-center gap-4 max-md:hidden">
-                <div className="py-4 px-5 flex items-center border-2 border-[#e0e0e0] rounded-[8px]">
+            <div className="flex items-center gap-4">
+                <div className="py-4 px-5 flex items-center border-2 border-[#e0e0e0] rounded-[8px] max-md:p-[8px_10px]">
                     <button
                         onClick={() => {
                             if (quantity - 1 > 0) {
@@ -175,7 +175,7 @@ const DrawerCartItem = ({ item }: { item: CartItem }) => {
                     >
                         <Minus className="w-4 h-4" />
                     </button>
-                    <span className="px-4 font-medium text-center">
+                    <span className="px-4 font-medium text-center max-md:text-sm max-md:px-2">
                         {item.quantity.toString().padStart(2, "0")}
                     </span>
                     <button
