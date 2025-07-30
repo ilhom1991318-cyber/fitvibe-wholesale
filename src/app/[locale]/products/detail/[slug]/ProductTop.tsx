@@ -24,7 +24,7 @@ import ProductVariationItem from "@/app/[locale]/products/detail/[slug]/ProductV
 import { Gallery, Item } from "react-photoswipe-gallery";
 import "photoswipe/style.css";
 import { WaitingProduct } from "@/types/waiting-products";
-import OrderTogether from "./OrderTogether"
+import Recommended from "./recommended"
 
 interface IProps {
   productData: Product | null;
@@ -213,6 +213,7 @@ const ProductTop = (props: IProps) => {
     promotion_group.end_date > currentTimestamp;
   const price = get(productData, "price") ? Number(productData.price) : 0;
 
+  const recommended_products = get(productData, 'recommended_products', []).reduce((prev,curr) => [...prev, curr.product], []);
   return (
     <div className="max-md:hidden">
       <h1 className="text-sm font-semibold text-[#1a1a1a] leading-tight mb-2.5 min-[1000px]:hidden">
@@ -442,7 +443,9 @@ const ProductTop = (props: IProps) => {
             ></div>
           )}
 
-          {/*<OrderTogether/>*/}
+          {recommended_products.length > 0 && (
+              <Recommended recommended_products={[productData, ...recommended_products]}/>
+          )}
         </div>
 
         {/* Price and Actions Section */}
