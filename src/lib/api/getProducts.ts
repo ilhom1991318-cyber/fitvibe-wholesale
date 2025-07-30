@@ -24,7 +24,7 @@ export const getSingleProduct = async (
         append: "quantity",
       },
       include:
-        "file,brand,options.option,categories,translate,promotionGroup,files,recommendedProducts.product.file,recommendedProducts.product.translate",
+        "file,brand,options.option,categories,translate,promotionGroup,files,recommendedProducts.product.file,recommendedProducts.product.promotionGroup,recommendedProducts.product.translate",
       limit: 1,
     })
   );
