@@ -320,7 +320,7 @@ const ProductTop = (props: IProps) => {
 
         <div className="max-[845px]:w-full">
           {/* Product Details Section */}
-          <div className="flex max-[1200px]:flex-col max-[845px]:flex-row">
+          <div className="flex max-[1200px]:flex-col max-[845px]:flex-row items-start">
             <div className="product-single-top__center">
               {/* Ratings */}
               {/*<div className="flex items-center gap-2 mb-3">*/}

@@ -35,6 +35,7 @@ const CartItem = ({ item }) => {
       api
         .post("/profile/cart/detach", {
           product_id: get(item, "product_id"),
+          with_recommended: get(item, "with_recommended", 0),
         })
         .then((r) => {
           toast.warning("Товар удалён из корзины!");

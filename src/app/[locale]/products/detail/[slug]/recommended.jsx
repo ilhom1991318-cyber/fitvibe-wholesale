@@ -1,12 +1,78 @@
-import React from "react";
+import React, { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
 import get from "lodash/get";
-import { Check, Plus, ShoppingCart } from "lucide-react";
+import { Plus, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import helpers from "@/helpers";
+import api from "@/lib/api/axios";
+import { toast } from "react-toastify";
 
 const Recommended = ({ recommended_products }) => {
+  // State to track which products are checked
+  const [checkedProducts, setCheckedProducts] = useState(
+    recommended_products.reduce((acc, product) => {
+      acc[product.id] = true; // All checked by default
+      return acc;
+    }, {})
+  );
+
+  const [loading, setLoading] = useState(false);
+
+  // Handle checkbox change
+  const handleCheckboxChange = (productId, checked) => {
+    setCheckedProducts((prev) => ({
+      ...prev,
+      [productId]: checked,
+    }));
+  };
+
+  // Get selected product IDs
+  const getSelectedProductIds = () => {
+    return Object.entries(checkedProducts)
+      .filter(([_, isChecked]) => isChecked)
+      .map(([productId, _]) => parseInt(productId));
+  };
+
+  // Handle add to cart
+  const handleAddToCart = async () => {
+    const selectedProductIds = getSelectedProductIds();
+
+    if (selectedProductIds.length === 0) {
+      toast.error("Выберите хотя бы один товар");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      if (selectedProductIds.length === recommended_products.length) {
+        // All products are selected - use single endpoint
+        await api.post("/profile/cart/attach", {
+          product_id: recommended_products[0].id, // or however you want to handle this
+          quantity: 1,
+          with_recommended: 1,
+        });
+      } else {
+        // Some products are selected - use multi endpoint
+        await api.post("/profile/cart/attach/multi", {
+          product_ids: selectedProductIds,
+        });
+      }
+
+      toast.success("Товары успешно добавлены в корзину!");
+    } catch (error) {
+      const errorMessage =
+        get(error, "response.data.errorMessage") ||
+        get(error, "response.data.message") ||
+        "Произошла ошибка при добавлении в корзину";
+      toast.error(errorMessage);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="mt-[30px] pl-4.5">
       <div className="flex flex-row items-start gap-6 max-[1240px]:flex-col">
@@ -49,7 +115,7 @@ const Recommended = ({ recommended_products }) => {
                   alt={`Продукт ${product.id}`}
                   className="w-[67px] h-[67px] object-contain"
                 />
-                {/* Narxni chiqarish */}
+                {/* Price display */}
                 {(() => {
                   const currentTimestamp = Math.floor(Date.now() / 1000);
                   const promotion_group = get(product, "promotion_group") || {
@@ -121,22 +187,27 @@ const Recommended = ({ recommended_products }) => {
           <div className="space-y-2 mb-6">
             {recommended_products.map((item, index) => (
               <div key={index} className="flex items-start gap-2">
-                <Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-1" />
-                <span className="text-sm text-gray-700 leading-tight ">
+                <Checkbox
+                  checked={checkedProducts[item.id] || false}
+                  onCheckedChange={(checked) =>
+                    handleCheckboxChange(item.id, checked)
+                  }
+                  className="mt-1"
+                />
+                <span className="text-sm text-gray-700 leading-tight">
                   {get(item, "translate.name")}
                 </span>
               </div>
             ))}
           </div>
 
-          {/*<div className="flex justify-between items-center border-t border-blue-200 pt-4 mb-4">*/}
-          {/*    <span className="text-lg text-gray-800">Всего:</span>*/}
-          {/*    <span className="text-xl font-bold text-blue-600">{total.toLocaleString("ru-RU")} сум</span>*/}
-          {/*</div>*/}
-
-          <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg flex items-center justify-center">
+          <Button
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg flex items-center justify-center disabled:opacity-50"
+            onClick={handleAddToCart}
+            disabled={loading || getSelectedProductIds().length === 0}
+          >
             <ShoppingCart className="w-5 h-5 mr-2" />
-            Добавить в корзину
+            {loading ? "Добавляем..." : "Добавить в корзину"}
           </Button>
         </div>
       </div>
