@@ -429,9 +429,11 @@
   content: "";
   width: 100%;
   min-height: 300px;
+  max-height: calc(100vh - 200px - 100px);
   top: 100%;
   opacity: 0;
   pointer-events: none;
+  overflow-y: auto;
 }
 
 .header-navigation-dropdown.--opened {
