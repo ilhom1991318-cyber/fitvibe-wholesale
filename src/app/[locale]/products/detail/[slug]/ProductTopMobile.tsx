@@ -23,6 +23,7 @@ import ProductVariationItem from "@/app/[locale]/products/detail/[slug]/ProductV
 import { Gallery, Item } from "react-photoswipe-gallery";
 import "photoswipe/style.css";
 import { WaitingProduct } from "@/types/waiting-products";
+import Recommended from "./recommended";
 
 interface IProps {
   productData: Product | null;
@@ -181,6 +182,7 @@ const ProductTopMobile = (props: IProps) => {
     promotion_group.start_date < currentTimestamp &&
     promotion_group.end_date > currentTimestamp;
   const price = get(productData, "price") ? Number(productData.price) : 0;
+  const recommended_products = get(productData, 'recommended_products', []).reduce((prev, curr) => [...prev, { ...curr.product, discount_percent: curr.discount_percent }], []);
 
   const loadNotifies = () => {
     const token = localStorage.getItem("token");
@@ -385,6 +387,8 @@ const ProductTopMobile = (props: IProps) => {
         {/*</button>*/}
       </div>
 
+
+
       <div className="pb-5 border-b border-[#E4E7E9]">
         {options.length > 1 && (
           <>
@@ -463,6 +467,10 @@ const ProductTopMobile = (props: IProps) => {
           ></div>
         )}
       </div>
+
+      {recommended_products.length > 0 && (
+        <Recommended recommended_products={[productData, ...recommended_products]} />
+      )}
     </div>
   );
 };

@@ -74,7 +74,7 @@ const Recommended = ({ recommended_products }) => {
   };
 
   return (
-    <div className="mt-[30px] pl-4.5">
+    <div className="mt-[30px] pl-4.5 max-md:pl-0">
       <div className="flex flex-row items-start gap-6 max-[1240px]:flex-col">
         <div className="flex justify-center">
           {recommended_products.map((product, index) => (
@@ -102,7 +102,7 @@ const Recommended = ({ recommended_products }) => {
                   if (get(product, "discount_percent")) {
                     return (
                       <Badge
-                        className={`absolute top-2 left-2 w-[40px] h-[30px] p-0 text-sm font-bold rounded-[6px] transition-all duration-200 z-10 ${
+                        className={`absolute top-2 left-2 w-[40px] h-[30px] p-0 text-sm font-bold rounded-[6px] transition-all duration-200 z-10 max-[430px]:text-[10px] ${
                           checkedProducts[product.id]
                             ? "bg-[#0ba95a]"
                             : "bg-gray-400"
