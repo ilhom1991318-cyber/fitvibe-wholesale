@@ -8,10 +8,13 @@ import { getWithoutPagination } from "@/lib/api/api";
 import { CartItem as CartItemType, useSystem } from "@/context/system-context";
 import helpers from "@/helpers";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
-const CartItem = ({ item, showDetach = true }) => {
+const CartItem = ({ item, isRecommended = false, isMain = false }) => {
   const { setSystem } = useSystem();
   const [loading, setLoading] = useState(false);
+  console.log(item);
+
 
   const currentTimestamp = Math.floor(Date.now() / 1000);
   const promotion_group = get(item, "product.promotion_group") || { status: 0 };
@@ -60,6 +63,7 @@ const CartItem = ({ item, showDetach = true }) => {
         .post("/profile/cart/attach", {
           product_id: item.product_id,
           quantity: quantity,
+          with_recommended: get(item, "with_recommended", 0),
         })
         .then((r) => {
           toast.success("Успешно изменено количество!");
@@ -81,7 +85,7 @@ const CartItem = ({ item, showDetach = true }) => {
   const loadCartProducts = () => {
     const token = localStorage.getItem("token");
     getWithoutPagination(
-      "/profile/cart?include=product.promotionGroup,product.productFiles.file,product.categories,product.file,product.translate",
+      "/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -89,6 +93,7 @@ const CartItem = ({ item, showDetach = true }) => {
       }
     )
       .then((data: CartItemType[]) => {
+
         setSystem((prev) => {
           return {
             ...prev,
@@ -98,6 +103,7 @@ const CartItem = ({ item, showDetach = true }) => {
       })
       .catch(() => { });
   };
+
 
   return (
     <div className="max-[1100px]:p-[10px_0]">
@@ -127,7 +133,7 @@ const CartItem = ({ item, showDetach = true }) => {
               className="object-contain max-md:size-[72px] shrink-0"
             />
           </div>
-          {is_active_promotion_group && (
+          {is_active_promotion_group && promotion_group_percent && (
             <div className="absolute top-2 left-2 bg-[#0BA95A] text-white text-xs font-bold p-2 rounded-[8px] max-md:text-[10px] max-md:p-[2px] max-md:rounded-[5px] max-md:top-1.5 max-md:-right-1.5 max-md:left-auto">
               -{promotion_group_percent}%
             </div>
@@ -137,9 +143,9 @@ const CartItem = ({ item, showDetach = true }) => {
         <div className="flex-1">
           <Link
             href={`/products/detail/${item.product.slug}`}
-            className="block hover:text-third font-semibold text-[18px] text-[#000000] mb-5 max-md:text-[12px] max-md:mb-[5px]"
+            className="block hover:text-third pr-4 font-semibold text-[18px] text-[#000000] mb-5 max-md:text-[12px] max-md:mb-[5px]"
           >
-            {get(item, "product.translate.name")}
+            {get(item, "product.name")}
           </Link>
 
           <div>
@@ -166,7 +172,7 @@ const CartItem = ({ item, showDetach = true }) => {
             )}
           </div>
 
-          <div className="flex items-center gap-4 max-md:hidden">
+          {!isRecommended && <div className="flex items-center gap-4 max-md:hidden">
             <div className="p-2 flex items-center border-2 border-[#e0e0e0] rounded-full">
               <button
                 onClick={() => {
@@ -176,7 +182,7 @@ const CartItem = ({ item, showDetach = true }) => {
                     toast.error(`Минимум ${quantity} ед. в заказе`);
                   }
                 }}
-                className="w-9 h-9 flex items-center justify-center text-[#000] bg-[#f7f8f7] rounded-full cursor-pointer"
+                className={cn("w-9 h-9 flex items-center justify-center text-[#000] bg-[#f7f8f7] rounded-full cursor-pointer", isMain && "!bg-white")}
               >
                 <Minus className="w-4 h-4" />
               </button>
@@ -193,22 +199,19 @@ const CartItem = ({ item, showDetach = true }) => {
                     );
                   }
                 }}
-                className="w-9 h-9 flex items-center justify-center text-[#000] bg-[#f7f8f7] rounded-full cursor-pointer"
+                className={cn("w-9 h-9 flex items-center justify-center text-[#000] bg-[#f7f8f7] rounded-full cursor-pointer", isMain && "!bg-white")}
               >
                 <Plus className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Action Buttons */}
-            {showDetach && (
-              <button
-                onClick={() => detach()}
-                className="p-2 text-[#323232] cursor-pointer bg-[#F7F8F7] rounded-full"
-              >
-                <X className="w-6 h-6" />
-              </button>
-            )}
-          </div>
+            <button
+              onClick={() => detach()}
+              className={cn("p-2 text-[#323232] cursor-pointer bg-[#F7F8F7] rounded-full", isMain && "!bg-white")}
+            >
+              <X className="w-6 h-6" />
+            </button>
+          </div>}
         </div>
 
         {is_active_promotion_group ? (
@@ -237,47 +240,49 @@ const CartItem = ({ item, showDetach = true }) => {
       <div className="min-md:hidden flex items-center justify-end gap-5">
         <div>
           {/* Action Buttons */}
-          {showDetach && (
+          {!isRecommended && (
             <button
               onClick={() => detach()}
-              className="p-2 text-[#323232] cursor-pointer bg-[#F7F8F7] rounded-full"
+              className={cn("p-2 text-[#323232] cursor-pointer bg-[#F7F8F7] rounded-full", isMain && "!bg-white")}
             >
               <X className="w-6 h-6" />
             </button>
           )}
         </div>
 
-        <div className="p-2 flex items-center border border-[#e4e7e9] rounded-[8px]">
-          <button
-            onClick={() => {
-              if (quantity - 1 > 0) {
-                attach(quantity - 1);
-              } else {
-                toast.error(`Минимум ${quantity} ед. в заказе`);
-              }
-            }}
-            className="w-4 h-4 flex items-center justify-center text-[#000] rounded-full cursor-pointer"
-          >
-            <Minus className="w-4 h-4" />
-          </button>
-          <span className="px-4 py-1 font-medium min-w-[40px] text-center text-sm">
-            {item.quantity.toString().padStart(2, "0")}
-          </span>
-          <button
-            onClick={() => {
-              if (quantity + 1 <= productQuantity) {
-                attach(quantity + 1);
-              } else {
-                toast.error(
-                  `Максимум ${productQuantity} ед. в заказе. Остаток товара: ${productQuantity} ед.`
-                );
-              }
-            }}
-            className="w-4 h-4 flex items-center justify-center text-[#000] rounded-full cursor-pointer"
-          >
-            <Plus className="w-4 h-4" />
-          </button>
-        </div>
+        {
+          !isRecommended && <div className="p-2 flex items-center border border-[#e4e7e9] rounded-[8px]">
+            <button
+              onClick={() => {
+                if (quantity - 1 > 0) {
+                  attach(quantity - 1);
+                } else {
+                  toast.error(`Минимум ${quantity} ед. в заказе`);
+                }
+              }}
+              className={cn("w-4 h-4 flex items-center justify-center text-[#000] rounded-full cursor-pointer", isMain && "!bg-white")}
+            >
+              <Minus className="w-4 h-4" />
+            </button>
+            <span className="px-4 py-1 font-medium min-w-[40px] text-center text-sm">
+              {item.quantity.toString().padStart(2, "0")}
+            </span>
+            <button
+              onClick={() => {
+                if (quantity + 1 <= productQuantity) {
+                  attach(quantity + 1);
+                } else {
+                  toast.error(
+                    `Максимум ${productQuantity} ед. в заказе. Остаток товара: ${productQuantity} ед.`
+                  );
+                }
+              }}
+              className={cn("w-4 h-4 flex items-center justify-center text-[#000] rounded-full cursor-pointer", isMain && "!bg-white")}
+            >
+              <Plus className="w-4 h-4" />
+            </button>
+          </div>
+        }
       </div>
     </div>
   );

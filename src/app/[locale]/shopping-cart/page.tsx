@@ -14,6 +14,7 @@ export default function ShoppingCartPage() {
   const { system } = useSystem();
   const cartProducts = system.cart;
 
+
   const [totalProducts, setTotalProducts] = useState(0);
   const [totalSale, setTotalSale] = useState(0);
 
@@ -22,17 +23,12 @@ export default function ShoppingCartPage() {
     const grouped = [];
     const processedIds = new Set();
 
+
     cartProducts.forEach((item) => {
       if (processedIds.has(item.product_id)) return;
 
       if (item.with_recommended === 1 && item.product.recommended_products?.length > 0) {
         // This is a main product with recommended products
-        const recommendedProductIds = item.product.recommended_products.map(rp => rp.product_id);
-
-        // Find recommended products in cart
-        const recommendedInCart = cartProducts.filter(cartItem =>
-          recommendedProductIds.includes(cartItem.product_id)
-        );
 
         // Show all recommended products regardless of cart status
         const allRecommendedProducts = item.product.recommended_products.map(recProduct => {
@@ -66,7 +62,6 @@ export default function ShoppingCartPage() {
 
         // Mark all products in this group as processed
         processedIds.add(item.product_id);
-        recommendedInCart.forEach(rp => processedIds.add(rp.product_id));
       } else if (!processedIds.has(item.product_id)) {
         // This is a standalone product
         grouped.push({
@@ -79,6 +74,7 @@ export default function ShoppingCartPage() {
 
     return grouped;
   }, [cartProducts]);
+
 
   useEffect(() => {
     let totalProducts = 0;
@@ -154,7 +150,7 @@ export default function ShoppingCartPage() {
                     {/* Main Product - with detach button */}
                     <div className="mb-4">
                       <div className="text-sm font-medium text-blue-700 mb-2">Основной товар:</div>
-                      <CartItem item={group.mainProduct} showDetach={true} />
+                      <CartItem item={group.mainProduct} isMain={true} />
                     </div>
 
                     {/* Recommended Products - without detach button */}
@@ -166,8 +162,8 @@ export default function ShoppingCartPage() {
                         <div className="space-y-3">
                           {group.recommendedProducts.map((recommendedItem) => (
                             <div key={recommendedItem.product_id} className="relative">
-                              <CartItem item={recommendedItem} showDetach={false} />
-                              {recommendedItem.discount_percent && (
+                              <CartItem item={recommendedItem} isRecommended={true} />
+                              {recommendedItem.discount_percent && recommendedItem.discount_percent > 0 && (
                                 <div className="absolute top-2 left-3 bg-green-500 text-white px-2 py-1 rounded-full text-xs max-[1100px]:top-6 max-md:text-[10px] max-md:left-12 max-md:top-2">
                                   -{recommendedItem.discount_percent}%
                                 </div>
@@ -181,7 +177,7 @@ export default function ShoppingCartPage() {
                 );
               } else {
                 // Render single product - with detach button
-                return <CartItem key={group.product.product_id} item={group.product} showDetach={true} />;
+                return <CartItem key={group.product.product_id} item={group.product} />;
               }
             })}
 

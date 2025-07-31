@@ -79,7 +79,13 @@ const Recommended = ({ recommended_products }) => {
         <div className="flex justify-center">
           {recommended_products.map((product, index) => (
             <div key={product.id} className="flex items-center">
-              <Card className="w-[100px] h-[120px] border-2 border-blue-500 rounded-lg flex flex-col gap-2 items-center justify-center p-2 relative">
+              <Card
+                className={`w-[100px] h-[120px] border-2 rounded-lg flex flex-col gap-2 items-center justify-center p-2 relative transition-all duration-200 ${
+                  checkedProducts[product.id]
+                    ? "border-blue-500 opacity-100"
+                    : "border-gray-300 opacity-50"
+                }`}
+              >
                 {(() => {
                   const currentTimestamp = Math.floor(Date.now() / 1000);
                   const promotion_group = get(product, "promotion_group") || {
@@ -95,7 +101,13 @@ const Recommended = ({ recommended_products }) => {
 
                   if (get(product, "discount_percent")) {
                     return (
-                      <Badge className="absolute top-2 left-2 w-[40px] h-[30px] p-0 bg-[#0ba95a] text-sm font-bold rounded-[6px]">
+                      <Badge
+                        className={`absolute top-2 left-2 w-[40px] h-[30px] p-0 text-sm font-bold rounded-[6px] transition-all duration-200 z-10 ${
+                          checkedProducts[product.id]
+                            ? "bg-[#0ba95a]"
+                            : "bg-gray-400"
+                        }`}
+                      >
                         -{get(product, "discount_percent")}%
                       </Badge>
                     );
@@ -103,7 +115,13 @@ const Recommended = ({ recommended_products }) => {
 
                   if (is_active_promotion_group) {
                     return (
-                      <Badge className="absolute top-2 left-2 w-[40px] h-[30px] p-0 bg-[#0ba95a] text-sm font-bold rounded-[6px]">
+                      <Badge
+                        className={`absolute top-2 left-2 w-[40px] h-[30px] p-0 text-sm font-bold rounded-[6px] transition-all duration-200 z-10 ${
+                          checkedProducts[product.id]
+                            ? "bg-[#0ba95a]"
+                            : "bg-gray-400"
+                        }`}
+                      >
                         -{promotion_group_percent}%
                       </Badge>
                     );
@@ -113,7 +131,9 @@ const Recommended = ({ recommended_products }) => {
                 <img
                   src={get(product, "file.thumbnails.small.src")}
                   alt={`Продукт ${product.id}`}
-                  className="w-[67px] h-[67px] object-contain"
+                  className={`w-[67px] h-[67px] object-contain transition-all duration-200 ${
+                    checkedProducts[product.id] ? "" : "grayscale"
+                  }`}
                 />
                 {/* Price display */}
                 {(() => {
@@ -132,9 +152,15 @@ const Recommended = ({ recommended_products }) => {
                     ? Number(product.price)
                     : 0;
 
+                  const priceTextClass = checkedProducts[product.id]
+                    ? "text-[#3AB57C]"
+                    : "text-gray-400";
+
                   if (get(product, "discount_percent")) {
                     return (
-                      <div className="text-[#3AB57C] font-bold text-[12px]">
+                      <div
+                        className={`${priceTextClass} font-bold text-[12px] transition-all duration-200`}
+                      >
                         {helpers.convertToReadable(
                           price -
                             (price * get(product, "discount_percent")) / 100
@@ -146,10 +172,18 @@ const Recommended = ({ recommended_products }) => {
                     return (
                       <>
                         <div>
-                          <div className="text-third line-through text-xs">
+                          <div
+                            className={`line-through text-xs transition-all duration-200 ${
+                              checkedProducts[product.id]
+                                ? "text-third"
+                                : "text-gray-400"
+                            }`}
+                          >
                             {helpers.convertToReadable(price)} сум
                           </div>
-                          <div className="text-[#3AB57C] font-bold text-[12px]">
+                          <div
+                            className={`${priceTextClass} font-bold text-[12px] transition-all duration-200`}
+                          >
                             {helpers.convertToReadable(
                               price - (price * promotion_group_percent) / 100
                             )}{" "}
@@ -160,7 +194,9 @@ const Recommended = ({ recommended_products }) => {
                     );
                   } else {
                     return (
-                      <span className="text-[#3AB57C] font-bold text-[12px]">
+                      <span
+                        className={`${priceTextClass} font-bold text-[12px] transition-all duration-200`}
+                      >
                         {helpers.convertToReadable(price)} сум
                       </span>
                     );
