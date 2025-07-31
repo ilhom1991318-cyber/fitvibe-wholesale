@@ -24,7 +24,6 @@ const Footer: FC = async () => {
   const currentYear = new Date().getFullYear();
 
   const contacts = await getContacts();
-  console.log("Contacts:", contacts);
 
 
   return (

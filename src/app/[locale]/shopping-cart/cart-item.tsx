@@ -9,7 +9,7 @@ import { CartItem as CartItemType, useSystem } from "@/context/system-context";
 import helpers from "@/helpers";
 import Link from "next/link";
 
-const CartItem = ({ item }) => {
+const CartItem = ({ item, showDetach = true }) => {
   const { setSystem } = useSystem();
   const [loading, setLoading] = useState(false);
 
@@ -100,7 +100,7 @@ const CartItem = ({ item }) => {
   };
 
   return (
-    <div className="p-4 max-[1100px]:p-[10px_0]">
+    <div className="max-[1100px]:p-[10px_0]">
       <div
         key={item.product_id}
         className="flex relative max-md:mb-2.5"
@@ -124,7 +124,7 @@ const CartItem = ({ item }) => {
               alt={get(item, "product.translate.name", "")}
               width={152}
               height={152}
-              className="object-contain max-md:size-[72px]"
+              className="object-contain max-md:size-[72px] shrink-0"
             />
           </div>
           {is_active_promotion_group && (
@@ -158,7 +158,7 @@ const CartItem = ({ item }) => {
                 </div>
               </div>
             ) : (
-              <div className="text-right min-md:hidden">
+              <div className="text-right min-md:hidden max-md:text-left">
                 <div className="text-lg font-bold text-[#3AB57C]">
                   {helpers.convertToReadable(price * quantity)} сум
                 </div>
@@ -200,12 +200,14 @@ const CartItem = ({ item }) => {
             </div>
 
             {/* Action Buttons */}
-            <button
-              onClick={() => detach()}
-              className="p-2 text-[#323232] cursor-pointer bg-[#F7F8F7] rounded-full"
-            >
-              <X className="w-6 h-6" />
-            </button>
+            {showDetach && (
+              <button
+                onClick={() => detach()}
+                className="p-2 text-[#323232] cursor-pointer bg-[#F7F8F7] rounded-full"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            )}
           </div>
         </div>
 
@@ -235,12 +237,14 @@ const CartItem = ({ item }) => {
       <div className="min-md:hidden flex items-center justify-end gap-5">
         <div>
           {/* Action Buttons */}
-          <button
-            onClick={() => detach()}
-            className="p-2 text-[#323232] cursor-pointer bg-[#F7F8F7] rounded-full"
-          >
-            <X className="w-6 h-6" />
-          </button>
+          {showDetach && (
+            <button
+              onClick={() => detach()}
+              className="p-2 text-[#323232] cursor-pointer bg-[#F7F8F7] rounded-full"
+            >
+              <X className="w-6 h-6" />
+            </button>
+          )}
         </div>
 
         <div className="p-2 flex items-center border border-[#e4e7e9] rounded-[8px]">

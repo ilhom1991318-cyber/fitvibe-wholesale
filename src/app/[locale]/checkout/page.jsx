@@ -197,7 +197,7 @@ export default function CheckoutPage() {
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <section className="pt-7.5">
             <div className="min-h-screen bg-white">
-              <div className="container mx-auto px-4 py-8">
+              <div className="container mx-auto !py-8">
                 <div className="flex gap-12 max-[900px]:flex-col">
                   {/* Left Column - Form */}
                   <div className="grow">

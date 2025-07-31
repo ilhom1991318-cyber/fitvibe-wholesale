@@ -139,7 +139,7 @@ export default function ShoppingCartPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Cart Items */}
           <div className="lg:col-span-2 space-y-4">
-            {grouped.map((group, index) => {
+            {grouped.map((group) => {
               if (group.type === 'group') {
                 // Render grouped products (main + recommended)
                 return (
@@ -151,13 +151,13 @@ export default function ShoppingCartPage() {
                       </h3>
                     </div>
 
-                    {/* Main Product */}
+                    {/* Main Product - with detach button */}
                     <div className="mb-4">
                       <div className="text-sm font-medium text-blue-700 mb-2">Основной товар:</div>
-                      <CartItem item={group.mainProduct} />
+                      <CartItem item={group.mainProduct} showDetach={true} />
                     </div>
 
-                    {/* Recommended Products */}
+                    {/* Recommended Products - without detach button */}
                     {group.recommendedProducts.length > 0 && (
                       <div>
                         <div className="text-sm font-medium text-blue-700 mb-2">
@@ -166,9 +166,9 @@ export default function ShoppingCartPage() {
                         <div className="space-y-3">
                           {group.recommendedProducts.map((recommendedItem) => (
                             <div key={recommendedItem.product_id} className="relative">
-                              <CartItem item={recommendedItem} />
+                              <CartItem item={recommendedItem} showDetach={false} />
                               {recommendedItem.discount_percent && (
-                                <div className="absolute top-2 left-35 bg-green-500 text-white px-2 py-1 rounded-full text-xs">
+                                <div className="absolute top-2 left-3 bg-green-500 text-white px-2 py-1 rounded-full text-xs max-[1100px]:top-6 max-md:text-[10px] max-md:left-12 max-md:top-2">
                                   -{recommendedItem.discount_percent}%
                                 </div>
                               )}
@@ -180,8 +180,8 @@ export default function ShoppingCartPage() {
                   </div>
                 );
               } else {
-                // Render single product
-                return <CartItem key={group.product.product_id} item={group.product} />;
+                // Render single product - with detach button
+                return <CartItem key={group.product.product_id} item={group.product} showDetach={true} />;
               }
             })}
 
