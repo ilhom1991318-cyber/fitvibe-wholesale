@@ -163,7 +163,7 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
         <Card className="p-5 border border-gray-200 rounded-[18px] shadow-none max-[450px]:p-0 max-[450px]:border-none">
             <CardContent className="p-0">
                 <div className="space-y-8">
-                    {grouped.map((group, index) => {
+                    {grouped.map((group) => {
                         if (group.type === 'group') {
                             // Render grouped products
                             return (

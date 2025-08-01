@@ -19,7 +19,8 @@ export type CartItem = {
   product_id: number;
   quantity: number;
   user_id: number;
-  with_recommended: number
+  with_recommended: number;
+  discount_percent?: string | number;
 };
 
 export type Addresses = Address[];
@@ -48,7 +49,7 @@ type SystemContextType = {
   isCartDrawerOpen: boolean;
   setSystem: React.Dispatch<React.SetStateAction<SystemType>>;
   setOpenDrawer: React.Dispatch<React.SetStateAction<boolean>>;
-  loadCartProducts: React.Dispatch<React.SetStateAction<any>>;
+  loadCartProducts: React.Dispatch<React.SetStateAction<void>>;
 };
 
 const defaultValue: SystemContextType = {
