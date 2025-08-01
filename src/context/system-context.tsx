@@ -1,9 +1,9 @@
 "use client";
 import { Product } from "@/types/products";
 import { WaitingProduct } from "@/types/waiting-products";
-import React, {createContext, useContext, useState, ReactNode, useEffect} from "react";
+import React, { createContext, useContext, useState, ReactNode, useEffect } from "react";
 import axios from "axios";
-import {getWithoutPagination} from "@/lib/api/api";
+import { getWithoutPagination } from "@/lib/api/api";
 
 type Category = {
   id: number;
@@ -110,22 +110,22 @@ export const SystemProvider = ({ children }: { children: ReactNode }) => {
   const loadCartProducts = () => {
     const token = localStorage.getItem("token");
     getWithoutPagination(
-        "/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
+      "/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
     )
-        .then((data: CartItem[]) => {
-          setSystem((prev) => {
-            return {
-              ...prev,
-              cart: data,
-            };
-          });
-        })
-        .catch(() => { });
+      .then((data: CartItem[]) => {
+        setSystem((prev) => {
+          return {
+            ...prev,
+            cart: data,
+          };
+        });
+      })
+      .catch(() => { });
   };
 
   return (
