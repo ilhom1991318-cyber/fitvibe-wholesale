@@ -25,6 +25,7 @@ export interface Product {
   brand: Brend;
   categories: Category[];
   translate: Translate;
+  recommended_products: Product[]
 }
 
 export interface PromotionGroup {

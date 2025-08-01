@@ -213,8 +213,7 @@ const ProductTop = (props: IProps) => {
     promotion_group.end_date > currentTimestamp;
   const price = get(productData, "price") ? Number(productData.price) : 0;
 
-  const recommended_products = get(productData, 'recommended_products', []).reduce((prev, curr) => [...prev, { ...curr.product, discount_percent: curr.discount_percent }], []);
-
+  const recommended = system.recommendedProducts.filter(r => r.id !== get(productData, 'id'));
   return (
     <div className="max-md:hidden">
       <h1 className="text-sm font-semibold text-[#1a1a1a] leading-tight mb-2.5 min-[1000px]:hidden">
@@ -553,19 +552,13 @@ const ProductTop = (props: IProps) => {
                     </div>
                   )
                 }
-
-                {/* Checkout Button*/}
-                {/*<button className="border border-[#e0e0e0] hover:bg-[#f5f5f5] text-[#1a1a1a] font-medium py-3 px-6 rounded-full transition-colors">*/}
-                {/*  Proceed to checkout*/}
-                {/*</button>*/}
               </div>
             </div>
           </div>
 
-          {recommended_products.length > 0 && (
-            <Recommended recommended_products={[productData, ...recommended_products]} />
+          {(recommended.length > 0 && get(productData, 'id')) && (
+              <Recommended {...{recommended, productData}} />
           )}
-
         </div>
 
       </div>

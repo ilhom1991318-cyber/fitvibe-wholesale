@@ -182,7 +182,6 @@ const ProductTopMobile = (props: IProps) => {
     promotion_group.start_date < currentTimestamp &&
     promotion_group.end_date > currentTimestamp;
   const price = get(productData, "price") ? Number(productData.price) : 0;
-  const recommended_products = get(productData, 'recommended_products', []).reduce((prev, curr) => [...prev, { ...curr.product, discount_percent: curr.discount_percent }], []);
 
   const loadNotifies = () => {
     const token = localStorage.getItem("token");
@@ -211,6 +210,8 @@ const ProductTopMobile = (props: IProps) => {
       toast.error(errorMessage ? errorMessage : message);
     });
   }
+
+  const recommended = system.recommendedProducts.filter(r => r.id !== get(productData, 'id'));
 
   return (
     <div className="min-md:hidden mb-5">
@@ -468,8 +469,8 @@ const ProductTopMobile = (props: IProps) => {
         )}
       </div>
 
-      {recommended_products.length > 0 && (
-        <Recommended recommended_products={[productData, ...recommended_products]} />
+      {(recommended.length > 0 && get(productData, 'id')) && (
+          <Recommended {...{recommended, productData}} />
       )}
     </div>
   );

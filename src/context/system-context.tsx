@@ -1,7 +1,9 @@
 "use client";
 import { Product } from "@/types/products";
 import { WaitingProduct } from "@/types/waiting-products";
-import React, { createContext, useContext, useState, ReactNode } from "react";
+import React, {createContext, useContext, useState, ReactNode, useEffect} from "react";
+import axios from "axios";
+import {getWithoutPagination} from "@/lib/api/api";
 
 type Category = {
   id: number;
@@ -17,6 +19,7 @@ export type CartItem = {
   product_id: number;
   quantity: number;
   user_id: number;
+  with_recommended: number
 };
 
 export type Addresses = Address[];
@@ -37,6 +40,7 @@ type SystemType = {
   parent_categories?: Category[];
   addresses?: Address[];
   waiting_products?: WaitingProduct[];
+  recommendedProducts?: Product[];
 };
 
 type SystemContextType = {
@@ -44,6 +48,7 @@ type SystemContextType = {
   isCartDrawerOpen: boolean;
   setSystem: React.Dispatch<React.SetStateAction<SystemType>>;
   setOpenDrawer: React.Dispatch<React.SetStateAction<boolean>>;
+  loadCartProducts: React.Dispatch<React.SetStateAction<any>>;
 };
 
 const defaultValue: SystemContextType = {
@@ -53,10 +58,12 @@ const defaultValue: SystemContextType = {
     parent_categories: [],
     addresses: [],
     waiting_products: [],
+    recommendedProducts: [],
   },
   isCartDrawerOpen: false,
   setOpenDrawer: () => { },
   setSystem: () => { },
+  loadCartProducts: () => { },
 };
 
 const SystemContext = createContext<SystemContextType>(defaultValue);
@@ -84,8 +91,45 @@ export const SystemProvider = ({ children }: { children: ReactNode }) => {
 
   const [isCartDrawerOpen, setOpenDrawer] = useState<boolean>(defaultValue.isCartDrawerOpen);
 
+  useEffect(() => {
+    const fetchRecommended = async () => {
+      try {
+        const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/products?per_page=50&sort=recommended&include=file,translate,promotionGroup`);
+        setSystem(prev => ({
+          ...prev,
+          recommendedProducts: res.data?.data || [],
+        }));
+      } catch (error) {
+        console.error("Error fetching recommended products:", error);
+      }
+    };
+
+    fetchRecommended();
+  }, []);
+
+  const loadCartProducts = () => {
+    const token = localStorage.getItem("token");
+    getWithoutPagination(
+        "/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+    )
+        .then((data: CartItem[]) => {
+          setSystem((prev) => {
+            return {
+              ...prev,
+              cart: data,
+            };
+          });
+        })
+        .catch(() => { });
+  };
+
   return (
-    <SystemContext.Provider value={{ system, setSystem, isCartDrawerOpen, setOpenDrawer }}>
+    <SystemContext.Provider value={{ loadCartProducts, system, setSystem, isCartDrawerOpen, setOpenDrawer }}>
       {children}
     </SystemContext.Provider>
   );

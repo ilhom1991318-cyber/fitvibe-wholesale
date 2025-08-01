@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+'use client';
+import React, {useEffect, useState} from "react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -8,15 +9,33 @@ import { Button } from "@/components/ui/button";
 import helpers from "@/helpers";
 import api from "@/lib/api/axios";
 import { toast } from "react-toastify";
+import {useSystem} from "@/context/system-context";
+import {useRouter} from "next/navigation";
 
-const Recommended = ({ recommended_products }) => {
+const Recommended = ({ recommended=[], productData }) => {
   // State to track which products are checked
-  const [checkedProducts, setCheckedProducts] = useState(
-    recommended_products.reduce((acc, product) => {
-      acc[product.id] = true; // All checked by default
-      return acc;
-    }, {})
-  );
+  const [checkedProducts, setCheckedProducts] = useState({});
+  const [items, setItems] = useState([]);
+  const { loadCartProducts } = useSystem();
+  const router = useRouter()
+
+  useEffect(() => {
+    const recommended_products = get(productData, 'recommended_products', []).reduce((prev, curr) => [...prev, { ...curr.product, discount_percent: curr.discount_percent }], []);
+    if(recommended_products.length > 0){
+      setCheckedProducts([productData, ...recommended_products].reduce((acc, product) => {
+        acc[product.id] = true; // All checked by default
+        return acc;
+      }, {}))
+      setItems([productData, ...recommended_products])
+    }else{
+      const random = recommended.sort(() => 0.5 - Math.random()).slice(0, 2)
+      setCheckedProducts([productData, ...random].reduce((acc, product) => {
+        acc[product.id] = true; // All checked by default
+        return acc;
+      }, {}))
+      setItems([productData, ...random])
+    }
+  }, []);
 
   const [loading, setLoading] = useState(false);
 
@@ -69,7 +88,11 @@ const Recommended = ({ recommended_products }) => {
         "Произошла ошибка при добавлении в корзину";
       toast.error(errorMessage);
     } finally {
-      setLoading(false);
+      loadCartProducts()
+      setTimeout(() => {
+        setLoading(false);
+        router.push('/shopping-cart')
+      }, 200)
     }
   };
 
@@ -77,7 +100,7 @@ const Recommended = ({ recommended_products }) => {
     <div className="mt-[30px] pl-4.5 max-md:pl-0">
       <div className="flex flex-row items-start gap-6 max-[1240px]:flex-col">
         <div className="flex justify-center">
-          {recommended_products.map((product, index) => (
+          {items.map((product, index) => (
             <div key={product.id} className="flex items-center">
               <Card
                 className={`w-[100px] h-[120px] border-2 rounded-lg flex flex-col gap-2 items-center justify-center p-2 relative transition-all duration-200 ${
@@ -203,9 +226,9 @@ const Recommended = ({ recommended_products }) => {
                   }
                 })()}
               </Card>
-              {index < recommended_products.length - 1 && (
-                <div className="flex items-center justify-center w-6 h-6 bg-blue-500 rounded-full text-white text-lg font-light mx-2 lg:mx-3">
-                  <Plus className="w-4 h-4" />
+              {index < items.length - 1 && (
+                <div className="flex items-center justify-center w-6 h-6 rounded-full text-white text-lg font-light">
+                  <Plus className="w-4 h-4" color={'#155dfc'} />
                 </div>
               )}
             </div>
@@ -216,12 +239,12 @@ const Recommended = ({ recommended_products }) => {
           <div className="flex items-center mb-4">
             <span className="w-2.5 h-2.5 bg-green-500 rounded-full mr-2"></span>
             <span className="text-base font-semibold text-gray-800">
-              Текущие товары ({recommended_products.length})
+              Текущие товары ({items.length})
             </span>
           </div>
 
           <div className="space-y-2 mb-6">
-            {recommended_products.map((item, index) => (
+            {items.map((item, index) => (
               <div key={index} className="flex items-start gap-2">
                 <Checkbox
                   checked={checkedProducts[item.id] || false}
