@@ -18,9 +18,9 @@ const Recommended = ({ recommended=[], productData }) => {
   const [items, setItems] = useState([]);
   const { loadCartProducts } = useSystem();
   const router = useRouter()
+  const recommended_products = get(productData, 'recommended_products', []).reduce((prev, curr) => [...prev, { ...curr.product, discount_percent: curr.discount_percent }], []);
 
   useEffect(() => {
-    const recommended_products = get(productData, 'recommended_products', []).reduce((prev, curr) => [...prev, { ...curr.product, discount_percent: curr.discount_percent }], []);
     if(recommended_products.length > 0){
       setCheckedProducts([productData, ...recommended_products].reduce((acc, product) => {
         acc[product.id] = true; // All checked by default
@@ -66,10 +66,10 @@ const Recommended = ({ recommended=[], productData }) => {
     setLoading(true);
 
     try {
-      if (selectedProductIds.length === recommended_products.length) {
+      if (selectedProductIds.length === recommended_products.length + 1) {
         // All products are selected - use single endpoint
         await api.post("/profile/cart/attach", {
-          product_id: recommended_products[0].id, // or however you want to handle this
+          product_id: productData.id, // or however you want to handle this
           quantity: 1,
           with_recommended: 1,
         });
@@ -81,18 +81,19 @@ const Recommended = ({ recommended=[], productData }) => {
       }
 
       toast.success("Товары успешно добавлены в корзину!");
+      setTimeout(() => {
+        loadCartProducts()
+        router.push('/shopping-cart')
+      }, 200)
     } catch (error) {
+      console.log(error)
       const errorMessage =
         get(error, "response.data.errorMessage") ||
         get(error, "response.data.message") ||
         "Произошла ошибка при добавлении в корзину";
       toast.error(errorMessage);
     } finally {
-      loadCartProducts()
-      setTimeout(() => {
-        setLoading(false);
-        router.push('/shopping-cart')
-      }, 200)
+      setLoading(false);
     }
   };
 
