@@ -38,7 +38,7 @@ const CategoryBreadcrumbs = ({ category, locale = "ru" }) => {
       {path.map((cat, index) => (
         <React.Fragment key={cat.id}>
           <Link
-            href={`/products?filter[category_id]=${cat.id}`}
+            href={`/products/${cat.slug}`}
             className="text-base font-medium text-[#888888] max-md:text-sm"
           >
             {cat[`name_${locale}`]}

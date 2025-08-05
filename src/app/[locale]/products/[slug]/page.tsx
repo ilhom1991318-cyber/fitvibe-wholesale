@@ -1,4 +1,5 @@
-import React from "react";
+'use client';
+import React, {useState} from "react";
 
 import ProductsList from "../components/list";
 import Filter from "./filter";
@@ -6,21 +7,22 @@ import ProductsMobile from "../components/mobile";
 // import RecentlyViewed from "./recently-viewed";
 
 const ProductsListPage = () => {
-  return (
-    <>
-      <ProductsMobile />
-      <section className="pt-12.5 max-[1100px]:hidden">
-        <div className="container relative flex gap-5">
-          <Filter />
-          <div className="grow">
-            <ProductsList />
-          </div>
-        </div>
+    const [activeCategory, setActiveCategory] = useState(null)
+    return (
+        <>
+            <ProductsMobile/>
+            <section className="pt-12.5 max-[1100px]:hidden">
+                <div className="container relative flex gap-5">
+                    <Filter {...{setActiveCategory}}/>
+                    <div className="grow">
+                        <ProductsList {...{activeCategory}}/>
+                    </div>
+                </div>
 
-        <div className="container">{/* <RecentlyViewed /> */}</div>
-      </section>
-    </>
-  );
+                <div className="container">{/* <RecentlyViewed /> */}</div>
+            </section>
+        </>
+    );
 };
 
 export default ProductsListPage;

@@ -8,8 +8,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useParams, useSearchParams } from "next/navigation";
 import {useLocale, useTranslations} from "next-intl";
 import SortDropdown from "./sort-dropdown";
+import {get} from "lodash";
 
-const ProductsList = () => {
+const ProductsList = ({activeCategory}:{activeCategory: any}) => {
   const t = useTranslations("");
   const locale = useLocale();
 
@@ -96,6 +97,9 @@ const ProductsList = () => {
 
   return (
     <div className='mb-[30px]'>
+      <div className='font-semibold text-[20px]'>
+        {get(activeCategory, `name_${locale}`)}
+      </div>
 
       {search && (
           <div className="bg-white border border-gray-200 rounded-lg p-4 mb-6 shadow-sm flex items-center justify-between">

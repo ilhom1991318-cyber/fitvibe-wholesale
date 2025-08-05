@@ -11,7 +11,7 @@ import Price from "../components/price";
 import Categories from "./categories";
 import {useLocale, useTranslations} from "next-intl";
 
-const Filter = () => {
+const Filter = ({setActiveCategory}) => {
   const t = useTranslations("");
   const locale = useLocale();
 
@@ -23,7 +23,7 @@ const Filter = () => {
         <AccordionItem value="item-1">
           <AccordionTrigger>{t("Categories")}</AccordionTrigger>
           <AccordionContent>
-            <Categories locale={locale as "uz" | "ru" | "en"} />
+            <Categories {...{setActiveCategory}} locale={locale as "uz" | "ru" | "en"} />
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-2">

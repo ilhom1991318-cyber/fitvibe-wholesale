@@ -6,7 +6,7 @@ import get from "lodash/get";
 import Link from "next/link";
 import {useTranslations} from "next-intl";
 
-const Categories = ({ locale }: { locale: "uz" | "ru" | "en" }) => {
+const Categories = ({ setActiveCategory, locale }: { setActiveCategory: any, locale: "uz" | "ru" | "en" }) => {
   const params = useParams<{ slug: string; locale: "uz" | "ru" | "en" }>();
   const [loading, setLoading] = useState(true);
   const [category, setCategory] = useState(null)
@@ -29,6 +29,7 @@ const Categories = ({ locale }: { locale: "uz" | "ru" | "en" }) => {
     })
       .then((res) => {
         setCategory(res)
+        setActiveCategory(res)
         let parents = [];
         const parent = get(res, 'parent');
         if(parent){
