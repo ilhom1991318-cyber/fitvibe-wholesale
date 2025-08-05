@@ -33,7 +33,7 @@ async function getLowPriceProducts(lang: string) {
 
 async function getTrendingNowProducts(lang: string) {
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/products?include=file,translate,promotionGroup&per_page=20&sort=bestsellers&_l=${lang}`
+    `${process.env.NEXT_PUBLIC_API_URL}/products?include=file,translate,promotionGroup&per_page=20&sort=low_sellers&_l=${lang}`
   );
 
   if (!res.ok) {

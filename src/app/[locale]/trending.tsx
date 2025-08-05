@@ -25,7 +25,7 @@ const Trending = ({ items }: { items: any[] }) => {
               {t("Сегодня в трендах")}
             </h2>
             <Link
-              href="/products?sort=bestsellers"
+              href="/products?sort=low_sellers"
               className="flex items-center gap-[5px] text-[#FF385C] text-[21px] font-semibold"
             >
               <span className="max-[1100px]:hidden">{t("See all")}</span>

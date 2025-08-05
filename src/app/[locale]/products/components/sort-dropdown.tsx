@@ -9,8 +9,9 @@ import clsx from 'clsx';
 const sortOptions = [
     { value: 'recommended', label: 'Рекомендовано' },
     { value: 'low_prices', label: 'Скидки' },
-    { value: 'bestsellers', label: 'В трендах' },
+    { value: 'bestsellers', label: 'Бестселлеры' },
     { value: 'last_arrives', label: 'Новые поступления' },
+    { value: 'low_sellers', label: 'Сегодня в трендах' },
 ];
 
 const SortDropdown = () => {
