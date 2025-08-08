@@ -53,6 +53,7 @@ export default function CheckoutPage() {
     "payment",
     "address",
   ]);
+  const [isMobile, setIsMobile] = useState(false);
   const t = useTranslations("");
   const { user } = useUser();
   const { system, setSystem } = useSystem();
@@ -113,32 +114,35 @@ export default function CheckoutPage() {
   };
 
   const onSubmit = async (data) => {
-    try {
-      // Add loading state
-      setLoading(true);
+    if(!loading){
+      try {
+        // Add loading state
+        setLoading(true);
 
-      // Remove null values from data
-      const cleanedData = Object.fromEntries(
-        Object.entries(data).filter(([_, value]) => value !== null)
-      );
+        // Remove null values from data
+        const cleanedData = Object.fromEntries(
+            Object.entries(data).filter(([_, value]) => value !== null)
+        );
 
-      // Send POST request to create order
-      await api.post("/profile/orders", {
-        ...cleanedData,
-        billz_cashback: cashbackAmount,
-      });
+        // Send POST request to create order
+        await api.post("/profile/orders", {
+          ...cleanedData,
+          billz_cashback: cashbackAmount,
+        });
 
-      toast.success("Order created successfully!");
-      loadCartProducts();
-      // Redirect to my-orders page with current locale
-      router.push(`/${locale}/profile/my-orders`);
-    } catch (error) {
-      console.error("Error creating order:", error);
-      const errorMessage =
-        error.response?.data?.message || "Failed to create order";
-      toast.error(errorMessage);
-    } finally {
-      setLoading(false);
+        toast.success("Order created successfully!");
+        loadCartProducts();
+        // Redirect to my-orders page with current locale based on mobile detection
+        const ordersPath = isMobile ? `/${locale}/profile-mobile/orders` : `/${locale}/profile/my-orders`;
+        router.push(ordersPath);
+      } catch (error) {
+        console.error("Error creating order:", error);
+        const errorMessage =
+            error.response?.data?.message || "Failed to create order";
+        toast.error(errorMessage);
+      } finally {
+        setLoading(false);
+      }
     }
   };
 
@@ -151,6 +155,22 @@ export default function CheckoutPage() {
       .catch((error) => {
         console.error("Error fetching addresses:", error);
       });
+  }, []);
+
+  // Mobile detection effect
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 1100);
+    };
+
+    // Check on mount
+    checkMobile();
+
+    // Add event listener for window resize
+    window.addEventListener('resize', checkMobile);
+
+    // Cleanup
+    return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
   useEffect(() => {

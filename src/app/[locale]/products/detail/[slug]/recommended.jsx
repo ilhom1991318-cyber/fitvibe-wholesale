@@ -22,6 +22,7 @@ const Recommended = ({ recommended=[], productData }) => {
 
   useEffect(() => {
     if(recommended_products.length > 0){
+      console.log(recommended_products)
       setCheckedProducts([productData, ...recommended_products].reduce((acc, product) => {
         acc[product.id] = true; // All checked by default
         return acc;

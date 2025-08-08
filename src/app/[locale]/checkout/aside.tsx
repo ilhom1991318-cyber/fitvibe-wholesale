@@ -303,7 +303,7 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
                     <button
                         disabled={loading}
                         type="submit"
-                        className="w-full bg-[#FF385C] hover:bg-[#ff3a5f] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                        className={`${loading ? 'btn--loading' : ''} w-full bg-[#FF385C] hover:bg-[#ff3a5f] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors cursor-pointer`}
                     >
                         {t("Оформить заказ")} {loading ? '...' : ''}
                         <ArrowRight className="w-5 h-5" />

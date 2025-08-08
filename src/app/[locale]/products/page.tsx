@@ -13,7 +13,7 @@ const ProductsListPage = () => {
         <div className="container relative flex gap-5">
           <Filter />
           <div className="grow">
-            <ProductsList />
+            <ProductsList activeCategory={null} />
           </div>
         </div>
 
