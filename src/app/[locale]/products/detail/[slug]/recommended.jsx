@@ -116,7 +116,8 @@ const Recommended = ({ recommended=[], productData }) => {
             return(
                 <div key={product.id} className="flex items-center">
                   <Card
-                      className={`w-[100px] h-[150px] border-2 rounded-lg flex flex-col gap-2 items-center justify-center relative transition-all duration-200 ${
+                      onClick={() => router.push(`/products/detail/${product.slug}`)}
+                      className={`cursor-pointer w-[100px] h-[150px] border-2 rounded-lg flex flex-col gap-2 items-center justify-center relative transition-all duration-200 ${
                           checkedProducts[product.id]
                               ? "border-blue-500 opacity-100"
                               : "border-gray-300 opacity-50"
