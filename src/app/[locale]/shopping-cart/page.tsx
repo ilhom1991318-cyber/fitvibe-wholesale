@@ -85,7 +85,9 @@ export default function ShoppingCartPage() {
                           {/* Main Product - with detach button */}
                           <div className="mb-4">
                             <div className="text-sm font-medium text-blue-700 mb-2">Основной товар:</div>
-                            <CartItem item={mainProduct} isMain={true} discount_percent={0}/>
+                            {mainProduct && (
+                                <CartItem item={mainProduct} isMain={true} discount_percent={0}/>
+                            )}
                           </div>
 
                           <div className="text-sm font-medium text-blue-700 mb-2">

@@ -94,12 +94,14 @@ export const CartDrawer = () => {
                             <>
                                 {hasHash ? (
                                     <>
-                                        <DrawerCartItem item={mainProduct} discount_percent={0}/>
+                                        {mainProduct && (
+                                            <DrawerCartItem item={mainProduct} discount_percent={0}/>
+                                        )}
                                         {extraProducts.sort((a,b) => a.product_id - b.product_id).map(p => {
                                             const item = get(mainProduct, 'product.recommended_products', []).find(pr => pr.product_id === p.product_id);
                                             const percent = get(item, 'discount_percent') ? Number(item.discount_percent) : 0;
                                             return(
-                                                <DrawerCartItem key={item.product_id} item={p} discount_percent={percent}/>
+                                                <DrawerCartItem key={p.product_id} item={p} discount_percent={percent}/>
                                             )
                                         })}
                                     </>

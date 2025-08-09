@@ -11,7 +11,7 @@ import Link from "next/link";
 
 const DrawerCartItem = ({item, discount_percent}: { item: CartItem, discount_percent?: number }) => {
     const { setSystem } = useSystem();
-    const [, setLoading] = useState(false);
+    const [loading, setLoading] = useState(false);
 
     const {hasSale, percent, salePrice, price} = helpers.calcProductPriceAndSalePrice(item)
     const newSalePrice = discount_percent > 0 ? discount_percent * price / 100 : 0
@@ -119,7 +119,7 @@ const DrawerCartItem = ({item, discount_percent}: { item: CartItem, discount_per
 
             <div className="grow">
                 <Link
-                    href={`/products/detail/${item.product.slug}`}
+                    href={`/products/detail/${get(item, 'product.slug')}`}
                     className="block w-[215px] !line-clamp-2 hover:text-third font-semibold text-[18px] text-[#000000] mb-[7px] max-md:text-sm max-md:mb-0.5 max-md:w-full"
                 >
                     {get(item, "product.translate.name")}

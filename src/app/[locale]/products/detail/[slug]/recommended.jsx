@@ -76,7 +76,7 @@ const Recommended = ({ recommended=[], productData }) => {
     try {
       const recommended_products_has_quantity = recommended_products.filter(r => r.quantity > 0);
 
-      if (recommended_products_has_quantity.length === 3) {
+      if (recommended_products_has_quantity.length + 1 === 3 && selectedProductIds.length === 3) {
         // All products are selected - use single endpoint
         await api.post("/profile/cart/attach", {
           product_id: productData.id, // or however you want to handle this
