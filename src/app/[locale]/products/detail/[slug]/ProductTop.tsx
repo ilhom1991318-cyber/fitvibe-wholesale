@@ -24,7 +24,8 @@ import ProductVariationItem from "@/app/[locale]/products/detail/[slug]/ProductV
 import { Gallery, Item } from "react-photoswipe-gallery";
 import "photoswipe/style.css";
 import { WaitingProduct } from "@/types/waiting-products";
-import Recommended from "./recommended"
+import Recommended from "./recommended";
+import ShareButton from "@/components/ShareButton";
 
 interface IProps {
   productData: Product | null;
@@ -234,6 +235,16 @@ const ProductTop = (props: IProps) => {
 
             {/* Wishlist Button */}
             <Favorite item={productData} />
+
+            <div className="absolute top-[60px] right-[16px] z-10">
+                    <ShareButton 
+                      title={name}
+                      description={get(productData, 'translate.description', '')}
+                      imageUrl={get(productData, 'file.path', '')}
+                      iconOnly={true}
+                      isMobile={false}
+                    />
+                  </div>
 
             {/* Main Product Image Carousel */}
             <Gallery>

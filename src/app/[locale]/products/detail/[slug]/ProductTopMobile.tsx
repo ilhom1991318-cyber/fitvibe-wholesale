@@ -24,6 +24,7 @@ import { Gallery, Item } from "react-photoswipe-gallery";
 import "photoswipe/style.css";
 import { WaitingProduct } from "@/types/waiting-products";
 import Recommended from "./recommended";
+import ShareButton from "@/components/ShareButton";
 
 interface IProps {
   productData: Product | null;
@@ -230,6 +231,15 @@ const ProductTopMobile = (props: IProps) => {
 
           {/* Wishlist Button */}
           <Favorite item={productData} />
+          <div className="absolute top-[50px] right-[6px] z-10">
+                    <ShareButton 
+                      title={name}
+                      description={get(productData, 'translate.description', '')}
+                      imageUrl={get(productData, 'file.path', '')}
+                      iconOnly={true}
+                      isMobile={true}
+                    />
+                  </div>
 
           {/* Main Product Image Carousel */}
           <Gallery>
