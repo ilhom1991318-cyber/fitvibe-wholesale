@@ -9,25 +9,13 @@ import { CartItem, useSystem } from "@/context/system-context";
 import helpers from "@/helpers";
 import Link from "next/link";
 
-const DrawerCartItem = ({ item }: { item: CartItem }) => {
+const DrawerCartItem = ({item, discount_percent}: { item: CartItem, discount_percent?: number }) => {
     const { setSystem } = useSystem();
     const [, setLoading] = useState(false);
 
-    const currentTimestamp = Math.floor(Date.now() / 1000);
-    const promotion_group = get(item, "product.promotion_group") || {
-        status: 0,
-        start_date: 0,
-        end_date: 0,
-    };
-    const promotion_group_percent = Number(
-        get(item, "product.promotion_group.percent", 0)
-    );
-    const is_active_promotion_group =
-        promotion_group.status === 1 &&
-        promotion_group.start_date < currentTimestamp &&
-        promotion_group.end_date > currentTimestamp;
+    const {hasSale, percent, salePrice, price} = helpers.calcProductPriceAndSalePrice(item)
+    const newSalePrice = discount_percent > 0 ? discount_percent * price / 100 : 0
 
-    const price = get(item, "product.price") ? Number(item.product.price) : 0;
     const quantity = get(item, "quantity") ? Number(item.quantity) : 0;
     const productQuantity = get(item, "product.quantity")
         ? Number(item.product.quantity)
@@ -122,9 +110,9 @@ const DrawerCartItem = ({ item }: { item: CartItem }) => {
                         className="object-contain max-md:size-[60px]"
                     />
                 </div>
-                {is_active_promotion_group && (
+                {(hasSale || discount_percent > 0) && (
                     <div className="absolute top-2 left-2 bg-[#0BA95A] text-white text-xs font-bold p-2 rounded-[8px] max-md:text-[10px] max-md:p-[2px] max-md:rounded-[5px] max-md:top-1.5 max-md:-right-1.5 max-md:left-auto">
-                        -{promotion_group_percent}%
+                        -{discount_percent || percent}%
                     </div>
                 )}
             </div>
@@ -138,19 +126,22 @@ const DrawerCartItem = ({ item }: { item: CartItem }) => {
                 </Link>
 
                 <div>
-                    {is_active_promotion_group ? (
-                        <div className="flex items-center gap-[5px]">
+                    {(hasSale || discount_percent > 0) ? (
+                        <div className="flex items-center gap-[5px] sm:flex-nowrap flex-wrap">
                             {price > 0 && (
                                 <div className="text-sm text-third line-through max-md:text-[12px]">
                                     {helpers.convertToReadable(price * quantity)} сум
                                 </div>
                             )}
-                            <div className="text-lg font-bold text-[#3AB57C] max-md:text-[14px]">
-                                {helpers.convertToReadable(
-                                    (price - (price * promotion_group_percent) / 100) * quantity
-                                )}{" "}
-                                сум
-                            </div>
+                            {discount_percent > 0 ? (
+                                <div className="text-lg font-bold text-[#3AB57C] max-md:text-[14px]">
+                                    {helpers.convertToReadable((price - newSalePrice) * quantity)}  сум
+                                </div>
+                            ) : (
+                                <div className="text-lg font-bold text-[#3AB57C] max-md:text-[14px]">
+                                    {helpers.convertToReadable((price - salePrice) * quantity)}  сум
+                                </div>
+                            )}
                         </div>
                     ) : (
                         <div className="">
@@ -197,5 +188,5 @@ const DrawerCartItem = ({ item }: { item: CartItem }) => {
         </div>
     );
 };
-
+// @ts-ignore
 export default DrawerCartItem;

@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import DrawerCartItem from "./DrawerCartItem";
 import { cn } from "@/lib/utils";
+import {get, groupBy} from "lodash";
 
 export const CartDrawer = () => {
     const t = useTranslations();
@@ -18,18 +19,29 @@ export const CartDrawer = () => {
     const [totalProducts, setTotalProducts] = useState(0);
     const [totalSale, setTotalSale] = useState(0);
 
+    const groupedItems = groupBy(cartProducts, 'recommendation_hash');
+    const groupedItemsArray = Object.values(groupedItems)
+
     useEffect(() => {
-        let totalProducts = 0;
+        let totalPrice = 0;
         let totalSale = 0;
-        cartProducts.forEach((item) => {
-            const quantity = item.quantity;
-            const { price, salePrice } = helpers.calcProductPriceAndSalePrice(item);
-            totalProducts += price * quantity;
-            totalSale += salePrice * quantity;
-        });
-        setTotalProducts(totalProducts);
-        setTotalSale(totalSale);
-    }, [cartProducts]);
+        groupedItemsArray.forEach(items => {
+            const mainProduct = items.find(i => i.is_main === 1);
+
+            items.forEach(item => {
+                const a = get(mainProduct, 'product.recommended_products', []).find(pr => pr.product_id === item.product_id);
+                const b = get(a, 'discount_percent') ? Number(a.discount_percent) : 0;
+                const c = b > 0 ? (Number(item.product.price) * b / 100) : 0
+
+                const quantity = item.quantity ? Number(item.quantity) : 1;
+                const {price, salePrice} = helpers.calcProductPriceAndSalePrice(item);
+                totalPrice += price * quantity;
+                totalSale += (salePrice + c) * quantity;
+            })
+        })
+        setTotalProducts(totalPrice)
+        setTotalSale(totalSale)
+    }, [JSON.stringify(cartProducts)]);
 
     // Disable body scroll when drawer is open
     useEffect(() => {
@@ -74,11 +86,31 @@ export const CartDrawer = () => {
                         "grow max-h-[calc(100vh-282px)] overflow-y-auto mb-5 space-y-5 no-scrollbar max-md:max-h-[calc(90vh-222px)]",
                     )}
                 >
-                    {cartProducts
-                        .sort((a, b) => a.product_id - b.product_id)
-                        .map((item) => {
-                            return <DrawerCartItem key={item.product_id} item={item} />;
-                        })}
+                    {groupedItemsArray.map(items => {
+                        const hasHash = items[0].recommendation_hash;
+                        const mainProduct = items.find(i => i.is_main === 1);
+                        const extraProducts = items.filter(i => i.is_main !== 1);
+                        return(
+                            <>
+                                {hasHash ? (
+                                    <>
+                                        <DrawerCartItem item={mainProduct} discount_percent={0}/>
+                                        {extraProducts.sort((a,b) => a.product_id - b.product_id).map(p => {
+                                            const item = get(mainProduct, 'product.recommended_products', []).find(pr => pr.product_id === p.product_id);
+                                            const percent = get(item, 'discount_percent') ? Number(item.discount_percent) : 0;
+                                            return(
+                                                <DrawerCartItem key={item.product_id} item={p} discount_percent={percent}/>
+                                            )
+                                        })}
+                                    </>
+                                ) : items.map(item => {
+                                    return(
+                                        <DrawerCartItem key={item.product_id} item={item} discount_percent={0}/>
+                                    )
+                                })}
+                            </>
+                        )
+                    })}
 
                     {cartProducts.length < 1 && (
                         <div className="flex flex-col items-center justify-center min-h-[300px] text-center bg-gray-50 rounded-xl p-8 shadow-sm">
