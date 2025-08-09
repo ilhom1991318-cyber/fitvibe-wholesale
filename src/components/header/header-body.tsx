@@ -10,6 +10,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { useSystem } from "@/context/system-context";
 import HeaderSearch from "./header-search";
 import { cn } from "@/lib/utils";
+import NotificationButton from "@/components/NotificationButton";
 
 const HeaderBody = () => {
   const t = useTranslations("header");
@@ -139,6 +140,12 @@ const HeaderBody = () => {
               />
             </button>
           </div>
+          {/* Notification Button */}
+          <div className="max-[1100px]:hidden">
+            <NotificationButton />
+          </div>
+
+          {/* Shopping Cart */}
           <Link
             href={user ? "/shopping-cart" : "/auth"}
             className="max-[1100px]:hidden"
