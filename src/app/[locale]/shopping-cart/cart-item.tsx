@@ -10,23 +10,11 @@ import helpers from "@/helpers";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-const CartItem = ({ item, isRecommended = false, isMain = false }) => {
+const CartItem = ({ item, isMain = false, discount_percent }) => {
   const { setSystem } = useSystem();
   const [loading, setLoading] = useState(false);
-  console.log(item);
 
-
-  const currentTimestamp = Math.floor(Date.now() / 1000);
-  const promotion_group = get(item, "product.promotion_group") || { status: 0 };
-  const promotion_group_percent = Number(
-    get(item, "product.promotion_group.percent", 0)
-  );
-  const is_active_promotion_group =
-    promotion_group.status === 1 &&
-    promotion_group.start_date < currentTimestamp &&
-    promotion_group.end_date > currentTimestamp;
-
-  const price = get(item, "product.price") ? Number(item.product.price) : 0;
+  const {hasSale, percent, salePrice, price} = helpers.calcProductPriceAndSalePrice(item)
   const quantity = get(item, "quantity") ? Number(item.quantity) : 0;
   const productQuantity = get(item, "product.quantity")
     ? Number(item.product.quantity)
@@ -104,6 +92,7 @@ const CartItem = ({ item, isRecommended = false, isMain = false }) => {
       .catch(() => { });
   };
 
+  const newSalePrice = discount_percent > 0 ? discount_percent * price / 100 : 0
 
   return (
     <div className="max-[1100px]:p-[10px_0]">
@@ -133,9 +122,9 @@ const CartItem = ({ item, isRecommended = false, isMain = false }) => {
               className="object-contain max-md:size-[72px] shrink-0"
             />
           </div>
-          {is_active_promotion_group && promotion_group_percent && (
+          {(hasSale || discount_percent > 0) && (
             <div className="absolute top-2 left-2 bg-[#0BA95A] text-white text-xs font-bold p-2 rounded-[8px] max-md:text-[10px] max-md:p-[2px] max-md:rounded-[5px] max-md:top-1.5 max-md:-right-1.5 max-md:left-auto">
-              -{promotion_group_percent}%
+              -{discount_percent || percent}%
             </div>
           )}
         </div>
@@ -149,19 +138,23 @@ const CartItem = ({ item, isRecommended = false, isMain = false }) => {
           </Link>
 
           <div>
-            {is_active_promotion_group ? (
+            {(hasSale || discount_percent > 0) ? (
               <div className="flex items-center gap-[5px] min-md:hidden">
                 {price > 0 && (
                   <div className="text-sm text-third line-through mb-1">
                     {helpers.convertToReadable(price * quantity)} сум
                   </div>
                 )}
-                <div className="text-sm font-bold text-[#3AB57C]">
-                  {helpers.convertToReadable(
-                    (price - (price * promotion_group_percent) / 100) * quantity
-                  )}{" "}
-                  сум
-                </div>
+                {discount_percent > 0 ? (
+                    <div className="text-sm font-bold text-[#3AB57C]">
+                      {helpers.convertToReadable((price - newSalePrice) * quantity)}  сум
+                    </div>
+                ) : (
+                    <div className="text-sm font-bold text-[#3AB57C]">
+                      {helpers.convertToReadable((price - salePrice) * quantity)}  сум
+                    </div>
+                )}
+
               </div>
             ) : (
               <div className="text-right min-md:hidden max-md:text-left">
@@ -172,17 +165,17 @@ const CartItem = ({ item, isRecommended = false, isMain = false }) => {
             )}
           </div>
 
-          {!isRecommended && <div className="flex items-center gap-4 max-md:hidden">
+          <div className="flex items-center gap-4 max-md:hidden">
             <div className="p-2 flex items-center border-2 border-[#e0e0e0] rounded-full">
               <button
-                onClick={() => {
-                  if (quantity - 1 > 0) {
-                    attach(quantity - 1);
-                  } else {
-                    toast.error(`Минимум ${quantity} ед. в заказе`);
-                  }
-                }}
-                className={cn("w-9 h-9 flex items-center justify-center text-[#000] bg-[#f7f8f7] rounded-full cursor-pointer", isMain && "!bg-white")}
+                  onClick={() => {
+                    if (quantity - 1 > 0) {
+                      attach(quantity - 1);
+                    } else {
+                      toast.error(`Минимум ${quantity} ед. в заказе`);
+                    }
+                  }}
+                  className={cn("w-9 h-9 flex items-center justify-center text-[#000] bg-[#f7f8f7] rounded-full cursor-pointer", isMain && "!bg-white")}
               >
                 <Minus className="w-4 h-4" />
               </button>
@@ -190,43 +183,47 @@ const CartItem = ({ item, isRecommended = false, isMain = false }) => {
                 {item.quantity.toString().padStart(2, "0")}
               </span>
               <button
-                onClick={() => {
-                  if (quantity + 1 <= productQuantity) {
-                    attach(quantity + 1);
-                  } else {
-                    toast.error(
-                      `Максимум ${productQuantity} ед. в заказе. Остаток товара: ${productQuantity} ед.`
-                    );
-                  }
-                }}
-                className={cn("w-9 h-9 flex items-center justify-center text-[#000] bg-[#f7f8f7] rounded-full cursor-pointer", isMain && "!bg-white")}
+                  onClick={() => {
+                    if (quantity + 1 <= productQuantity) {
+                      attach(quantity + 1);
+                    } else {
+                      toast.error(
+                          `Максимум ${productQuantity} ед. в заказе. Остаток товара: ${productQuantity} ед.`
+                      );
+                    }
+                  }}
+                  className={cn("w-9 h-9 flex items-center justify-center text-[#000] bg-[#f7f8f7] rounded-full cursor-pointer", isMain && "!bg-white")}
               >
                 <Plus className="w-4 h-4" />
               </button>
             </div>
 
             <button
-              onClick={() => detach()}
-              className={cn("p-2 text-[#323232] cursor-pointer bg-[#F7F8F7] rounded-full", isMain && "!bg-white")}
+                onClick={() => detach()}
+                className={cn("p-2 text-[#323232] cursor-pointer bg-[#F7F8F7] rounded-full", isMain && "!bg-white")}
             >
               <X className="w-6 h-6" />
             </button>
-          </div>}
+          </div>
         </div>
 
-        {is_active_promotion_group ? (
+        {(hasSale || discount_percent > 0) ? (
           <div className="text-right max-md:hidden">
             {price > 0 && (
               <div className="text-sm text-third line-through mb-1">
                 {helpers.convertToReadable(price * quantity)} сум
               </div>
             )}
-            <div className="text-lg font-bold text-[#3AB57C]">
-              {helpers.convertToReadable(
-                (price - (price * promotion_group_percent) / 100) * quantity
-              )}{" "}
-              сум
-            </div>
+            {discount_percent > 0 ? (
+                <div className="text-lg font-bold text-[#3AB57C]">
+                  {helpers.convertToReadable((price - newSalePrice) * quantity)}  сум
+                </div>
+            ) : (
+                <div className="text-lg font-bold text-[#3AB57C]">
+                  {helpers.convertToReadable((price - salePrice) * quantity)}  сум
+                </div>
+            )}
+
           </div>
         ) : (
           <div className="text-right max-md:hidden">
@@ -239,20 +236,16 @@ const CartItem = ({ item, isRecommended = false, isMain = false }) => {
 
       <div className="min-md:hidden flex items-center justify-end gap-5">
         <div>
-          {/* Action Buttons */}
-          {!isRecommended && (
-            <button
+          <button
               onClick={() => detach()}
               className={cn("p-2 text-[#323232] cursor-pointer bg-[#F7F8F7] rounded-full", isMain && "!bg-white")}
-            >
-              <X className="w-6 h-6" />
-            </button>
-          )}
+          >
+            <X className="w-6 h-6" />
+          </button>
         </div>
 
-        {
-          !isRecommended && <div className="p-2 flex items-center border border-[#e4e7e9] rounded-[8px]">
-            <button
+        <div className="p-2 flex items-center border border-[#e4e7e9] rounded-[8px]">
+          <button
               onClick={() => {
                 if (quantity - 1 > 0) {
                   attach(quantity - 1);
@@ -261,28 +254,27 @@ const CartItem = ({ item, isRecommended = false, isMain = false }) => {
                 }
               }}
               className={cn("w-4 h-4 flex items-center justify-center text-[#000] rounded-full cursor-pointer", isMain && "!bg-white")}
-            >
-              <Minus className="w-4 h-4" />
-            </button>
-            <span className="px-4 py-1 font-medium min-w-[40px] text-center text-sm">
+          >
+            <Minus className="w-4 h-4" />
+          </button>
+          <span className="px-4 py-1 font-medium min-w-[40px] text-center text-sm">
               {item.quantity.toString().padStart(2, "0")}
             </span>
-            <button
+          <button
               onClick={() => {
                 if (quantity + 1 <= productQuantity) {
                   attach(quantity + 1);
                 } else {
                   toast.error(
-                    `Максимум ${productQuantity} ед. в заказе. Остаток товара: ${productQuantity} ед.`
+                      `Максимум ${productQuantity} ед. в заказе. Остаток товара: ${productQuantity} ед.`
                   );
                 }
               }}
               className={cn("w-4 h-4 flex items-center justify-center text-[#000] rounded-full cursor-pointer", isMain && "!bg-white")}
-            >
-              <Plus className="w-4 h-4" />
-            </button>
-          </div>
-        }
+          >
+            <Plus className="w-4 h-4" />
+          </button>
+        </div>
       </div>
     </div>
   );
