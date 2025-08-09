@@ -22,6 +22,27 @@ export default function ShoppingCartPage() {
   const groupedItems = groupBy(cartProducts, 'recommendation_hash');
   const groupedItemsArray = Object.values(groupedItems)
 
+  useEffect(() => {
+    let totalPrice = 0;
+    let totalSale = 0;
+    groupedItemsArray.forEach(items => {
+      const mainProduct = items.find(i => i.is_main === 1);
+
+      items.forEach(item => {
+        const a = get(mainProduct, 'product.recommended_products', []).find(pr => pr.product_id === item.product_id);
+        const b = get(a, 'discount_percent') ? Number(a.discount_percent) : 0;
+        const c = b > 0 ? (Number(item.product.price) * b / 100) : 0
+
+        const quantity = item.quantity ? Number(item.quantity) : 1;
+        const {price, salePrice} = helpers.calcProductPriceAndSalePrice(item);
+        totalPrice += price * quantity;
+        totalSale += (salePrice + c) * quantity;
+      })
+    })
+    setTotalProducts(totalPrice)
+    setTotalSale(totalSale)
+  }, [JSON.stringify(cartProducts)]);
+
   return (
     <div>
       <div className="min-[1100px]:hidden px-6 py-[22px] flex items-center gap-2.5 bg-primary">
@@ -71,7 +92,7 @@ export default function ShoppingCartPage() {
                             Дополнительные товары (2):
                           </div>
                           <div className='space-y-3'>
-                            {extraProducts.map(p => {
+                            {extraProducts.sort((a,b) => a.product_id - b.product_id).map(p => {
                               const item = get(mainProduct, 'product.recommended_products', []).find(pr => pr.product_id === p.product_id);
                               const percent = get(item, 'discount_percent') ? Number(item.discount_percent) : 0;
                               return(
