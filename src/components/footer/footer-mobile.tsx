@@ -6,12 +6,14 @@ import { RiMenuSearchLine } from "react-icons/ri";
 import { useTranslations } from "next-intl";
 import React from "react";
 import { useSystem } from "@/context/system-context";
+import { useNotificationCount } from "@/hooks/useNotificationCount";
 
 const FooterMobile = () => {
   const t = useTranslations();
   const pathname = usePathname();
   const { user } = useUser();
   const { system } = useSystem();
+  const { unreadCount } = useNotificationCount();
 
   const cartProducts = system?.cart?.length || 0;
 
@@ -62,13 +64,18 @@ const FooterMobile = () => {
         {/* Profile Link */}
         <Link
           href={user ? "/profile-mobile" : "/auth"}
-          className={`flex flex-col items-center ${pathname.startsWith(user ? "/profile-mobile" : "/auth")
+          className={`relative flex flex-col items-center ${pathname.startsWith(user ? "/profile-mobile" : "/auth")
               ? "text-[#ff385c]"
               : ""
             }`}
         >
           <User size={20} className="mb-[3px]" />
           <span className="text-xs">{t("Profile")}</span>
+          {user && unreadCount > 0 && (
+            <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+              {unreadCount > 99 ? "99+" : unreadCount}
+            </span>
+          )}
         </Link>
       </div>
     </footer>
