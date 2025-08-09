@@ -19,15 +19,22 @@ const Recommended = ({ recommended=[], productData }) => {
   const { loadCartProducts } = useSystem();
   const router = useRouter()
   const recommended_products = get(productData, 'recommended_products', []).reduce((prev, curr) => [...prev, { ...curr.product, discount_percent: curr.discount_percent }], []);
+  const [hasRandom, setHasRandom] = useState(false)
 
   useEffect(() => {
     if(recommended_products.length > 0){
-      console.log(recommended_products)
-      setCheckedProducts([productData, ...recommended_products].reduce((acc, product) => {
+      const recommended_products_has_quantity = recommended_products.filter(r => r.quantity > 0);
+      const a = recommended_products.length - recommended_products_has_quantity.length;
+      const random = recommended.sort(() => 0.5 - Math.random()).slice(0, a)
+      if(a > 0){
+        setHasRandom(true)
+      }
+
+      setCheckedProducts([productData, ...recommended_products_has_quantity, ...random].reduce((acc, product) => {
         acc[product.id] = true; // All checked by default
         return acc;
       }, {}))
-      setItems([productData, ...recommended_products])
+      setItems([productData, ...recommended_products_has_quantity, ...random])
     }else{
       const random = recommended.sort(() => 0.5 - Math.random()).slice(0, 2)
       setCheckedProducts([productData, ...random].reduce((acc, product) => {
@@ -67,7 +74,9 @@ const Recommended = ({ recommended=[], productData }) => {
     setLoading(true);
 
     try {
-      if (selectedProductIds.length === recommended_products.length + 1) {
+      const recommended_products_has_quantity = recommended_products.filter(r => r.quantity > 0);
+
+      if (recommended_products_has_quantity.length + 1 === 3) {
         // All products are selected - use single endpoint
         await api.post("/profile/cart/attach", {
           product_id: productData.id, // or however you want to handle this
@@ -102,139 +111,123 @@ const Recommended = ({ recommended=[], productData }) => {
     <div className="mt-[30px] pl-4.5 max-md:pl-0">
       <div className="flex flex-row items-start gap-6 max-[1240px]:flex-col">
         <div className="flex justify-center">
-          {items.map((product, index) => (
-            <div key={product.id} className="flex items-center">
-              <Card
-                className={`w-[100px] h-[120px] border-2 rounded-lg flex flex-col gap-2 items-center justify-center p-2 relative transition-all duration-200 ${
-                  checkedProducts[product.id]
-                    ? "border-blue-500 opacity-100"
-                    : "border-gray-300 opacity-50"
-                }`}
-              >
-                {(() => {
-                  const currentTimestamp = Math.floor(Date.now() / 1000);
-                  const promotion_group = get(product, "promotion_group") || {
-                    status: 0,
-                  };
-                  const promotion_group_percent = Number(
-                    get(product, "promotion_group.percent", 0)
-                  );
-                  const is_active_promotion_group =
-                    promotion_group.status === 1 &&
-                    promotion_group.start_date < currentTimestamp &&
-                    promotion_group.end_date > currentTimestamp;
-
-                  if (get(product, "discount_percent")) {
-                    return (
-                      <Badge
-                        className={`absolute top-2 left-2 w-[40px] h-[30px] p-0 text-sm font-bold rounded-[6px] transition-all duration-200 z-10 max-[430px]:text-[10px] ${
+          {items.map((product, index) => {
+            const {price, salePrice, hasSale, percent} = helpers.calcProductPriceAndSalePrice({product})
+            return(
+                <div key={product.id} className="flex items-center">
+                  <Card
+                      className={`w-[100px] h-[150px] border-2 rounded-lg flex flex-col gap-2 items-center justify-center relative transition-all duration-200 ${
                           checkedProducts[product.id]
-                            ? "bg-[#0ba95a]"
-                            : "bg-gray-400"
+                              ? "border-blue-500 opacity-100"
+                              : "border-gray-300 opacity-50"
+                      }`}
+                  >
+                    {(() => {
+                      if (get(product, "discount_percent") && !hasRandom) {
+                        return (
+                            <Badge
+                                className={`absolute top-2 left-2 w-[40px] h-[30px] p-0 text-sm font-bold rounded-[6px] transition-all duration-200 z-10 max-[430px]:text-[10px] ${
+                                    checkedProducts[product.id]
+                                        ? "bg-[#0ba95a]"
+                                        : "bg-gray-400"
+                                }`}
+                            >
+                              -{get(product, "discount_percent")}%
+                            </Badge>
+                        );
+                      }
+
+                      if (hasSale) {
+                        return (
+                            <Badge
+                                className={`absolute top-2 left-2 w-[40px] h-[30px] p-0 text-sm font-bold rounded-[6px] transition-all duration-200 z-10 ${
+                                    checkedProducts[product.id]
+                                        ? "bg-[#0ba95a]"
+                                        : "bg-gray-400"
+                                }`}
+                            >
+                              -{percent}%
+                            </Badge>
+                        );
+                      }
+                      return null;
+                    })()}
+                    <img
+                        src={get(product, "file.thumbnails.small.src")}
+                        alt={`Продукт ${product.id}`}
+                        className={`w-[98px] h-[98px] object-contain transition-all duration-200 ${
+                            checkedProducts[product.id] ? "" : "grayscale"
                         }`}
-                      >
-                        -{get(product, "discount_percent")}%
-                      </Badge>
-                    );
-                  }
+                    />
+                    {/* Price display */}
+                    {(() => {
+                      const priceTextClass = checkedProducts[product.id]
+                          ? "text-[#3AB57C]"
+                          : "text-gray-400";
 
-                  if (is_active_promotion_group) {
-                    return (
-                      <Badge
-                        className={`absolute top-2 left-2 w-[40px] h-[30px] p-0 text-sm font-bold rounded-[6px] transition-all duration-200 z-10 ${
-                          checkedProducts[product.id]
-                            ? "bg-[#0ba95a]"
-                            : "bg-gray-400"
-                        }`}
-                      >
-                        -{promotion_group_percent}%
-                      </Badge>
-                    );
-                  }
-                  return null;
-                })()}
-                <img
-                  src={get(product, "file.thumbnails.small.src")}
-                  alt={`Продукт ${product.id}`}
-                  className={`w-[67px] h-[67px] object-contain transition-all duration-200 ${
-                    checkedProducts[product.id] ? "" : "grayscale"
-                  }`}
-                />
-                {/* Price display */}
-                {(() => {
-                  const currentTimestamp = Math.floor(Date.now() / 1000);
-                  const promotion_group = get(product, "promotion_group") || {
-                    status: 0,
-                  };
-                  const promotion_group_percent = Number(
-                    get(product, "promotion_group.percent", 0)
-                  );
-                  const is_active_promotion_group =
-                    promotion_group.status === 1 &&
-                    promotion_group.start_date < currentTimestamp &&
-                    promotion_group.end_date > currentTimestamp;
-                  const price = get(product, "price")
-                    ? Number(product.price)
-                    : 0;
-
-                  const priceTextClass = checkedProducts[product.id]
-                    ? "text-[#3AB57C]"
-                    : "text-gray-400";
-
-                  if (get(product, "discount_percent")) {
-                    return (
-                      <div
-                        className={`${priceTextClass} font-bold text-[12px] transition-all duration-200`}
-                      >
-                        {helpers.convertToReadable(
-                          price -
-                            (price * get(product, "discount_percent")) / 100
-                        )}{" "}
-                        сум
-                      </div>
-                    );
-                  } else if (is_active_promotion_group) {
-                    return (
-                      <>
-                        <div>
-                          <div
-                            className={`line-through text-xs transition-all duration-200 ${
-                              checkedProducts[product.id]
-                                ? "text-third"
-                                : "text-gray-400"
-                            }`}
-                          >
-                            {helpers.convertToReadable(price)} сум
-                          </div>
-                          <div
-                            className={`${priceTextClass} font-bold text-[12px] transition-all duration-200`}
-                          >
-                            {helpers.convertToReadable(
-                              price - (price * promotion_group_percent) / 100
-                            )}{" "}
-                            сум
-                          </div>
-                        </div>
-                      </>
-                    );
-                  } else {
-                    return (
-                      <span
-                        className={`${priceTextClass} font-bold text-[12px] transition-all duration-200`}
-                      >
+                      if (get(product, "discount_percent") && !hasRandom) {
+                        return (
+                            <div>
+                              <div
+                                  className={`line-through text-xs transition-all duration-200 ${
+                                      checkedProducts[product.id]
+                                          ? "text-third"
+                                          : "text-gray-400"
+                                  }`}
+                              >
+                                {helpers.convertToReadable(price)} сум
+                              </div>
+                              <div
+                                  className={`${priceTextClass} font-bold text-[12px] transition-all duration-200`}
+                              >
+                                {helpers.convertToReadable(
+                                    price -
+                                    (price * get(product, "discount_percent")) / 100
+                                )}{" "}
+                                сум
+                              </div>
+                            </div>
+                        );
+                      } else if (hasSale) {
+                        return (
+                            <>
+                              <div>
+                                <div
+                                    className={`line-through text-xs transition-all duration-200 ${
+                                        checkedProducts[product.id]
+                                            ? "text-third"
+                                            : "text-gray-400"
+                                    }`}
+                                >
+                                  {helpers.convertToReadable(price)} сум
+                                </div>
+                                <div
+                                    className={`${priceTextClass} font-bold text-[12px] transition-all duration-200`}
+                                >
+                                  {helpers.convertToReadable(price - salePrice)} сум
+                                </div>
+                              </div>
+                            </>
+                        );
+                      } else {
+                        return (
+                            <span
+                                className={`${priceTextClass} font-bold text-[12px] transition-all duration-200`}
+                            >
                         {helpers.convertToReadable(price)} сум
                       </span>
-                    );
-                  }
-                })()}
-              </Card>
-              {index < items.length - 1 && (
-                <div className="flex items-center justify-center w-6 h-6 rounded-full text-white text-lg font-light">
-                  <Plus className="w-4 h-4" color={'#155dfc'} />
+                        );
+                      }
+                    })()}
+                  </Card>
+                  {index < items.length - 1 && (
+                      <div className="flex items-center justify-center w-6 h-6 rounded-full text-white text-lg font-light">
+                        <Plus className="w-4 h-4" color={'#155dfc'} />
+                      </div>
+                  )}
                 </div>
-              )}
-            </div>
-          ))}
+            )
+          })}
         </div>
 
         <div className="w-full bg-blue-50 rounded-lg p-6">

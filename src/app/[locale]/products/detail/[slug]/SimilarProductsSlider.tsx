@@ -12,10 +12,10 @@ const SimilarProductsSlider = ({productData}) => {
     const locale = useLocale();
 
     useEffect(() => {
+        const url1 = `/products?per_page=30&sort=recommended&include=file,translate&_l=${locale}&category=${get(category, 'slug', "")}`;
+        const url2 = `/products?per_page=30&sort=recommended&include=file,translate&_l=${locale}`;
         if(productData){
-            getAll<any>(
-                `/products?per_page=30&sort=recommended&category=${get(category, 'slug', "")}&include=file,translate&_l=${locale}`
-            )
+            getAll<any>(category ? url1 : url2)
                 .then((data) => {
                     const arr = get(data, 'data', []);
                     const filteredData = arr.filter(a => a.id !== productData.id);

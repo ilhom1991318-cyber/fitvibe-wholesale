@@ -556,7 +556,7 @@ const ProductTop = (props: IProps) => {
             </div>
           </div>
 
-          {(recommended.length > 0 && get(productData, 'id')) && (
+          {(recommended.length > 0 && get(productData, 'quantity') > 0) && (
               <Recommended {...{recommended, productData}} />
           )}
         </div>
