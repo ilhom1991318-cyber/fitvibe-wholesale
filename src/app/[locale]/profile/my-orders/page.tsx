@@ -100,10 +100,6 @@ const Page = () => {
         orders.map((order) => {
           const statusInfo = getStatusBadge(order.status);
           const goods = order.goods.filter((g) => g.product.upc !== "00000000");
-          const hasDelivery = order.goods.find(
-            (g) => g.product.upc === "00000000"
-          );
-
           const billz_cashback = order.billz_cashback
             ? Number(order.billz_cashback)
             : 0;
@@ -114,7 +110,7 @@ const Page = () => {
               className="p-[15px] shadow-none border-[#DCDCDC] gap-0"
             >
               <div className="flex items-center gap-5.5 mb-3.5">
-                <strong className="w-[200px] font-semibold text-[21px] leading-[1] text-black">
+                <strong className="w-[250px] font-semibold text-[21px] leading-[1] text-black">
                   {t("Order")} ID:
                 </strong>
                 <strong className="font-semibold text-[21px] leading-[1] text-black">
@@ -124,7 +120,7 @@ const Page = () => {
 
               <div className="mb-[15px]">
                 <div className="flex items-center gap-5.5 my-1">
-                  <span className="w-[200px] text-[#11111180] text-base">
+                  <span className="w-[250px] text-[#11111180] text-base">
                     {t("Status")}:
                   </span>
                   <div className="flex items-center gap-2.5">
@@ -137,15 +133,15 @@ const Page = () => {
                   </div>
                 </div>
                 <div className="flex items-center gap-5.5 my-1">
-                  <span className="w-[200px] text-[#11111180] text-base">
+                  <span className="w-[250px] text-[#11111180] text-base">
                     {t("Date")}:
                   </span>
                   <p className="font-medium text-base">
                     {formatDate(order.created_at)}
                   </p>
                 </div>
-                <div className="flex items-center gap-5.5 my-1">
-                  <span className="w-[200px] min-w-[200px] text-[#11111180] text-base">
+                <div className="flex items-center gap-5.5 my-1 mb-5">
+                  <span className="w-[250px] min-w-[200px] text-[#11111180] text-base">
                     {order.delivery_type === 1
                       ? `${t("Delivery address")}:`
                       : `${t("Pickup point")}:`}
@@ -159,17 +155,49 @@ const Page = () => {
 
                 {order.goods_price && (
                   <div className="flex items-center gap-5.5 my-1">
-                    <span className="w-[200px] text-[#11111180] text-base">
-                      {t("Стоимость товаров")}:
+                    <span className="w-[250px] text-[#11111180] text-base">
+                      {t("Товары")}:
                     </span>
                     <p className="font-medium text-base">
-                      {helpers.convertToReadable(order.goods_price)} сум
+                      {helpers.convertToReadable(Number(order.goods_price) + Number(order.discount_price))} сум
                     </p>
                   </div>
                 )}
+
+                {Number(order.discount_price) > 0 && (
+                  <div className="flex items-center gap-5.5 my-1">
+                    <span className="w-[250px] text-[#11111180] text-base">
+                      {t("Скидки")}:
+                    </span>
+                    <p className="font-medium text-base text-[#FF385C] ml-[-12px]">
+                      - {helpers.convertToReadable(order.discount_price)} сум
+                    </p>
+                  </div>
+                )}
+
+                <div className="flex items-center gap-5.5 my-1">
+                    <span className="w-[250px] text-[#000] text-base font-bold">
+                      {t("Предварительная стоимость")}:
+                    </span>
+                  <p className="font-medium text-base">
+                    {helpers.convertToReadable(order.goods_price)} сум
+                  </p>
+                </div>
+
+                {Number(order.delivery_price) > 0 && (
+                    <div className="flex items-center gap-5.5 my-1">
+                    <span className="w-[250px] text-[#11111180] text-base">
+                      {t("Доставка")}:
+                    </span>
+                      <p className="font-medium text-base">
+                        {helpers.convertToReadable(order.delivery_price)} сум
+                      </p>
+                    </div>
+                )}
+
                 {order.billz_cashback && (
                   <div className="flex items-center gap-5.5 my-1">
-                    <span className="w-[200px] text-[#11111180] text-base">
+                    <span className="w-[250px] text-[#11111180] text-base">
                       {t("Использованный кэшбэк")}:
                     </span>
                     <p className="font-medium text-base">
@@ -177,21 +205,11 @@ const Page = () => {
                     </p>
                   </div>
                 )}
-                {hasDelivery && (
-                  <div className="flex items-center gap-5.5 my-1">
-                    <span className="w-[200px] text-[#11111180] text-base">
-                      {t("Доставка")}:
-                    </span>
-                    <p className="font-medium text-base">
-                      {helpers.convertToReadable(order.delivery_price)} сум
-                    </p>
-                  </div>
-                )}
                 <div className="flex items-center gap-5.5 my-1">
-                  <span className="w-[200px] text-[#11111180] text-base">
-                    {t("Total price")}:
+                  <span className="w-[250px] text-[#000] text-base font-bold">
+                    {t("Всего")}:
                   </span>
-                  <p className="font-medium text-base">
+                  <p className="text-base font-bold">
                     {helpers.convertToReadable(total_price - billz_cashback)}{" "}
                     сум
                   </p>
