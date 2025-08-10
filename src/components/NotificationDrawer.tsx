@@ -38,7 +38,6 @@ const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
   const locale = useLocale();
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState(false);
-  const [expandedNotifications, setExpandedNotifications] = useState<Set<number>>(new Set());
 
   const fetchNotifications = async () => {
     if (!user) return;
@@ -89,17 +88,6 @@ const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
     if (notification.is_viewed === 0) {
       await markAsViewed(notification.id);
     }
-    
-    // Toggle expanded state
-    setExpandedNotifications(prev => {
-      const newSet = new Set(prev);
-      if (newSet.has(notification.id)) {
-        newSet.delete(notification.id);
-      } else {
-        newSet.add(notification.id);
-      }
-      return newSet;
-    });
   };
 
   const markAllAsRead = async () => {
@@ -191,7 +179,7 @@ const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto max-h-[calc(100vh-120px)]">
           {loading ? (
             <div className="flex items-center justify-center p-8">
               <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
@@ -212,7 +200,7 @@ const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                 <div
                   key={notification.id}
                   className={`p-4 hover:bg-gray-50 cursor-pointer transition-colors ${
-                    notification.is_viewed === 0 ? "bg-blue-50" : ""
+                    notification.is_viewed === 0 ? "border-l-4 border-l-blue-500" : ""
                   }`}
                   onClick={() => handleNotificationClick(notification)}
                 >
@@ -237,18 +225,11 @@ const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                         )}
                       </div>
                       
-                      <p className={`text-sm text-gray-600 mb-2 ${
-                        expandedNotifications.has(notification.id) ? "" : "line-clamp-2"
-                      }`}>
+                      <p className="text-sm text-gray-600 mb-2">
                         {notification.contents[locale as keyof typeof notification.contents]}
                       </p>
                       
-                                          {/* Show expand/collapse indicator */}
-                    {notification.contents[locale as keyof typeof notification.contents].length > 100 && (
-                      <p className="text-xs text-blue-600 mb-2">
-                        {expandedNotifications.has(notification.id) ? t("Show less") : t("Show more")}
-                      </p>
-                    )}
+                      
                       
                       <div className="flex items-center gap-1 text-xs text-gray-500">
                         <Clock size={12} />
