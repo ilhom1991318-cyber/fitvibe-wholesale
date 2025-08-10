@@ -7,13 +7,30 @@ import get from "lodash/get";
 import {useLocale} from "next-intl";
 
 const SimilarProductsSlider = ({productData}) => {
-    const category = get(productData, 'categories[0]')
+    const category = get(productData, 'categories[0]');
+    const hasExtraCategory = get(category, 'parent.parent.parent');
+
+    console.log(hasExtraCategory)
     const [items, setItems] = useState([])
     const locale = useLocale();
 
+    const getCategoryIds = () => {
+        let ids = [];
+        get(productData, 'categories', []).forEach(category => {
+            const hasExtraCategory = get(category, 'parent.parent.parent');
+            if(hasExtraCategory){
+                ids = [...ids, category.id, category.parent_id]
+            }else{
+                ids = [...ids, category.id]
+            }
+        })
+        return ids.join(",")
+    }
+
+
     useEffect(() => {
-        const url1 = `/products?per_page=30&sort=recommended&include=file,translate&_l=${locale}&category=${get(category, 'slug', "")}`;
-        const url2 = `/products?per_page=30&sort=recommended&include=file,translate&_l=${locale}`;
+        const url2 = `/products?per_page=50&sort=recommended&include=file,translate&_l=${locale}`;
+        const url1 = `/products?per_page=50&sort=recommended&include=file,translate&_l=${locale}&categories=${getCategoryIds()}`
         if(productData){
             getAll<any>(category ? url1 : url2)
                 .then((data) => {
