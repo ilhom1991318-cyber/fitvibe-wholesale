@@ -33,7 +33,7 @@ const ProfileMobile = () => {
                     <Link href='/profile-mobile/notifications' className='py-2 flex items-center justify-between text-[18px] font-medium relative'>
                         <div className="flex items-center gap-2">
                             <Bell size={18} />
-                            <span>Уведомления</span>
+                            <span>{t("Notifications")}</span>
                             {unreadCount > 0 && (
                                 <span className="bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium ml-1">
                                     {unreadCount > 99 ? "99+" : unreadCount}

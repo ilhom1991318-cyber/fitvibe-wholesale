@@ -173,5 +173,22 @@
   "Отменить": "Отменить",
   "Применить": "Применить",
   "Close": "Закрыть",
-  "Продолжить покупки": "Продолжить покупки"
+  "Продолжить покупки": "Продолжить покупки",
+  "Notifications": "Уведомления",
+  "Mark all as read": "Отметить все как прочитанные",
+  "No notifications": "Нет уведомлений",
+  "New notifications will appear here": "Новые уведомления появятся здесь",
+  "Show less": "Показать меньше",
+  "Show more": "Показать больше",
+  "days ago": "{days} дней назад",
+  "hours ago": "{hours} часов назад",
+  "minutes ago": "{minutes} минут назад",
+  "Just now": "Только что",
+  "Share": "Поделиться",
+  "URL copied successfully!": "URL успешно скопирован!",
+  "Failed to copy URL": "Не удалось скопировать URL",
+  "Text copied for Instagram! Create a post on Instagram and paste it.": "Текст скопирован для Instagram! Создайте пост в Instagram и вставьте его.",
+  "Failed to copy text": "Не удалось скопировать текст",
+  "Copied!": "Скопировано!",
+  "Copy URL": "Копировать URL"
 }

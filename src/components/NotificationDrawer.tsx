@@ -138,10 +138,10 @@ const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
     const hours = Math.floor(diff / (1000 * 60 * 60));
     const minutes = Math.floor(diff / (1000 * 60));
 
-    if (days > 0) return `${days} kun oldin`;
-    if (hours > 0) return `${hours} soat oldin`;
-    if (minutes > 0) return `${minutes} daqiqa oldin`;
-    return "Hozir";
+    if (days > 0) return t("days ago", { days });
+    if (hours > 0) return t("hours ago", { hours });
+    if (minutes > 0) return t("minutes ago", { minutes });
+    return t("Just now");
   };
 
   return (
@@ -164,7 +164,7 @@ const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
         {/* Header */}
         <div className="border-b border-gray-200">
           <div className="flex items-center justify-between p-4">
-            <h2 className="text-lg font-semibold text-gray-900">Bildirishnomalar</h2>
+            <h2 className="text-lg font-semibold text-gray-900">{t("Notifications")}</h2>
             <button
               onClick={onClose}
               className="p-2 hover:bg-gray-100 rounded-full transition-colors"
@@ -184,7 +184,7 @@ const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                   <Check size={14} className="text-blue-600" />
                   <Check size={14} className="text-blue-600 -ml-1" />
                 </div>
-                Barchasini o'qilgan deb belgilash
+                {t("Mark all as read")}
               </button>
             </div>
           )}
@@ -200,10 +200,10 @@ const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
             <div className="flex flex-col items-center justify-center p-8 text-center">
               <Bell size={48} className="text-gray-300 mb-4" />
               <h3 className="text-lg font-medium text-gray-900 mb-2">
-                Bildirishnomalar yo'q
+                {t("No notifications")}
               </h3>
               <p className="text-gray-500">
-                Yangi bildirishnomalar bu yerda ko'rsatiladi
+                {t("New notifications will appear here")}
               </p>
             </div>
           ) : (
@@ -243,12 +243,12 @@ const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                         {notification.contents[locale as keyof typeof notification.contents]}
                       </p>
                       
-                      {/* Show expand/collapse indicator */}
-                      {notification.contents[locale as keyof typeof notification.contents].length > 100 && (
-                        <p className="text-xs text-blue-600 mb-2">
-                          {expandedNotifications.has(notification.id) ? "Kamroq ko'rsatish" : "Ko'proq ko'rsatish"}
-                        </p>
-                      )}
+                                          {/* Show expand/collapse indicator */}
+                    {notification.contents[locale as keyof typeof notification.contents].length > 100 && (
+                      <p className="text-xs text-blue-600 mb-2">
+                        {expandedNotifications.has(notification.id) ? t("Show less") : t("Show more")}
+                      </p>
+                    )}
                       
                       <div className="flex items-center gap-1 text-xs text-gray-500">
                         <Clock size={12} />

@@ -10,6 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { toast } from "react-toastify";
+import { useTranslations } from "next-intl";
 
 interface ShareButtonProps {
   url?: string;
@@ -30,6 +31,7 @@ const ShareButton: React.FC<ShareButtonProps> = ({
   iconOnly = false,
   isMobile = false,
 }) => {
+  const t = useTranslations("");
   const [copied, setCopied] = useState(false);
 
   // Get current URL if not provided
@@ -56,9 +58,9 @@ const ShareButton: React.FC<ShareButtonProps> = ({
     // Instagram doesn't have direct URL sharing, so we'll copy to clipboard with a message
     const instagramText = `${title}\n${shareUrl}\n\nInstagram orqali ulashish uchun bu matnni nusxalab oling!`;
     navigator.clipboard.writeText(instagramText).then(() => {
-      toast.info("Instagram uchun matn nusxalandi! Instagram'da post yaratib, uni joylashtiring.");
+      toast.info(t("Text copied for Instagram! Create a post on Instagram and paste it."));
     }).catch(() => {
-      toast.error("Matnni nusxalashda xatolik yuz berdi");
+      toast.error(t("Failed to copy text"));
     });
   };
 
@@ -66,14 +68,14 @@ const ShareButton: React.FC<ShareButtonProps> = ({
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
-      toast.success("URL muvaffaqiyatli nusxalandi!");
+      toast.success(t("URL copied successfully!"));
 
       // Reset copied state after 2 seconds
       setTimeout(() => {
         setCopied(false);
       }, 2000);
     } catch (err) {
-      toast.error("URL nusxalashda xatolik yuz berdi");
+      toast.error(t("Failed to copy URL"));
     }
   };
 
@@ -128,7 +130,7 @@ const ShareButton: React.FC<ShareButtonProps> = ({
             className={`flex items-center gap-2 ${className}`}
           >
             <Share2 size={16} />
-            Ulashish
+            {t("Share")}
           </Button>
         )}
       </DropdownMenuTrigger>
@@ -166,7 +168,7 @@ const ShareButton: React.FC<ShareButtonProps> = ({
           ) : (
             <Copy size={16} className="text-gray-600" />
           )}
-          {copied ? "Nusxalandi!" : "URL nusxalash"}
+          {copied ? t("Copied!") : t("Copy URL")}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

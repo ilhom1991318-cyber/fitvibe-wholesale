@@ -135,10 +135,10 @@ const NotificationsMobilePage = () => {
     const hours = Math.floor(diff / (1000 * 60 * 60));
     const minutes = Math.floor(diff / (1000 * 60));
 
-    if (days > 0) return `${days} kun oldin`;
-    if (hours > 0) return `${hours} soat oldin`;
-    if (minutes > 0) return `${minutes} daqiqa oldin`;
-    return "Hozir";
+    if (days > 0) return t("days ago", { days });
+    if (hours > 0) return t("hours ago", { hours });
+    if (minutes > 0) return t("minutes ago", { minutes });
+    return t("Just now");
   };
 
   useEffect(() => {
@@ -152,23 +152,23 @@ const NotificationsMobilePage = () => {
       {/* Header */}
       <div className="sticky top-0 w-full z-10 flex gap-6 items-center p-[13px_16px] bg-primary">
         <ArrowLeft size={24} color="white" onClick={() => router.back()} className="cursor-pointer" />
-        <h2 className="text-base font-bold text-white">Уведомления</h2>
+        <h2 className="text-base font-bold text-white">{t("Notifications")}</h2>
       </div>
 
       <div className="container !py-4">
         {/* Mark All as Read Button */}
         {notifications.some(notif => notif.is_viewed === 0) && (
           <div className="mb-4">
-            <button
-              onClick={markAllAsRead}
-              className="flex items-center gap-2 text-sm text-blue-600 hover:text-blue-800 transition-colors cursor-pointer"
-            >
-              <div className="flex">
-                <Check size={14} className="text-blue-600" />
-                <Check size={14} className="text-blue-600 -ml-1" />
-              </div>
-              Barchasini o'qilgan deb belgilash
-            </button>
+                          <button
+                onClick={markAllAsRead}
+                className="flex items-center gap-2 text-sm text-blue-600 hover:text-blue-800 transition-colors cursor-pointer"
+              >
+                <div className="flex">
+                  <Check size={14} className="text-blue-600" />
+                  <Check size={14} className="text-blue-600 -ml-1" />
+                </div>
+                {t("Mark all as read")}
+              </button>
           </div>
         )}
 
@@ -181,10 +181,10 @@ const NotificationsMobilePage = () => {
           <div className="flex flex-col items-center justify-center p-8 text-center">
             <Bell size={48} className="text-gray-300 mb-4" />
             <h3 className="text-lg font-medium text-gray-900 mb-2">
-              Bildirishnomalar yo'q
+              {t("No notifications")}
             </h3>
             <p className="text-gray-500">
-              Yangi bildirishnomalar bu yerda ko'rsatiladi
+              {t("New notifications will appear here")}
             </p>
           </div>
         ) : (
@@ -227,7 +227,7 @@ const NotificationsMobilePage = () => {
                     {/* Show expand/collapse indicator */}
                     {notification.contents[locale as keyof typeof notification.contents].length > 100 && (
                       <p className="text-xs text-blue-600 mb-2">
-                        {expandedNotifications.has(notification.id) ? "Kamroq ko'rsatish" : "Ko'proq ko'rsatish"}
+                        {expandedNotifications.has(notification.id) ? t("Show less") : t("Show more")}
                       </p>
                     )}
                     
