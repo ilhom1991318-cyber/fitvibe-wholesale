@@ -131,7 +131,6 @@ const ProductTop = (props: IProps) => {
           quantity: quantity,
         })
         .then((r) => {
-          toast.success("Успешно добавлено в корзину!");
           loadCartProducts();
           setLoading(false);
         })
@@ -150,7 +149,7 @@ const ProductTop = (props: IProps) => {
     setLoading(true);
     try {
       api
-        .post("/profile/cart/detach", {
+        .post("/profile/cart/detach-from-cart", {
           product_id: productData.id,
         })
         .then((r) => {
@@ -237,7 +236,7 @@ const ProductTop = (props: IProps) => {
             <Favorite item={productData} />
 
             <div className="absolute top-[60px] right-[16px] z-10">
-                    <ShareButton 
+                    <ShareButton
                       title={name}
                       description={get(productData, 'translate.description', '')}
                       imageUrl={get(productData, 'file.path', '')}
@@ -498,14 +497,14 @@ const ProductTop = (props: IProps) => {
                 </div>
 
                 <div>
-                  {productQuantity === quantity && (
+                  {(productQuantity === quantity && !onCart) && (
                     <div className="text-[#1a1a1a] font-medium mb-1">
                       Максимум {productQuantity} ед. в заказе
                     </div>
                   )}
 
                   {/* Quantity Selector */}
-                  {productQuantity > 0 && (
+                  {(productQuantity > 0 && !onCart) && (
                     <div className="flex items-center border border-[#e0e0e0] rounded-full w-full">
                       <button
                         className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"

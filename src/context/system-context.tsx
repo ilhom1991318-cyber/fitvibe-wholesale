@@ -15,6 +15,7 @@ type Category = {
 type Favorite = number;
 
 export type CartItem = {
+  id: number,
   is_main: number;
   recommendation_hash: string;
   product: Product;

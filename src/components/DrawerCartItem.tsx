@@ -25,8 +25,8 @@ const DrawerCartItem = ({item, discount_percent}: { item: CartItem, discount_per
         setLoading(true);
         try {
             api
-                .post("/profile/cart/detach", {
-                    product_id: get(item, "product_id"),
+                .post(`/profile/cart/update/${item.id}`, {
+                    quantity: 0
                 })
                 .then(() => {
                     toast.warning("Товар удалён из корзины!");
@@ -50,12 +50,11 @@ const DrawerCartItem = ({item, discount_percent}: { item: CartItem, discount_per
         setLoading(true);
         try {
             api
-                .post("/profile/cart/attach", {
-                    product_id: item.product_id,
+                .post(`/profile/cart/update/${item.id}`, {
                     quantity: quantity,
                 })
                 .then(() => {
-                    toast.success("Успешно изменено количество!");
+                    // toast.success("Успешно изменено количество!");
                     loadCartProducts();
                     setLoading(false);
                 })

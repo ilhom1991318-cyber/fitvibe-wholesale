@@ -105,7 +105,7 @@ export const CartDrawer = () => {
                                             )
                                         })}
                                     </>
-                                ) : items.map(item => {
+                                ) : items.sort((a,b) => b.id - a.id).map(item => {
                                     return(
                                         <DrawerCartItem key={item.product_id} item={item} discount_percent={0}/>
                                     )

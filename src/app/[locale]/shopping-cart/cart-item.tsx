@@ -24,9 +24,8 @@ const CartItem = ({ item, isMain = false, discount_percent }) => {
     setLoading(true);
     try {
       api
-        .post("/profile/cart/detach", {
-          product_id: get(item, "product_id"),
-          with_recommended: get(item, "with_recommended", 0),
+        .post(`/profile/cart/update/${item.id}`, {
+            quantity: 0
         })
         .then((r) => {
           toast.warning("Товар удалён из корзины!");
@@ -48,13 +47,11 @@ const CartItem = ({ item, isMain = false, discount_percent }) => {
     setLoading(true);
     try {
       api
-        .post("/profile/cart/attach", {
-          product_id: item.product_id,
-          quantity: quantity,
-          with_recommended: get(item, "with_recommended", 0),
+        .post(`/profile/cart/update/${item.id}`, {
+          quantity: quantity
         })
         .then((r) => {
-          toast.success("Успешно изменено количество!");
+          // toast.success("Успешно изменено количество!");
           loadCartProducts();
           setLoading(false);
         })

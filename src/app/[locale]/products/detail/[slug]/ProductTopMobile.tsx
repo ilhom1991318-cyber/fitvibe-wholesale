@@ -100,7 +100,6 @@ const ProductTopMobile = (props: IProps) => {
           quantity: quantity,
         })
         .then((r) => {
-          toast.success("Успешно добавлено в корзину!");
           loadCartProducts();
           setLoading(false);
         })
@@ -119,7 +118,7 @@ const ProductTopMobile = (props: IProps) => {
     setLoading(true);
     try {
       api
-        .post("/profile/cart/detach", {
+        .post("/profile/cart/detach-from-cart", {
           product_id: productData.id,
         })
         .then((r) => {
@@ -232,7 +231,7 @@ const ProductTopMobile = (props: IProps) => {
           {/* Wishlist Button */}
           <Favorite item={productData} />
           <div className="absolute top-[50px] right-[6px] z-10">
-                    <ShareButton 
+                    <ShareButton
                       title={name}
                       description={get(productData, 'translate.description', '')}
                       imageUrl={get(productData, 'file.path', '')}
@@ -317,32 +316,34 @@ const ProductTopMobile = (props: IProps) => {
             )}
           </div>
 
-          <div className="max-w-[155px] w-full">
-            {productQuantity === quantity && (
-              <div className="text-[#1a1a1a] font-medium mb-1">
-                Максимум {productQuantity} ед. в заказе
-              </div>
-            )}
+          {!onCart && (
+              <div className="max-w-[155px] w-full">
+                {productQuantity === quantity && (
+                    <div className="text-[#1a1a1a] font-medium mb-1">
+                      Максимум {productQuantity} ед. в заказе
+                    </div>
+                )}
 
-            {/* Quantity Selector */}
-            <div className="flex items-center border border-[#e0e0e0] rounded-full w-full">
-              <button
-                className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
-                onClick={decrementQuantity}
-              >
-                <Minus className="w-5 h-5" />
-              </button>
-              <div className="flex-1 text-center font-medium">
-                {quantity.toString().padStart(2, "0")}
+                {/* Quantity Selector */}
+                <div className="flex items-center border border-[#e0e0e0] rounded-full w-full">
+                  <button
+                      className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
+                      onClick={decrementQuantity}
+                  >
+                    <Minus className="w-5 h-5" />
+                  </button>
+                  <div className="flex-1 text-center font-medium">
+                    {quantity.toString().padStart(2, "0")}
+                  </div>
+                  <button
+                      className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
+                      onClick={incrementQuantity}
+                  >
+                    <Plus className="w-5 h-5" />
+                  </button>
+                </div>
               </div>
-              <button
-                className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
-                onClick={incrementQuantity}
-              >
-                <Plus className="w-5 h-5" />
-              </button>
-            </div>
-          </div>
+          )}
         </div>
 
         <div className="flex items-center gap-2 text-[14px] leading-[1]">

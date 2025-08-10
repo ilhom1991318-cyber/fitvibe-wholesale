@@ -103,7 +103,7 @@ export default function ShoppingCartPage() {
                             })}
                           </div>
                         </div>
-                    ) : items.map(item => {
+                    ) : items.sort((a,b) => b.id - a.id).map(item => {
                       return(
                           <div className='mb-5'>
                             <CartItem

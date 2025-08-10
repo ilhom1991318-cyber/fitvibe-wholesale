@@ -64,7 +64,6 @@ const ProductCard = ({
           quantity: 1,
         })
         .then((r) => {
-          toast.success("Успешно добавлено в корзину!");
           loadCartProducts();
           setLoading(false);
 
@@ -85,7 +84,7 @@ const ProductCard = ({
     setLoading(true);
     try {
       api
-        .post("/profile/cart/detach", {
+        .post("/profile/cart/detach-from-cart", {
           product_id: item.id,
         })
         .then((r) => {
