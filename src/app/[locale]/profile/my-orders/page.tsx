@@ -141,7 +141,7 @@ const Page = () => {
                   </p>
                 </div>
                 <div className="flex items-center gap-5.5 my-1 mb-5">
-                  <span className="w-[250px] min-w-[200px] text-[#11111180] text-base">
+                  <span className="w-[250px] min-w-[250px] text-[#11111180] text-base">
                     {order.delivery_type === 1
                       ? `${t("Delivery address")}:`
                       : `${t("Pickup point")}:`}
