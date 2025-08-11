@@ -23,7 +23,7 @@ const NotificationButton: React.FC = () => {
       >
         <Bell size={20} className="text-gray-700" />
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+          <span className="absolute -top-1 -right-1 bg-third text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         )}
