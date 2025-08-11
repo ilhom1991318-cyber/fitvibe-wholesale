@@ -32,12 +32,12 @@ const DeliveryMethod = ({ form }) => {
                 <RadioGroup
                   onValueChange={field.onChange}
                   defaultValue={field.value}
-                  className="max-w-[374px] w-full p-6 flex border border-[#E4E7E9] rounded-[8px] max-md:p-3 max-md:w-max"
+                  className="max-w-[160px] w-full p-6 flex border border-[#E4E7E9] rounded-[8px] max-md:p-3 max-md:w-max"
                 >
                   <div className="max-w-[160px] w-full mr-0 flex flex-col items-center space-x-2 max-md:w-[120px]">
                     <Label
                       htmlFor="delivery"
-                      className="mb-4 text-sm font-medium text-[#191C1F] cursor-pointer"
+                      className="mb-4 text-sm font-medium text-[#191C1F] cursor-pointer mr-0"
                     >
                       {t("Delivery")}
                     </Label>
@@ -48,20 +48,20 @@ const DeliveryMethod = ({ form }) => {
                     />
                   </div>
 
-                  <div className="w-[2px] h-[66px] bg-[#E4E7E9] max-md:w-[1px]"></div>
-                  <div className="max-w-[160px] w-full mr-0 flex flex-col items-center space-x-2 max-md:w-[120px]">
-                    <Label
-                      htmlFor="pickup"
-                      className="mb-4 text-sm font-medium text-[#191C1F] cursor-pointer"
-                    >
-                      {t("Self pickup")}
-                    </Label>
-                    <RadioGroupItem
-                      value={2}
-                      id="pickup"
-                      className="border border-[#C9CFD2] text-[#C9CFD2] [&_svg]:fill-white data-[state=checked]:border-4 data-[state=checked]:border-[#FA8232] data-[state=checked]:text-[#FA8232] cursor-pointer"
-                    />
-                  </div>
+                  {/*<div className="w-[2px] h-[66px] bg-[#E4E7E9] max-md:w-[1px]"></div>*/}
+                  {/*<div className="max-w-[160px] w-full mr-0 flex flex-col items-center space-x-2 max-md:w-[120px]">*/}
+                  {/*  <Label*/}
+                  {/*    htmlFor="pickup"*/}
+                  {/*    className="mb-4 text-sm font-medium text-[#191C1F] cursor-pointer"*/}
+                  {/*  >*/}
+                  {/*    {t("Self pickup")}*/}
+                  {/*  </Label>*/}
+                  {/*  <RadioGroupItem*/}
+                  {/*    value={2}*/}
+                  {/*    id="pickup"*/}
+                  {/*    className="border border-[#C9CFD2] text-[#C9CFD2] [&_svg]:fill-white data-[state=checked]:border-4 data-[state=checked]:border-[#FA8232] data-[state=checked]:text-[#FA8232] cursor-pointer"*/}
+                  {/*  />*/}
+                  {/*</div>*/}
                 </RadioGroup>
               </FormControl>
               <FormMessage />
