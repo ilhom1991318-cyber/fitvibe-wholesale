@@ -21,6 +21,22 @@ interface Notification {
     en: string;
   };
   type: string;
+  alias?: string;
+  modelable?: {
+    id: number;
+    slug: string;
+    translate: {
+      name: string;
+    };
+    file: {
+      path: string;
+      thumbnails: {
+        small: {
+          src: string;
+        };
+      };
+    };
+  };
   read_at: string | null;
   is_viewed: number;
   created_at: string;
@@ -35,7 +51,6 @@ const NotificationsMobilePage = () => {
   
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState(true);
-  const [expandedNotifications, setExpandedNotifications] = useState<Set<number>>(new Set());
 
   const fetchNotifications = async () => {
     if (!user) return;
@@ -115,16 +130,10 @@ const NotificationsMobilePage = () => {
       await markAsViewed(notification.id);
     }
     
-    // Toggle expanded state
-    setExpandedNotifications(prev => {
-      const newSet = new Set(prev);
-      if (newSet.has(notification.id)) {
-        newSet.delete(notification.id);
-      } else {
-        newSet.add(notification.id);
-      }
-      return newSet;
-    });
+    // Navigate to product if it's a product notification
+    if (notification.alias === 'product_notify' && notification.modelable) {
+      router.push(`/products/detail/${notification.modelable.slug}`);
+    }
   };
 
   const formatDate = (dateString: string) => {
@@ -198,13 +207,24 @@ const NotificationsMobilePage = () => {
                 onClick={() => handleNotificationClick(notification)}
               >
                 <div className="flex items-start gap-3">
-                  <div className={`p-2 rounded-full ${
-                    notification.is_viewed === 0 ? "bg-blue-100" : "bg-gray-100"
-                  }`}>
-                    <Bell size={16} className={
-                      notification.is_viewed === 0 ? "text-blue-600" : "text-gray-500"
-                    } />
-                  </div>
+                  {/* Product Image for product notifications */}
+                  {notification.alias === 'product_notify' && notification.modelable?.file?.thumbnails?.small?.src ? (
+                    <div className="flex-shrink-0">
+                      <img 
+                        src={notification.modelable.file.thumbnails.small.src} 
+                        alt={notification.modelable.translate.name}
+                        className="w-12 h-12 rounded-lg object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <div className={`p-2 rounded-full ${
+                      notification.is_viewed === 0 ? "bg-blue-100" : "bg-gray-100"
+                    }`}>
+                      <Bell size={16} className={
+                        notification.is_viewed === 0 ? "text-blue-600" : "text-gray-500"
+                      } />
+                    </div>
+                  )}
                   
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between mb-1">
@@ -218,18 +238,16 @@ const NotificationsMobilePage = () => {
                       )}
                     </div>
                     
-                    <p className={`text-sm text-gray-600 mb-2 ${
-                      expandedNotifications.has(notification.id) ? "" : "line-clamp-2"
-                    }`}>
-                      {notification.contents[locale as keyof typeof notification.contents]}
-                    </p>
-                    
-                    {/* Show expand/collapse indicator */}
-                    {notification.contents[locale as keyof typeof notification.contents].length > 100 && (
-                      <p className="text-xs text-blue-600 mb-2">
-                        {expandedNotifications.has(notification.id) ? t("Show less") : t("Show more")}
+                    {/* Product name for product notifications */}
+                    {notification.alias === 'product_notify' && notification.modelable && (
+                      <p className="text-sm font-medium text-blue-600 mb-1">
+                        {notification.modelable.translate.name}
                       </p>
                     )}
+                    
+                    <p className="text-sm text-gray-600 mb-2">
+                      {notification.contents[locale as keyof typeof notification.contents]}
+                    </p>
                     
                     <div className="flex items-center gap-1 text-xs text-gray-500">
                       <Clock size={12} />
