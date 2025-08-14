@@ -48,6 +48,7 @@ export default function ShoppingCartPage() {
       <div className="min-[1100px]:hidden px-6 py-[22px] flex items-center gap-2.5 bg-primary">
         <ShoppingCart size={20} className="text-white" />
         <h1 className="font-bold text-white text-base">
+          {JSON.stringify(system.cart.length)}
           {t("Shopping Cart")}{" "}
           {cartProducts.length > 0 && (
             <span>({cartProducts.length.toString().padStart(2, "0")})</span>

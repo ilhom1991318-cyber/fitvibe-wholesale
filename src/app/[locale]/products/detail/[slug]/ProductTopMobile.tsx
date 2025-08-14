@@ -39,6 +39,7 @@ const ProductTopMobile = (props: IProps) => {
   const [loading, setLoading] = useState(false);
 
   const isWaiting = system.waiting_products.some((item) => item.product_id === productData?.id);
+  const unixTime = Math.floor(Date.now() / 1000);
 
   const [quantity, setQuantity] = useState(1);
   const [images, setImages] = useState([]);
@@ -141,7 +142,7 @@ const ProductTopMobile = (props: IProps) => {
   const loadCartProducts = () => {
     const token = localStorage.getItem("token");
     getWithoutPagination(
-      "/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate",
+      `/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate&_t=${unixTime}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,

@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 const CartItem = ({ item, isMain = false, discount_percent }) => {
   const { setSystem } = useSystem();
   const [loading, setLoading] = useState(false);
+  const unixTime = Math.floor(Date.now() / 1000);
 
   const {hasSale, percent, salePrice, price} = helpers.calcProductPriceAndSalePrice(item)
   const quantity = get(item, "quantity") ? Number(item.quantity) : 0;
@@ -70,7 +71,7 @@ const CartItem = ({ item, isMain = false, discount_percent }) => {
   const loadCartProducts = () => {
     const token = localStorage.getItem("token");
     getWithoutPagination(
-      "/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate",
+      `/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate&_t=${unixTime}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -78,7 +79,6 @@ const CartItem = ({ item, isMain = false, discount_percent }) => {
       }
     )
       .then((data: CartItemType[]) => {
-
         setSystem((prev) => {
           return {
             ...prev,

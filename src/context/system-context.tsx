@@ -92,7 +92,7 @@ export const SystemProvider = ({ children }: { children: ReactNode }) => {
     ...defaultValue.system,
     favorites: getInitialFavorites(),
   });
-
+  const unixTime = Math.floor(Date.now() / 1000);
   const [isCartDrawerOpen, setOpenDrawer] = useState<boolean>(defaultValue.isCartDrawerOpen);
 
   useEffect(() => {
@@ -114,7 +114,7 @@ export const SystemProvider = ({ children }: { children: ReactNode }) => {
   const loadCartProducts = () => {
     const token = localStorage.getItem("token");
     getWithoutPagination(
-      "/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate",
+      `/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate&_t=${unixTime}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,

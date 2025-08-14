@@ -66,6 +66,7 @@ export default function CheckoutPage() {
   const router = useRouter();
   const params = useParams();
   const locale = params.locale; // This gets the current locale from the URL
+  const unixTime = Math.floor(Date.now() / 1000);
 
   const form = useForm({
     resolver: zodResolver(formSchema),
@@ -82,7 +83,7 @@ export default function CheckoutPage() {
   const loadCartProducts = () => {
     const token = localStorage.getItem("token");
     getWithoutPagination(
-      "/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate",
+      `/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate&_t=${unixTime}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,

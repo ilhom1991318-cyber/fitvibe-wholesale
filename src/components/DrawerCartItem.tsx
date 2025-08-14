@@ -15,6 +15,7 @@ const DrawerCartItem = ({item, discount_percent}: { item: CartItem, discount_per
 
     const {hasSale, percent, salePrice, price} = helpers.calcProductPriceAndSalePrice(item)
     const newSalePrice = discount_percent > 0 ? discount_percent * price / 100 : 0
+    const unixTime = Math.floor(Date.now() / 1000);
 
     const quantity = get(item, "quantity") ? Number(item.quantity) : 0;
     const productQuantity = get(item, "product.quantity")
@@ -74,7 +75,7 @@ const DrawerCartItem = ({item, discount_percent}: { item: CartItem, discount_per
     const loadCartProducts = () => {
         const token = localStorage.getItem("token");
         getWithoutPagination(
-            "/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate",
+            `/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate&_t=${unixTime}`,
             {
                 headers: {
                     Authorization: `Bearer ${token}`,
