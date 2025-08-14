@@ -133,7 +133,6 @@ const ProductCard = ({
         className
       )}
     >
-      {JSON.stringify(cartItems.length)}
       {loading && (
         <div className="absolute inset-0 flex justify-center items-center bg-[rgba(255,255,255,0.5)] z-10">
           <div
