@@ -14,6 +14,7 @@ import { routing } from "@/i18n/routing";
 import HeaderTop from "@/components/header/header-top";
 import { UserProvider } from "@/context/user-context";
 import { SystemProvider } from "@/context/system-context";
+import { CategoriesProvider } from "@/context/categories-context";
 import UserInitializer from "@/components/UserInitializer";
 import { ToastContainer } from "react-toastify";
 import "../globals.css";
@@ -102,15 +103,17 @@ export default async function RootLayout({
         <NextIntlClientProvider>
           <UserProvider>
             <SystemProvider>
-              <UserInitializer />
-              <ToastContainer theme={"light"} autoClose={2000} />
-              <div className="flex min-h-screen flex-col">
-                <HeaderTop />
-                <Header />
-                <main className="grow max-[1100px]:pb-[76px]">{children}</main>
-                <Footer />
-              </div>
-              <CartDrawer />
+              <CategoriesProvider>
+                <UserInitializer />
+                <ToastContainer theme={"light"} autoClose={2000} />
+                <div className="flex min-h-screen flex-col">
+                  <HeaderTop />
+                  <Header />
+                  <main className="grow max-[1100px]:pb-[76px]">{children}</main>
+                  <Footer />
+                </div>
+                <CartDrawer />
+              </CategoriesProvider>
             </SystemProvider>
           </UserProvider>
         </NextIntlClientProvider>

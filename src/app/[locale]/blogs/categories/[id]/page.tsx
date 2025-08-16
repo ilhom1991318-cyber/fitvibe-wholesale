@@ -3,38 +3,21 @@ import React, { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter, Link } from "@/i18n/navigation";
 import { Post } from "@/types/posts";
-import { getCategoriesWithoutPagination, Category } from "@/lib/api/categories";
+import { Category } from "@/lib/api/categories";
 import { Calendar, ChevronRight, ChevronLeft } from "lucide-react";
 import Image from "next/image";
 import get from "lodash/get";
 import api from "@/lib/api/axios";
+import { useCategories } from "@/context/categories-context";
 
 const CategoryPage = ({ params }: { params: Promise<{ id: string; locale: string }> }) => {
   const t = useTranslations();
   const locale = useLocale();
   const router = useRouter();
   const [posts, setPosts] = useState<Post[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
+  const { categories, loading: categoryLoading } = useCategories();
   const [currentCategory, setCurrentCategory] = useState<Category | null>(null);
   const [loading, setLoading] = useState(true);
-  const [categoryLoading, setCategoryLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchCategories = async () => {
-      try {
-        const categoriesData = await getCategoriesWithoutPagination({
-          'type': '2',
-          include: 'file'
-        });
-        setCategories(categoriesData);
-      } catch (error) {
-      } finally {
-        setCategoryLoading(false);
-      }
-    };
-
-    fetchCategories();
-  }, []); // Empty dependency array - fetch only once
 
   // Fetch posts when params or locale changes
   useEffect(() => {
@@ -42,25 +25,35 @@ const CategoryPage = ({ params }: { params: Promise<{ id: string; locale: string
       const { id } = await params;
       const categoryId = parseInt(id);
 
-      // Find current category from existing categories
-      const category = categories.find(c => c.id === categoryId);
-      setCurrentCategory(category || null);
-
       // Fetch posts for this category
       try {
+        setLoading(true);
         const response = await api.get(`/posts?include=file,translate,category&filter[category_id]=${categoryId}&_l=${locale}`);
         setPosts(response.data.data || []);
       } catch (error) {
         console.error("Error fetching posts:", error);
+        setPosts([]);
       } finally {
         setLoading(false);
       }
     };
 
-    if (categories.length > 0) {
-      fetchPosts();
-    }
-  }, [params, locale, categories]);
+    fetchPosts();
+  }, [params, locale]); // Removed categories from dependency array
+
+  // Update current category when categories are loaded
+  useEffect(() => {
+    const updateCurrentCategory = async () => {
+      if (categories.length > 0) {
+        const { id } = await params;
+        const categoryId = parseInt(id);
+        const category = categories.find(c => c.id === categoryId);
+        setCurrentCategory(category || null);
+      }
+    };
+
+    updateCurrentCategory();
+  }, [categories, params]);
 
   const formatDate = (dateString: string) => {
     try {
@@ -285,7 +278,7 @@ const CategoryPage = ({ params }: { params: Promise<{ id: string; locale: string
 
                     {/* Read More */}
                     <button className="inline-flex items-center gap-2 text-[#ff385c] font-semibold hover:text-[#e62e4d] transition-colors text-sm">
-                      {t("Read more")}
+                      {t("Read More")}
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="m9 18 6-6-6-6"/>
                       </svg>

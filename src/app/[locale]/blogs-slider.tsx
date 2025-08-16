@@ -114,7 +114,7 @@ const BlogsSlider = () => {
           className="blogs-swiper"
           breakpoints={{
             320: {
-              slidesPerView: 2,
+              slidesPerView: 1.2,
             },
             768: {
               slidesPerView: 3,

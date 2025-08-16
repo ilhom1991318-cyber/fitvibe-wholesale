@@ -3,20 +3,20 @@ import React, { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter, Link } from "@/i18n/navigation";
 import { Post } from "@/types/posts";
-import { getCategoriesWithoutPagination, Category } from "@/lib/api/categories";
+import { Category } from "@/lib/api/categories";
 import { ChevronLeft, Calendar } from "lucide-react";
 import Image from "next/image";
 import get from "lodash/get";
 import api from "@/lib/api/axios";
+import { useCategories } from "@/context/categories-context";
 
 const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: string }> }) => {
   const t = useTranslations();
   const locale = useLocale();
   const router = useRouter();
   const [post, setPost] = useState<Post | null>(null);
-  const [categories, setCategories] = useState<Category[]>([]);
+  const { categories, loading: categoryLoading } = useCategories();
   const [loading, setLoading] = useState(true);
-  const [categoryLoading, setCategoryLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -24,25 +24,13 @@ const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: st
 
       // Fetch post
       try {
+        setLoading(true);
         const response = await api.get(`/posts/${slug}?include=file,translate,category&_l=${locale}`);
         setPost(response.data);
       } catch (error) {
         console.error("Error fetching post:", error);
       } finally {
         setLoading(false);
-      }
-
-      // Fetch categories
-      try {
-        const categoriesData = await getCategoriesWithoutPagination({
-          'type': '2',
-          include: 'file'
-        });
-        setCategories(categoriesData);
-      } catch (error) {
-        console.error("Error fetching categories:", error);
-      } finally {
-        setCategoryLoading(false);
       }
     };
 
