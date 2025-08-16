@@ -6,6 +6,7 @@ import ShopByCategory from "./shop-by-category";
 import New from "./new";
 import Trending from "./trending";
 import Why from "./why";
+import BlogsSlider from "./blogs-slider";
 import LowPrices from "@/app/[locale]/lowPrices";
 // import Essentials from "./essentials";
 
@@ -90,6 +91,7 @@ export default async function Home(props: Props) {
       <Bestsellers />
       <New items={newProducts} />
       <Why locale={locale} />
+      <BlogsSlider />
       {/* <Essentials /> */}
       {/*<Reviews />*/}
       {/* <MobileApp /> */}
