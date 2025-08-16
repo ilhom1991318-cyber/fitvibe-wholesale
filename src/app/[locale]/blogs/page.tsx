@@ -119,7 +119,7 @@ const BlogsPage = () => {
                       {t("All Posts")}
                     </span>
                   </Link>
-                  
+
                   {categories.map((category) => (
                     <Link
                       key={category.id}
@@ -224,16 +224,6 @@ const BlogsPage = () => {
                         <Calendar size={12} />
                         <span>{formatDate(post.created_at)}</span>
                       </div>
-
-                      {/* Category Tag */}
-                      {get(post, 'category') && (
-                        <Link
-                          href={`/blogs/categories/${post.category.id}`}
-                          className="inline-block bg-[#fff5f5] text-[#ff385c] text-xs font-medium px-2 py-1 rounded-full border border-[#ff385c]/20 hover:bg-[#ff385c] hover:text-white transition-colors"
-                        >
-                          {getCategoryName(post.category)}
-                        </Link>
-                      )}
                     </div>
 
                     {/* Post Title */}
@@ -243,7 +233,7 @@ const BlogsPage = () => {
 
                     {/* Post Excerpt */}
                     <p className="text-sm text-[#7d7d7d] line-clamp-3 mb-4">
-                      {get(post, 'translate.excerpt', post.excerpt) || 
+                      {get(post, 'translate.excerpt', post.excerpt) ||
                        get(post, 'translate.content', post.content)?.replace(/<[^>]*>/g, '').substring(0, 120) + '...'}
                     </p>
 
@@ -263,4 +253,4 @@ const BlogsPage = () => {
   );
 };
 
-export default BlogsPage; 
+export default BlogsPage;

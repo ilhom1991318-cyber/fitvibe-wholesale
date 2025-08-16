@@ -276,16 +276,6 @@ const CategoryPage = ({ params }: { params: Promise<{ id: string; locale: string
                         <Calendar size={12} />
                         <span>{formatDate(post.created_at)}</span>
                       </div>
-
-                      {/* Category Tag */}
-                      {get(post, 'category') && (
-                        <Link
-                          href={`/blogs/categories/${post.category.id}`}
-                          className="inline-block bg-[#fff5f5] text-[#ff385c] text-xs font-medium px-2 py-1 rounded-full border border-[#ff385c]/20 hover:bg-[#ff385c] hover:text-white transition-colors"
-                        >
-                          {getCategoryName(post.category)}
-                        </Link>
-                      )}
                     </div>
 
                     {/* Post Title */}
