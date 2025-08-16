@@ -196,5 +196,16 @@
   "Text copied for Instagram! Create a post on Instagram and paste it.": "Text copied for Instagram! Create a post on Instagram and paste it.",
   "Failed to copy text": "Failed to copy text",
   "Copied!": "Copied!",
-  "Copy URL": "Copy URL"
+  "Copy URL": "Copy URL",
+  "All Posts": "All Posts",
+  "All Blog Posts": "All Blog Posts",
+  "posts found": "posts found",
+  "No posts found": "No posts found",
+  "Try selecting a different category": "Try selecting a different category",
+  "No posts found in this category": "No posts found in this category",
+  "Back to All Posts": "Back to All Posts",
+  "Back to Blogs": "Back to Blogs",
+  "Category not found": "Category not found",
+  "The requested category could not be found": "The requested category could not be found",
+  "Read more": "Read more"
 }

@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
+import { useRouter, Link } from "@/i18n/navigation";
 import { Post } from "@/types/posts";
 import { getCategoriesWithoutPagination, Category } from "@/lib/api/categories";
 import { ChevronLeft, Calendar } from "lucide-react";
@@ -10,7 +10,7 @@ import get from "lodash/get";
 import api from "@/lib/api/axios";
 
 const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: string }> }) => {
-  const t = useTranslations("");
+  const t = useTranslations();
   const locale = useLocale();
   const router = useRouter();
   const [post, setPost] = useState<Post | null>(null);
@@ -131,8 +131,9 @@ const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: st
               ) : (
                 <div className="space-y-2">
                   {categories.map((category, index) => (
-                    <button
+                    <Link
                       key={category.id}
+                      href={`/blogs/categories/${category.id}`}
                       className="cursor-pointer group w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-200 transition-all duration-200 text-left"
                     >
                       <div className="w-6 h-6 flex items-center justify-center">
@@ -153,7 +154,7 @@ const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: st
                       <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900 transition-colors">
                         {getCategoryName(category)}
                       </span>
-                    </button>
+                    </Link>
                   ))}
                 </div>
               )}
@@ -191,9 +192,12 @@ const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: st
 
                 {/* Category Tag */}
                 {get(post, 'category') && (
-                  <span className="inline-block bg-[#fff5f5] text-[#ff385c] text-xs font-medium px-2 py-1 rounded-full border border-[#ff385c]/20">
+                  <Link
+                    href={`/blogs/categories/${post.category.id}`}
+                    className="inline-block bg-[#fff5f5] text-[#ff385c] text-xs font-medium px-2 py-1 rounded-full border border-[#ff385c]/20 hover:bg-[#ff385c] hover:text-white transition-colors"
+                  >
                     {getCategoryName(post.category)}
-                  </span>
+                  </Link>
                 )}
               </div>
 

@@ -196,5 +196,16 @@
   "Text copied for Instagram! Create a post on Instagram and paste it.": "Текст скопирован для Instagram! Создайте пост в Instagram и вставьте его.",
   "Failed to copy text": "Не удалось скопировать текст",
   "Copied!": "Скопировано!",
-  "Copy URL": "Копировать URL"
+  "Copy URL": "Копировать URL",
+  "All Posts": "Все статьи",
+  "All Blog Posts": "Все статьи блога",
+  "posts found": "статей найдено",
+  "No posts found": "Статьи не найдены",
+  "Try selecting a different category": "Попробуйте выбрать другую категорию",
+  "No posts found in this category": "В этой категории статьи не найдены",
+  "Back to All Posts": "Вернуться ко всем статьям",
+  "Back to Blogs": "Вернуться к блогу",
+  "Category not found": "Категория не найдена",
+  "The requested category could not be found": "Запрашиваемая категория не найдена",
+  "Read more": "Читать далее"
 }
