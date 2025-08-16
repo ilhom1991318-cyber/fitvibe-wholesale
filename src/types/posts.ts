@@ -34,6 +34,13 @@ export interface Post {
     content?: string;
     excerpt?: string;
   };
+  category?: {
+    id: number;
+    name: string;
+    name_uz?: string;
+    name_ru?: string;
+    name_en?: string;
+  };
   created_at: string;
   updated_at: string;
   published_at?: string;
@@ -48,4 +55,4 @@ export interface PostsResponse {
     per_page: number;
     total: number;
   };
-} 
+}

@@ -1,0 +1,220 @@
+"use client";
+import React, { useEffect, useState } from "react";
+import { useTranslations, useLocale } from "next-intl";
+import { useRouter } from "@/i18n/navigation";
+import { Post } from "@/types/posts";
+import { getCategoriesWithoutPagination, Category } from "@/lib/api/categories";
+import { ChevronLeft, Calendar } from "lucide-react";
+import Image from "next/image";
+import get from "lodash/get";
+import api from "@/lib/api/axios";
+
+const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: string }> }) => {
+  const t = useTranslations("");
+  const locale = useLocale();
+  const router = useRouter();
+  const [post, setPost] = useState<Post | null>(null);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [categoryLoading, setCategoryLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const { slug } = await params;
+
+      // Fetch post
+      try {
+        const response = await api.get(`/posts/${slug}?include=file,translate,category&_l=${locale}`);
+        setPost(response.data);
+      } catch (error) {
+        console.error("Error fetching post:", error);
+      } finally {
+        setLoading(false);
+      }
+
+      // Fetch categories
+      try {
+        const categoriesData = await getCategoriesWithoutPagination({
+          'type': '2',
+          include: 'file'
+        });
+        setCategories(categoriesData);
+      } catch (error) {
+        console.error("Error fetching categories:", error);
+      } finally {
+        setCategoryLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [params, locale]);
+
+  const formatDate = (dateString: string) => {
+    try {
+      const date = new Date(dateString);
+      if (isNaN(date.getTime())) {
+        return '';
+      }
+      return date.toLocaleDateString('ru-RU', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      });
+    } catch (error) {
+      console.error("Error formatting date:", error);
+      return '';
+    }
+  };
+
+  const getCategoryName = (category: Category) => {
+    switch (locale) {
+      case 'uz': return category.name_uz || category.name;
+      case 'ru': return category.name_ru || category.name;
+      case 'en': return category.name_en || category.name;
+      default: return category.name_ru || category.name;
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="container !py-8">
+        <div className="text-center">
+          <div className="w-8 h-8 border-4 border-t-transparent rounded-full animate-spin mx-auto mb-4" style={{
+            borderColor: "var(--third-color)",
+            borderTopColor: "transparent",
+          }}></div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!post) {
+    return (
+      <div className="container !py-8">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">{t("Post not found")}</h2>
+          <p className="text-gray-600">{t("The requested post could not be found")}</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{maxWidth: '1200px'}} className="container !py-8">
+      {/* Mobile Header */}
+      <div className="min-[1100px]:hidden mb-6">
+        <button
+          onClick={() => router.back()}
+          className="flex items-center gap-2 text-[#ff385c] font-semibold mb-4"
+        >
+          <ChevronLeft size={20} />
+          {t("Back")}
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        {/* Left Aside - Categories */}
+        <aside className="lg:col-span-1">
+          <div className="sticky top-[180px]">
+            <div className="rounded-[10px] py-[30px] px-[20px] bg-gray-100">
+              <h3 className="px-3 text-lg font-bold text-[#1a1a1a] mb-6">{t("Categories")}</h3>
+
+              {categoryLoading ? (
+                <div className="space-y-4">
+                  {[...Array(5)].map((_, i) => (
+                    <div key={i} className="flex items-center gap-3 p-3">
+                      <div className="w-6 h-6 bg-gray-300 rounded-full animate-pulse"></div>
+                      <div className="h-4 bg-gray-300 rounded animate-pulse flex-1"></div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  {categories.map((category, index) => (
+                    <button
+                      key={category.id}
+                      className="cursor-pointer group w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-200 transition-all duration-200 text-left"
+                    >
+                      <div className="w-6 h-6 flex items-center justify-center">
+                        {get(category, 'file.thumbnails.small.src') ? (
+                          <Image
+                            src={get(category, 'file.thumbnails.small.src')}
+                            alt={getCategoryName(category)}
+                            width={24}
+                            height={24}
+                            className="w-6 h-6 object-contain"
+                          />
+                        ) : (
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="text-[#0BA95A]">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                          </svg>
+                        )}
+                      </div>
+                      <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900 transition-colors">
+                        {getCategoryName(category)}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </aside>
+
+        {/* Center Content - Post */}
+        <main className="lg:col-span-3">
+          <article className="bg-white overflow-hidden">
+            {/* Post Image */}
+            {get(post, 'file.thumbnails.normal.src') && (
+              <div className="relative mb-6" style={{paddingBottom: "55%"}}>
+                <Image
+                  src={get(post, 'file.thumbnails.normal.src')}
+                  alt={get(post, 'translate.title', post.title)}
+                  fill
+                  className="object-cover rounded-[10px]"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.src = '/images/product-img.png';
+                  }}
+                />
+              </div>
+            )}
+
+            {/* Post Content */}
+            <div className="p-6 md:p-8">
+              {/* Post Meta */}
+              <div className="flex items-center gap-4 text-sm text-gray-500 mb-4">
+                <div className="flex items-center gap-2">
+                  <Calendar size={16} />
+                  <span>{formatDate(post.created_at)}</span>
+                </div>
+
+                {/* Category Tag */}
+                {get(post, 'category') && (
+                  <span className="inline-block bg-[#fff5f5] text-[#ff385c] text-xs font-medium px-2 py-1 rounded-full border border-[#ff385c]/20">
+                    {getCategoryName(post.category)}
+                  </span>
+                )}
+              </div>
+
+              {/* Post Title */}
+              <h1 className="text-2xl md:text-3xl font-bold text-[#1a1a1a] mb-6">
+                {get(post, 'translate.title', post.title)}
+              </h1>
+
+              {/* Post Content */}
+              <div
+                className="prose prose-lg max-w-none text-[#7d7d7d] leading-relaxed"
+                dangerouslySetInnerHTML={{
+                  __html: get(post, 'translate.content', post.content) || ''
+                }}
+              />
+            </div>
+          </article>
+        </main>
+      </div>
+    </div>
+  );
+};
+
+export default BlogDetailPage;
