@@ -181,7 +181,7 @@ const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: st
             )}
 
             {/* Post Content */}
-            <div className="p-6 md:p-8">
+            <div className="">
               {/* Post Meta */}
               <div className="flex items-center gap-4 text-sm text-gray-500 mb-4">
                 <div className="flex items-center gap-2">
