@@ -192,7 +192,7 @@ const BlogsPage = () => {
                 <article
                   key={post.id}
                   onClick={() => handlePostClick(post.slug)}
-                  className="bg-white rounded-[10px] overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200 cursor-pointer group"
+                  className="bg-white border border-[#d8d8d8] rounded-[18px] overflow-hidden cursor-pointer transition-colors hover:border-[#ff385c] group h-full flex flex-col"
                 >
                   {/* Post Image */}
                   <div className="relative h-48 overflow-hidden">
@@ -217,31 +217,27 @@ const BlogsPage = () => {
                   </div>
 
                   {/* Post Content */}
-                  <div className="p-4">
-                    {/* Post Meta */}
-                    <div className="flex items-center gap-4 text-xs text-gray-500 mb-3">
-                      <div className="flex items-center gap-1">
-                        <Calendar size={12} />
+                  <div className="p-5 flex flex-col justify-between flex-grow">
+                    <div>
+                      {/* Post Meta */}
+                      <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+                        <Calendar size={14} />
                         <span>{formatDate(post.created_at)}</span>
                       </div>
+
+                      {/* Post Title */}
+                      <h3 className="font-semibold text-base line-clamp-3 mb-3">
+                        {get(post, 'translate.title', post.title)}
+                      </h3>
                     </div>
-
-                    {/* Post Title */}
-                    <h3 className="text-lg font-bold text-[#1a1a1a] mb-3 line-clamp-2 group-hover:text-[#ff385c] transition-colors">
-                      {get(post, 'translate.title', post.title)}
-                    </h3>
-
-                    {/* Post Excerpt */}
-                    <p className="text-sm text-[#7d7d7d] line-clamp-3 mb-4">
-                      {get(post, 'translate.excerpt', post.excerpt) ||
-                       get(post, 'translate.content', post.content)?.replace(/<[^>]*>/g, '').substring(0, 120) + '...'}
-                    </p>
 
                     {/* Read More */}
-                    <div className="flex items-center text-[#ff385c] text-sm font-medium group-hover:gap-2 transition-all">
-                      <span>{t("Read more")}</span>
-                      <ChevronRight size={16} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </div>
+                    <button className="inline-flex items-center gap-2 text-[#ff385c] font-semibold hover:text-[#e62e4d] transition-colors text-sm">
+                      {t("Read more")}
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="m9 18 6-6-6-6"/>
+                      </svg>
+                    </button>
                   </div>
                 </article>
               ))}
