@@ -9,6 +9,7 @@ import Image from "next/image";
 import get from "lodash/get";
 import api from "@/lib/api/axios";
 import { useCategories } from "@/context/categories-context";
+import FooterMobile from "@/components/footer/footer-mobile";
 
 const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: string }> }) => {
   const t = useTranslations();
@@ -205,6 +206,8 @@ const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: st
           </article>
         </main>
       </div>
+
+      <FooterMobile />
     </div>
   );
 };

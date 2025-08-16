@@ -9,6 +9,7 @@ import Image from "next/image";
 import get from "lodash/get";
 import api from "@/lib/api/axios";
 import { useCategories } from "@/context/categories-context";
+import FooterMobile from "@/components/footer/footer-mobile";
 
 const CategoryPage = ({ params }: { params: Promise<{ id: string; locale: string }> }) => {
   const t = useTranslations();
@@ -145,7 +146,7 @@ const CategoryPage = ({ params }: { params: Promise<{ id: string; locale: string
                     className="cursor-pointer group w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-200 transition-all duration-200 text-left"
                   >
                     <div className="w-6 h-6 flex items-center justify-center">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="text-[#0BA95A]">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="text-[#456558]">
                         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                       </svg>
                     </div>
@@ -290,6 +291,7 @@ const CategoryPage = ({ params }: { params: Promise<{ id: string; locale: string
           )}
         </main>
       </div>
+      <FooterMobile />
     </div>
   );
 };
