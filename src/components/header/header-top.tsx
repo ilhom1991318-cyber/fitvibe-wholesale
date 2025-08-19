@@ -1,10 +1,45 @@
-import React from "react";
+"use client";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { FaInstagram, FaTelegram } from "react-icons/fa";
 import { useTranslations } from "next-intl";
+import ShareButton from "@/components/ShareButton";
+import { useUser } from "@/context/user-context";
+import { usePathname, useSearchParams } from "next/navigation";
 
 const HeaderTop = () => {
   const t = useTranslations("header");
+  const { user } = useUser();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const [shareUrl, setShareUrl] = useState("");
+
+  // Share link yaratish va yangilash
+  useEffect(() => {
+    const updateShareUrl = () => {
+      const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
+      const currentPath = pathname;
+      const currentSearch = searchParams.toString();
+      
+      // To'liq URL yaratish
+      let fullUrl = `${baseUrl}${currentPath}`;
+      if (currentSearch) {
+        fullUrl += `?${currentSearch}`;
+      }
+      
+      const referralCode = user?.referral_code;
+      
+      if (referralCode) {
+        // URL da allaqachon parametrlar bo'lsa & bilan, yo'qsa ? bilan qo'shish
+        const separator = fullUrl.includes('?') ? '&' : '?';
+        setShareUrl(`${fullUrl}${separator}ref_code=${referralCode}`);
+      } else {
+        setShareUrl(fullUrl);
+      }
+    };
+
+    updateShareUrl();
+  }, [pathname, searchParams, user?.referral_code]);
 
   return (
     <div className="bg-[#f7f8f7] max-[1100px]:hidden">
@@ -31,6 +66,18 @@ const HeaderTop = () => {
                 </Link>
               </li>
             </ul>
+          </div>
+
+          <div className="share-link">
+            {user && (
+              <ShareButton
+                url={shareUrl}
+                title="FitVibe - Витамины и добавки"
+                description="Более 50 000 топовых товаров для здоровья и хорошего самочувствия"
+                iconOnly={true}
+                className="hover:bg-gray-200"
+              />
+            )}
           </div>
 
           {/*<div className="flex items-center gap-6 text-[14px] text-[#111]">*/}

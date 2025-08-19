@@ -23,4 +23,5 @@ export type User = {
   token: string;
   billz_balance: string;
   role: Role;
+  referral_code?: string;
 };

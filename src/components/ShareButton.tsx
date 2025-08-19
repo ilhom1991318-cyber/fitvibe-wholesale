@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { toast } from "react-toastify";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 
 interface ShareButtonProps {
   url?: string;
@@ -20,6 +21,7 @@ interface ShareButtonProps {
   className?: string;
   iconOnly?: boolean;
   isMobile?: boolean;
+  iconColor?: string;
 }
 
 const ShareButton: React.FC<ShareButtonProps> = ({
@@ -30,6 +32,7 @@ const ShareButton: React.FC<ShareButtonProps> = ({
   className = "",
   iconOnly = false,
   isMobile = false,
+  iconColor = "text-gray-600",
 }) => {
   const t = useTranslations("");
   const [copied, setCopied] = useState(false);
@@ -105,10 +108,10 @@ const ShareButton: React.FC<ShareButtonProps> = ({
   if (isMobile && iconOnly && isNativeShareAvailable) {
     return (
       <button
-        className={`p-2 rounded-full bg-white hover:bg-gray-50 transition-colors cursor-pointer focus:outline-none ${className}`}
+        className={`p-2 rounded-full hover:bg-gray-50 transition-colors cursor-pointer focus:outline-none ${className}`}
         onClick={handleNativeShare}
       >
-        <Share2 size={18} className="text-gray-600" />
+        <Share2 size={18} className={iconColor} />
       </button>
     );
   }
@@ -119,9 +122,9 @@ const ShareButton: React.FC<ShareButtonProps> = ({
       <DropdownMenuTrigger asChild>
         {iconOnly ? (
           <button
-            className={`p-2 rounded-full bg-white hover:bg-gray-50 transition-colors cursor-pointer focus:outline-none ${className}`}
+            className={`${isMobile ? 'bg-transparent' : 'bg-white'} p-2 rounded-full hover:bg-gray-50 transition-colors cursor-pointer focus:outline-none ${className}`}
           >
-            <Share2 size={18} className="text-gray-600" />
+            <Share2 size={18} className={iconColor} />
           </button>
         ) : (
           <Button
@@ -134,42 +137,57 @@ const ShareButton: React.FC<ShareButtonProps> = ({
           </Button>
         )}
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-48">
-        <DropdownMenuItem
-          onClick={shareToFacebook}
-          className="flex items-center gap-2 cursor-pointer"
-        >
-          <Facebook size={16} className="text-blue-600" />
-          Facebook
-        </DropdownMenuItem>
+      <DropdownMenuContent align="end" className="w-64 p-0">
+        {/* Header section */}
+        <div className="bg-[#FF9800] text-white p-3 rounded-t-[6px]">
+          <div className="flex items-center justify-between">
+            <span className="text-sm font-medium">Делитесь и зарабатывайте</span>
+            <Link 
+              href="/pages/referral-rules-pages" 
+              className="text-xs underline hover:no-underline transition-all"
+            >
+              Узнать подробнее
+            </Link>
+          </div>
+        </div>
 
-        <DropdownMenuItem
-          onClick={shareToTelegram}
-          className="flex items-center gap-2 cursor-pointer"
-        >
-          <Send size={16} className="text-blue-500" />
-          Telegram
-        </DropdownMenuItem>
+        <div className="p-1">
+          <DropdownMenuItem
+            onClick={shareToFacebook}
+            className="flex items-center gap-2 cursor-pointer"
+          >
+            <Facebook size={16} className="text-blue-600" />
+            Facebook
+          </DropdownMenuItem>
 
-        <DropdownMenuItem
-          onClick={shareToInstagram}
-          className="flex items-center gap-2 cursor-pointer"
-        >
-          <Instagram size={16} className="text-pink-600" />
-          Instagram
-        </DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={shareToTelegram}
+            className="flex items-center gap-2 cursor-pointer"
+          >
+            <Send size={16} className="text-blue-500" />
+            Telegram
+          </DropdownMenuItem>
 
-        <DropdownMenuItem
-          onClick={copyToClipboard}
-          className="flex items-center gap-2 cursor-pointer"
-        >
-          {copied ? (
-            <Check size={16} className="text-green-600" />
-          ) : (
-            <Copy size={16} className="text-gray-600" />
-          )}
-          {copied ? t("Copied!") : t("Copy URL")}
-        </DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={shareToInstagram}
+            className="flex items-center gap-2 cursor-pointer"
+          >
+            <Instagram size={16} className="text-pink-600" />
+            Instagram
+          </DropdownMenuItem>
+
+          <DropdownMenuItem
+            onClick={copyToClipboard}
+            className="flex items-center gap-2 cursor-pointer"
+          >
+            {copied ? (
+              <Check size={16} className="text-green-600" />
+            ) : (
+              <Copy size={16} className="text-gray-600" />
+            )}
+            {copied ? t("Copied!") : t("Copy URL")}
+          </DropdownMenuItem>
+        </div>
       </DropdownMenuContent>
     </DropdownMenu>
   );
