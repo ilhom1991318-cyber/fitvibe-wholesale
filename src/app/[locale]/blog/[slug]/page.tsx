@@ -10,6 +10,8 @@ import get from "lodash/get";
 import api from "@/lib/api/axios";
 import { useCategories } from "@/context/categories-context";
 import FooterMobile from "@/components/footer/footer-mobile";
+import RelatedProducts from "./RelatedProducts";
+import SmallProductCard from "./SmallProductCard";
 
 const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: string }> }) => {
   const t = useTranslations();
@@ -26,7 +28,7 @@ const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: st
       // Fetch post
       try {
         setLoading(true);
-        const response = await api.get(`/posts/${slug}?include=file,translate,category&_l=${locale}`);
+        const response = await api.get(`/posts/${slug}?include=file,translate,category,products.file,products.translate,products.promotionGroup&_l=${locale}`);
         setPost(response.data);
       } catch (error) {
         console.error("Error fetching post:", error);
@@ -89,7 +91,7 @@ const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: st
   }
 
   return (
-    <div style={{maxWidth: '1200px'}} className="container !py-8">
+    <div className="container !py-8">
       {/* Mobile Header */}
       <div className="min-[1100px]:hidden mb-6">
         <button
@@ -101,9 +103,9 @@ const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: st
         </button>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <div className="flex flex-col lg:flex-row">
         {/* Left Aside - Categories */}
-        <aside className="lg:col-span-1">
+        <aside className="lg:w-[260px] lg:min-w-[260px] lg:flex-shrink-0">
           <div className="sticky top-[180px]">
             <div className="rounded-[10px] py-[30px] px-[20px] bg-gray-100">
               <h3 className="px-3 text-lg font-bold text-[#1a1a1a] mb-6">{t("Categories")}</h3>
@@ -152,7 +154,7 @@ const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: st
         </aside>
 
         {/* Center Content - Post */}
-        <main className="lg:col-span-3">
+        <main className="lg:w-[calc(100%-560px)] lg:px-8 w-full">
           <article className="bg-white overflow-hidden">
             {/* Post Image */}
             {get(post, 'file.thumbnails.normal.src') && (
@@ -204,7 +206,39 @@ const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: st
               />
             </div>
           </article>
+
+          {/* Related Products */}
+          {get(post, 'products', []).length > 0 && (
+            <RelatedProducts products={get(post, 'products', [])} />
+          )}
         </main>
+
+        {/* Right Aside - Products */}
+        <aside className="lg:w-[300px] lg:min-w-[300px] lg:max-w-[300px] max-[1100px]:hidden">
+          <div className="sticky top-[180px]">
+            <div className="rounded-[10px] py-[30px] px-[20px] bg-gray-100">
+              <h3 className="px-3 text-lg font-bold text-[#1a1a1a] mb-6">
+                {t("Products featured in the article")}
+              </h3>
+
+              {get(post, 'products', []).length > 0 ? (
+                <div className="space-y-4">
+                  {get(post, 'products', []).slice(0, 6).map((product) => (
+                    <SmallProductCard
+                      key={product.id}
+                      item={product}
+                      className="h-auto"
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-8 text-gray-500">
+                  <p className="text-sm">{t("No products in this article")}</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </aside>
       </div>
 
       <FooterMobile />
