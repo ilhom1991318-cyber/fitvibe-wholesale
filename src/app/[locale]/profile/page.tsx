@@ -146,11 +146,11 @@ const Page = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white py-8">
-      <div className="mx-auto max-w-6xl px-4">
+    <div className="min-h-screen bg-gray-50 py-8">
+      <div className="mx-auto max-w-4xl px-4">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">{t("Profile Settings")}</h1>
+          <h1 className="text-2xl font-semibold text-gray-900 mb-2">{t("Profile Settings")}</h1>
           <p className="text-gray-600">{t("Manage your account information and preferences")}</p>
         </div>
 
@@ -158,24 +158,24 @@ const Page = () => {
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
             {/* Referral Code Section */}
             {user?.referral_code && (
-              <Card className="py-0 overflow-hidden">
-                <CardHeader className="bg-gradient-to-r from-blue-50 to-indigo-50 border-b pt-6 space-y-0">
-                  <CardTitle className="flex items-center gap-2 text-gray-800">
-                    <Copy className="h-5 w-5" />
+              <Card className="border border-gray-200 shadow-none py-0 gap-0">
+                <CardHeader className="border-b border-gray-100 pt-6 space-y-0">
+                  <CardTitle className="flex items-center gap-2 text-gray-900">
+                    <Copy className="h-5 w-5 text-gray-600" />
                     {t("Referral ID")}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="p-8 pt-0">
+                <CardContent className="p-6 pt-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-2xl font-mono font-bold text-blue-600">{user.referral_code}</p>
+                      <p className="text-xl font-mono font-semibold text-gray-900">{user.referral_code}</p>
                       <p className="text-sm text-gray-500 mt-1">{t("Share this code with friends to earn rewards")}</p>
                     </div>
                     <Button
                       type="button"
                       variant="outline"
                       size="sm"
-                      className="flex items-center gap-2 border-blue-300 text-blue-600 hover:bg-blue-50"
+                      className="flex items-center gap-2 border-gray-300 text-gray-700 hover:bg-gray-50"
                       onClick={() => {
                         navigator.clipboard.writeText(user.referral_code);
                         toast.success(t("Referral ID copied to clipboard!"));
@@ -190,14 +190,14 @@ const Page = () => {
             )}
 
                          {/* Personal Information */}
-             <Card className="py-0 overflow-hidden">
-               <CardHeader className="bg-gradient-to-r from-green-50 to-emerald-50 border-b pt-6 space-y-0">
-                 <CardTitle className="flex items-center gap-2 text-gray-800">
-                   <User className="h-5 w-5" />
+             <Card className="border border-gray-200 shadow-none py-0 gap-0">
+               <CardHeader className="border-b border-gray-100 pt-6 space-y-0">
+                 <CardTitle className="flex items-center gap-2 text-gray-900">
+                   <User className="h-5 w-5 text-gray-600" />
                    {t("Personal Information")}
                  </CardTitle>
                </CardHeader>
-               <CardContent className="p-8 pt-0">
+               <CardContent className="p-6 pt-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <FormField
                     control={form.control}
@@ -212,7 +212,7 @@ const Page = () => {
                           <Input
                             {...field}
                             placeholder={t("Enter your full name")}
-                            className="h-12 border-gray-200 focus:border-blue-500 focus:ring-blue-500"
+                            className="h-11 border-gray-200 focus:border-gray-400 focus:ring-gray-400"
                           />
                         </FormControl>
                         <FormMessage />
@@ -232,7 +232,7 @@ const Page = () => {
                           <Input
                             {...field}
                             placeholder="+998 99 123 4567"
-                            className="h-12 border-gray-200 focus:border-blue-500 focus:ring-blue-500"
+                            className="h-11 border-gray-200 focus:border-gray-400 focus:ring-gray-400"
                           />
                         </FormControl>
                         <FormMessage />
@@ -241,22 +241,22 @@ const Page = () => {
                   />
                 </div>
 
- 
+
               </CardContent>
             </Card>
 
                          {/* Addresses Section */}
-             <Card className="py-0 overflow-hidden">
-               <CardHeader className="bg-gradient-to-r from-purple-50 to-pink-50 border-b pt-6 space-y-0">
+             <Card className="border border-gray-200 shadow-none py-0 gap-0">
+               <CardHeader className="border-b border-gray-100 pt-6 space-y-0">
                  <div className="flex items-center justify-between">
-                   <CardTitle className="flex items-center gap-2 text-gray-800">
-                     <MapPin className="h-5 w-5" />
+                   <CardTitle className="flex items-center gap-2 text-gray-900">
+                     <MapPin className="h-5 w-5 text-gray-600" />
                      {t("Delivery Addresses")}
                    </CardTitle>
                    <AddressForm onSuccess={() => {}} />
                  </div>
                </CardHeader>
-               <CardContent className="p-8 pt-0">
+               <CardContent className="p-6 pt-4">
                 <FormField
                   control={form.control}
                   name="address"
@@ -272,13 +272,13 @@ const Page = () => {
                             system.addresses.map((adr) => (
                               <div
                                 key={adr.id}
-                                className="group relative p-4 border border-gray-200 rounded-xl hover:border-blue-300 hover:shadow-md transition-all duration-200"
+                                className="group relative p-4 border border-gray-200 rounded-lg hover:border-gray-300 hover:shadow-sm transition-all duration-200"
                               >
                                 <div className="flex items-center space-x-4">
                                   <RadioGroupItem
                                     value={adr.id.toString()}
                                     id={`existing-${adr.id}`}
-                                    className="size-5 border-2 border-gray-300 data-[state=checked]:border-blue-600 data-[state=checked]:bg-blue-600"
+                                    className="size-5 border-2 border-gray-300 data-[state=checked]:border-gray-600 data-[state=checked]:bg-gray-600"
                                   />
                                   <Label
                                     htmlFor={`existing-${adr.id}`}
@@ -291,7 +291,7 @@ const Page = () => {
                                       type="button"
                                       variant="ghost"
                                       size="sm"
-                                      className="h-8 w-8 p-0 hover:bg-blue-50"
+                                      className="h-8 w-8 p-0 hover:bg-gray-50"
                                       onClick={() => handleViewClick(adr)}
                                     >
                                       <Eye className="h-4 w-4 text-gray-600" />
@@ -300,18 +300,18 @@ const Page = () => {
                                       type="button"
                                       variant="ghost"
                                       size="sm"
-                                      className="h-8 w-8 p-0 hover:bg-red-50"
+                                      className="h-8 w-8 p-0 hover:bg-gray-50"
                                       onClick={() => handleDeleteClick(adr.id)}
                                     >
-                                      <Trash2 className="h-4 w-4 text-red-600" />
+                                      <Trash2 className="h-4 w-4 text-gray-600" />
                                     </Button>
                                   </div>
                                 </div>
                               </div>
                             ))
                           ) : (
-                                                         <div className="text-center py-8 text-gray-500">
-                               <MapPin className="h-12 w-12 mx-auto mb-4 text-gray-300" />
+                                                         <div className="text-center py-6 text-gray-500">
+                               <MapPin className="h-10 w-10 mx-auto mb-3 text-gray-300" />
                                <p>{t("No addresses added yet")}</p>
                                <p className="text-sm">{t("Add your first delivery address above")}</p>
                              </div>
@@ -327,11 +327,11 @@ const Page = () => {
 
             {/* Save Button */}
             <div className="flex justify-end">
-                             <Button 
-                 type="submit" 
-                 className="px-8 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-medium rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 cursor-pointer"
-                 disabled={isLoading}
-               >
+                                                           <Button
+                  type="submit"
+                  className="px-6 py-2.5 bg-[#ff385c] hover:bg-[#e62e4d] text-white font-medium rounded-lg shadow-sm transition-all duration-200 cursor-pointer"
+                  disabled={isLoading}
+                >
                 {isLoading ? (
                   <div className="flex items-center gap-2">
                                        <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -449,7 +449,7 @@ const Page = () => {
           </DialogContent>
         </Dialog>
       </div>
-      
+
       {/* Mobile Footer */}
       <FooterMobile />
     </div>
