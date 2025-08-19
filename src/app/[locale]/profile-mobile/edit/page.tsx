@@ -25,7 +25,7 @@ import { UploadedFile, uploadFile } from "@/lib/api/file";
 import { updateUser } from "@/lib/api/user";
 import { toast } from "react-toastify";
 import { Address, useSystem } from "@/context/system-context";
-import { ArrowLeft, Eye, Trash2 } from "lucide-react";
+import { ArrowLeft, Eye, Trash2, Copy } from "lucide-react";
 import {
     Dialog,
     DialogContent,
@@ -178,6 +178,8 @@ const Page = () => {
                                     )}
                                 />
                             </div>
+
+
 
                             <div className="mb-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                                 <h3 className="font-semibold text-[21px] leading-normal">{t("My addresses")}</h3>

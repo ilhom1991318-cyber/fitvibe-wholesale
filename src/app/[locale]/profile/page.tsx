@@ -26,7 +26,7 @@ import { updateUser } from "@/lib/api/user";
 import AddressForm from "./address-form";
 import { toast } from "react-toastify";
 import { Address, useSystem } from "@/context/system-context";
-import { Eye, Trash2, User, Phone, MapPin, Camera, Settings } from "lucide-react";
+import { Eye, Trash2, User, Phone, MapPin, Camera, Settings, Copy, Check } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -154,8 +154,41 @@ const Page = () => {
           <p className="text-gray-600">{t("Manage your account information and preferences")}</p>
         </div>
 
-        <Form {...form}>
+                <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+            {/* Referral Code Section */}
+            {user?.referral_code && (
+              <Card className="py-0 overflow-hidden">
+                <CardHeader className="bg-gradient-to-r from-blue-50 to-indigo-50 border-b pt-6 space-y-0">
+                  <CardTitle className="flex items-center gap-2 text-gray-800">
+                    <Copy className="h-5 w-5" />
+                    {t("Referral ID")}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-8 pt-0">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-2xl font-mono font-bold text-blue-600">{user.referral_code}</p>
+                      <p className="text-sm text-gray-500 mt-1">{t("Share this code with friends to earn rewards")}</p>
+                    </div>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="flex items-center gap-2 border-blue-300 text-blue-600 hover:bg-blue-50"
+                      onClick={() => {
+                        navigator.clipboard.writeText(user.referral_code);
+                        toast.success(t("Referral ID copied to clipboard!"));
+                      }}
+                    >
+                      <Copy className="h-4 w-4" />
+                      {t("Copy")}
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
                          {/* Personal Information */}
              <Card className="py-0 overflow-hidden">
                <CardHeader className="bg-gradient-to-r from-green-50 to-emerald-50 border-b pt-6 space-y-0">
@@ -171,10 +204,10 @@ const Page = () => {
                     name="name"
                     render={({ field }) => (
                       <FormItem>
-                                                 <FormLabel className="text-sm font-medium text-gray-700 flex items-center gap-2">
-                           <User className="h-4 w-4" />
-                           {t("Full Name")}
-                         </FormLabel>
+                        <FormLabel className="text-sm font-medium text-gray-700 flex items-center gap-2">
+                          <User className="h-4 w-4" />
+                          {t("Full Name")}
+                        </FormLabel>
                         <FormControl>
                           <Input
                             {...field}
@@ -191,10 +224,10 @@ const Page = () => {
                     name="phonenumber"
                     render={({ field }) => (
                       <FormItem>
-                                                 <FormLabel className="text-sm font-medium text-gray-700 flex items-center gap-2">
-                           <Phone className="h-4 w-4" />
-                           {t("Phone Number")}
-                         </FormLabel>
+                        <FormLabel className="text-sm font-medium text-gray-700 flex items-center gap-2">
+                          <Phone className="h-4 w-4" />
+                          {t("Phone Number")}
+                        </FormLabel>
                         <FormControl>
                           <Input
                             {...field}
@@ -207,6 +240,8 @@ const Page = () => {
                     )}
                   />
                 </div>
+
+ 
               </CardContent>
             </Card>
 

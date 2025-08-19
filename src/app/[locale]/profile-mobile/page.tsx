@@ -3,11 +3,12 @@ import FooterMobile from '@/components/footer/footer-mobile'
 import { useUser } from '@/context/user-context'
 import { Link } from '@/i18n/navigation'
 import { get } from 'lodash'
-import { ChevronRight, LogOut, Bell, User, MapPin, Lock, Package, Heart, Globe } from 'lucide-react'
+import { ChevronRight, LogOut, Bell, User, MapPin, Lock, Package, Heart, Globe, Copy } from 'lucide-react'
 import { useNotificationCount } from '@/hooks/useNotificationCount'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import React from 'react'
+import { toast } from 'react-toastify'
 
 const ProfileMobile = () => {
     const { user } = useUser()
@@ -71,6 +72,30 @@ const ProfileMobile = () => {
                         <ChevronRight />
                     </Link>
                 </div>
+
+                {/* Referral ID Section */}
+                {user?.referral_code && (
+                    <div className='mb-2.5'>
+                        <div className='py-2 flex items-center justify-between text-[18px] font-medium'>
+                            <div className="flex items-center gap-2">
+                                <Copy size={18} />
+                                <span>{t("Referral ID")}</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <span className="text-sm font-mono font-semibold text-blue-600">{user.referral_code}</span>
+                                <button
+                                    onClick={() => {
+                                        navigator.clipboard.writeText(user.referral_code);
+                                        toast.success(t("Referral ID copied to clipboard!"));
+                                    }}
+                                    className="p-1 hover:bg-gray-100 rounded"
+                                >
+                                    <Copy size={16} className="text-gray-500" />
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                )}
 
                 <h2 className='mb-2.5 text-sm opacity-50'>{t("Orders")}</h2>
 

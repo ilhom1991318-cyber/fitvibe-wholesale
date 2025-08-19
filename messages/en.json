@@ -225,5 +225,8 @@
   "Address Details": "Address Details",
   "Location": "Location",
   "Full Address": "Full Address",
-  "Delete Address": "Delete Address"
+  "Delete Address": "Delete Address",
+  "Referral ID": "Referral ID",
+  "Share this code with friends to earn rewards": "Share this code with friends to earn rewards",
+  "Referral ID copied to clipboard!": "Referral ID copied to clipboard!"
 }
