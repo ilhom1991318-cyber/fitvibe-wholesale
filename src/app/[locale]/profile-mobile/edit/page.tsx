@@ -142,56 +142,7 @@ const Page = () => {
                         onSubmit={form.handleSubmit(onSubmit)}
                         className="flex flex-col md:flex-row gap-6 md:gap-20"
                     >
-                        <div className="w-full max-w-[236px] mx-auto md:mx-0">
-                            <Avatar className="size-[236px] mb-3.5 mx-auto">
-                                <AvatarImage src="" alt="@shadcn" />
-                                <AvatarFallback className="flex items-end justify-center">
-                                    <Image
-                                        src={
-                                            file ? (file.thumbnails.normal?.src as string) : "/images/avatar-fallback.png"
-                                        }
-                                        alt="Avatar fallback"
-                                        width={148}
-                                        height={195}
-                                        className="w-full h-full object-cover"
-                                    />
-                                </AvatarFallback>
-                            </Avatar>
 
-                            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                                <Button
-                                    type="button"
-                                    className="h-[39px] rounded-[27px] cursor-pointer w-full sm:w-auto"
-                                    variant={"outline"}
-                                    onClick={() => {
-                                        setFile(null);
-                                        form.setValue("file_id", undefined);
-                                    }}
-                                >
-                                    <FaRegTrashAlt />
-                                    <span>{t("Remove")}</span>
-                                </Button>
-                                <Label htmlFor="picture">
-                                    <div className="h-[39px] p-[10px_20px] flex items-center justify-center gap-[5px] rounded-[27px] cursor-pointer bg-[#ff385c] text-white w-full sm:w-auto">
-                                        <AiOutlineEdit />
-                                        <span>{t("Edit")}</span>
-                                    </div>
-                                </Label>
-                                <Input
-                                    id="picture"
-                                    type="file"
-                                    className="hidden"
-                                    onChange={(event) => {
-                                        if (event.target.files && event.target.files[0]) {
-                                            uploadFile(event.target.files[0]).then((res) => {
-                                                form.setValue("file_id", res[0].id);
-                                                setFile(res[0]);
-                                            });
-                                        }
-                                    }}
-                                />
-                            </div>
-                        </div>
 
                         <div className="grow w-full">
                             <h3 className="mb-5 font-semibold text-[21px] leading-normal">{t("About me")}</h3>

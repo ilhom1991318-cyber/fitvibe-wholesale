@@ -139,7 +139,7 @@ const ShareButton: React.FC<ShareButtonProps> = ({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64 p-0">
         {/* Header section */}
-        <div className="bg-[#FF9800] text-white p-3 rounded-t-[6px]">
+        <div className="bg-[#456558] text-white p-3 rounded-t-[6px]">
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium">Делитесь и зарабатывайте</span>
             <Link 
