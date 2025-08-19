@@ -56,9 +56,9 @@ const RelatedProducts: React.FC<RelatedProductsProps> = ({ products }) => {
               slidesPerView: 2,
             },
             768: {
-              slidesPerView: 3,
+              slidesPerView: 2,
             },
-            992: {
+            1340: {
               slidesPerView: 3,
             },
           }}

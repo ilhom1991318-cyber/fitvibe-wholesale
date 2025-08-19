@@ -11,6 +11,7 @@ import api from "@/lib/api/axios";
 import { useCategories } from "@/context/categories-context";
 import FooterMobile from "@/components/footer/footer-mobile";
 import RelatedProducts from "./RelatedProducts";
+import RelatedBlogs from "./RelatedBlogs";
 import SmallProductCard from "./SmallProductCard";
 
 const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: string }> }) => {
@@ -211,6 +212,9 @@ const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: st
           {get(post, 'products', []).length > 0 && (
             <RelatedProducts products={get(post, 'products', [])} />
           )}
+
+          {/* Related Blogs */}
+          <RelatedBlogs currentPost={post} />
         </main>
 
         {/* Right Aside - Products */}
