@@ -58,7 +58,7 @@ const ShareButton: React.FC<ShareButtonProps> = ({
     // Instagram doesn't have direct URL sharing, so we'll copy to clipboard with a message
     const instagramText = `${title}\n${shareUrl}\n\nInstagram orqali ulashish uchun bu matnni nusxalab oling!`;
     navigator.clipboard.writeText(instagramText).then(() => {
-      toast.info(t("Text copied for Instagram! Create a post on Instagram and paste it."));
+      toast.info(t("Text copied for Instagram! Create a post on Instagram and paste it"));
     }).catch(() => {
       toast.error(t("Failed to copy text"));
     });
