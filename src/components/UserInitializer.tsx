@@ -7,11 +7,21 @@ import { useEffect } from "react";
 import { Address, CartItem, useSystem } from "@/context/system-context";
 import axios from "axios";
 import { WaitingProduct } from "@/types/waiting-products";
+import { useSearchParams } from "next/navigation";
 
 
 export default function UserInitializer() {
   const { setUser, user } = useUser();
   const { setSystem } = useSystem();
+  const searchParams = useSearchParams();
+
+  // Referral code ni URL dan o'qish va localStorage ga saqlash
+  useEffect(() => {
+    const refCodeFromUrl = searchParams.get('ref_code');
+    if (refCodeFromUrl) {
+      localStorage.setItem('referral_code', refCodeFromUrl);
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     const token = localStorage.getItem("token");

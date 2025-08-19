@@ -114,7 +114,7 @@ export default function ProfileLayout({
                   className={`cursor-pointer flex items-center space-x-2.5 w-full text-left py-[5px] px-2.5 rounded-md transition-colors text-[#323232] hover:text-[#FF385C] hover:bg-[#f7f8f7]`}
                 >
                   <LogOut className="w-5 h-5 rotate-180" />
-                  <span className="font-normal">{t("Log out")}</span>
+                  <span className="font-medium text-[18px] leading-[18px]">{t("Log out")}</span>
                 </button>
               </div>
             </nav>

@@ -1,8 +1,8 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Phone, User, Lock } from "lucide-react";
+import { Phone, User, Lock, ChevronDown, ChevronUp, Gift } from "lucide-react";
 import {
   Form,
   FormControl,
@@ -17,12 +17,14 @@ import { get } from "lodash";
 import { toast } from "react-toastify";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
+import { useReferralCode } from "@/hooks/useReferralCode";
 
 type RegisterFormValues = {
   name: string;
   phone: string;
   password: string;
   repeatPassword: string;
+  invite_code?: string;
 };
 
 export default function RegisterForm({
@@ -31,17 +33,29 @@ export default function RegisterForm({
   onSuccess: (phone: string, name: string, password: string) => void;
 }) {
   const t = useTranslations("");
+  const { referralCode } = useReferralCode();
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showInviteCode, setShowInviteCode] = useState(false);
+  
   const form = useForm<RegisterFormValues>({
     defaultValues: {
       name: "",
       phone: "",
       password: "",
       repeatPassword: "",
+      invite_code: "",
     },
   });
+
+  // Referral code mavjud bo'lsa, form ni to'ldirish va invite code section ni ochish
+  useEffect(() => {
+    if (referralCode) {
+      form.setValue('invite_code', referralCode);
+      setShowInviteCode(true);
+    }
+  }, [referralCode, form]);
 
   async function onSubmit(values: RegisterFormValues) {
     setError(null);
@@ -55,6 +69,7 @@ export default function RegisterForm({
         name: values.name,
         phone: values.phone,
         password: values.password,
+        invite_code: values.invite_code || undefined,
       });
       onSuccess(values.phone, values.name, values.password);
     } catch (e: any) {
@@ -171,6 +186,62 @@ export default function RegisterForm({
             </FormItem>
           )}
         />
+
+        {/* Invite Code Section */}
+        <div className="space-y-3">
+          <button
+            type="button"
+            onClick={() => setShowInviteCode(!showInviteCode)}
+            className={cn(
+              "w-full flex items-center justify-between p-4 rounded-lg border-2 transition-all duration-200 cursor-pointer",
+              showInviteCode 
+                ? "border-green-500 bg-green-50" 
+                : "border-gray-200 hover:border-gray-300 bg-white"
+            )}
+          >
+            <div className="flex items-center gap-3">
+              <div className={cn(
+                "p-2 rounded-full transition-colors duration-200",
+                showInviteCode ? "bg-green-500 text-white" : "bg-gray-100 text-gray-600"
+              )}>
+                <Gift className="h-4 w-4" />
+              </div>
+              <span className="font-medium text-gray-700">
+                У меня есть код приглашения (реферал)
+              </span>
+            </div>
+            {showInviteCode ? (
+              <ChevronUp className="h-5 w-5 text-green-500" />
+            ) : (
+              <ChevronDown className="h-5 w-5 text-gray-400" />
+            )}
+          </button>
+
+          {showInviteCode && (
+            <div className="animate-in slide-in-from-top-2 duration-200">
+              <FormField
+                control={form.control}
+                name="invite_code"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-gray-600 font-normal">
+                      Код приглашения
+                    </FormLabel>
+                    <FormControl>
+                      <Input
+                        {...field}
+                        id="invite_code"
+                        placeholder="Введите код приглашения"
+                        className="border-gray-200 focus:border-green-500 focus:ring-0 h-12"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+          )}
+        </div>
 
         {error && <div className="text-red-500 text-sm">{error}</div>}
 
