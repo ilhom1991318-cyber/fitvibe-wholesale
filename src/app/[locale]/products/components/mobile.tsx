@@ -75,7 +75,7 @@ const ProductsMobile = () => {
                 search: search,
             },
             include: "file,brand,promotionGroup,categories,translate",
-            limit: 20,
+            limit: 32,
             sort: sort ? sort : "-id",
             page: 1,
         })
