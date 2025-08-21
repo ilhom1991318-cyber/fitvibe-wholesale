@@ -24,4 +24,5 @@ export type User = {
   billz_balance: string;
   role: Role;
   referral_code?: string;
+  referral_balance?: string;
 };

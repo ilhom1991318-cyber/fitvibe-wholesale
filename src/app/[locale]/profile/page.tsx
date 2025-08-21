@@ -35,13 +35,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import api from "@/lib/api/axios";
 import { YMaps, Map, Placemark } from "@pbe/react-yandex-maps";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import FooterMobile from "@/components/footer/footer-mobile";
+import helpers from "@/helpers";
 
 const uzbekPhoneSchema = z
   .string()
@@ -186,6 +187,18 @@ const Page = () => {
                     </Button>
                   </div>
                 </CardContent>
+                <CardFooter className="border-t border-gray-100 bg-gray-50 px-6 py-4">
+                  <div className="flex items-center justify-between w-full">
+                    <div className="flex items-center gap-2">
+                      <span className="text-md font-bold text-gray-700">{t("Accumulated Rewards")}:</span>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-lg font-semibold text-green-600">
+                        {user.referral_balance ? `${helpers.convertToReadable(user.referral_balance, 0)} сум` : "0 сум"}
+                      </p>
+                    </div>
+                  </div>
+                </CardFooter>
               </Card>
             )}
 

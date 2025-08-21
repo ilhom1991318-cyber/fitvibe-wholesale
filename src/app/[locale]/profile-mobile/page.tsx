@@ -94,6 +94,17 @@ const ProfileMobile = () => {
                                 </button>
                             </div>
                         </div>
+                        {/* Accumulated Rewards */}
+                        <div className='py-2 flex items-center justify-between text-[16px] font-medium border-t border-gray-100'>
+                            <div className="flex items-center gap-2">
+                                <span className="text-gray-600">{t("Accumulated Rewards")}:</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <span className="text-sm font-semibold text-green-600">
+                                    {user.referral_balance ? `${user.referral_balance} сум` : "0 сум"}
+                                </span>
+                            </div>
+                        </div>
                     </div>
                 )}
 
