@@ -103,6 +103,9 @@ const Page = () => {
           const billz_cashback = order.billz_cashback
             ? Number(order.billz_cashback)
             : 0;
+          const referral_cashback = order.referral_cashback
+              ? Number(order.referral_cashback)
+              : 0;
           const total_price = order.total_price ? Number(order.total_price) : 0;
           return (
             <Card
@@ -195,22 +198,32 @@ const Page = () => {
                     </div>
                 )}
 
-                {order.billz_cashback && (
+                {billz_cashback > 0 && (
                   <div className="flex items-center gap-5.5 my-1">
                     <span className="w-[250px] text-[#11111180] text-base">
-                      {t("Использованный кэшбэк")}:
+                      {t("Оплачено с кэшбэка")}:
                     </span>
-                    <p className="font-medium text-base">
+                    <p className="font-medium text-[#4caf50]">
                       {helpers.convertToReadable(billz_cashback)} сум
                     </p>
                   </div>
                 )}
+                {referral_cashback > 0 && (
+                    <div className="flex items-center gap-5.5 my-1">
+                    <span className="w-[250px] text-[#11111180] text-base">
+                      {t("Оплачено с вознаграждения")}:
+                    </span>
+                      <p className="font-medium text-[#4caf50]">
+                        {helpers.convertToReadable(referral_cashback)} сум
+                      </p>
+                    </div>
+                )}
                 <div className="flex items-center gap-5.5 my-1">
                   <span className="w-[250px] text-[#000] text-base font-bold">
-                    {t("Всего")}:
+                    {t("К оплате")}:
                   </span>
                   <p className="text-base font-bold">
-                    {helpers.convertToReadable(total_price - billz_cashback)}{" "}
+                    {helpers.convertToReadable(total_price - billz_cashback - referral_cashback)}{" "}
                     сум
                   </p>
                 </div>

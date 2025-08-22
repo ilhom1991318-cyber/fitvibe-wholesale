@@ -60,6 +60,7 @@ export default function CheckoutPage() {
   const cartProducts = system.cart;
   const [storeAddresses, setStoreAddresses] = useState(null);
   const [cashbackAmount, setCashbackAmount] = useState("");
+  const [referralAmount, setReferralAmount] = useState("");
   const [deliveryPriceStandard, setDeliveryPriceStandard] = useState(0);
   const addresses = get(system, "addresses", []);
   const [loading, setLoading] = useState(false);
@@ -129,6 +130,7 @@ export default function CheckoutPage() {
         await api.post("/profile/orders", {
           ...cleanedData,
           billz_cashback: cashbackAmount,
+          referral_cashback: referralAmount,
         });
 
         toast.success("Order created successfully!");
@@ -347,6 +349,8 @@ export default function CheckoutPage() {
                           loading,
                           cashbackAmount,
                           setCashbackAmount,
+                          referralAmount,
+                          setReferralAmount
                         }}
                       />
                     </div>

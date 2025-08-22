@@ -11,7 +11,7 @@ import Link from "next/link"
 import { cn } from "@/lib/utils";
 import groupBy from "lodash/groupBy"
 
-const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loading, address }) => {
+const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loading, address, referralAmount, setReferralAmount }) => {
     const { system } = useSystem();
     const { user } = useUser();
     const cartProducts = system.cart;
@@ -20,6 +20,7 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
     const [totalProducts, setTotalProducts] = useState(0);
     const [totalSale, setTotalSale] = useState(0);
     const [useCashback, setUseCashback] = useState(false);
+    const [useReferralCashback, setUseReferralCashback] = useState(false);
 
     const groupedItems = groupBy(cartProducts, 'recommendation_hash');
     const groupedItemsArray = Object.values(groupedItems)
@@ -45,6 +46,7 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
         setTotalSale(totalSale)
     }, [JSON.stringify(cartProducts)]);
 
+    const referral_balance = get(user, 'referral_balance', 0);
     const billz_balance = get(user, 'billz_balance', 0);
     const hasDeliveryPrice = get(address, 'region_id') === 12;
     const deliveryPrice = hasDeliveryPrice ? deliveryPriceStandard : 0;
@@ -176,10 +178,17 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
                             </span>
                         </div>
 
+                        <div className="flex justify-between items-center">
+                            <span className="font-medium text-[#141721] max-[450px]:text-sm">{t("Использованный вознаграждения")}:</span>
+                            <span className="text-third text-right">
+                                {referralAmount > 0 ? `- ${helpers.convertToReadable(referralAmount)}` : 0} сум
+                            </span>
+                        </div>
+
                         <div className="flex justify-between pt-2 items-center font-bold text-lg border-t border-gray-200">
                             <span className="text-[#141721]">{t("Всего")}:</span>
                             <span className="">
-                                {helpers.convertToReadable(totalProducts - totalSale - cashbackAmount + deliveryPrice)} сум
+                                {helpers.convertToReadable(totalProducts - totalSale - cashbackAmount - referralAmount + deliveryPrice)} сум
                             </span>
                         </div>
                     </div>
@@ -221,6 +230,53 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
                                         onClick={() => {
                                             setUseCashback(false);
                                             setCashbackAmount(0);
+                                        }}
+                                        className="cursor-pointer text-xs text-gray-500 underline"
+                                    >
+                                        Отменить
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    )}
+
+                    {Number(referral_balance) > 0 && (
+                        <div className="p-4 bg-[#FFF2F4] rounded-xl space-y-2">
+                            <div className="flex justify-between items-center">
+                                <span className="text-[#111] font-semibold">Вознаграждения:</span>
+                                <span className="text-[#FF385C] font-bold text-lg">
+                                    {helpers.convertToReadable(referral_balance)} сум
+                                </span>
+                            </div>
+
+                            {!useReferralCashback ? (
+                                <button
+                                    onClick={() => setUseReferralCashback(true)}
+                                    className="cursor-pointer text-sm text-[#FF385C] underline font-medium"
+                                >
+                                    Использовать вознаграждения
+                                </button>
+                            ) : (
+                                <div className="space-y-2">
+                                    <input
+                                        type="number"
+                                        max={referral_balance}
+                                        value={referralAmount > 0 ? referralAmount : ''}
+                                        onChange={(e) => {
+                                            const value = Number(e.target.value);
+                                            if (value <= Number(referral_balance)) {
+                                                setReferralAmount(value);
+                                            } else {
+                                                setReferralAmount(referral_balance);
+                                            }
+                                        }}
+                                        className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#FF385C]"
+                                        placeholder="Введите сумму"
+                                    />
+                                    <button
+                                        onClick={() => {
+                                            setUseReferralCashback(false);
+                                            setReferralAmount(0);
                                         }}
                                         className="cursor-pointer text-xs text-gray-500 underline"
                                     >
