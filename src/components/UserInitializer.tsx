@@ -24,7 +24,23 @@ export default function UserInitializer() {
   }, [searchParams]);
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    // Check for _token in URL first
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlToken = urlParams.get('_token');
+    
+    let token = localStorage.getItem("token");
+    
+    // If _token exists in URL, use it and save to localStorage
+    if (urlToken) {
+      token = urlToken;
+      localStorage.setItem("token", urlToken);
+      
+      // Clean up URL by removing _token parameter
+      urlParams.delete('_token');
+      const newUrl = window.location.pathname + (urlParams.toString() ? `?${urlParams.toString()}` : '') + window.location.hash;
+      window.history.replaceState({}, '', newUrl);
+    }
+    
     if (!token) return;
 
     getWithoutPagination<{ success: User }>(
