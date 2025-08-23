@@ -237,8 +237,8 @@ const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: st
           {/* Right Aside - Products */}
           <aside className="lg:w-[300px] lg:min-w-[300px] lg:max-w-[300px] max-[1100px]:hidden">
             <div className="sticky top-[180px]">
-              <div className="rounded-[10px] py-[30px] px-[20px] bg-gray-100">
-                <h3 className="px-3 text-lg font-bold text-[#1a1a1a] mb-6">
+              <div className="rounded-[10px] py-[20px] px-[20px] bg-gray-100 h-[calc(100vh-230px)] overflow-hidden overflow-y-auto">
+                <h3 className="px-3 text-lg font-bold text-[#1a1a1a] mb-3">
                   {t("Products featured in the article")}
                 </h3>
 
