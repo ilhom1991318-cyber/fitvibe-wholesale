@@ -29,7 +29,7 @@ const CartItem = ({ item, isMain = false, discount_percent }) => {
             quantity: 0
         })
         .then((r) => {
-          toast.warning("Товар удалён из корзины!");
+          // toast.warning("Товар удалён из корзины!");
           loadCartProducts();
           setLoading(false);
         })

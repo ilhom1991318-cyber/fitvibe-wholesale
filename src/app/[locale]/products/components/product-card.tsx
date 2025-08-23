@@ -88,7 +88,7 @@ const ProductCard = ({
           product_id: item.id,
         })
         .then((r) => {
-          toast.warning("Товар удалён из корзины!");
+          // toast.warning("Товар удалён из корзины!");
           loadCartProducts();
           setLoading(false);
         })

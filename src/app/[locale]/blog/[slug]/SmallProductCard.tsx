@@ -88,7 +88,7 @@ const SmallProductCard = ({
           product_id: item.id,
         })
         .then((r) => {
-          toast.warning("Товар удалён из корзины!");
+          // toast.warning("Товар удалён из корзины!");
           loadCartProducts();
           setLoading(false);
         })
@@ -143,12 +143,12 @@ const SmallProductCard = ({
           ></div>
         </div>
       )}
-      
+
       <Link
         href={`/products/detail/${get(item, "slug")}`}
         className={"product-card__link"}
       ></Link>
-      
+
       <div className="product-image-wrapper relative p-2">
         {is_active_promotion_group && (
           <Badge className="absolute top-2 left-2 w-[40px] h-[30px] p-0 bg-[#0ba95a] text-xs font-bold rounded-[6px]">
@@ -164,7 +164,7 @@ const SmallProductCard = ({
         )}
 
         {item && <Favorite item={item} />}
-        
+
         <Image
           src={get(item, "file.thumbnails.small.src") || "/images/product.png"}
           alt={get(item, "translate.name")}
@@ -173,12 +173,12 @@ const SmallProductCard = ({
           className="product-img w-full h-[100px] object-contain rounded-lg"
         />
       </div>
-      
+
       <div className="p-3 flex-grow flex flex-col justify-between gap-2">
         <h3 className="product-title font-medium text-sm line-clamp-2 leading-tight">
           <div>{get(item, "translate.name")}</div>
         </h3>
-        
+
         <div className="flex items-center justify-between min-h-[32px]">
           <div className="flex flex-col">
             {is_active_promotion_group ? (
@@ -199,7 +199,7 @@ const SmallProductCard = ({
               </strong>
             )}
           </div>
-          
+
           {quantity > 0 && (
             <div
               onClick={handleClickOnCart}

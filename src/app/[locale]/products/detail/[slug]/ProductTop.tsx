@@ -154,7 +154,7 @@ const ProductTop = (props: IProps) => {
           product_id: productData.id,
         })
         .then((r) => {
-          toast.warning("Товар удалён из корзины!");
+          // toast.warning("Товар удалён из корзины!");
           loadCartProducts();
           setLoading(false);
         })

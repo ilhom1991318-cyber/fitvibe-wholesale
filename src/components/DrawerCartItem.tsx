@@ -30,7 +30,7 @@ const DrawerCartItem = ({item, discount_percent}: { item: CartItem, discount_per
                     quantity: 0
                 })
                 .then(() => {
-                    toast.warning("Товар удалён из корзины!");
+                    // toast.warning("Товар удалён из корзины!");
                     loadCartProducts();
                     setLoading(false);
                 })
