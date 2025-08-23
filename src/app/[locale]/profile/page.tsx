@@ -43,6 +43,7 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import FooterMobile from "@/components/footer/footer-mobile";
 import helpers from "@/helpers";
+import Link from "next/link";
 
 const uzbekPhoneSchema = z
   .string()
@@ -171,6 +172,12 @@ const Page = () => {
                     <div>
                       <p className="text-xl font-mono font-semibold text-gray-900">{user.referral_code}</p>
                       <p className="text-sm text-gray-500 mt-1">{t("Share this code with friends to earn rewards")}</p>
+                      <p className="text-sm text-gray-500 mt-1">
+                        {t("For full information about rewards, visit")}{" "}
+                        <Link href="/pages/referral-rules-pages" className="text-blue-600 hover:text-blue-800 underline">
+                          {t("this link")}
+                        </Link>
+                      </p>
                     </div>
                     <Button
                       type="button"
@@ -187,14 +194,18 @@ const Page = () => {
                     </Button>
                   </div>
                 </CardContent>
-                <CardFooter className="border-t border-gray-100 bg-gray-50 px-6 py-4">
-                  <div className="flex items-center justify-between w-full">
-                    <div className="flex items-center gap-2">
+                <CardFooter className="border-t border-gray-100 bg-gray-50 px-6 py-4 rounded-b-[18px]">
+                  <div className="space-y-3 w-full">
+                    <div className="flex items-center justify-between w-full">
                       <span className="text-md font-bold text-gray-700">{t("Accumulated Rewards")}:</span>
-                    </div>
-                    <div className="text-right">
                       <p className="text-lg font-semibold text-green-600">
                         {user.referral_balance ? `${helpers.convertToReadable(user.referral_balance, 0)} сум` : "0 сум"}
+                      </p>
+                    </div>
+                    <div className="flex items-center justify-between w-full">
+                      <span className="text-md font-bold text-gray-700">Накопленные кешбек:</span>
+                      <p className="text-lg font-semibold text-green-600">
+                        {user.billz_balance ? `${helpers.convertToReadable(user.billz_balance, 0)} сум` : "0 сум"}
                       </p>
                     </div>
                   </div>
