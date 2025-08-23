@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useMemo } from "react";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, AlertCircle } from "lucide-react";
 import { CartItem, useSystem } from "@/context/system-context";
 import { useUser } from "@/context/user-context";
 import get from "lodash/get";
@@ -10,6 +10,13 @@ import { useTranslations } from "next-intl";
 import Link from "next/link"
 import { cn } from "@/lib/utils";
 import groupBy from "lodash/groupBy"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loading, address, referralAmount, setReferralAmount }) => {
     const { system } = useSystem();
@@ -21,6 +28,7 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
     const [totalSale, setTotalSale] = useState(0);
     const [useCashback, setUseCashback] = useState(false);
     const [useReferralCashback, setUseReferralCashback] = useState(false);
+    const [showValidationModal, setShowValidationModal] = useState(false);
 
     const groupedItems = groupBy(cartProducts, 'recommendation_hash');
     const groupedItemsArray = Object.values(groupedItems)
@@ -50,6 +58,16 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
     const billz_balance = get(user, 'billz_balance', 0);
     const hasDeliveryPrice = get(address, 'region_id') === 12;
     const deliveryPrice = hasDeliveryPrice ? deliveryPriceStandard : 0;
+
+    // Check if all products are on discount
+    const allProductsOnDiscount = useMemo(() => {
+        if (cartProducts.length === 0) return false;
+        
+        return cartProducts.every(item => {
+            const { percent } = helpers.calcProductPriceAndSalePrice(item);
+            return percent > 0;
+        });
+    }, [cartProducts]);
 
     // Render single product item
     const renderProductItem = (item: CartItem, discount_percent=0) => {
@@ -91,213 +109,253 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
     };
 
     return (
-        <Card className="p-5 border border-gray-200 rounded-[18px] shadow-none max-[450px]:p-0 max-[450px]:border-none">
-            <CardContent className="p-0">
-                <div className="space-y-8">
-                    {groupedItemsArray.map((items,ind) => {
-                        const hasHash = items[0].recommendation_hash;
-                        const mainProduct = items.find(i => i.is_main === 1);
-                        const extraProducts = items.filter(i => i.is_main !== 1);
+        <>
+            <Card className="p-5 border border-gray-200 rounded-[18px] shadow-none max-[450px]:p-0 max-[450px]:border-none">
+                <CardContent className="p-0">
+                    <div className="space-y-8">
+                        {groupedItemsArray.map((items,ind) => {
+                            const hasHash = items[0].recommendation_hash;
+                            const mainProduct = items.find(i => i.is_main === 1);
+                            const extraProducts = items.filter(i => i.is_main !== 1);
 
-                        return(
-                            <div className='space-y-3' key={ind}>
-                                {hasHash ? (
-                                    <div className="bg-blue-50 p-3 rounded-lg border border-blue-200">
-                                        <h4 className="text-sm font-semibold text-blue-800">
-                                            Комплект товаров ({items.length} товара)
-                                        </h4>
-                                        <div>
-                                            <div className="text-xs font-medium text-blue-700 mb-2">Основной товар:</div>
-                                            {renderProductItem(mainProduct)}
-                                        </div>
-                                        <div>
-                                            <div className="text-xs font-medium text-blue-700 mb-2 mt-2">
-                                                Дополнительные товары ({extraProducts.length}):
+                            return(
+                                <div className='space-y-3' key={ind}>
+                                    {hasHash ? (
+                                        <div className="bg-blue-50 p-3 rounded-lg border border-blue-200">
+                                            <h4 className="text-sm font-semibold text-blue-800">
+                                                Комплект товаров ({items.length} товара)
+                                            </h4>
+                                            <div>
+                                                <div className="text-xs font-medium text-blue-700 mb-2">Основной товар:</div>
+                                                {renderProductItem(mainProduct)}
                                             </div>
-                                            <div className="space-y-3">
-                                                {extraProducts.map((recommendedItem) => {
-                                                    const item = get(mainProduct, 'product.recommended_products', []).find(pr => pr.product_id === recommendedItem.product_id);
-                                                    const percent = get(item, 'discount_percent') ? Number(item.discount_percent) : 0;
+                                            <div>
+                                                <div className="text-xs font-medium text-blue-700 mb-2 mt-2">
+                                                    Дополнительные товары ({extraProducts.length}):
+                                                </div>
+                                                <div className="space-y-3">
+                                                    {extraProducts.map((recommendedItem) => {
+                                                        const item = get(mainProduct, 'product.recommended_products', []).find(pr => pr.product_id === recommendedItem.product_id);
+                                                        const percent = get(item, 'discount_percent') ? Number(item.discount_percent) : 0;
 
-                                                    return(
-                                                        <div key={recommendedItem.product_id}>
-                                                            {renderProductItem(recommendedItem, percent)}
-                                                        </div>
-                                                    )
-                                                })}
+                                                        return(
+                                                            <div key={recommendedItem.product_id}>
+                                                                {renderProductItem(recommendedItem, percent)}
+                                                            </div>
+                                                        )
+                                                    })}
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    ) : (
+                                        items.map(item => {
+                                            return(
+                                                <div key={item.product_id}>
+                                                    {renderProductItem(item)}
+                                                </div>
+                                            )
+                                        })
+                                    )}
+                                </div>
+                            )
+                        })}
+
+                        {/* Summary */}
+                        <div className="space-y-3">
+                            <div className="flex justify-between items-center">
+                                <span className="font-medium text-[#141721] max-[450px]:text-sm">{t("Товары")}:</span>
+                                <span className="">
+                                    {helpers.convertToReadable(totalProducts)} сум
+                                </span>
+                            </div>
+                            <div className="flex justify-between items-center">
+                                <span className="font-medium text-[#141721] max-[450px]:text-sm">{t("Скидки")}:</span>
+                                <span className="text-third">
+                                    - {helpers.convertToReadable(totalSale)} сум
+                                </span>
+                            </div>
+                            <div className="flex justify-between items-center font-bold border-t border-gray-200 pt-2">
+                                <span className="text-[#141721]">{t("Предварительная стоимость")}:</span>
+                                <span className="shrink-0">
+                                    {helpers.convertToReadable(totalProducts - totalSale)} сум
+                                </span>
+                            </div>
+                            <div className="flex justify-between items-center gap-1.5">
+                                <span className="font-medium text-[#141721] max-[450px]:text-sm">{t("Доставка")}:</span>
+                                <span className="text-[#141721] text-right max-[450px]:text-sm">
+                                    {hasDeliveryPrice ? (
+                                        <>
+                                            {helpers.convertToReadable(deliveryPrice)} сум
+                                        </>
+                                    ) : <> Доставка почтой — <br /> отдельное оформление и оплата </>}
+                                </span>
+                            </div>
+                            <div className="flex justify-between items-center">
+                                <span className="font-medium text-[#141721] max-[450px]:text-sm">{t("Использованный кэшбэк")}:</span>
+                                <span className="text-third text-right">
+                                    {cashbackAmount > 0 ? `- ${helpers.convertToReadable(cashbackAmount)}` : 0} сум
+                                </span>
+                            </div>
+
+                            <div className="flex justify-between items-center">
+                                <span className="font-medium text-[#141721] max-[450px]:text-sm">{t("Использованный вознаграждения")}:</span>
+                                <span className="text-third text-right">
+                                    {referralAmount > 0 ? `- ${helpers.convertToReadable(referralAmount)}` : 0} сум
+                                </span>
+                            </div>
+
+                            <div className="flex justify-between pt-2 items-center font-bold text-lg border-t border-gray-200">
+                                <span className="text-[#141721]">{t("Всего")}:</span>
+                                <span className="">
+                                    {helpers.convertToReadable(totalProducts - totalSale - cashbackAmount - referralAmount + deliveryPrice)} сум
+                                </span>
+                            </div>
+                        </div>
+
+                        {Number(billz_balance) > 0 && (
+                            <div className="p-4 bg-[#FFF2F4] rounded-xl space-y-2">
+                                <div className="flex justify-between items-center">
+                                    <span className="text-[#111] font-semibold">Кешбэк:</span>
+                                    <span className="text-[#FF385C] font-bold text-lg">
+                                        {helpers.convertToReadable(billz_balance)} сум
+                                    </span>
+                                </div>
+
+                                {!useCashback ? (
+                                    <button
+                                        onClick={() => setUseCashback(true)}
+                                        className="cursor-pointer text-sm text-[#FF385C] underline font-medium"
+                                    >
+                                        Использовать кешбэк
+                                    </button>
                                 ) : (
-                                    items.map(item => {
-                                        return(
-                                            <div key={item.product_id}>
-                                                {renderProductItem(item)}
-                                            </div>
-                                        )
-                                    })
+                                    <div className="space-y-2">
+                                        <input
+                                            type="number"
+                                            max={billz_balance}
+                                            value={cashbackAmount > 0 ? cashbackAmount : ''}
+                                            onChange={(e) => {
+                                                const value = Number(e.target.value);
+                                                if (value <= Number(billz_balance)) {
+                                                    setCashbackAmount(value);
+                                                } else {
+                                                    setCashbackAmount(billz_balance);
+                                                }
+                                            }}
+                                            className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#FF385C]"
+                                            placeholder="Введите сумму кешбэка"
+                                        />
+                                        <button
+                                            onClick={() => {
+                                                setUseCashback(false);
+                                                setCashbackAmount(0);
+                                            }}
+                                            className="cursor-pointer text-xs text-gray-500 underline"
+                                        >
+                                            Отменить
+                                        </button>
+                                    </div>
                                 )}
                             </div>
-                        )
-                    })}
+                        )}
 
-                    {/* Summary */}
-                    <div className="space-y-3">
-                        <div className="flex justify-between items-center">
-                            <span className="font-medium text-[#141721] max-[450px]:text-sm">{t("Товары")}:</span>
-                            <span className="">
-                                {helpers.convertToReadable(totalProducts)} сум
-                            </span>
-                        </div>
-                        <div className="flex justify-between items-center">
-                            <span className="font-medium text-[#141721] max-[450px]:text-sm">{t("Скидки")}:</span>
-                            <span className="text-third">
-                                - {helpers.convertToReadable(totalSale)} сум
-                            </span>
-                        </div>
-                        <div className="flex justify-between items-center font-bold border-t border-gray-200 pt-2">
-                            <span className="text-[#141721]">{t("Предварительная стоимость")}:</span>
-                            <span className="shrink-0">
-                                {helpers.convertToReadable(totalProducts - totalSale)} сум
-                            </span>
-                        </div>
-                        <div className="flex justify-between items-center gap-1.5">
-                            <span className="font-medium text-[#141721] max-[450px]:text-sm">{t("Доставка")}:</span>
-                            <span className="text-[#141721] text-right max-[450px]:text-sm">
-                                {hasDeliveryPrice ? (
-                                    <>
-                                        {helpers.convertToReadable(deliveryPrice)} сум
-                                    </>
-                                ) : <> Доставка почтой — <br /> отдельное оформление и оплата </>}
-                            </span>
-                        </div>
-                        <div className="flex justify-between items-center">
-                            <span className="font-medium text-[#141721] max-[450px]:text-sm">{t("Использованный кэшбэк")}:</span>
-                            <span className="text-third text-right">
-                                {cashbackAmount > 0 ? `- ${helpers.convertToReadable(cashbackAmount)}` : 0} сум
-                            </span>
-                        </div>
+                        {Number(referral_balance) > 0 && (
+                            <div className="p-4 bg-[#FFF2F4] rounded-xl space-y-2">
+                                <div className="flex justify-between items-center">
+                                    <span className="text-[#111] font-semibold">Вознаграждения:</span>
+                                    <span className="text-[#FF385C] font-bold text-lg">
+                                        {helpers.convertToReadable(referral_balance)} сум
+                                    </span>
+                                </div>
 
-                        <div className="flex justify-between items-center">
-                            <span className="font-medium text-[#141721] max-[450px]:text-sm">{t("Использованный вознаграждения")}:</span>
-                            <span className="text-third text-right">
-                                {referralAmount > 0 ? `- ${helpers.convertToReadable(referralAmount)}` : 0} сум
-                            </span>
-                        </div>
+                                {!useReferralCashback ? (
+                                    <button
+                                        onClick={() => {
+                                            if (allProductsOnDiscount) {
+                                                setShowValidationModal(true);
+                                            } else {
+                                                setUseReferralCashback(true);
+                                            }
+                                        }}
+                                        className="cursor-pointer text-sm text-[#FF385C] underline font-medium"
+                                    >
+                                        Использовать вознаграждения
+                                    </button>
+                                ) : (
+                                    <div className="space-y-2">
+                                        <input
+                                            type="number"
+                                            max={referral_balance}
+                                            value={referralAmount > 0 ? referralAmount : ''}
+                                            onChange={(e) => {
+                                                const value = Number(e.target.value);
+                                                if (value <= Number(referral_balance)) {
+                                                    setReferralAmount(value);
+                                                } else {
+                                                    setReferralAmount(referral_balance);
+                                                }
+                                            }}
+                                            className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#FF385C]"
+                                            placeholder="Введите сумму"
+                                        />
+                                        <button
+                                            onClick={() => {
+                                                setUseReferralCashback(false);
+                                                setReferralAmount(0);
+                                            }}
+                                            className="cursor-pointer text-xs text-gray-500 underline"
+                                        >
+                                            Отменить
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+                        )}
 
-                        <div className="flex justify-between pt-2 items-center font-bold text-lg border-t border-gray-200">
-                            <span className="text-[#141721]">{t("Всего")}:</span>
-                            <span className="">
-                                {helpers.convertToReadable(totalProducts - totalSale - cashbackAmount - referralAmount + deliveryPrice)} сум
-                            </span>
+                        <button
+                            disabled={loading}
+                            type="submit"
+                            className={`${loading ? 'btn--loading' : ''} w-full bg-[#FF385C] hover:bg-[#ff3a5f] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors cursor-pointer`}
+                        >
+                            {t("Оформить заказ")} {loading ? '...' : ''}
+                            <ArrowRight className="w-5 h-5" />
+                        </button>
+                    </div>
+                </CardContent>
+            </Card>
+
+            {/* Validation Modal */}
+            <Dialog open={showValidationModal} onOpenChange={setShowValidationModal}>
+                <DialogContent className="sm:max-w-md">
+                    <DialogHeader>
+                        <DialogTitle className="flex items-center gap-2 text-lg font-semibold text-gray-900">
+                            <AlertCircle className="w-6 h-6 text-orange-500" />
+                            Внимание
+                        </DialogTitle>
+                        <DialogDescription className="text-gray-600 mt-2">
+                            Для использования вознаграждений необходимо добавить в корзину хотя бы один товар без скидки.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <div className="mt-4 p-4 bg-orange-50 rounded-lg border border-orange-200">
+                        <div className="flex items-start gap-3">
+                            <AlertCircle className="w-5 h-5 text-orange-500 mt-0.5 flex-shrink-0" />
+                            <div className="text-sm text-orange-800">
+                                <p className="font-medium mb-1">Почему это необходимо?</p>
+                                <p>Вознаграждения можно использовать только при покупке товаров без скидки. Все товары в вашей корзине сейчас имеют скидку.</p>
+                            </div>
                         </div>
                     </div>
-
-                    {Number(billz_balance) > 0 && (
-                        <div className="p-4 bg-[#FFF2F4] rounded-xl space-y-2">
-                            <div className="flex justify-between items-center">
-                                <span className="text-[#111] font-semibold">Кешбэк:</span>
-                                <span className="text-[#FF385C] font-bold text-lg">
-                                    {helpers.convertToReadable(billz_balance)} сум
-                                </span>
-                            </div>
-
-                            {!useCashback ? (
-                                <button
-                                    onClick={() => setUseCashback(true)}
-                                    className="cursor-pointer text-sm text-[#FF385C] underline font-medium"
-                                >
-                                    Использовать кешбэк
-                                </button>
-                            ) : (
-                                <div className="space-y-2">
-                                    <input
-                                        type="number"
-                                        max={billz_balance}
-                                        value={cashbackAmount > 0 ? cashbackAmount : ''}
-                                        onChange={(e) => {
-                                            const value = Number(e.target.value);
-                                            if (value <= Number(billz_balance)) {
-                                                setCashbackAmount(value);
-                                            } else {
-                                                setCashbackAmount(billz_balance);
-                                            }
-                                        }}
-                                        className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#FF385C]"
-                                        placeholder="Введите сумму кешбэка"
-                                    />
-                                    <button
-                                        onClick={() => {
-                                            setUseCashback(false);
-                                            setCashbackAmount(0);
-                                        }}
-                                        className="cursor-pointer text-xs text-gray-500 underline"
-                                    >
-                                        Отменить
-                                    </button>
-                                </div>
-                            )}
-                        </div>
-                    )}
-
-                    {Number(referral_balance) > 0 && (
-                        <div className="p-4 bg-[#FFF2F4] rounded-xl space-y-2">
-                            <div className="flex justify-between items-center">
-                                <span className="text-[#111] font-semibold">Вознаграждения:</span>
-                                <span className="text-[#FF385C] font-bold text-lg">
-                                    {helpers.convertToReadable(referral_balance)} сум
-                                </span>
-                            </div>
-
-                            {!useReferralCashback ? (
-                                <button
-                                    onClick={() => setUseReferralCashback(true)}
-                                    className="cursor-pointer text-sm text-[#FF385C] underline font-medium"
-                                >
-                                    Использовать вознаграждения
-                                </button>
-                            ) : (
-                                <div className="space-y-2">
-                                    <input
-                                        type="number"
-                                        max={referral_balance}
-                                        value={referralAmount > 0 ? referralAmount : ''}
-                                        onChange={(e) => {
-                                            const value = Number(e.target.value);
-                                            if (value <= Number(referral_balance)) {
-                                                setReferralAmount(value);
-                                            } else {
-                                                setReferralAmount(referral_balance);
-                                            }
-                                        }}
-                                        className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#FF385C]"
-                                        placeholder="Введите сумму"
-                                    />
-                                    <button
-                                        onClick={() => {
-                                            setUseReferralCashback(false);
-                                            setReferralAmount(0);
-                                        }}
-                                        className="cursor-pointer text-xs text-gray-500 underline"
-                                    >
-                                        Отменить
-                                    </button>
-                                </div>
-                            )}
-                        </div>
-                    )}
-
-                    <button
-                        disabled={loading}
-                        type="submit"
-                        className={`${loading ? 'btn--loading' : ''} w-full bg-[#FF385C] hover:bg-[#ff3a5f] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors cursor-pointer`}
-                    >
-                        {t("Оформить заказ")} {loading ? '...' : ''}
-                        <ArrowRight className="w-5 h-5" />
-                    </button>
-                </div>
-            </CardContent>
-        </Card>
+                    <div className="mt-6 flex justify-end">
+                        <button
+                            onClick={() => setShowValidationModal(false)}
+                            className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg font-medium transition-colors"
+                        >
+                            Понятно
+                        </button>
+                    </div>
+                </DialogContent>
+            </Dialog>
+        </>
     );
 };
 
