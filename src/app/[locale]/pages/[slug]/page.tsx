@@ -19,6 +19,12 @@ export default async function Page({params}){
         <div className='container'>
             {item && (
                 <div className="editor-content py-10 max-w-[900px] m-auto">
+                    {get(item, 'file.thumbnails.normal.src') && (
+                        <img src={get(item, 'file.thumbnails.normal.src')} alt="" style={{
+                            maxWidth: "100%",
+                            margin: '0 auto 20px'
+                        }}/>
+                    )}
                     <article>
                         <h2 className='font-bold text-center text-[32px]'>{get(item, 'translate.title')}</h2>
                     </article>
