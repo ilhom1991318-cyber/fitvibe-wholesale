@@ -203,8 +203,8 @@ const Page = () => {
                     <span className="w-[250px] text-[#11111180] text-base">
                       {t("Оплачено с кэшбэка")}:
                     </span>
-                    <p className="font-medium text-[#4caf50]">
-                      {helpers.convertToReadable(billz_cashback)} сум
+                    <p className="font-medium text-[#FF385C] ml-[-12px]">
+                      - {helpers.convertToReadable(billz_cashback)} сум
                     </p>
                   </div>
                 )}
@@ -213,8 +213,8 @@ const Page = () => {
                     <span className="w-[250px] text-[#11111180] text-base">
                       {t("Оплачено с вознаграждения")}:
                     </span>
-                      <p className="font-medium text-[#4caf50]">
-                        {helpers.convertToReadable(referral_cashback)} сум
+                      <p className="font-medium text-[#FF385C] ml-[-12px]">
+                        - {helpers.convertToReadable(referral_cashback)} сум
                       </p>
                     </div>
                 )}

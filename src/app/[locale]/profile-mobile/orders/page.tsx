@@ -124,7 +124,7 @@ const Page = () => {
                                 key={order.id}
                                 className="p-[20px] shadow-none border-none gap-0"
                             >
-                                <div className="flex items-center gap-5.5 mb-3">
+                                <div className="flex items-center gap-5.5 pb-3 border-b-1">
                                     <strong className="w-[150px] font-semibold text-[14px] leading-[1] text-black">
                                         {t("Order")} ID:
                                     </strong>
@@ -134,7 +134,7 @@ const Page = () => {
                                 </div>
 
                                 <div className="mb-[15px]">
-                                    <div className="flex items-stretch gap-5.5 my-1">
+                                    <div className="flex items-stretch gap-5.5 py-1 border-b-1">
                                         <span className="w-[150px] min-w-[150px] text-[#11111180] text-sm">
                                             {t("Status")}:
                                         </span>
@@ -147,7 +147,7 @@ const Page = () => {
                                             </p>
                                         </div>
                                     </div>
-                                    <div className="flex items-center gap-5.5 my-1">
+                                    <div className="flex items-center gap-5.5 py-1 border-b-1">
                                         <span className="w-[150px] min-w-[150px] text-[#11111180] text-sm">
                                             {t("Date")}:
                                         </span>
@@ -155,7 +155,7 @@ const Page = () => {
                                             {formatDate(order.created_at)}
                                         </p>
                                     </div>
-                                    <div className="flex items-center gap-5.5 my-1">
+                                    <div className="flex items-center gap-5.5 py-1 border-b-1">
                                         <span className="w-[150px] min-w-[150px] text-[#11111180] text-sm">
                                             {order.delivery_type === 1
                                                 ? `${t("Delivery address")}:`
@@ -169,51 +169,74 @@ const Page = () => {
                                     </div>
 
                                     {order.goods_price && (
-                                        <div className="flex items-center gap-5.5 my-1">
+                                        <div className="flex items-center gap-5.5 py-1 border-b-1">
                                             <span className="w-[150px] min-w-[150px] text-[#11111180] text-sm">
-                                                {t("Стоимость товаров")}:
+                                                {t("Товары")}:
                                             </span>
                                             <p className="font-medium text-sm">
-                                                {helpers.convertToReadable(order.goods_price)} сум
+                                                {helpers.convertToReadable(Number(order.goods_price) + Number(order.discount_price))} сум
                                             </p>
                                         </div>
                                     )}
-                                    {billz_cashback > 0 && (
-                                        <div className="flex items-center gap-5.5 my-1">
+
+                                    {Number(order.discount_price) > 0 && (
+                                        <div className="flex items-center gap-5.5 py-1 border-b-1">
                                             <span className="w-[150px] min-w-[150px] text-[#11111180] text-sm">
-                                                {t("Оплачено с кэшбэка")}:
+                                              {t("Скидки")}:
                                             </span>
-                                            <p className="font-medium text-sm text-[#4caf50]">
-                                                {helpers.convertToReadable(billz_cashback)} сум
+                                            <p className="font-medium text-sm text-[#FF385C] ml-[-11px]">
+                                                - {helpers.convertToReadable(order.discount_price)} сум
                                             </p>
                                         </div>
                                     )}
-                                    {referral_cashback > 0 && (
-                                        <div className="flex items-center gap-5.5 my-1">
+
+                                    <div className="flex items-center gap-5.5 py-1 border-b-1">
+                                        <span className="w-[150px] min-w-[150px] text-[#11111180] text-sm">
+                                          {t("Предварительная стоимость")}:
+                                        </span>
+                                        <p className="font-medium text-sm">
+                                            {helpers.convertToReadable(order.goods_price)} сум
+                                        </p>
+                                    </div>
+
+                                    {Number(order.delivery_price) > 0 && (
+                                        <div className="flex items-center gap-5.5 py-1 border-b-1">
                                             <span className="w-[150px] min-w-[150px] text-[#11111180] text-sm">
-                                                {t("Оплачено с вознаграждения")}:
-                                            </span>
-                                            <p className="font-medium text-sm text-[#4caf50]">
-                                                {helpers.convertToReadable(referral_cashback)} сум
-                                            </p>
-                                        </div>
-                                    )}
-                                    {hasDelivery && (
-                                        <div className="flex items-center gap-5.5 my-1">
-                                            <span className="w-[150px] min-w-[150px] text-[#11111180] text-sm">
-                                                {t("Доставка")}:
+                                              {t("Доставка")}:
                                             </span>
                                             <p className="font-medium text-sm">
                                                 {helpers.convertToReadable(order.delivery_price)} сум
                                             </p>
                                         </div>
                                     )}
-                                    <div className="flex items-center gap-5.5 my-1">
+
+                                    {billz_cashback > 0 && (
+                                        <div className="flex items-center gap-5.5 py-1 border-b-1">
+                                            <span className="w-[150px] min-w-[150px] text-[#11111180] text-sm">
+                                              {t("Оплачено с кэшбэка")}:
+                                            </span>
+                                            <p className="font-medium text-sm text-[#FF385C] ml-[-11px]">
+                                                - {helpers.convertToReadable(billz_cashback)} сум
+                                            </p>
+                                        </div>
+                                    )}
+                                    {referral_cashback > 0 && (
+                                        <div className="flex items-center gap-5.5 py-1 border-b-1">
+                                            <span className="w-[150px] min-w-[150px] text-[#11111180] text-sm">
+                                              {t("Оплачено с вознаграждения")}:
+                                            </span>
+                                            <p className="font-medium text-sm text-[#FF385C] ml-[-11px]">
+                                                - {helpers.convertToReadable(referral_cashback)} сум
+                                            </p>
+                                        </div>
+                                    )}
+
+                                    <div className="flex items-center gap-5.5 py-1">
                                         <span className="w-[150px] min-w-[150px] text-[#11111180] text-sm">
-                                            {t("Total price")}:
+                                            {t("К оплате")}:
                                         </span>
-                                        <p className="font-medium text-sm">
-                                            {helpers.convertToReadable(total_price - billz_cashback)}{" "}
+                                        <p className="text-sm font-bold">
+                                            {helpers.convertToReadable(total_price - billz_cashback - referral_cashback)}{" "}
                                             сум
                                         </p>
                                     </div>

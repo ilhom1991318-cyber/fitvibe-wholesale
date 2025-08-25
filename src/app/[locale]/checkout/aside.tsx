@@ -62,7 +62,7 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
     // Check if all products are on discount
     const allProductsOnDiscount = useMemo(() => {
         if (cartProducts.length === 0) return false;
-        
+
         return cartProducts.every(item => {
             const { percent } = helpers.calcProductPriceAndSalePrice(item);
             return percent > 0;
@@ -223,6 +223,7 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
 
                                 {!useCashback ? (
                                     <button
+                                        type={"button"}
                                         onClick={() => setUseCashback(true)}
                                         className="cursor-pointer text-sm text-[#FF385C] underline font-medium"
                                     >
@@ -246,6 +247,7 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
                                             placeholder="Введите сумму кешбэка"
                                         />
                                         <button
+                                            type={"button"}
                                             onClick={() => {
                                                 setUseCashback(false);
                                                 setCashbackAmount(0);
@@ -270,6 +272,7 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
 
                                 {!useReferralCashback ? (
                                     <button
+                                        type={'button'}
                                         onClick={() => {
                                             if (allProductsOnDiscount) {
                                                 setShowValidationModal(true);
@@ -299,6 +302,7 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
                                             placeholder="Введите сумму"
                                         />
                                         <button
+                                            type={"button"}
                                             onClick={() => {
                                                 setUseReferralCashback(false);
                                                 setReferralAmount(0);
