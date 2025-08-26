@@ -1,9 +1,9 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
-import { useRouter, Link } from "@/i18n/navigation";
+import { useRouter } from "@/i18n/navigation";
 import { Post } from "@/types/posts";
-// Type for API response category
+
 interface ApiCategory {
   id: number;
   name: string;
@@ -57,9 +57,9 @@ const CategoryPage = ({ params }: { params: Promise<{ slug: string; locale: stri
         const response = await api.get(`/posts?include=file,translate,category&category=${slug}&_l=${locale}&page=1&per_page=12`);
         setPosts(response.data.data || []);
         setMeta({
-          current_page: response.data.meta?.current_page || 1,
-          last_page: response.data.meta?.last_page || 1,
-          total: response.data.meta?.total || 0
+          current_page: response.data?.current_page || 1,
+          last_page: response.data?.last_page || 1,
+          total: response.data?.total || 0
         });
       } catch (error) {
         console.error("Error fetching posts:", error);
@@ -82,9 +82,9 @@ const CategoryPage = ({ params }: { params: Promise<{ slug: string; locale: stri
           const response = await api.get(`/posts?include=file,translate,category&category=${slug}&_l=${locale}&page=${page}&per_page=12`);
           setPosts(prev => [...prev, ...(response.data.data || [])]);
           setMeta({
-            current_page: response.data.meta?.current_page || 1,
-            last_page: response.data.meta?.last_page || 1,
-            total: response.data.meta?.total || 0
+            current_page: response.data?.current_page || 1,
+            last_page: response.data?.last_page || 1,
+            total: response.data?.total || 0
           });
         } catch (error) {
           console.error("Error fetching more posts:", error);
@@ -223,7 +223,7 @@ const CategoryPage = ({ params }: { params: Promise<{ slug: string; locale: stri
                 {getCategoryName(currentCategory)}
               </h1>
               <p className="text-gray-600">
-                {posts.length} {t("posts found")}
+                {meta.total} {t("posts found")}
               </p>
             </div>
 
