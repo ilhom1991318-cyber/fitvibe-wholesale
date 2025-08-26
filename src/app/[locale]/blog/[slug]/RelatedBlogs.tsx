@@ -111,7 +111,7 @@ const RelatedBlogs: React.FC<RelatedBlogsProps> = ({ currentPost }) => {
       </div>
 
       {/* Blogs Slider */}
-      <div className="relative overflow-hidden">
+      <div className="relative">
         <div className="absolute top-1/2 left-0 z-10 -translate-y-1/2 max-[1100px]:hidden">
           <button className="swiper-button-prev-custom related-blogs-slider-prev">
             ←

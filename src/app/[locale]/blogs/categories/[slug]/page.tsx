@@ -29,6 +29,7 @@ import { useCategories } from "@/context/categories-context";
 import FooterMobile from "@/components/footer/footer-mobile";
 import CategoriesSidebar from "@/components/CategoriesSidebar";
 import HeaderMobile from "@/components/header/header-mobile";
+import Pagination from "@/components/ui/pagination";
 
 const CategoryPage = ({ params }: { params: Promise<{ slug: string; locale: string }> }) => {
   const t = useTranslations();
@@ -46,7 +47,7 @@ const CategoryPage = ({ params }: { params: Promise<{ slug: string; locale: stri
     total: 0
   });
 
-  // Fetch posts when params or locale changes
+  // Fetch posts when params, locale, or page changes
   useEffect(() => {
     const fetchPosts = async () => {
       const { slug } = await params;
@@ -54,7 +55,7 @@ const CategoryPage = ({ params }: { params: Promise<{ slug: string; locale: stri
       // Fetch posts for this category using slug
       try {
         setLoading(true);
-        const response = await api.get(`/posts?include=file,translate,category&category=${slug}&_l=${locale}&page=1&per_page=12`);
+        const response = await api.get(`/posts?include=file,translate,category&category=${slug}&_l=${locale}&page=${page}&per_page=12`);
         setPosts(response.data.data || []);
         setMeta({
           current_page: response.data?.current_page || 1,
@@ -70,32 +71,7 @@ const CategoryPage = ({ params }: { params: Promise<{ slug: string; locale: stri
     };
 
     fetchPosts();
-  }, [params, locale]);
-
-  // Load more posts
-  useEffect(() => {
-    if (page > 1) {
-      const fetchMorePosts = async () => {
-        const { slug } = await params;
-        setLoading(true);
-        try {
-          const response = await api.get(`/posts?include=file,translate,category&category=${slug}&_l=${locale}&page=${page}&per_page=12`);
-          setPosts(prev => [...prev, ...(response.data.data || [])]);
-          setMeta({
-            current_page: response.data?.current_page || 1,
-            last_page: response.data?.last_page || 1,
-            total: response.data?.total || 0
-          });
-        } catch (error) {
-          console.error("Error fetching more posts:", error);
-        } finally {
-          setLoading(false);
-        }
-      };
-
-      fetchMorePosts();
-    }
-  }, [page, params, locale]);
+  }, [params, locale, page]);
 
   // Update current category when categories are loaded
   useEffect(() => {
@@ -158,6 +134,10 @@ const CategoryPage = ({ params }: { params: Promise<{ slug: string; locale: stri
 
   const handleBackToBlogs = () => {
     router.push('/blogs');
+  };
+
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
   };
 
   if (!currentCategory && !categoryLoading) {
@@ -315,17 +295,14 @@ const CategoryPage = ({ params }: { params: Promise<{ slug: string; locale: stri
                     ))}
                   </div>
 
-                  {/* Load More Button */}
-                  {(meta.last_page > meta.current_page) && (
-                    <div className="flex items-center justify-center mt-8">
-                      <button
-                        onClick={() => setPage(page + 1)}
-                        disabled={loading}
-                        className="px-6 py-3 border border-gray-300 rounded-[25px] text-[16px] font-medium text-[#141721] hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                      >
-                        {loading ? t("Loading...") : t("Load more")}
-                      </button>
-                    </div>
+                  {/* Pagination */}
+                  {!loading && (
+                    <Pagination
+                      currentPage={meta.current_page}
+                      totalPages={meta.last_page}
+                      onPageChange={handlePageChange}
+                      loading={loading}
+                    />
                   )}
                 </>
             )}
