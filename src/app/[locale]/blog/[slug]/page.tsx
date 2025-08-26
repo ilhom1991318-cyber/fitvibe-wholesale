@@ -3,7 +3,24 @@ import React, { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter, Link } from "@/i18n/navigation";
 import { Post } from "@/types/posts";
-import { Category } from "@/lib/api/categories";
+// Type for API response category
+interface ApiCategory {
+  id: number;
+  name: string;
+  name_uz?: string;
+  name_ru?: string;
+  name_en?: string;
+  slug?: string;
+  type?: number;
+  file?: {
+    path: string;
+    thumbnails?: {
+      small?: {
+        src: string;
+      };
+    };
+  };
+}
 import { ChevronLeft, Calendar } from "lucide-react";
 import Image from "next/image";
 import get from "lodash/get";
@@ -60,12 +77,12 @@ const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: st
     }
   };
 
-  const getCategoryName = (category: Category) => {
+  const getCategoryName = (category: any) => {
     switch (locale) {
-      case 'uz': return category.name_uz || category.name;
-      case 'ru': return category.name_ru || category.name;
-      case 'en': return category.name_en || category.name;
-      default: return category.name_ru || category.name;
+      case 'uz': return category.name_uz;
+      case 'ru': return category.name_ru;
+      case 'en': return category.name_en;
+      default: return category.name_ru;
     }
   };
 
@@ -142,7 +159,7 @@ const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: st
                       {categories.map((category, index) => (
                           <Link
                               key={category.id}
-                              href={`/blogs/categories/${category.id}`}
+                              href={`/blogs/categories/${category.slug}`}
                               className="cursor-pointer group w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-200 transition-all duration-200 text-left"
                           >
                             <div className="w-6 h-6 flex items-center justify-center">
@@ -202,7 +219,7 @@ const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: st
                   {/* Category Tag */}
                   {get(post, 'category') && (
                       <Link
-                          href={`/blogs/categories/${post.category.id}`}
+                          href={`/blogs/categories/${post.category.slug}`}
                           className="inline-block bg-[#fff5f5] text-[#ff385c] text-xs font-medium px-2 py-1 rounded-full border border-[#ff385c]/20 hover:bg-[#ff385c] hover:text-white transition-colors"
                       >
                         {getCategoryName(post.category)}

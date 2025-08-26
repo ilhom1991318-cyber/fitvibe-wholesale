@@ -3,7 +3,24 @@ import React, { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter, Link } from "@/i18n/navigation";
 import { Post } from "@/types/posts";
-import { Category } from "@/lib/api/categories";
+// Type for API response category
+interface ApiCategory {
+  id: number;
+  name: string;
+  name_uz?: string;
+  name_ru?: string;
+  name_en?: string;
+  slug?: string;
+  type?: number;
+  file?: {
+    path: string;
+    thumbnails?: {
+      small?: {
+        src: string;
+      };
+    };
+  };
+}
 import { Calendar, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import get from "lodash/get";
@@ -73,12 +90,12 @@ const BlogsPage = () => {
     }
   };
 
-  const getCategoryName = (category: Category) => {
+  const getCategoryName = (category: ApiCategory) => {
     switch (locale) {
-      case 'uz': return category.name_uz || category.name;
-      case 'ru': return category.name_ru || category.name;
-      case 'en': return category.name_en || category.name;
-      default: return category.name_ru || category.name;
+      case 'uz': return category.name_uz;
+      case 'ru': return category.name_ru;
+      case 'en': return category.name_en;
+      default: return category.name_ru;
     }
   };
 

@@ -1,4 +1,5 @@
 import { Product } from "./products";
+import { Category } from "./categories";
 
 export interface Post {
   id: number;
@@ -36,13 +37,7 @@ export interface Post {
     content?: string;
     excerpt?: string;
   };
-  category?: {
-    id: number;
-    name: string;
-    name_uz?: string;
-    name_ru?: string;
-    name_en?: string;
-  };
+  category?: Category;
   products?: Product[];
   created_at: string;
   updated_at: string;

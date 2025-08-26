@@ -7,7 +7,8 @@ import { useTranslations } from "next-intl";
 import { get } from "lodash";
 import { ChevronDown, ChevronUp } from "lucide-react";
 
-interface Category {
+// Type for API response category
+interface ApiCategory {
   id: number;
   name: string;
   name_uz?: string;
@@ -26,13 +27,13 @@ interface Category {
 }
 
 interface CategoriesSidebarProps {
-  categories: Category[];
-  currentCategory?: Category;
+  categories: ApiCategory[];
+  currentCategory?: ApiCategory;
   isMobile?: boolean;
   className?: string;
 }
 
-const getCategoryName = (category: Category) => {
+const getCategoryName = (category: ApiCategory) => {
   return get(category, 'name_ru', get(category, 'name_uz', get(category, 'name_en', '')));
 };
 
@@ -85,7 +86,7 @@ const CategoriesSidebar: React.FC<CategoriesSidebarProps> = ({
                 {categories.map((category) => (
                   <Link
                     key={category.id}
-                    href={`/blogs/categories/${category.id}`}
+                    href={`/blogs/categories/${category.slug}`}
                     className="flex items-center gap-3 px-4 py-3 hover:bg-gray-50 transition-colors"
                     onClick={() => setIsDropdownOpen(false)}
                   >
@@ -151,9 +152,9 @@ const CategoriesSidebar: React.FC<CategoriesSidebarProps> = ({
         {categories.map((category) => (
           <Link
             key={category.id}
-            href={`/blogs/categories/${category.id}`}
+            href={`/blogs/categories/${category.slug}`}
             className={`cursor-pointer group w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-200 transition-all duration-200 text-left ${
-              currentCategory?.id === category.id ? 'bg-gray-200' : ''
+              currentCategory?.slug === category.slug ? 'bg-gray-200' : ''
             }`}
           >
             <div className="w-6 h-6 flex items-center justify-center">

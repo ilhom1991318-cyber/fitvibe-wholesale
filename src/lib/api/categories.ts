@@ -40,6 +40,7 @@ export const getCategories = async (params?: {
 
 export const getCategoriesWithoutPagination = async (params?: {
   'type'?: string;
+  'root'?: string;
   _l?: string;
   include?: string;
 }): Promise<Category[]> => {

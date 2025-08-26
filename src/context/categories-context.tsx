@@ -1,9 +1,28 @@
 "use client";
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { getCategoriesWithoutPagination, Category } from '@/lib/api/categories';
+import { getCategoriesWithoutPagination } from '@/lib/api/categories';
+
+// Type for API response category
+interface ApiCategory {
+  id: number;
+  name: string;
+  name_uz?: string;
+  name_ru?: string;
+  name_en?: string;
+  slug?: string;
+  type?: number;
+  file?: {
+    path: string;
+    thumbnails?: {
+      small?: {
+        src: string;
+      };
+    };
+  };
+}
 
 interface CategoriesContextType {
-  categories: Category[];
+  categories: ApiCategory[];
   loading: boolean;
   error: string | null;
   refetch: () => Promise<void>;
@@ -24,7 +43,7 @@ interface CategoriesProviderProps {
 }
 
 export const CategoriesProvider: React.FC<CategoriesProviderProps> = ({ children }) => {
-  const [categories, setCategories] = useState<Category[]>([]);
+  const [categories, setCategories] = useState<ApiCategory[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -34,6 +53,7 @@ export const CategoriesProvider: React.FC<CategoriesProviderProps> = ({ children
       setError(null);
       const categoriesData = await getCategoriesWithoutPagination({
         'type': '2',
+        'root': '1',
         include: 'file'
       });
       setCategories(categoriesData || []);
