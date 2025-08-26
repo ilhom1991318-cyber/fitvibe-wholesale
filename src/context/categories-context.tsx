@@ -57,8 +57,8 @@ export const CategoriesProvider: React.FC<CategoriesProviderProps> = ({ children
   };
 
   return (
-    <CategoriesContext.Provider value={value}>
-      {children}
-    </CategoriesContext.Provider>
+      <CategoriesContext.Provider value={value}>
+        {children}
+      </CategoriesContext.Provider>
   );
-}; 
+};

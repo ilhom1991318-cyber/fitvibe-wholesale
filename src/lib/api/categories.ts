@@ -43,11 +43,11 @@ export const getCategoriesWithoutPagination = async (params?: {
   _l?: string;
   include?: string;
 }): Promise<Category[]> => {
-  const response = await api.get("/categories", { 
+  const response = await api.get("/categories", {
     params: {
       ...params,
       per_page: 1000
     }
   });
   return response.data?.data || [];
-}; 
+};
