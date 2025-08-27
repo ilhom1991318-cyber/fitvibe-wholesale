@@ -140,24 +140,6 @@ const CategoryPage = ({ params }: { params: Promise<{ slug: string; locale: stri
     setPage(newPage);
   };
 
-  if (!currentCategory && !categoryLoading) {
-    return (
-      <div className="container !py-8">
-        <div className="text-center">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">{t("Category not found")}</h2>
-          <p className="text-gray-600 mb-6">{t("The requested category could not be found")}</p>
-          <button
-            onClick={handleBackToBlogs}
-            className="flex items-center gap-2 text-[#ff385c] font-semibold mx-auto"
-          >
-            <ChevronLeft size={20} />
-            {t("Back to Blogs")}
-          </button>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div>
       <HeaderMobile />

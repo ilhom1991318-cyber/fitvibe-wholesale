@@ -61,7 +61,7 @@ const HeaderNavigation = () => {
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
             >
               <span className="font-medium text-sm text-secondary">
-                {t("Ещё")}
+                {t("More")}
               </span>
               <ChevronDown className={`w-4 h-4 text-secondary transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
             </div>
