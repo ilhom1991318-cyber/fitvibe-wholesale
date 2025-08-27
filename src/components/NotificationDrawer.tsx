@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { X, Bell, Clock, CheckCircle, Check } from "lucide-react";
+import { X, Bell, Clock, Check } from "lucide-react";
 import { useUser } from "@/context/user-context";
 import api from "@/lib/api/axios";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
+import get from "lodash/get";
 
 interface Notification {
   id: number;
@@ -59,7 +60,7 @@ const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
 
   const fetchNotifications = async () => {
     if (!user) return;
-    
+
     setLoading(true);
     try {
       const token = localStorage.getItem("token");
@@ -87,11 +88,11 @@ const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
           Authorization: `Bearer ${token}`,
         },
       });
-      
+
       // Update local state
-      setNotifications(prev => 
-        prev.map(notif => 
-          notif.id === notificationId 
+      setNotifications(prev =>
+        prev.map(notif =>
+          notif.id === notificationId
             ? { ...notif, read_at: new Date().toISOString(), is_viewed: 1 }
             : notif
         )
@@ -106,7 +107,7 @@ const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
     if (notification.is_viewed === 0) {
       await markAsViewed(notification.id);
     }
-    
+
     // Navigate to product if it's a product notification
     if (notification.alias === 'product_notify' && notification.modelable) {
       router.push(`/products/detail/${notification.modelable.slug}`);
@@ -122,9 +123,9 @@ const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
           Authorization: `Bearer ${token}`,
         },
       });
-      
+
       // Update local state - mark all as viewed
-      setNotifications(prev => 
+      setNotifications(prev =>
         prev.map(notif => ({
           ...notif,
           read_at: notif.read_at || new Date().toISOString(),
@@ -160,7 +161,7 @@ const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
     <>
       {/* Backdrop */}
       {isOpen && (
-        <div 
+        <div
           className="fixed inset-0 z-50"
           style={{ backgroundColor: 'rgba(0,0,0,0.3)' }}
           onClick={onClose}
@@ -184,7 +185,7 @@ const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
               <X size={20} className="text-gray-500" />
             </button>
           </div>
-          
+
           {/* Mark All as Read Button */}
           {notifications.some(notif => notif.is_viewed === 0) && (
             <div className="px-4 pb-3">
@@ -232,10 +233,10 @@ const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                     {/* Product Image for product notifications */}
                     {notification.alias === 'product_notify' && notification.modelable?.file?.thumbnails?.small?.src ? (
                       <div className="flex-shrink-0">
-                        <img 
-                          src={notification.modelable.file.thumbnails.small.src} 
-                          alt={notification.modelable.translate.name}
-                          className="w-12 h-12 rounded-lg object-cover"
+                        <img
+                          src={notification.modelable.file.thumbnails.small.src}
+                          alt={get(notification.modelable, 'translate.name', "")}
+                          className="w-12 h-12 rounded-lg object-contain"
                         />
                       </div>
                     ) : (
@@ -247,7 +248,7 @@ const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                         } />
                       </div>
                     )}
-                    
+
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between mb-1">
                         <h4 className={`text-sm font-medium truncate ${
@@ -259,18 +260,18 @@ const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                           <div className="w-2 h-2 bg-blue-600 rounded-full flex-shrink-0 ml-2" />
                         )}
                       </div>
-                      
+
                       {/* Product name for product notifications */}
                       {notification.alias === 'product_notify' && notification.modelable && (
                         <p className="text-sm font-medium text-blue-600 mb-1">
-                          {notification.modelable.translate.name}
+                          {get(notification.modelable, 'translate.name', "")}
                         </p>
                       )}
-                      
+
                       <p className="text-sm text-gray-600 mb-2">
                         {notification.contents[locale as keyof typeof notification.contents]}
                       </p>
-                      
+
                       <div className="flex items-center gap-1 text-xs text-gray-500">
                         <Clock size={12} />
                         {formatDate(notification.created_at)}

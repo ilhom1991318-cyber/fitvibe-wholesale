@@ -7,6 +7,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { useUser } from "@/context/user-context";
 import api from "@/lib/api/axios";
 import { useNotificationCount } from "@/hooks/useNotificationCount";
+import get from "lodash/get";
 
 interface Notification {
   id: number;
@@ -48,13 +49,13 @@ const NotificationsMobilePage = () => {
   const locale = useLocale();
   const { user } = useUser();
   const { refreshCount } = useNotificationCount();
-  
+
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState(true);
 
   const fetchNotifications = async () => {
     if (!user) return;
-    
+
     setLoading(true);
     try {
       const token = localStorage.getItem("token");
@@ -82,16 +83,16 @@ const NotificationsMobilePage = () => {
           Authorization: `Bearer ${token}`,
         },
       });
-      
+
       // Update local state
-      setNotifications(prev => 
-        prev.map(notif => 
-          notif.id === notificationId 
+      setNotifications(prev =>
+        prev.map(notif =>
+          notif.id === notificationId
             ? { ...notif, read_at: new Date().toISOString(), is_viewed: 1 }
             : notif
         )
       );
-      
+
       // Refresh count in other components
       refreshCount();
     } catch (error) {
@@ -107,16 +108,16 @@ const NotificationsMobilePage = () => {
           Authorization: `Bearer ${token}`,
         },
       });
-      
+
       // Update local state - mark all as viewed
-      setNotifications(prev => 
+      setNotifications(prev =>
         prev.map(notif => ({
           ...notif,
           read_at: notif.read_at || new Date().toISOString(),
           is_viewed: 1
         }))
       );
-      
+
       // Refresh count in other components
       refreshCount();
     } catch (error) {
@@ -129,7 +130,7 @@ const NotificationsMobilePage = () => {
     if (notification.is_viewed === 0) {
       await markAsViewed(notification.id);
     }
-    
+
     // Navigate to product if it's a product notification
     if (notification.alias === 'product_notify' && notification.modelable) {
       router.push(`/products/detail/${notification.modelable.slug}`);
@@ -210,10 +211,10 @@ const NotificationsMobilePage = () => {
                   {/* Product Image for product notifications */}
                   {notification.alias === 'product_notify' && notification.modelable?.file?.thumbnails?.small?.src ? (
                     <div className="flex-shrink-0">
-                      <img 
-                        src={notification.modelable.file.thumbnails.small.src} 
-                        alt={notification.modelable.translate.name}
-                        className="w-12 h-12 rounded-lg object-cover"
+                      <img
+                        src={notification.modelable.file.thumbnails.small.src}
+                        alt={get(notification.modelable, 'translate.name', "")}
+                        className="w-12 h-12 rounded-lg object-contain"
                       />
                     </div>
                   ) : (
@@ -225,7 +226,7 @@ const NotificationsMobilePage = () => {
                       } />
                     </div>
                   )}
-                  
+
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between mb-1">
                       <h4 className={`text-sm font-medium ${
@@ -237,18 +238,18 @@ const NotificationsMobilePage = () => {
                         <div className="w-2 h-2 bg-blue-600 rounded-full flex-shrink-0 ml-2" />
                       )}
                     </div>
-                    
+
                     {/* Product name for product notifications */}
                     {notification.alias === 'product_notify' && notification.modelable && (
                       <p className="text-sm font-medium text-blue-600 mb-1">
-                        {notification.modelable.translate.name}
+                        {get(notification.modelable, 'translate.name', "")}
                       </p>
                     )}
-                    
+
                     <p className="text-sm text-gray-600 mb-2">
                       {notification.contents[locale as keyof typeof notification.contents]}
                     </p>
-                    
+
                     <div className="flex items-center gap-1 text-xs text-gray-500">
                       <Clock size={12} />
                       {formatDate(notification.created_at)}
