@@ -42,13 +42,13 @@ const HeaderNavigationDropdown = ({ categories }) => {
   };
 
   return (
-    <ul className="flex items-center flex-1" onMouseLeave={handleMouseLeave}>
+    <ul className="flex items-center flex-1 ml-[-25px]" onMouseLeave={handleMouseLeave}>
       <li
         onMouseEnter={handleMouseLeave}
-        className="h-[74px] py-[15px] px-[25px] flex items-center gap-2 cursor-pointer hover:bg-[#ffffff33] transition-colors"
+        className="h-[68px] py-[10px] px-[25px] flex items-center gap-2 cursor-pointer hover:bg-[#ffffff33] transition-colors"
       >
         <Link href="/products">
-          <span className="font-medium text-base text-secondary">
+          <span className="font-medium text-sm text-secondary">
             {t("All categories")}
           </span>
         </Link>
@@ -57,9 +57,9 @@ const HeaderNavigationDropdown = ({ categories }) => {
         <li key={ct.id} onMouseEnter={() => handleMouseEnter(ct)}>
           <Link
             href={`/products/${ct.slug}`}
-            className="h-[74px] py-[15px] px-[25px] flex items-center gap-2 cursor-pointer hover:bg-[#ffffff33] transition-colors"
+            className="h-[68px] py-[10px] px-[25px] flex items-center gap-2 cursor-pointer hover:bg-[#ffffff33] transition-colors"
           >
-            <span className="font-medium text-base text-secondary">
+            <span className="font-medium text-sm text-secondary">
               {get(ct, `name_${locale}`, ct.name_ru)}
             </span>
           </Link>
