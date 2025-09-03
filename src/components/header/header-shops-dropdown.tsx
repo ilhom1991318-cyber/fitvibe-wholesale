@@ -16,8 +16,6 @@ const HeaderShopsDropdown = () => {
   const [hoveredShop, setHoveredShop] = useState<Shop | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-
-
   useEffect(() => {
     const fetchShops = async () => {
       try {
@@ -115,12 +113,14 @@ const HeaderShopsDropdown = () => {
       >
         {t("Shops")}
         <ChevronDown
-          className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+          className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
         />
       </button>
 
       {isOpen && (
-        <div className="absolute top-full left-0 mt-2 w-[700px] bg-white shadow-lg rounded-lg border border-gray-200 z-50">
+        <div 
+          className="absolute top-full left-0 mt-2 w-[700px] bg-white shadow-lg rounded-lg border border-gray-200 z-50 animate-in fade-in-0 zoom-in-95 slide-in-from-top-2 duration-200"
+        >
           <div className="p-6">
             <div className="grid grid-cols-2 gap-6">
               {/* Left Section - Shop Categories */}
