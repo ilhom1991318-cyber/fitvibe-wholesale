@@ -1,6 +1,7 @@
 "use client";
 import { Product } from "@/types/products";
 import { WaitingProduct } from "@/types/waiting-products";
+import { Shop } from "@/types/shops";
 import React, { createContext, useContext, useState, ReactNode, useEffect } from "react";
 import axios from "axios";
 import { getWithoutPagination } from "@/lib/api/api";
@@ -45,6 +46,7 @@ type SystemType = {
   addresses?: Address[];
   waiting_products?: WaitingProduct[];
   recommendedProducts?: Product[];
+  selectedShop?: Shop | null;
 };
 
 type SystemContextType = {
@@ -53,6 +55,7 @@ type SystemContextType = {
   setSystem: React.Dispatch<React.SetStateAction<SystemType>>;
   setOpenDrawer: React.Dispatch<React.SetStateAction<boolean>>;
   loadCartProducts: React.Dispatch<React.SetStateAction<void>>;
+  setSelectedShop: (shop: Shop | null) => void;
 };
 
 const defaultValue: SystemContextType = {
@@ -63,11 +66,13 @@ const defaultValue: SystemContextType = {
     addresses: [],
     waiting_products: [],
     recommendedProducts: [],
+    selectedShop: null,
   },
   isCartDrawerOpen: false,
   setOpenDrawer: () => { },
   setSystem: () => { },
   loadCartProducts: () => { },
+  setSelectedShop: () => { },
 };
 
 const SystemContext = createContext<SystemContextType>(defaultValue);
@@ -88,9 +93,25 @@ export const SystemProvider = ({ children }: { children: ReactNode }) => {
     return [];
   };
 
+  // localStorage-dan selectedShop-ni olish
+  const getInitialSelectedShop = () => {
+    if (typeof window !== "undefined") {
+      const stored = localStorage.getItem("selectedShop");
+      if (stored) {
+        try {
+          return JSON.parse(stored);
+        } catch {
+          return null;
+        }
+      }
+    }
+    return null;
+  };
+
   const [system, setSystem] = useState<SystemType>({
     ...defaultValue.system,
     favorites: getInitialFavorites(),
+    selectedShop: getInitialSelectedShop(),
   });
   const unixTime = Math.floor(Date.now() / 1000);
   const [isCartDrawerOpen, setOpenDrawer] = useState<boolean>(defaultValue.isCartDrawerOpen);
@@ -132,8 +153,24 @@ export const SystemProvider = ({ children }: { children: ReactNode }) => {
       .catch(() => { });
   };
 
+  const setSelectedShop = (shop: Shop | null) => {
+    setSystem((prev) => ({
+      ...prev,
+      selectedShop: shop,
+    }));
+    
+    // localStorage-ga saqlash
+    if (typeof window !== "undefined") {
+      if (shop) {
+        localStorage.setItem("selectedShop", JSON.stringify(shop));
+      } else {
+        localStorage.removeItem("selectedShop");
+      }
+    }
+  };
+
   return (
-    <SystemContext.Provider value={{ loadCartProducts, system, setSystem, isCartDrawerOpen, setOpenDrawer }}>
+    <SystemContext.Provider value={{ loadCartProducts, system, setSystem, isCartDrawerOpen, setOpenDrawer, setSelectedShop }}>
       {children}
     </SystemContext.Provider>
   );

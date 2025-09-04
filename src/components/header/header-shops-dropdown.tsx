@@ -4,12 +4,14 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { getAllShops } from "@/lib/api/shops";
 import { Shop } from "@/types/shops";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import Link from "next/link";
+import { useSystem } from "@/context/system-context";
 
 const HeaderShopsDropdown = () => {
   const t = useTranslations("header");
   const locale = useLocale();
+  const { setSelectedShop, system } = useSystem();
   const [isOpen, setIsOpen] = useState(false);
   const [shops, setShops] = useState<Shop[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -101,6 +103,16 @@ const HeaderShopsDropdown = () => {
     return '';
   };
 
+  const handleShopClick = (shop: Shop) => {
+    setSelectedShop(shop);
+    setIsOpen(false);
+  };
+
+  const handleClearShop = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setSelectedShop(null);
+  };
+
   // Don't render component if no shops available
   if (!Array.isArray(shops) || shops.length < 1) {
     return null;
@@ -112,7 +124,34 @@ const HeaderShopsDropdown = () => {
         onClick={toggleDropdown}
         className="flex items-center gap-2 text-third font-semibold hover:text-red-500 transition-colors cursor-pointer"
       >
-        {t("Shops")}
+        {system.selectedShop ? (
+          <>
+            <div className="w-6 h-6 relative bg-gray-100 rounded flex items-center justify-center">
+              {system.selectedShop.file ? (
+                <Image
+                  src={getImageSrc(system.selectedShop.file)}
+                  alt={getShopName(system.selectedShop)}
+                  fill
+                  className="object-cover rounded"
+                />
+              ) : (
+                <span className="text-gray-500 text-xs">No Icon</span>
+              )}
+            </div>
+            <span className="text-black font-semibold">
+              {getShopName(system.selectedShop)}
+            </span>
+            <button
+              onClick={handleClearShop}
+              className="ml-1 p-1 hover:bg-gray-200 rounded-full transition-colors"
+              title="Clear selected shop"
+            >
+              <X className="w-3 h-3 text-gray-500 hover:text-gray-700" />
+            </button>
+          </>
+        ) : (
+          t("Shops")
+        )}
         <ChevronDown
           className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
         />
@@ -147,10 +186,11 @@ const HeaderShopsDropdown = () => {
                     shops.map((shop) => (
                       <Link
                         key={shop.id}
-                        href={`/shop/${shop.id}/products`}
+                        href={`/products`}
                         className="flex items-center gap-3 p-3 hover:bg-gray-50 rounded-lg transition-colors cursor-pointer border border-gray-200 hover:border-gray-300"
                         onMouseEnter={() => setHoveredShop(shop)}
                         onMouseLeave={() => setHoveredShop(null)}
+                        onClick={() => handleShopClick(shop)}
                       >
                         <div className="w-10 h-10 relative bg-gray-100 rounded flex items-center justify-center">
                           {shop.file ? (
