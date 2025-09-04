@@ -7,21 +7,35 @@ import { Category } from "@/types/categories";
 import { useTranslations } from "next-intl";
 import {get} from "lodash";
 import { ChevronDown } from "lucide-react";
+import {useSystem} from "@/context/system-context";
 
 const HeaderNavigation = () => {
   const t = useTranslations();
   const [categories, setCategories] = useState<Category[]>([]);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const { system } = useSystem();
+
+  const selectedShop = get(system, 'selectedShop')
 
   useEffect(() => {
-    getCategories({
-      include: "children.children",
-      sort: "sort",
-      extra: { root: 1 },
-    }).then((data) => {
-      setCategories(data.data);
-    });
-  }, []);
+    if(selectedShop){
+      getCategories({
+        include: "children.children",
+        sort: "sort",
+        extra: { root: 1, shop_id: selectedShop.id },
+      }).then((data) => {
+        setCategories(data.data);
+      });
+    }else{
+      getCategories({
+        include: "children.children",
+        sort: "sort",
+        extra: { root: 1 },
+      }).then((data) => {
+        setCategories(data.data);
+      });
+    }
+  }, [selectedShop]);
 
   // Close dropdown when clicking outside
   useEffect(() => {
