@@ -7,8 +7,10 @@ import { useTranslations } from "next-intl";
 import React from "react";
 import { useSystem } from "@/context/system-context";
 import { useNotificationCount } from "@/hooks/useNotificationCount";
+import get from "lodash/get";
 
 const FooterMobile = () => {
+
   const t = useTranslations();
   const pathname = usePathname();
   const { user } = useUser();
@@ -19,6 +21,7 @@ const FooterMobile = () => {
 
   if (pathname === "/auth") return null;
 
+  const selectedShop = get(system, 'selectedShop');
   return (
     <footer
       className={
@@ -62,6 +65,24 @@ const FooterMobile = () => {
         </Link>
 
         {/* Profile Link */}
+        <Link
+          href={"/shops"}
+          className={`relative flex flex-col items-center`}
+        >
+          {selectedShop ? (
+              <>
+                <img className='mb-[3px] max-w-[30px] h-[20px]' src={get(selectedShop, 'file.thumbnails.small.src')} alt=""/>
+                <span className="text-xs">{selectedShop.name}</span>
+              </>
+          ) : (
+              <>
+                <img height={20} className='mb-[3px]' src="/icons/short-logo.svg" alt=""/>
+                <span className="text-xs">Fitvibe</span>
+              </>
+          )}
+        </Link>
+
+
         <Link
           href={user ? "/profile-mobile" : "/auth"}
           className={`relative flex flex-col items-center ${pathname.startsWith(user ? "/profile-mobile" : "/auth")
