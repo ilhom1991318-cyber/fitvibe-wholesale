@@ -71,12 +71,12 @@ const FooterMobile = () => {
         >
           {selectedShop ? (
               <>
-                <img className='mb-[3px] max-w-[30px] h-[20px]' src={get(selectedShop, 'file.thumbnails.small.src')} alt=""/>
+                <img className='mb-[3px] max-w-[25px] h-[20px]' src={get(selectedShop, 'file.thumbnails.small.src')} alt=""/>
                 <span className="text-xs">{selectedShop.name}</span>
               </>
           ) : (
               <>
-                <img height={20} className='mb-[3px]' src="/icons/short-logo.svg" alt=""/>
+                <img className='mb-[3px] max-w-[25px] h-[20px]' src="/icons/short-logo.svg" alt=""/>
                 <span className="text-xs">Fitvibe</span>
               </>
           )}

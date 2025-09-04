@@ -120,42 +120,54 @@ const HeaderShopsDropdown = () => {
 
   return (
     <div className="relative" ref={dropdownRef}>
-      <button
-        onClick={toggleDropdown}
-        className="flex items-center gap-2 text-third font-semibold hover:text-red-500 transition-colors cursor-pointer"
-      >
-        {system.selectedShop ? (
-          <>
-            <div className="w-6 h-6 relative bg-gray-100 rounded flex items-center justify-center">
-              {system.selectedShop.file ? (
-                <Image
-                  src={getImageSrc(system.selectedShop.file)}
-                  alt={getShopName(system.selectedShop)}
-                  fill
-                  className="object-cover rounded"
-                />
-              ) : (
-                <span className="text-gray-500 text-xs">No Icon</span>
-              )}
-            </div>
-            <span className="text-black font-semibold">
-              {getShopName(system.selectedShop)}
-            </span>
-            <button
-              onClick={handleClearShop}
-              className="ml-1 p-1 hover:bg-gray-200 rounded-full transition-colors"
-              title="Clear selected shop"
-            >
-              <X className="w-3 h-3 text-gray-500 hover:text-gray-700" />
-            </button>
-          </>
-        ) : (
-          t("Shops")
+      <div className="flex items-center gap-2">
+        <Link
+          href="/shops"
+          className="flex items-center gap-2 text-third font-semibold hover:text-red-500 transition-colors cursor-pointer"
+        >
+          {system.selectedShop ? (
+            <>
+              <div className="w-6 h-6 relative bg-gray-100 rounded flex items-center justify-center">
+                {system.selectedShop.file ? (
+                  <Image
+                    src={getImageSrc(system.selectedShop.file)}
+                    alt={getShopName(system.selectedShop)}
+                    fill
+                    className="object-cover rounded"
+                  />
+                ) : (
+                  <span className="text-gray-500 text-xs">No Icon</span>
+                )}
+              </div>
+              <span className="text-black font-semibold">
+                {getShopName(system.selectedShop)}
+              </span>
+            </>
+          ) : (
+            t("Shops")
+          )}
+        </Link>
+        
+        {system.selectedShop && (
+          <button
+            onClick={handleClearShop}
+            className="p-1 hover:bg-gray-200 rounded-full transition-colors"
+            title="Clear selected shop"
+          >
+            <X className="w-3 h-3 text-gray-500 hover:text-gray-700" />
+          </button>
         )}
-        <ChevronDown
-          className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
-        />
-      </button>
+        
+        <button
+          onClick={toggleDropdown}
+          className="p-1 hover:bg-gray-200 rounded-full transition-colors"
+          title="View all shops"
+        >
+          <ChevronDown
+            className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+          />
+        </button>
+      </div>
 
       {isOpen && (
         <div 
