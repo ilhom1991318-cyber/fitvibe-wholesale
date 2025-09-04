@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { getAllShops } from "@/lib/api/shops";
 import { Shop } from "@/types/shops";
 import { ChevronDown } from "lucide-react";
+import Link from "next/link";
 
 const HeaderShopsDropdown = () => {
   const t = useTranslations("header");
@@ -144,8 +145,9 @@ const HeaderShopsDropdown = () => {
                     </div>
                   ) : (
                     shops.map((shop) => (
-                      <div
+                      <Link
                         key={shop.id}
+                        href={`/shop/${shop.id}/products`}
                         className="flex items-center gap-3 p-3 hover:bg-gray-50 rounded-lg transition-colors cursor-pointer border border-gray-200 hover:border-gray-300"
                         onMouseEnter={() => setHoveredShop(shop)}
                         onMouseLeave={() => setHoveredShop(null)}
@@ -165,7 +167,7 @@ const HeaderShopsDropdown = () => {
                         <span className="font-medium text-gray-900">
                           {getShopName(shop)}
                         </span>
-                      </div>
+                      </Link>
                     ))
                   )}
                 </div>

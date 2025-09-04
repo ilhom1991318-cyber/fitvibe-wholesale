@@ -48,16 +48,18 @@ const ProductsMobile = () => {
     const categorySlug = params.slug;
 
     useEffect(() => {
-        getCategoryBySlug(categorySlug, {
-            include: "children",
-        })
-            .then((res) => {
-                setActiveCategory(res);
-                setCategories(res.children || []);
+        if(categorySlug){
+            getCategoryBySlug(categorySlug, {
+                include: "children",
             })
-            .catch((error) => {
-                console.error("Error fetching category by slug:", error);
-            });
+                .then((res) => {
+                    setActiveCategory(res);
+                    setCategories(res.children || []);
+                })
+                .catch((error) => {
+                    console.error("Error fetching category by slug:", error);
+                });
+        }
     }, [categorySlug]);
 
     useEffect(() => {

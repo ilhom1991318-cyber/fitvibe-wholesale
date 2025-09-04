@@ -35,12 +35,12 @@ const Filter = ({ className, slug }: { className?: string; slug?: string }) => {
             <BrandsFilter locale={locale as "uz" | "ru" | "en"} />
           </AccordionContent>
         </AccordionItem>
-        <AccordionItem value="item-3">
-          <AccordionTrigger>{t("Price")}</AccordionTrigger>
-          <AccordionContent className="pt-5 pb-0">
-            <Price />
-          </AccordionContent>
-        </AccordionItem>
+        {/*<AccordionItem value="item-3">*/}
+        {/*  <AccordionTrigger>{t("Price")}</AccordionTrigger>*/}
+        {/*  <AccordionContent className="pt-5 pb-0">*/}
+        {/*    <Price />*/}
+        {/*  </AccordionContent>*/}
+        {/*</AccordionItem>*/}
       </Accordion>
     </div>
   );
