@@ -44,6 +44,7 @@ const ProductTopMobile = (props: IProps) => {
   const [quantity, setQuantity] = useState(1);
   const [images, setImages] = useState([]);
   const [variations, setVariations] = useState<any>(null);
+  const selectedShop = get(system, 'selectedShop');
 
   useEffect(() => {
     loadVariations();
@@ -61,7 +62,7 @@ const ProductTopMobile = (props: IProps) => {
     axios
       .get(
         `${process.env.NEXT_PUBLIC_API_URL}/products/${productData?.id
-        }/variations?_f=json&_l=${locale}&_t=${Date.now()}`
+        }/variations?_f=json&_l=${locale}&_t=${Date.now()}&shop_id=${get(selectedShop, 'id')}`
       )
       .then(({ data }) => {
         setVariations(data);

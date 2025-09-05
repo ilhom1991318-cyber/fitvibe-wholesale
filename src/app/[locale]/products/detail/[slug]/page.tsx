@@ -27,12 +27,15 @@ import { getReviews, getReviewsCounts } from "@/lib/api/reviews";
 import { ReviewCounts } from "@/types/reviews";
 // import RecentlyViewed from "../../[slug]/recently-viewed";
 import SimilarProductsSlider from "@/app/[locale]/products/detail/[slug]/SimilarProductsSlider";
+import {useSystem} from "@/context/system-context";
 
 export default function ProductDetail() {
   const params = useParams<{ slug: string; locale: "uz" | "ru" | "en" }>();
   const t = useTranslations("");
   const locale = useLocale();
   const router = useRouter();
+  const { system } = useSystem();
+  const selectedShop = get(system, 'selectedShop');
 
   const [productData, setProductData] = useState<Product | null>(null);
   const [loading, setIsLoading] = useState<boolean>(true);
@@ -43,7 +46,7 @@ export default function ProductDetail() {
 
   useEffect(() => {
     setIsLoading(true);
-    getSingleProduct(params.slug, params.locale)
+    getSingleProduct(params.slug, params.locale, get(selectedShop, 'id'))
       .then((res) => {
         setProductData(res);
       })
