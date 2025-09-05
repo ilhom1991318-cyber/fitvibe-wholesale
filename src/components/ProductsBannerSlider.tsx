@@ -90,7 +90,7 @@ const ProductsBannerSlider = () => {
 
   if (loading) {
     return (
-      <div className='min-[1100px]:py-10'>
+      <div className='min-[1100px]:pt-10'>
         <div className="w-full h-[200px] min-[1100px]:h-[400px] bg-gray-200 animate-pulse rounded-lg"></div>
       </div>
     );
@@ -101,7 +101,7 @@ const ProductsBannerSlider = () => {
   }
 
   return (
-    <div className="w-full relative min-[1100px]:pt-10 min-[1100px]:px-10">
+    <div className="w-full relative min-[1100px]:pt-10">
       {/* Navigation Buttons */}
       <div className="absolute top-1/2 left-0 z-10 -translate-y-1/2 max-[1100px]:hidden">
         <button className="swiper-button-prev-custom products-banner-slider-prev bg-white/80 hover:bg-white rounded-full w-12 h-12 flex items-center justify-center shadow-lg transition-all duration-200">

@@ -50,7 +50,11 @@ const ShopsGrid: React.FC<ShopsGridProps> = ({ shops, isLoading, error }) => {
 
   const handleShopClick = (shop: Shop) => {
     setSelectedShop(shop);
-    router.push(`/products`);
+    if(shop){
+      router.push(`/products`);
+    }else{
+      router.push(`/`);
+    }
   };
 
   if (isLoading) {

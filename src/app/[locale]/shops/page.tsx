@@ -89,7 +89,11 @@ const ShopsPage = () => {
 
     const handleShopClick = (shop: Shop) => {
         setSelectedShop(shop);
-        router.push(`/products`);
+        if(shop){
+            router.push(`/products`);
+        }else{
+            router.push(`/`);
+        }
     };
 
     return (
