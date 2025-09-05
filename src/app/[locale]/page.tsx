@@ -8,6 +8,7 @@ import Trending from "./trending";
 import Why from "./why";
 import BlogsSlider from "./blogs-slider";
 import LowPrices from "@/app/[locale]/lowPrices";
+import BannerSection from "@/components/BannerSection";
 // import Essentials from "./essentials";
 
 // import MobileApp from "./mobile-app";
