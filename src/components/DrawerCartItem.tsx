@@ -102,12 +102,10 @@ const DrawerCartItem = ({item, discount_percent}: { item: CartItem, discount_per
             />
             <div className="relative">
                 <div className="w-[100px] h-[100px] border border-[#e0e0e0] rounded-lg p-2 flex items-center justify-center max-md:size-[60px]">
-                    <Image
+                    <img
                         src={get(item, "product.file.thumbnails.small.src")}
                         alt={get(item, "product.translate.name", "")}
-                        width={100}
-                        height={100}
-                        className="object-contain max-md:size-[60px]"
+                        className="object-contain max-md:size-[60px] max-w-[82px] max-h-[82px]"
                     />
                 </div>
                 {(hasSale || discount_percent > 0) && (

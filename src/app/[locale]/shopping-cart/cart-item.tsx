@@ -116,7 +116,7 @@ const CartItem = ({ item, isMain = false, discount_percent }) => {
               alt={get(item, "product.translate.name", "")}
               width={152}
               height={152}
-              className="object-contain max-md:size-[72px] shrink-0"
+              className="object-contain max-md:size-[72px] shrink-0 max-w-[134px] max-h-[134px]"
             />
           </div>
           {(hasSale || discount_percent > 0) && (

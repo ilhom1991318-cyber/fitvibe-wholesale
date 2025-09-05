@@ -81,7 +81,7 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
                     width={100}
                     height={100}
                     alt={get(item, "product.translate.name", "")}
-                    className="block border border-[#00000026] rounded-[8px] h-[100px] w-[100px] p-2 max-md:size-[80px]"
+                    className="object-contain block border border-[#00000026] rounded-[8px] h-[100px] w-[100px] p-2 max-md:size-[80px]"
                 />
                 <div className="flex justify-between items-center grow max-[900px]:items-stretch max-[500px]:flex-col relative">
                     <Link href={`/products/detail/${item.product.slug}`} className={cn("block hover:text-third max-w-[300px] w-full text-[16px] font-semibold text-gray-900 leading-normal",
