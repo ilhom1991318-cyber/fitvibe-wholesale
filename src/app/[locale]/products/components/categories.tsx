@@ -2,16 +2,23 @@ import { getCategories, getCategoryBySlug } from "@/lib/api/getCategories";
 import { Category } from "@/types/categories";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import get from "lodash/get";
+import {useSystem} from "@/context/system-context";
 
 const Categories = ({ locale, slug }: { locale: "uz" | "ru" | "en", slug?: string }) => {
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
+  const { system } = useSystem();
+  const selectedShop = get(system, 'selectedShop');
 
   useEffect(() => {
     setLoading(true);
     if (slug) {
       getCategoryBySlug(slug, {
         include: "children",
+        extra: {
+          shop_id: get(selectedShop, 'id')
+        }
       })
         .then((res) => {
           setCategories(res.children || []);
@@ -24,6 +31,7 @@ const Categories = ({ locale, slug }: { locale: "uz" | "ru" | "en", slug?: strin
         extra: {
           root: 1,
           _f: "json",
+          shop_id: get(selectedShop, 'id')
         },
         sort: "sort",
       })

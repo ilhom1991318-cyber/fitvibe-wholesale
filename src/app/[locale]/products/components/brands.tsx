@@ -8,6 +8,8 @@ import { Brend } from "@/types/brends";
 import { useUpdateFilterQuery } from "@/lib/useUpdateFilterQuery";
 import {useTranslations} from "next-intl";
 import { useSearchParams } from "next/navigation";
+import {useSystem} from "@/context/system-context";
+import get from "lodash/get";
 
 const BrandsFilter = ({ locale }: { locale: "uz" | "ru" | "en" }) => {
   const searchParams = useSearchParams();
@@ -25,9 +27,12 @@ const BrandsFilter = ({ locale }: { locale: "uz" | "ru" | "en" }) => {
   const [showAll, setShowAll] = useState(false);
   const [selectedBrandIds, setSelectedBrandIds] = useState<number[]>([...brandIdsNumber]);
 
+  const { system } = useSystem();
+  const selectedShop = get(system, 'selectedShop');
+
   useEffect(() => {
     setLoading(true);
-    getAllBrands({ limit: 1000, sort: `name_${locale}` })
+    getAllBrands({ limit: 1000, sort: `name_${locale}`, extra: {shop_id: get(selectedShop, 'id')} })
       .then((response) => setBrends(response || []))
       .catch((error) => {
         console.error("Error fetching brands:", error);

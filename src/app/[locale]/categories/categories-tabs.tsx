@@ -14,6 +14,7 @@ import Image from 'next/image';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 import { Menu } from 'lucide-react';
+import {useSystem} from "@/context/system-context";
 
 const CategoriesTabs = () => {
     const t = useTranslations();
@@ -21,15 +22,20 @@ const CategoriesTabs = () => {
     const [activeTab, setActiveTab] = useState<'products' | 'blog'>('products');
     const [categories, setCategories] = useState<any>({ data: [] });
     const [loading, setLoading] = useState(true);
+    const { system } = useSystem();
+    const selectedShop = get(system, 'selectedShop');
 
     const fetchCategories = async (type: 'products' | 'blog') => {
         setLoading(true);
         try {
             const extra: any = { root: 1 };
-            
+
             // Add type parameter for blog categories
             if (type === 'blog') {
                 extra.type = 2;
+            }
+            if(type === 'products'){
+                extra.shop_id = get(selectedShop, 'id')
             }
 
             const params = {
@@ -102,7 +108,7 @@ const CategoriesTabs = () => {
                                         </div>
                                     </div>
                                 </Link>
-                            
+
                             <Accordion
                                 type="single"
                                 collapsible
@@ -114,11 +120,11 @@ const CategoriesTabs = () => {
                                     <AccordionTrigger>
                                         <div className='flex items-center gap-5'>
                                             {get(category, `file.thumbnails.normal.src`) && (
-                                                <Image 
-                                                    src={get(category, `file.thumbnails.normal.src`)} 
-                                                    alt={get(category, `name_${locale}`, "Icon")} 
-                                                    width={24} 
-                                                    height={24} 
+                                                <Image
+                                                    src={get(category, `file.thumbnails.normal.src`)}
+                                                    alt={get(category, `name_${locale}`, "Icon")}
+                                                    width={24}
+                                                    height={24}
                                                 />
                                             )}
                                             <p className='text-base font-medium'>{get(category, `name_${locale}`)}</p>
@@ -159,7 +165,7 @@ const CategoriesTabs = () => {
                                         </div>
                                     </div>
                                 </Link>
-                            
+
                             <Accordion
                                 type="single"
                                 collapsible
@@ -171,11 +177,11 @@ const CategoriesTabs = () => {
                                     <AccordionTrigger>
                                         <div className='flex items-center gap-5'>
                                             {get(category, `file.thumbnails.normal.src`) && (
-                                                <Image 
-                                                    src={get(category, `file.thumbnails.normal.src`)} 
-                                                    alt={get(category, `name_${locale}`, "Icon")} 
-                                                    width={24} 
-                                                    height={24} 
+                                                <Image
+                                                    src={get(category, `file.thumbnails.normal.src`)}
+                                                    alt={get(category, `name_${locale}`, "Icon")}
+                                                    width={24}
+                                                    height={24}
                                                 />
                                             )}
                                             <p className='text-base font-medium'>{get(category, `name_${locale}`)}</p>

@@ -9,6 +9,7 @@ import { useParams, useSearchParams } from "next/navigation";
 import {useLocale, useTranslations} from "next-intl";
 import SortDropdown from "./sort-dropdown";
 import {get} from "lodash";
+import {useSystem} from "@/context/system-context";
 
 const ProductsList = ({activeCategory}:{activeCategory: any}) => {
   const t = useTranslations("");
@@ -24,6 +25,8 @@ const ProductsList = ({activeCategory}:{activeCategory: any}) => {
   const [page, setPage] = useState(1);
   const searchParams = useSearchParams();
   const params = useParams<{ slug: string; locale: "uz" | "ru" | "en" }>();
+  const { system } = useSystem();
+  const selectedShop = get(system, 'selectedShop');
 
   const search = searchParams.get("_search");
   const categoryId = searchParams.get("filter[category_id]");
@@ -44,7 +47,8 @@ const ProductsList = ({activeCategory}:{activeCategory: any}) => {
         min_price: price ? price.split(",")[0] : undefined,
         max_price: price ? price.split(",")[1] : undefined,
         category: categorySlug,
-        search:search
+        search:search,
+        shop_id: get(selectedShop, 'id')
       },
       include: "file,brand,promotionGroup,categories,translate",
       limit: 32,
@@ -74,7 +78,8 @@ const ProductsList = ({activeCategory}:{activeCategory: any}) => {
           min_price: price ? price.split(",")[0] : undefined,
           max_price: price ? price.split(",")[1] : undefined,
           category: categorySlug,
-          search:search
+          search:search,
+          shop_id: get(selectedShop, 'id')
         },
         include: "file,brand,promotionGroup,categories,translate",
         limit: 32,

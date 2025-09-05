@@ -18,11 +18,14 @@ import { get } from "lodash";
 import SelectedBrands from "./SelectedBrands";
 import { getCategoryBySlug } from "@/lib/api/getCategories";
 import { Category } from "@/types/categories";
+import {useSystem} from "@/context/system-context";
 
 const ProductsMobile = () => {
     const router = useRouter();
     const t = useTranslations();
     const [categories, setCategories] = useState([]);
+    const { system } = useSystem();
+    const selectedShop = get(system, 'selectedShop');
 
     const locale = useLocale();
 
@@ -51,6 +54,9 @@ const ProductsMobile = () => {
         if(categorySlug){
             getCategoryBySlug(categorySlug, {
                 include: "children",
+                extra: {
+                    shop_id: get(selectedShop, 'id')
+                }
             })
                 .then((res) => {
                     setActiveCategory(res);
@@ -75,6 +81,7 @@ const ProductsMobile = () => {
                 max_price: price ? price.split(",")[1] : undefined,
                 category: categorySlug,
                 search: search,
+                shop_id: get(selectedShop, 'id')
             },
             include: "file,brand,promotionGroup,categories,translate",
             limit: 32,
@@ -106,6 +113,7 @@ const ProductsMobile = () => {
                     max_price: price ? price.split(",")[1] : undefined,
                     category: categorySlug,
                     search: search,
+                    shop_id: get(selectedShop, 'id')
                 },
                 include: "file,brand,promotionGroup,categories,translate",
                 limit: 32,
