@@ -33,7 +33,6 @@ const Page = () => {
             include: "goods.product.file,branch,address",
         })
             .then((response: ApiResponse<Order>) => {
-                console.log(response);
                 setOrders(response.data || []);
             })
             .catch((error) => console.log(error))

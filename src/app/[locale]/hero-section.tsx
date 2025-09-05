@@ -57,7 +57,7 @@ const SkeletonBanner = () => (
   </div>
 );
 
-const HeroSection = () => {
+const HeroSection = ({ shop_id   }: { shop_id?: string | number }) => {
   const [api, setApi] = useState<CarouselApi | null>(null);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [banners, setBanners] = useState<Banner[]>([]);
@@ -79,14 +79,14 @@ const HeroSection = () => {
 
   useEffect(() => {
     setLoading(true);
-    getBanners()
+    getBanners(shop_id)
       .then((res) => setBanners(res.data))
       .catch((err) => {
         console.error(err);
         setError(t("Failed to load banners"));
       })
       .finally(() => setLoading(false));
-  }, [t]);
+  }, [t, shop_id]);
 
   useEffect(() => {
     if (!api) return;

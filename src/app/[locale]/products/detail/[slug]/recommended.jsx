@@ -96,7 +96,6 @@ const Recommended = ({ recommended=[], productData }) => {
         router.push('/shopping-cart')
       }, 200)
     } catch (error) {
-      console.log(error)
       const errorMessage =
         get(error, "response.data.errorMessage") ||
         get(error, "response.data.message") ||

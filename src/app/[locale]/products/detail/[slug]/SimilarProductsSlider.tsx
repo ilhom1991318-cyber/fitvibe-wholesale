@@ -10,7 +10,6 @@ const SimilarProductsSlider = ({productData}) => {
     const category = get(productData, 'categories[0]');
     const hasExtraCategory = get(category, 'parent.parent.parent');
 
-    console.log(hasExtraCategory)
     const [items, setItems] = useState([])
     const locale = useLocale();
 

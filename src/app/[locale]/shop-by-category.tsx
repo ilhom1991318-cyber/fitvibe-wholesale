@@ -7,14 +7,14 @@ import { useEffect, useState } from "react";
 import get from "lodash/get";
 import { cn } from "@/lib/utils";
 
-const ShopByCategory = ({ locale }) => {
+const ShopByCategory = ({ locale, shop_id }: { locale: string, shop_id?: string | number }) => {
   const t = useTranslations("");
   const [categories, setCategories] = useState([]);
 
   const loadCategories = () => {
     axios
       .get(
-        `${process.env.NEXT_PUBLIC_API_URL}/categories?include=file&sort=sort&root=1&_f=json`
+        `${process.env.NEXT_PUBLIC_API_URL}/categories?include=file&sort=sort&root=1&_f=json&shop_id=${shop_id}`
       )
       .then(({ data }) => {
         const items = data.data;
@@ -25,7 +25,7 @@ const ShopByCategory = ({ locale }) => {
   };
   useEffect(() => {
     loadCategories();
-  }, []);
+  }, [shop_id]);
 
   return (
     <section

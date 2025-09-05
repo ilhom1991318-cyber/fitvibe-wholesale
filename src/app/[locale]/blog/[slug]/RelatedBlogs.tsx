@@ -26,27 +26,23 @@ const RelatedBlogs: React.FC<RelatedBlogsProps> = ({ currentPost }) => {
   useEffect(() => {
     const fetchRelatedPosts = async () => {
       if (!currentPost?.category?.slug) {
-        console.log("No category slug found for current post");
         setLoading(false);
         return;
       }
 
       try {
         setLoading(true);
-        console.log("Fetching related posts for category:", currentPost.category.slug);
 
         const response = await api.get(
           `/posts?category=${currentPost.category.slug}&include=file,translate,category&limit=15&_l=${locale}`
         );
 
-        console.log("API response:", response.data);
 
         // Filter out current post
         const filteredPosts = response.data.data.filter(
           (post: Post) => post.id !== currentPost.id
         );
 
-        console.log("Filtered posts:", filteredPosts);
         setRelatedPosts(filteredPosts);
       } catch (error) {
         console.error("Error fetching related posts:", error);
@@ -97,7 +93,6 @@ const RelatedBlogs: React.FC<RelatedBlogsProps> = ({ currentPost }) => {
   }
 
   if (relatedPosts.length === 0) {
-    console.log("No related posts found, returning null");
     return null;
   }
 

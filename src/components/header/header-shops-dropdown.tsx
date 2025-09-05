@@ -25,18 +25,14 @@ const HeaderShopsDropdown = () => {
         setIsLoading(true);
         setError(null);
 
-        console.log('Fetching shops...');
         const shopsData = await getAllShops();
-        console.log('Shops API response:', shopsData);
 
         // Ensure shopsData is an array
         if (Array.isArray(shopsData)) {
-          console.log('Shops data is array, length:', shopsData.length);
           setShops(shopsData);
         } else if (shopsData && typeof shopsData === 'object' && shopsData !== null && 'data' in shopsData) {
           // Handle case where API returns { data: [...] }
           const data = (shopsData as any).data;
-          console.log('Shops data from data property:', data);
           setShops(Array.isArray(data) ? data : []);
         } else {
           console.warn('Unexpected shops data format:', shopsData);
@@ -72,7 +68,6 @@ const HeaderShopsDropdown = () => {
   };
 
   const getShopName = (shop: Shop) => {
-    console.log('Getting shop name for:', shop, 'locale:', locale);
     switch (locale) {
       case "ru":
         return shop.name_ru || shop.name_en || shop.name || 'Unknown Shop';
@@ -147,7 +142,7 @@ const HeaderShopsDropdown = () => {
             t("Shops")
           )}
         </Link>
-        
+
         {system.selectedShop && (
           <button
             onClick={handleClearShop}
@@ -157,7 +152,7 @@ const HeaderShopsDropdown = () => {
             <X className="w-3 h-3 text-gray-500 hover:text-gray-700" />
           </button>
         )}
-        
+
         <button
           onClick={toggleDropdown}
           className="p-1 hover:bg-gray-200 rounded-full transition-colors"
@@ -170,7 +165,7 @@ const HeaderShopsDropdown = () => {
       </div>
 
       {isOpen && (
-        <div 
+        <div
           className="absolute top-full left-0 mt-2 w-[700px] bg-white shadow-lg rounded-lg border border-gray-200 z-50 animate-in fade-in-0 zoom-in-95 slide-in-from-top-2 duration-200"
         >
           <div className="p-6">

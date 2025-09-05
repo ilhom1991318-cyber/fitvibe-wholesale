@@ -12,21 +12,21 @@ import { getBrends } from "@/lib/api/brends";
 import { Brend } from "@/types/brends";
 import Autoplay from "embla-carousel-autoplay";
 
-const BrandsCarousel = () => {
+const BrandsCarousel = ({ shop_id }: { shop_id?: string | number }) => {
   const [brends, setBrands] = useState<Brend[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     setLoading(true);
-    getBrends({ include: "file", limit: 100 })
+    getBrends({ include: "file", limit: 100, extra: { shop_id } })
       .then((res) => setBrands(res.data))
       .catch((err) => {
         console.error(err);
         setError("Failed to load brands.");
       })
       .finally(() => setLoading(false));
-  }, []);
+  }, [shop_id]);
 
   return (
     <section className="max-[1100px]:hidden">

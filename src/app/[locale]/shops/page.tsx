@@ -4,9 +4,7 @@ import {getAllShops} from "@/lib/api/shops";
 import {Shop} from "@/types/shops";
 import {useLocale, useTranslations} from "next-intl";
 import Image from "next/image";
-import Link from "next/link";
 import {useSystem} from "@/context/system-context";
-import {ArrowLeft} from "lucide-react";
 import {useRouter} from "next/navigation";
 import ShopsGrid from "./components/ShopsGrid";
 import FooterMobile from "@/components/footer/footer-mobile";
@@ -27,18 +25,14 @@ const ShopsPage = () => {
                 setIsLoading(true);
                 setError(null);
 
-                console.log('Fetching shops...');
                 const shopsData = await getAllShops();
-                console.log('Shops API response:', shopsData);
 
                 // Ensure shopsData is an array
                 if (Array.isArray(shopsData)) {
-                    console.log('Shops data is array, length:', shopsData.length);
                     setShops(shopsData);
                 } else if (shopsData && typeof shopsData === 'object' && shopsData !== null && 'data' in shopsData) {
                     // Handle case where API returns { data: [...] }
                     const data = (shopsData as any).data;
-                    console.log('Shops data from data property:', data);
                     setShops(Array.isArray(data) ? data : []);
                 } else {
                     console.warn('Unexpected shops data format:', shopsData);

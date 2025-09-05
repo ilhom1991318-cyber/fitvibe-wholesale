@@ -92,7 +92,6 @@ const ShareButton: React.FC<ShareButtonProps> = ({
         });
       } catch (err) {
         // User cancelled or error occurred
-        console.log('Native share cancelled or failed:', err);
       }
     } else {
       // Fallback to dropdown menu on non-mobile devices
@@ -142,8 +141,8 @@ const ShareButton: React.FC<ShareButtonProps> = ({
         <div className="bg-[#456558] text-white p-3 rounded-t-[6px]">
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium">Делитесь и зарабатывайте</span>
-            <Link 
-              href="/pages/referral-rules-pages" 
+            <Link
+              href="/pages/referral-rules-pages"
               className="text-xs underline hover:no-underline transition-all"
             >
               Узнать подробнее
