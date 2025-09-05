@@ -8,11 +8,12 @@ export const getShopProducts = async (
   shopId: string | number,
   params: TParams | void
 ): Promise<ApiResponse<Product>> => {
+  const baseParams = params || {};
   const response = await getAll<Product>(
     queryBuilder("/products", {
-      ...params,
+      ...baseParams,
       extra: {
-        ...params?.extra,
+        ...baseParams.extra,
         shop_id: shopId,
       }
     })

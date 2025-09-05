@@ -15,16 +15,22 @@ export const getProducts = async (
 export const getSingleProduct = async (
     slug: string | number | undefined,
     lang: TLang = "ru",
-    shop_id: number | string
+    shop_id?: number | string
 ): Promise<Product> => {
+    const extraParams: any = {
+        _l: lang,
+        _f: "json",
+        append: "quantity",
+    };
+
+    // Add shop_id only if provided
+    if (shop_id) {
+        extraParams.shop_id = shop_id;
+    }
+
     const response = await getWithoutPagination<Product>(
         queryBuilder(`/products/${slug}`, {
-            extra: {
-                _l: lang,
-                _f: "json",
-                append: "quantity",
-                shop_id
-            },
+            extra: extraParams,
             include:
                 "file,brand,options.option,categories,translate,promotionGroup,files,recommendedProducts.product.file,recommendedProducts.product.promotionGroup,recommendedProducts.product.translate",
             limit: 1,

@@ -9,11 +9,14 @@ import { ArrowLeft } from 'lucide-react'
 import { useLocale } from 'next-intl';
 import { useParams } from 'next/navigation';
 import React, { useEffect, useState } from 'react'
+import { useSystem } from '@/context/system-context';
 
 const ProductReviews = () => {
     const router = useRouter()
     const { productSlug } = useParams();
     const locale = useLocale()
+    const { system } = useSystem()
+    const selectedShop = get(system, 'selectedShop')
 
     const [productData, setProductData] = useState(null);
     const [reviews, setReviews] = useState([]);
@@ -22,10 +25,10 @@ const ProductReviews = () => {
     const [avgRating, setAvgRating] = useState(0)
 
     useEffect(() => {
-        getSingleProduct(productSlug as string, locale as TLang).then((productData) => {
+        getSingleProduct(productSlug as string, locale as TLang, get(selectedShop, 'id')).then((productData) => {
             setProductData(productData);
         })
-    }, [locale, productSlug])
+    }, [locale, productSlug, selectedShop])
 
 
     useEffect(() => {
