@@ -7,6 +7,7 @@ import { useSystem } from "@/context/system-context";
 import { useTranslations } from "next-intl";
 import { ArrowLeft } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
+import FooterMobile from "@/components/footer/footer-mobile";
 
 const WishlistPage = () => {
     const { system } = useSystem();
@@ -38,7 +39,7 @@ const WishlistPage = () => {
     // Loading placeholderlar
     if (loading) {
         return (
-            <div className="pb-16">
+            <div className="">
                 <ul className="">
                     {Array.from({ length: 4 }).map((_, idx) => (
                         <li className="mb-5" key={idx}>
@@ -68,13 +69,13 @@ const WishlistPage = () => {
     // ProductCard orqali chiqarish
     return (
         <div>
+            <FooterMobile />
             <div className="sticky top-0 w-full z-10 min-[1100px]:hidden flex gap-6 items-center p-[13px_16px] bg-primary">
                 <ArrowLeft size={24} color="white" onClick={() => router.back()} />
-                <h2 className="text-base font-bold text-white">{t("Profile")}</h2>
+                <h2 className="text-base font-bold text-white">{t("Избранное")}</h2>
             </div>
             <div className="container !pt-4">
-                <h1 className="mb-5 text-[21px] font-semibold">{t("Wishlist")}</h1>
-                <div className="pb-16">
+                <div className="">
                     <ul className="">
                         {products.map((item) => (
                             <li className="mb-5" key={item.id}>

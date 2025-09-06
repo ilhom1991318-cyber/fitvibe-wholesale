@@ -25,6 +25,7 @@ import { Input } from "@/components/ui/input";
 import { YMaps, Map, Placemark } from "@pbe/react-yandex-maps";
 import api from "@/lib/api/axios";
 import { toast } from "react-toastify";
+import FooterMobile from "@/components/footer/footer-mobile";
 
 const uzbekPhoneSchema = z
     .string()
@@ -101,11 +102,13 @@ const Addresses = () => {
     };
 
     return (
+        <div>
+            <FooterMobile />
         <Form {...form}>
             <div>
                 <div className="sticky top-0 w-full z-10 min-[1100px]:hidden flex gap-6 items-center p-[13px_16px] bg-primary">
                     <ArrowLeft size={24} color="white" onClick={() => router.back()} />
-                    <h2 className="text-base font-bold text-white">Product overview</h2>
+                    <h2 className="text-base font-bold text-white">Мои адреса</h2>
                 </div>
                 <div className="container !pt-4">
                     <div className="mb-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
@@ -252,6 +255,7 @@ const Addresses = () => {
             </Dialog>
 
         </Form>
+        </div>
     )
 }
 

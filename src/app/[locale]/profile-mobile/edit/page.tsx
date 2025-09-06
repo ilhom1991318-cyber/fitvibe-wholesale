@@ -39,6 +39,7 @@ import { YMaps, Map, Placemark } from "@pbe/react-yandex-maps";
 import { useTranslations } from "next-intl";
 import AddressForm from "../../profile/address-form";
 import { useRouter } from "@/i18n/navigation";
+import FooterMobile from "@/components/footer/footer-mobile";
 
 const uzbekPhoneSchema = z
     .string()
@@ -129,7 +130,7 @@ const Page = () => {
 
     return (
         <div>
-
+            <FooterMobile />
             <div>
                 <div className="sticky top-0 w-full z-10 min-[1100px]:hidden flex gap-6 items-center p-[13px_16px] bg-primary">
                     <ArrowLeft size={24} color="white" onClick={() => router.back()} />

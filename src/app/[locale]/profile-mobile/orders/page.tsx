@@ -17,6 +17,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
 import ReviewModal from "@/components/review-modal";
+import FooterMobile from "@/components/footer/footer-mobile";
 
 const Page = () => {
     const t = useTranslations("");
@@ -94,6 +95,7 @@ const Page = () => {
 
     return (
         <div>
+            <FooterMobile />
             <div className="sticky top-0 w-full z-10 min-[1100px]:hidden flex gap-6 items-center p-[13px_16px] bg-primary">
                 <ArrowLeft size={24} color="white" onClick={() => router.back()} />
                 <h2 className="text-base font-bold text-white">{t('Profile')}</h2>

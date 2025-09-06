@@ -1,4 +1,7 @@
 {
+  "Order created successfully!": "Buyurtma muvaffaqiyatli yaratildi!",
+  "Failed to create order": "Buyurtma yaratishda xatolik",
+  "The given data was invalid": "Berilgan ma'lumotlar noto'g'ri",
   "Copy": "Nusxalash",
   "Our Shops": "Bizning do'konlar",
   "Уведомить меня": "Уведомить меня",

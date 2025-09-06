@@ -8,6 +8,7 @@ import { useUser } from "@/context/user-context";
 import api from "@/lib/api/axios";
 import { useNotificationCount } from "@/hooks/useNotificationCount";
 import get from "lodash/get";
+import FooterMobile from "@/components/footer/footer-mobile";
 
 interface Notification {
   id: number;
@@ -158,7 +159,8 @@ const NotificationsMobilePage = () => {
   }, [user]);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="bg-gray-50">
+      <FooterMobile />
       {/* Header */}
       <div className="sticky top-0 w-full z-10 flex gap-6 items-center p-[13px_16px] bg-primary">
         <ArrowLeft size={24} color="white" onClick={() => router.back()} className="cursor-pointer" />

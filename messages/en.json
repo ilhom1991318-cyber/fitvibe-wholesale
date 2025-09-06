@@ -1,4 +1,7 @@
 {
+  "Order created successfully!": "Order created successfully!",
+  "Failed to create order": "Failed to create order",
+  "The given data was invalid": "The given data was invalid",
   "Copy": "Copy",
   "Our Shops": "Our Shops",
   "Уведомить меня": "Уведомить меня",

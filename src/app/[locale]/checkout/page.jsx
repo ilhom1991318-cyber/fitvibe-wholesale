@@ -133,7 +133,7 @@ export default function CheckoutPage() {
           referral_cashback: referralAmount,
         });
 
-        toast.success("Order created successfully!");
+        toast.success(t("Order created successfully!"));
         loadCartProducts();
         // Redirect to my-orders page with current locale based on mobile detection
         const ordersPath = isMobile ? `/${locale}/profile-mobile/orders` : `/${locale}/profile/my-orders`;
@@ -142,7 +142,7 @@ export default function CheckoutPage() {
         console.error("Error creating order:", error);
         const errorMessage =
             error.response?.data?.message || "Failed to create order";
-        toast.error(errorMessage);
+        toast.error(t(errorMessage));
       } finally {
         setLoading(false);
       }

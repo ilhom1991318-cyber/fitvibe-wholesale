@@ -1,4 +1,7 @@
 {
+  "Order created successfully!": "Заказ успешно создан!",
+  "Failed to create order": "Не удалось создать заказ",
+  "The given data was invalid": "Неверные данные",
   "Copy": "Копировать",
   "Our Shops": "Наши магазины",
   "Уведомить меня": "Уведомить меня",
