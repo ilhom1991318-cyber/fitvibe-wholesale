@@ -4,12 +4,14 @@ import { useEffect } from "react";
 import { useSystem } from "@/context/system-context";
 
 const HomePageInitializer = () => {
-  const { setSelectedShop } = useSystem();
+  const { setSelectedShop, system } = useSystem();
 
   useEffect(() => {
     // Clear selected shop when home page loads
-    setSelectedShop(null);
-  }, [setSelectedShop]);
+    if(system.selectedShop){
+      setSelectedShop(null);
+    }
+  }, []); // Empty dependency array - run only once on mount
 
   return null; // This component doesn't render anything
 };

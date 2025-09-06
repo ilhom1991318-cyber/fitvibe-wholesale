@@ -91,7 +91,7 @@ export default async function Home(props: Props) {
       <LowPrices items={lowPriceProducts} />
       <ShopByCategory locale={locale} />
       <Trending items={trendingNowProducts} />
-      <Bestsellers />
+      <Bestsellers/>
       <New items={newProducts} />
       <Why locale={locale} />
       <BlogsSlider />

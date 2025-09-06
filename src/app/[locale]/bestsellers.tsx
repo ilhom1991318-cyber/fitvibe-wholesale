@@ -20,12 +20,11 @@ const Bestsellers = ({ shop_id }: { shop_id?: string | number }) => {
   const locale = useLocale();
 
   const loadProducts = () => {
+    const baseUrl = `${process.env.NEXT_PUBLIC_API_URL}/products?sort=bestsellers&categories=${activeCategory}&include=file,translate,promotionGroup&_f=json&_l=${locale}&_t=${Date.now()}`;
+    const url = shop_id ? `${baseUrl}&shop_id=${shop_id}` : baseUrl;
+    
     axios
-      .get(
-        `${
-          process.env.NEXT_PUBLIC_API_URL
-        }/products?sort=bestsellers&categories=${activeCategory}&include=file,translate,promotionGroup&_f=json&_l=${locale}&_t=${Date.now()}&shop_id=${shop_id}`
-      )
+      .get(url)
       .then(({ data }) => {
         const items = data.data;
         setProducts(items);
