@@ -62,10 +62,11 @@ export default function UserInitializer() {
   }, []);
 
   const loadCategories = () => {
+    const baseUrl = `${process.env.NEXT_PUBLIC_API_URL}/categories?include=file&sort=sort&root=1&_f=json`;
+    const url = selectedShop?.id ? `${baseUrl}&shop_id=${selectedShop.id}` : baseUrl;
+    
     axios
-      .get(
-        `${process.env.NEXT_PUBLIC_API_URL}/categories?include=file&sort=sort&root=1&_f=json&shop_id=${selectedShop?.id}`
-      )
+      .get(url)
       .then(({ data }) => {
         const items = data.data;
         setSystem((prev) => {

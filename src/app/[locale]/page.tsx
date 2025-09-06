@@ -9,6 +9,7 @@ import Why from "./why";
 import BlogsSlider from "./blogs-slider";
 import LowPrices from "@/app/[locale]/lowPrices";
 import BannerSection from "@/components/BannerSection";
+import HomePageInitializer from "@/components/HomePageInitializer";
 // import Essentials from "./essentials";
 
 // import MobileApp from "./mobile-app";
@@ -82,6 +83,7 @@ export default async function Home(props: Props) {
 
   return (
     <div>
+      <HomePageInitializer />
       <HeaderMobile />
       <HeroSection />
       <BrandsCarousel />

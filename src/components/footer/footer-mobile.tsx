@@ -14,7 +14,7 @@ const FooterMobile = () => {
   const t = useTranslations();
   const pathname = usePathname();
   const { user } = useUser();
-  const { system } = useSystem();
+  const { system, setSelectedShop } = useSystem();
   const { unreadCount } = useNotificationCount();
 
   const cartProducts = system?.cart?.length || 0;
@@ -22,6 +22,11 @@ const FooterMobile = () => {
   if (pathname === "/auth") return null;
 
   const selectedShop = get(system, 'selectedShop');
+
+  const handleHomeClick = () => {
+    setSelectedShop(null);
+  };
+
   return (
     <footer
       className={
@@ -34,6 +39,7 @@ const FooterMobile = () => {
           href={"/"}
           className={`flex flex-col items-center ${pathname === "/" ? "text-[#ff385c]" : ""
             }`}
+          onClick={handleHomeClick}
         >
           <House size={20} className="mb-[3px]" />
           <span className="text-xs">{t("Home")}</span>
