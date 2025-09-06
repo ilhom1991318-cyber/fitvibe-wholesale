@@ -80,9 +80,9 @@ export default async function Home(props: Props) {
       <BrandsCarousel shop_id={id}/>
       <Recommended items={recommendedProducts} />
       <LowPrices items={lowPriceProducts} />
-      <ShopByCategory locale={locale} />
+      <ShopByCategory locale={locale} shop_id={id}/>
       <Trending items={trendingNowProducts} />
-      <Bestsellers />
+      <Bestsellers shop_id={id}/>
       <New items={newProducts} />
       <FooterMobile />
     </div>

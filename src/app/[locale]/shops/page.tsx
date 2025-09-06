@@ -11,7 +11,6 @@ import FooterMobile from "@/components/footer/footer-mobile";
 import HeaderMobile from "@/components/header/header-mobile";
 
 const ShopsPage = () => {
-    const t = useTranslations();
     const locale = useLocale();
     const {setSelectedShop} = useSystem();
     const router = useRouter();
@@ -84,7 +83,7 @@ const ShopsPage = () => {
     const handleShopClick = (shop: Shop) => {
         setSelectedShop(shop);
         if(shop){
-            router.push(`/products`);
+            router.push(`/shop/${shop.id}`);
         }else{
             router.push(`/`);
         }

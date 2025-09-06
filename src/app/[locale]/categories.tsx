@@ -15,6 +15,7 @@ type Props = {
   activeCategory?: number | string | null;
   setActiveCategory?: (id: number | null) => void;
   onCategoryChange?: (category: Category) => void;
+  shop_id?: string | number;
 };
 
 const Categories = ({
@@ -22,6 +23,7 @@ const Categories = ({
   activeCategory = null,
   setActiveCategory = () => { },
   onCategoryChange = () => { },
+  shop_id,
 }: Props) => {
   useEffect(() => {
     if (!activeCategory) {

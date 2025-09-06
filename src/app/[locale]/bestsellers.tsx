@@ -11,7 +11,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import { cn } from "@/lib/utils";
 
-const Bestsellers = () => {
+const Bestsellers = ({ shop_id }: { shop_id?: string | number }) => {
   const t = useTranslations("");
   const { system } = useSystem();
   const parent_categories = system.parent_categories;
@@ -24,7 +24,7 @@ const Bestsellers = () => {
       .get(
         `${
           process.env.NEXT_PUBLIC_API_URL
-        }/products?sort=bestsellers&categories=${activeCategory}&include=file,translate,promotionGroup&_f=json&_l=${locale}&_t=${Date.now()}`
+        }/products?sort=bestsellers&categories=${activeCategory}&include=file,translate,promotionGroup&_f=json&_l=${locale}&_t=${Date.now()}&shop_id=${shop_id}`
       )
       .then(({ data }) => {
         const items = data.data;

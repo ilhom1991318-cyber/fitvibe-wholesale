@@ -8,12 +8,14 @@ import { Address, CartItem, useSystem } from "@/context/system-context";
 import axios from "axios";
 import { WaitingProduct } from "@/types/waiting-products";
 import { useSearchParams } from "next/navigation";
+import { get } from "lodash";
 
 
 export default function UserInitializer() {
   const { setUser, user } = useUser();
-  const { setSystem } = useSystem();
+  const { setSystem, system } = useSystem();
   const searchParams = useSearchParams();
+  const selectedShop = get(system, 'selectedShop')
 
   // Referral code ni URL dan o'qish va localStorage ga saqlash
   useEffect(() => {
@@ -62,7 +64,7 @@ export default function UserInitializer() {
   const loadCategories = () => {
     axios
       .get(
-        `${process.env.NEXT_PUBLIC_API_URL}/categories?include=file&sort=sort&root=1&_f=json`
+        `${process.env.NEXT_PUBLIC_API_URL}/categories?include=file&sort=sort&root=1&_f=json&shop_id=${selectedShop?.id}`
       )
       .then(({ data }) => {
         const items = data.data;
@@ -77,7 +79,7 @@ export default function UserInitializer() {
   };
   useEffect(() => {
     loadCategories();
-  }, []);
+  }, [selectedShop]);
 
   useEffect(() => {
     const token = localStorage.getItem("token");

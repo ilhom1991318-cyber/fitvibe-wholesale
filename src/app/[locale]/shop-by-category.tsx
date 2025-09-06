@@ -10,7 +10,6 @@ import { cn } from "@/lib/utils";
 const ShopByCategory = ({ locale, shop_id }: { locale: string, shop_id?: string | number }) => {
   const t = useTranslations("");
   const [categories, setCategories] = useState([]);
-
   const loadCategories = () => {
     axios
       .get(
