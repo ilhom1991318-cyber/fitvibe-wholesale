@@ -68,7 +68,7 @@ const Bestsellers = ({ shop_id }: { shop_id?: string | number }) => {
 
           <CategoryFilter
             items={parent_categories}
-            {...{ activeCategory, setActiveCategory }}
+            {...{ activeCategory, setActiveCategory, shop_id }}
           />
         </div>
         <div className="container">
