@@ -18,7 +18,6 @@ import { get } from "lodash";
 import SelectedBrands from "./SelectedBrands";
 import { getCategoryBySlug } from "@/lib/api/getCategories";
 import { Category } from "@/types/categories";
-import ProductsBannerSlider from "@/components/ProductsBannerSlider";
 import {useSystem} from "@/context/system-context";
 
 const ProductsMobile = () => {
@@ -183,11 +182,6 @@ const ProductsMobile = () => {
                 items={categories}
                 onCategoryChange={handleCategoryChange}
             />
-
-            {/* Banner Slider for Mobile */}
-            <div className="container py-4">
-                <ProductsBannerSlider />
-            </div>
 
             <div className="container">
                 <div className="mt-[15px] h-[1px] bg-[#e4e7e9]"></div>
