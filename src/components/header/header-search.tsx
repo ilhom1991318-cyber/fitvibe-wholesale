@@ -12,11 +12,13 @@ import { getAll } from "@/lib/api/api";
 import Link from "next/link";
 import Image from "next/image";
 import get from "lodash/get";
+import { useSystem } from "@/context/system-context";
 
 const HeaderSearch = () => {
   const t = useTranslations("header");
   const router = useRouter();
   const pathname = usePathname();
+  const { system } = useSystem();
 
   const locale = useLocale();
   const [search, setSearch] = useState("");
@@ -40,13 +42,18 @@ const HeaderSearch = () => {
       return;
     }
     setLoading(true);
-    getAll<any>(`/products?include=translate,file&search=${encodeURIComponent(debouncedSearch)}&_l=${locale}`)
+    
+    const baseUrl = `/products?include=translate,file&search=${encodeURIComponent(debouncedSearch)}&_l=${locale}`;
+    const shopId = get(system.selectedShop, 'id');
+    const url = shopId ? `${baseUrl}&shop_id=${shopId}` : baseUrl;
+    
+    getAll<any>(url)
       .then((data) => {
         setResults(data?.data || []);
         setShowDropdown(true);
       })
       .finally(() => setLoading(false));
-  }, [debouncedSearch]);
+  }, [debouncedSearch, system.selectedShop]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
