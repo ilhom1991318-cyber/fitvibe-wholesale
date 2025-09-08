@@ -69,6 +69,29 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
         });
     }, [cartProducts]);
 
+    // Check if all products are from shops with disabled cashback
+    const allProductsFromDisabledCashbackShops = useMemo(() => {
+        if (cartProducts.length === 0) return false;
+        
+        return cartProducts.every(item => {
+            const shopId = get(item, 'product.shop_id');
+            
+            // If shop_id is null, cashback is allowed
+            if (shopId === null || shopId === undefined) return false;
+            
+            // Find shop in system shops
+            const shop = system.shops?.find(s => s.id === shopId);
+            
+            // If shop not found or enabled_cashback is 0, cashback is disabled
+            return !shop || shop.enabled_cashback === 0;
+        });
+    }, [cartProducts, system.shops]);
+
+    // Get shops with enabled cashback for validation message
+    const enabledCashbackShops = useMemo(() => {
+        return system.shops?.filter(shop => shop.enabled_cashback === 1) || [];
+    }, [system.shops]);
+
     // Render single product item
     const renderProductItem = (item: CartItem, discount_percent=0) => {
         const {price, salePrice, percent} = helpers.calcProductPriceAndSalePrice(item)
@@ -274,7 +297,7 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
                                     <button
                                         type={'button'}
                                         onClick={() => {
-                                            if (allProductsOnDiscount) {
+                                            if (allProductsOnDiscount || allProductsFromDisabledCashbackShops) {
                                                 setShowValidationModal(true);
                                             } else {
                                                 setUseReferralCashback(true);
@@ -337,18 +360,49 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
                             Внимание
                         </DialogTitle>
                         <DialogDescription className="text-gray-600 mt-2">
-                            Для использования вознаграждений необходимо добавить в корзину хотя бы один товар без скидки.
+                            {allProductsOnDiscount ? (
+                                "Для использования вознаграждений необходимо добавить в корзину хотя бы один товар без скидки."
+                            ) : allProductsFromDisabledCashbackShops ? (
+                                <div>
+                                    <p className="mb-2">Вознаграждения можно использовать только для товаров из следующих магазинов:</p>
+                                    <ul className="list-disc list-inside space-y-1">
+                                        <li className="font-medium">
+                                            <Link href="/" className="text-blue-600 hover:text-blue-800 underline">
+                                                Fitvibe
+                                            </Link>
+                                        </li>
+                                        {enabledCashbackShops.map(shop => (
+                                            <li key={shop.id} className="font-medium">
+                                                <Link 
+                                                    href={`/shop/${shop.id}`} 
+                                                    className="text-blue-600 hover:text-blue-800 underline"
+                                                >
+                                                    {shop.name_ru || shop.name_en || shop.name}
+                                                </Link>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                    <p className="mt-2 text-sm">
+                                        Добавьте товары из этих магазинов в корзину, чтобы использовать вознаграждения.
+                                    </p>
+                                </div>
+                            ) : (
+                                "Для использования вознаграждений необходимо добавить в корзину хотя бы один товар без скидки."
+                            )}
                         </DialogDescription>
                     </DialogHeader>
-                    <div className="mt-4 p-4 bg-orange-50 rounded-lg border border-orange-200">
-                        <div className="flex items-start gap-3">
-                            <AlertCircle className="w-5 h-5 text-orange-500 mt-0.5 flex-shrink-0" />
-                            <div className="text-sm text-orange-800">
-                                <p className="font-medium mb-1">Почему это необходимо?</p>
-                                <p>Вознаграждения можно использовать только при покупке товаров без скидки. Все товары в вашей корзине сейчас имеют скидку.</p>
+                    {allProductsOnDiscount && (
+                        <div className="mt-4 p-4 bg-orange-50 rounded-lg border border-orange-200">
+                            <div className="flex items-start gap-3">
+                                <AlertCircle className="w-5 h-5 text-orange-500 mt-0.5 flex-shrink-0" />
+                                <div className="text-sm text-orange-800">
+                                    <p className="font-medium mb-1">Почему это необходимо?</p>
+                                    <p>Вознаграждения можно использовать только при покупке товаров без скидки. Все товары в вашей корзине сейчас имеют скидку.</p>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    )}
+                
                     <div className="mt-6 flex justify-end">
                         <button
                             onClick={() => setShowValidationModal(false)}

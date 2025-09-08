@@ -5,6 +5,7 @@ export interface Shop {
   name_uz: string;
   name_en: string;
   slug: string;
+  enabled_cashback?: number;
   file?: {
     thumbnails?: {
       small?: {
