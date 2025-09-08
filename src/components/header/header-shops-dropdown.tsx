@@ -193,7 +193,7 @@ const HeaderShopsDropdown = () => {
                     shops.map((shop) => (
                       <Link
                         key={shop.id}
-                        href={`/products`}
+                        href={`/shop/${shop.id}`}
                         className="flex items-center gap-3 p-3 hover:bg-gray-50 rounded-lg transition-colors cursor-pointer border border-gray-200 hover:border-gray-300"
                         onMouseEnter={() => setHoveredShop(shop)}
                         onMouseLeave={() => setHoveredShop(null)}
