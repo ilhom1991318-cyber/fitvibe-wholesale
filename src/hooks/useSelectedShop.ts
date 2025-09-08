@@ -8,5 +8,6 @@ export const useSelectedShop = () => {
     selectedShop: system.selectedShop,
     setSelectedShop,
     clearSelectedShop: () => setSelectedShop(null),
+    shops: system.shops || [],
   };
 };

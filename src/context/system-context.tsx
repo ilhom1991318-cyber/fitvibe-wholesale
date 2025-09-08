@@ -5,6 +5,7 @@ import { Shop } from "@/types/shops";
 import React, { createContext, useContext, useState, ReactNode, useEffect } from "react";
 import axios from "axios";
 import { getWithoutPagination } from "@/lib/api/api";
+import { getAllShops } from "@/lib/api/shops";
 
 type Category = {
   id: number;
@@ -47,6 +48,7 @@ type SystemType = {
   waiting_products?: WaitingProduct[];
   recommendedProducts?: Product[];
   selectedShop?: Shop | null;
+  shops?: Shop[];
 };
 
 type SystemContextType = {
@@ -56,6 +58,7 @@ type SystemContextType = {
   setOpenDrawer: React.Dispatch<React.SetStateAction<boolean>>;
   loadCartProducts: React.Dispatch<React.SetStateAction<void>>;
   setSelectedShop: (shop: Shop | null) => void;
+  loadShops: () => void;
 };
 
 const defaultValue: SystemContextType = {
@@ -67,12 +70,14 @@ const defaultValue: SystemContextType = {
     waiting_products: [],
     recommendedProducts: [],
     selectedShop: null,
+    shops: [],
   },
   isCartDrawerOpen: false,
   setOpenDrawer: () => { },
   setSystem: () => { },
   loadCartProducts: () => { },
   setSelectedShop: () => { },
+  loadShops: () => { },
 };
 
 const SystemContext = createContext<SystemContextType>(defaultValue);
@@ -112,6 +117,7 @@ export const SystemProvider = ({ children }: { children: ReactNode }) => {
     ...defaultValue.system,
     favorites: getInitialFavorites(),
     selectedShop: getInitialSelectedShop(),
+    shops: [],
   });
   const unixTime = Math.floor(Date.now() / 1000);
   const [isCartDrawerOpen, setOpenDrawer] = useState<boolean>(defaultValue.isCartDrawerOpen);
@@ -130,6 +136,7 @@ export const SystemProvider = ({ children }: { children: ReactNode }) => {
     };
 
     fetchRecommended();
+    loadShops();
   }, []);
 
   const loadCartProducts = () => {
@@ -158,7 +165,7 @@ export const SystemProvider = ({ children }: { children: ReactNode }) => {
       ...prev,
       selectedShop: shop,
     }));
-    
+
     // localStorage-ga saqlash
     if (typeof window !== "undefined") {
       if (shop) {
@@ -169,8 +176,20 @@ export const SystemProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
+  const loadShops = async () => {
+    try {
+      const response = await getAllShops();
+      setSystem((prev) => ({
+        ...prev,
+        shops: response.data || [],
+      }));
+    } catch (error) {
+      console.error("Error fetching shops:", error);
+    }
+  };
+
   return (
-    <SystemContext.Provider value={{ loadCartProducts, system, setSystem, isCartDrawerOpen, setOpenDrawer, setSelectedShop }}>
+    <SystemContext.Provider value={{ loadCartProducts, system, setSystem, isCartDrawerOpen, setOpenDrawer, setSelectedShop, loadShops }}>
       {children}
     </SystemContext.Provider>
   );

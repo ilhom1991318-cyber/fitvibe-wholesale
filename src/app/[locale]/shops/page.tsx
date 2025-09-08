@@ -1,7 +1,5 @@
 "use client";
-import React, {useEffect, useState} from "react";
-import {getAllShops} from "@/lib/api/shops";
-import {Shop} from "@/types/shops";
+import React from "react";
 import {useLocale, useTranslations} from "next-intl";
 import Image from "next/image";
 import {useSystem} from "@/context/system-context";
@@ -9,45 +7,15 @@ import {useRouter} from "next/navigation";
 import ShopsGrid from "./components/ShopsGrid";
 import FooterMobile from "@/components/footer/footer-mobile";
 import HeaderMobile from "@/components/header/header-mobile";
+import {Shop} from "@/types/shops";
 
 const ShopsPage = () => {
     const locale = useLocale();
-    const {setSelectedShop} = useSystem();
+    const {setSelectedShop, system, loadShops} = useSystem();
     const router = useRouter();
-    const [shops, setShops] = useState<Shop[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
-
-    useEffect(() => {
-        const fetchShops = async () => {
-            try {
-                setIsLoading(true);
-                setError(null);
-
-                const shopsData = await getAllShops();
-
-                // Ensure shopsData is an array
-                if (Array.isArray(shopsData)) {
-                    setShops(shopsData);
-                } else if (shopsData && typeof shopsData === 'object' && shopsData !== null && 'data' in shopsData) {
-                    // Handle case where API returns { data: [...] }
-                    const data = (shopsData as any).data;
-                    setShops(Array.isArray(data) ? data : []);
-                } else {
-                    console.warn('Unexpected shops data format:', shopsData);
-                    setShops([]);
-                }
-            } catch (error) {
-                console.error("Failed to fetch shops:", error);
-                setError("Failed to load shops");
-                setShops([]);
-            } finally {
-                setIsLoading(false);
-            }
-        };
-
-        fetchShops();
-    }, []);
+    const shops = system.shops || [];
+    const isLoading = !system.shops || system.shops.length === 0;
+    const [error, setError] = React.useState<string | null>(null);
 
     const getShopName = (shop: Shop) => {
         switch (locale) {

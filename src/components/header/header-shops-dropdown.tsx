@@ -2,7 +2,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { getAllShops } from "@/lib/api/shops";
 import { Shop } from "@/types/shops";
 import { ChevronDown, X } from "lucide-react";
 import Link from "next/link";
@@ -11,44 +10,12 @@ import { useSystem } from "@/context/system-context";
 const HeaderShopsDropdown = () => {
   const t = useTranslations("header");
   const locale = useLocale();
-  const { setSelectedShop, system } = useSystem();
+  const { setSelectedShop, system, loadShops } = useSystem();
+  const shops = system.shops || [];
+  const isLoading = !system.shops || system.shops.length === 0;
   const [isOpen, setIsOpen] = useState(false);
-  const [shops, setShops] = useState<Shop[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [hoveredShop, setHoveredShop] = useState<Shop | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const fetchShops = async () => {
-      try {
-        setIsLoading(true);
-        setError(null);
-
-        const shopsData = await getAllShops();
-
-        // Ensure shopsData is an array
-        if (Array.isArray(shopsData)) {
-          setShops(shopsData);
-        } else if (shopsData && typeof shopsData === 'object' && shopsData !== null && 'data' in shopsData) {
-          // Handle case where API returns { data: [...] }
-          const data = (shopsData as any).data;
-          setShops(Array.isArray(data) ? data : []);
-        } else {
-          console.warn('Unexpected shops data format:', shopsData);
-          setShops([]);
-        }
-      } catch (error) {
-        console.error("Failed to fetch shops:", error);
-        setError("Failed to load shops");
-        setShops([]);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchShops();
-  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -185,10 +152,6 @@ const HeaderShopsDropdown = () => {
                         </div>
                       ))}
                     </div>
-                  ) : error ? (
-                    <div className="text-center text-red-500 py-4">
-                      <p>{error}</p>
-                    </div>
                   ) : (
                     shops.map((shop) => (
                       <Link
@@ -229,10 +192,6 @@ const HeaderShopsDropdown = () => {
                       <div className="h-3 bg-gray-200 rounded w-full"></div>
                       <div className="h-3 bg-gray-200 rounded w-3/4"></div>
                     </div>
-                  </div>
-                ) : error ? (
-                  <div className="text-center text-red-500 py-8">
-                    <p>{error}</p>
                   </div>
                 ) : (
                   <div>

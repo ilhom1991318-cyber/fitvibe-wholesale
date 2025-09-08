@@ -12,7 +12,7 @@ export const getShops = async (
 
 export const getAllShops = async (
   params: TParams | void
-): Promise<Shop[]> => {
+): Promise<{ data: Shop[] }> => {
   const response = await getWithoutPagination<Shop[]>(
     queryBuilder("/shops", { 
       ...params, 
