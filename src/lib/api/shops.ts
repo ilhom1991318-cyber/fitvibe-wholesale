@@ -13,7 +13,7 @@ export const getShops = async (
 export const getAllShops = async (
   params: TParams | void
 ): Promise<{ data: Shop[] }> => {
-  const response = await getWithoutPagination<Shop[]>(
+  const response = await getWithoutPagination<{ data: Shop[] }>(
     queryBuilder("/shops", { 
       ...params, 
       include: "file,photo",
