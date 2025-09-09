@@ -4,27 +4,12 @@ import { HiOutlineLocationMarker } from "react-icons/hi";
 import { TbPhone } from "react-icons/tb";
 import { MdOutlineEmail } from "react-icons/md";
 import { FaFacebook } from "react-icons/fa6";
-import { FaTelegramPlane, FaYoutube } from "react-icons/fa";
+import { FaTelegramPlane } from "react-icons/fa";
 import { AiFillInstagram } from "react-icons/ai";
 import ScrollUp from "./ScrollUp";
-import api from "@/lib/api/axios";
-
-async function getContacts() {
-  const res = await api.get("/settings?include=file");
-
-  if (res.status !== 200) {
-    // This will activate the closest `error.js` Error Boundary
-    throw new Error("Failed to fetch data");
-  }
-
-  return res.data;
-}
 
 const Footer: FC = async () => {
   const currentYear = new Date().getFullYear();
-
-  const contacts = await getContacts();
-
 
   return (
     <footer className="bg-primary text-white pt-11 pb-7.5 max-[1100px]:hidden">
