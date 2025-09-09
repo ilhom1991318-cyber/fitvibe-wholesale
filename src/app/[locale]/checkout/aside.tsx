@@ -29,6 +29,7 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
     const [useCashback, setUseCashback] = useState(false);
     const [useReferralCashback, setUseReferralCashback] = useState(false);
     const [showValidationModal, setShowValidationModal] = useState(false);
+    const [showCashbackValidationModal, setShowCashbackValidationModal] = useState(false);
 
     const groupedItems = groupBy(cartProducts, 'recommendation_hash');
     const groupedItemsArray = Object.values(groupedItems)
@@ -91,6 +92,16 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
     const enabledCashbackShops = useMemo(() => {
         return system.shops?.filter(shop => shop.enabled_cashback === 1) || [];
     }, [system.shops]);
+
+    // Check if all products have shop_id (not null) - for cashback validation
+    const allProductsHaveShopId = useMemo(() => {
+        if (cartProducts.length === 0) return false;
+        
+        return cartProducts.every(item => {
+            const shopId = get(item, 'product.shop_id');
+            return shopId !== null && shopId !== undefined;
+        });
+    }, [cartProducts]);
 
     // Render single product item
     const renderProductItem = (item: CartItem, discount_percent=0) => {
@@ -247,7 +258,13 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
                                 {!useCashback ? (
                                     <button
                                         type={"button"}
-                                        onClick={() => setUseCashback(true)}
+                                        onClick={() => {
+                                            if (allProductsHaveShopId) {
+                                                setShowCashbackValidationModal(true);
+                                            } else {
+                                                setUseCashback(true);
+                                            }
+                                        }}
                                         className="cursor-pointer text-sm text-[#FF385C] underline font-medium"
                                     >
                                         Использовать кешбэк
@@ -406,6 +423,44 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, setCashbackAmount, loadi
                     <div className="mt-6 flex justify-end">
                         <button
                             onClick={() => setShowValidationModal(false)}
+                            className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg font-medium transition-colors"
+                        >
+                            Понятно
+                        </button>
+                    </div>
+                </DialogContent>
+            </Dialog>
+
+            {/* Cashback Validation Modal */}
+            <Dialog open={showCashbackValidationModal} onOpenChange={setShowCashbackValidationModal}>
+                <DialogContent className="sm:max-w-md">
+                    <DialogHeader>
+                        <DialogTitle className="flex items-center gap-2 text-lg font-semibold text-gray-900">
+                            <AlertCircle className="w-6 h-6 text-orange-500" />
+                            Внимание
+                        </DialogTitle>
+                        <DialogDescription className="text-gray-600 mt-2">
+                            <div>
+                                <p className="mb-2">Кешбэк можно использовать только для товаров из магазина <Link href="/" className="text-blue-600 hover:text-blue-800 underline font-medium">Fitvibe</Link>.</p>
+                                <p className="text-sm">
+                                    Все товары в вашей корзине принадлежат другим магазинам. Добавьте товары из магазина <Link href="/" className="text-blue-600 hover:text-blue-800 underline font-medium">Fitvibe</Link>, чтобы использовать кешбэк.
+                                </p>
+                            </div>
+                        </DialogDescription>
+                    </DialogHeader>
+                    <div className="mt-4 p-4 bg-orange-50 rounded-lg border border-orange-200">
+                        <div className="flex items-start gap-3">
+                            <AlertCircle className="w-5 h-5 text-orange-500 mt-0.5 flex-shrink-0" />
+                            <div className="text-sm text-orange-800">
+                                <p className="font-medium mb-1">Почему это необходимо?</p>
+                                <p>Кешбэк можно использовать только при покупке товаров из магазина <Link href="/" className="text-blue-600 hover:text-blue-800 underline font-medium">Fitvibe</Link>.</p>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div className="mt-6 flex justify-end">
+                        <button
+                            onClick={() => setShowCashbackValidationModal(false)}
                             className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg font-medium transition-colors"
                         >
                             Понятно
