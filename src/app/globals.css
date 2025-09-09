@@ -383,6 +383,11 @@
   }
 }
 
+.editor-content div{
+  overflow: hidden;
+  overflow-x: auto;
+}
+
 .editor-content hr {
   margin: 20px 0;
 }

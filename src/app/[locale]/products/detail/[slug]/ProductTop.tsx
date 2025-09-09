@@ -199,23 +199,9 @@ const ProductTop = (props: IProps) => {
   const options = get(productData, "options", [])
     .slice(0, 2)
     .sort((a, b) => a.option_id - b.option_id);
-
-  const currentTimestamp = Math.floor(Date.now() / 1000);
-  const promotion_group = get(productData, "promotion_group") || {
-    status: 0,
-    start_date: undefined,
-    end_date: undefined,
-  };
-  const promotion_group_percent = Number(
-    get(productData, "promotion_group.percent", 0)
-  );
-  const is_active_promotion_group =
-    promotion_group.status === 1 &&
-    promotion_group.start_date < currentTimestamp &&
-    promotion_group.end_date > currentTimestamp;
-  const price = get(productData, "price") ? Number(productData.price) : 0;
-
+  const {price, salePrice, hasSale, percent} = helpers.calcProductPriceAndSalePrice({product: productData})
   const recommended = system.recommendedProducts.filter(r => r.id !== get(productData, 'id'));
+
   return (
     <div className="max-md:hidden">
       <h1 className="text-sm font-semibold text-[#1a1a1a] leading-tight mb-2.5 min-[1000px]:hidden">
@@ -228,9 +214,9 @@ const ProductTop = (props: IProps) => {
         <div className="product-single-top__left">
           <div className="relative border border-[#e0e0e0] rounded-lg p-4 mb-4">
             {/* Discount Badge */}
-            {is_active_promotion_group && (
+            {hasSale && (
               <div className="absolute top-4 left-4 bg-[#00b050] text-white font-bold text-sm py-1 px-2 rounded-md z-10">
-                -{promotion_group_percent}%
+                -{percent}%
               </div>
             )}
 
@@ -426,15 +412,6 @@ const ProductTop = (props: IProps) => {
                                   >
                                     {value}
                                   </div>
-                                  {/*<div*/}
-                                  {/*    className={`text-[18px] leading-[1.5] font-medium text-[#ff385c] ${*/}
-                                  {/*        selectedPackage === index*/}
-                                  {/*            ? "text-[#ff4d6d]"*/}
-                                  {/*            : "text-[#7d7d7d]"*/}
-                                  {/*    }`}*/}
-                                  {/*>*/}
-                                  {/*  432,046 UZS*/}
-                                  {/*</div>*/}
                                 </button>
                               );
                             })}
@@ -479,16 +456,13 @@ const ProductTop = (props: IProps) => {
                   <div className="text-[#1a1a1a] font-medium mb-1">
                     {t("Price")}:
                   </div>
-                  {is_active_promotion_group ? (
+                  {hasSale ? (
                     <div className="flex items-center gap-2">
                       <span className="text-[#7d7d7d] line-through">
                         {helpers.convertToReadable(price)} сум
                       </span>
                       <span className="text-[#00b050] text-2xl font-bold">
-                        {helpers.convertToReadable(
-                          price - (price * promotion_group_percent) / 100
-                        )}{" "}
-                        сум
+                        {helpers.convertToReadable(price - salePrice)} сум
                       </span>
                     </div>
                   ) : (

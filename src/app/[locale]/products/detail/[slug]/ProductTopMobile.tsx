@@ -169,21 +169,7 @@ const ProductTopMobile = (props: IProps) => {
     .slice(0, 2)
     .sort((a, b) => a.option_id - b.option_id);
 
-
-  const currentTimestamp = Math.floor(Date.now() / 1000);
-  const promotion_group = get(productData, "promotion_group") || {
-    status: 0,
-    start_date: undefined,
-    end_date: undefined,
-  };
-  const promotion_group_percent = Number(
-    get(productData, "promotion_group.percent", 0)
-  );
-  const is_active_promotion_group =
-    promotion_group.status === 1 &&
-    promotion_group.start_date < currentTimestamp &&
-    promotion_group.end_date > currentTimestamp;
-  const price = get(productData, "price") ? Number(productData.price) : 0;
+  const {price, salePrice, hasSale, percent} = helpers.calcProductPriceAndSalePrice({product: productData})
 
   const loadNotifies = () => {
     const token = localStorage.getItem("token");
@@ -224,9 +210,9 @@ const ProductTopMobile = (props: IProps) => {
       <div>
         <div className="relative border border-[#e0e0e0] rounded-lg p-2 mb-2.5">
           {/* Discount Badge */}
-          {is_active_promotion_group && (
+          {hasSale && (
             <div className="absolute top-2.5 left-2.5 bg-[#00b050] text-white font-bold text-[21px] py-1 px-2 rounded-[5px] z-10">
-              -{promotion_group_percent}%
+              -{percent}%
             </div>
           )}
 
@@ -299,16 +285,13 @@ const ProductTopMobile = (props: IProps) => {
       <div className="flex flex-col mb-5 pb-5 gap-5 border-b border-[#E4E7E9]">
         <div className="flex">
           <div className="grow">
-            {is_active_promotion_group ? (
+            {hasSale ? (
               <div className="flex flex-col items-start gap-[5px]">
                 <span className="text-[#7d7d7d] text-[18px] line-through">
                   {helpers.convertToReadable(price)} сум
                 </span>
                 <span className="text-[#00b050] text-[21px] font-bold">
-                  {helpers.convertToReadable(
-                    price - (price * promotion_group_percent) / 100
-                  )}{" "}
-                  сум
+                  {helpers.convertToReadable(price - salePrice)} сум
                 </span>
               </div>
             ) : (

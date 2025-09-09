@@ -25,6 +25,7 @@ function convertToReadable(number, fixedRoom=0) {
 
 function calcProductPriceAndSalePrice(item){
     const currentTimestamp = Math.floor(Date.now() / 1000);
+    const quantity = get(item, 'product.quantity');
     const promotion_group = get(item, "product.promotion_group") || { status: 0 };
     const promotion_group_percent = Number(
         get(item, "product.promotion_group.percent", 0)
@@ -41,7 +42,7 @@ function calcProductPriceAndSalePrice(item){
         price: price,
         salePrice: is_active_promotion_group ? ((price * promotion_group_percent) / 100) : 0,
         percent: promotion_group_percent,
-        hasSale: is_active_promotion_group
+        hasSale: quantity > 0 ? is_active_promotion_group : false
     }
 }
 const formatDate = (timestamp=null, format="DD-MM-YYYY") => {
