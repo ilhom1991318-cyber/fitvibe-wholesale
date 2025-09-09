@@ -42,14 +42,17 @@ const HeaderSearch = () => {
       return;
     }
     setLoading(true);
-    
-    const baseUrl = `/products?include=translate,file&search=${encodeURIComponent(debouncedSearch)}&_l=${locale}`;
+
+    const baseUrl = `/products?per_page=50&include=translate,file&search=${encodeURIComponent(debouncedSearch)}&_l=${locale}`;
     const shopId = get(system.selectedShop, 'id');
     const url = shopId ? `${baseUrl}&shop_id=${shopId}` : baseUrl;
-    
+
     getAll<any>(url)
       .then((data) => {
-        setResults(data?.data || []);
+        const arr = data?.data || [];
+        const arr1 = arr.filter(a => a.quantity > 0);
+        const arr2 = arr.filter(a => a.quantity < 1);
+        setResults([...arr1, ...arr2]);
         setShowDropdown(true);
       })
       .finally(() => setLoading(false));
@@ -119,24 +122,27 @@ const HeaderSearch = () => {
                 <div className="p-4 text-center text-gray-400">{t("Loading")}</div>
               ) : results.length ? (
                 <ul>
-                  {results.map((item) => (
-                    <li key={item.id} className="px-4 py-2 hover:bg-gray-100 cursor-pointer flex items-center gap-2">
-                      <Link href={`/products/detail/${item.slug}`} className="flex items-center gap-2 text-gray-700 w-full">
-                        {item.file ? (
-                          <Image
-                            src={get(item, 'file.thumbnails.small.src')}
-                            alt={get(item, 'translate.name')}
-                            width={32}
-                            height={32}
-                            className="rounded object-cover"
-                          />
-                        ) : (
-                          <div className="w-8 h-8 bg-gray-200 rounded" />
-                        )}
-                        <span className="truncate">{get(item, 'translate.name')}</span>
-                      </Link>
-                    </li>
-                  ))}
+                  {results.map((item) => {
+                    const hasQuantity = item.quantity > 0;
+                    return(
+                        <li key={item.id} className={`px-4 py-2 hover:bg-gray-100 cursor-pointer flex items-center gap-2 ${hasQuantity ? 'opacity-100' : 'opacity-50'}`}>
+                          <Link href={`/products/detail/${item.slug}`} className="flex items-center gap-2 text-gray-700 w-full">
+                            {item.file ? (
+                                <Image
+                                    src={get(item, 'file.thumbnails.small.src')}
+                                    alt={get(item, 'translate.name')}
+                                    width={32}
+                                    height={32}
+                                    className="rounded object-cover"
+                                />
+                            ) : (
+                                <div className="w-8 h-8 bg-gray-200 rounded" />
+                            )}
+                            <span className="truncate">{get(item, 'translate.name')}</span>
+                          </Link>
+                        </li>
+                    )
+                  })}
                 </ul>
               ) : (
                 <div className="p-4 text-center text-gray-400">{t("No results")}</div>
