@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { useParams } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getBanners } from "@/lib/api/banners";
+import { getSettingBySlug } from "@/lib/api/settings";
 import { Banner, BannerFile } from "@/types/banners";
 import { useTranslations } from "next-intl";
 import { get } from "lodash";
@@ -61,6 +62,7 @@ const HeroSection = ({ shop_id   }: { shop_id?: string | number }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [windowWidth, setWindowWidth] = useState(0);
+  const [autoplayDelay, setAutoplayDelay] = useState(5000); // Default 5 seconds
 
   const params = useParams();
   const locale = typeof params?.locale === "string" ? params.locale : "ru";
@@ -76,6 +78,22 @@ const HeroSection = ({ shop_id   }: { shop_id?: string | number }) => {
 
   useEffect(() => {
     setLoading(true);
+
+    // Fetch autoplay delay setting
+    getSettingBySlug('banner-autoplay', locale)
+      .then((setting) => {
+        if (setting && setting.value) {
+          const delay = parseInt(setting.value);
+          if (!isNaN(delay) && delay > 0) {
+            setAutoplayDelay(delay);
+          }
+        }
+      })
+      .catch((err) => {
+        console.error('Error fetching autoplay setting:', err);
+      });
+
+    // Fetch banners
     getBanners(shop_id)
       .then((res) => setBanners(res.data))
       .catch((err) => {
@@ -95,7 +113,7 @@ const HeroSection = ({ shop_id   }: { shop_id?: string | number }) => {
           className="w-full"
           loop={true}
           autoplay={{
-            delay: 2000,
+            delay: autoplayDelay,
             disableOnInteraction: false,
           }}
         >
@@ -143,7 +161,7 @@ const HeroSection = ({ shop_id   }: { shop_id?: string | number }) => {
           className="w-full"
           loop={banners.length > 1}
           autoplay={{
-            delay: 5000,
+            delay: autoplayDelay,
             disableOnInteraction: false,
           }}
           navigation={{
