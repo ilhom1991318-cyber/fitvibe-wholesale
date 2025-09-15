@@ -1,25 +1,19 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-  type CarouselApi,
-} from "@/components/ui/carousel";
+import React, { useEffect, useState, useRef } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Pagination, Autoplay } from "swiper/modules";
+import type { Swiper as SwiperType } from "swiper";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { useParams } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getBanners } from "@/lib/api/banners";
 import { Banner, BannerFile } from "@/types/banners";
-import Autoplay from "embla-carousel-autoplay";
 import { useTranslations } from "next-intl";
 import { get } from "lodash";
-
 import Link from "next/link";
+
 
 const getBannerImage = (banner: Banner, locale: string, isMobile: boolean) => {
   // Use mobile file for screens less than 768px
@@ -52,14 +46,12 @@ const getBannerLink = (banner: Banner, locale: string) => {
 };
 
 const SkeletonBanner = () => (
-  <div className="p-3 pl-7">
-    <Skeleton className="w-full h-[622px] rounded-3xl max-md:h-[200px]" />
+  <div className="">
+    <Skeleton className="w-full h-[622px] max-md:h-[200px]" />
   </div>
 );
 
 const HeroSection = ({ shop_id   }: { shop_id?: string | number }) => {
-  const [api, setApi] = useState<CarouselApi | null>(null);
-  const [selectedIndex, setSelectedIndex] = useState(0);
   const [banners, setBanners] = useState<Banner[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -88,52 +80,26 @@ const HeroSection = ({ shop_id   }: { shop_id?: string | number }) => {
       .finally(() => setLoading(false));
   }, [t, shop_id]);
 
-  useEffect(() => {
-    if (!api) return;
-    setSelectedIndex(api.selectedScrollSnap());
-    const onSelect = () => {
-      setSelectedIndex(api.selectedScrollSnap());
-    };
-    const onReInit = () => {
-      setSelectedIndex(api.selectedScrollSnap());
-    };
-    api.on("select", onSelect);
-    api.on("reInit", onReInit);
-    return () => {
-      api.off("select", onSelect);
-      api.off("reInit", onReInit);
-    };
-  }, [api]);
-
   const isMobile = windowWidth < 768;
 
   if (loading) {
     return (
       <section className="relative">
-        <Carousel className="w-full">
-          <CarouselPrevious className="size-18 [&_svg]:!size-8 translate-x-20 z-20 cursor-pointer max-[1100px]:hidden" />
-          <CarouselContent>
-            {Array.from({ length: 3 }).map((_, idx) => (
-              <CarouselItem key={idx} className="pl-0">
-                <SkeletonBanner />
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <CarouselNext className="size-18 [&_svg]:!size-8 -translate-x-20 z-20 cursor-pointer max-[1100px]:hidden" />
-        </Carousel>
-        <div className="absolute bottom-[54px] left-[50%] translate-x-[-50%] flex justify-center mt-4 space-x-2 max-md:bottom-4">
+        <Swiper
+          modules={[Navigation, Pagination, Autoplay]}
+          className="w-full"
+          loop={true}
+          autoplay={{
+            delay: 2000,
+            disableOnInteraction: false,
+          }}
+        >
           {Array.from({ length: 3 }).map((_, idx) => (
-            <span
-              key={idx}
-              className={cn(
-                "w-3 h-3 rounded-full transition-colors border max-md:size-2.5",
-                idx === 0
-                  ? "bg-[#ff385c] border-[#f385c]"
-                  : "bg-white border-[#d5d5d5]"
-              )}
-            />
+            <SwiperSlide key={idx}>
+              <SkeletonBanner />
+            </SwiperSlide>
           ))}
-        </div>
+        </Swiper>
       </section>
     );
   }
@@ -156,98 +122,76 @@ const HeroSection = ({ shop_id   }: { shop_id?: string | number }) => {
 
   return (
     <section className="relative">
-      <Carousel
-        setApi={setApi}
-        className="w-full"
-        opts={{ loop: true }}
-        plugins={[
-          Autoplay({
-            delay: 2000,
-          }),
-        ]}
-      >
-        {banners.length > 1 && (
-          <CarouselPrevious
-            className="size-18 [&_svg]:!size-8 translate-x-20 z-20 cursor-pointer max-[1100px]:hidden"
-            onClick={() => {
-              api?.scrollPrev();
-            }}
-          />
-        )}
-        <CarouselContent>
-          {banners.map((banner, index) => {
-            const imgSrc = getBannerImage(banner, locale, isMobile);
-            const bannerLink = getBannerLink(banner, locale);
-            return (
-              <CarouselItem key={banner.id} className="pl-0 relative">
-                {bannerLink ? (
-                  <Link href={bannerLink} className="block w-full h-full">
-                    {imgSrc ? (
-                      <Image
-                        src={imgSrc}
-                        alt={`Banner ${index + 1}`}
-                        width={1920}
-                        height={622}
-                        className="w-full h-[622px] object-cover max-md:h-[200px]"
-                        priority={index === 0}
-                        quality={100}
-                      />
-                    ) : (
-                      <div className="w-full h-[622px] bg-gray-200 flex items-center justify-center">
-                        {t("No image")}
-                      </div>
-                    )}
-                  </Link>
-                ) : (
-                  <>
-                    {imgSrc ? (
-                      <Image
-                        src={imgSrc}
-                        alt={`Banner ${index + 1}`}
-                        width={1920}
-                        height={622}
-                        className="w-full h-[622px] object-cover max-md:h-[200px]"
-                        priority={index === 0}
-                        quality={100}
-                      />
-                    ) : (
-                      <div className="w-full h-[622px] bg-gray-200 flex items-center justify-center">
-                        {t("No image")}
-                      </div>
-                    )}
-                  </>
-                )}
-              </CarouselItem>
-            );
-          })}
-        </CarouselContent>
-        {banners.length > 1 && (
-          <CarouselNext
-            className="size-18 [&_svg]:!size-8 -translate-x-20 z-20 cursor-pointer max-[1100px]:hidden"
-            onClick={() => {
-              api?.scrollNext();
-            }}
-          />
-        )}
-      </Carousel>
+        <div className="absolute top-1/2 left-20 z-10 -translate-y-1/2 max-[1100px]:hidden">
+            <button className="swiper-button-prev-custom banner-slider-prev">
+                ←
+            </button>
+        </div>
+        <div className="absolute top-1/2 right-20 z-10 -translate-y-1/2 max-[1100px]:hidden">
+            <button className="swiper-button-next-custom banner-slider-next">
+                →
+            </button>
+        </div>
 
-      {/* Pagination Dots */}
-      <div className="absolute bottom-[54px] left-[50%] translate-x-[-50%] flex justify-center mt-4 space-x-2 max-md:bottom-4">
-        {banners.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => api?.scrollTo(index)}
-            className={cn(
-              "w-3 h-3 rounded-full transition-colors border max-[1100px]:size-2.5",
-              selectedIndex === index
-                ? "bg-[#ff385c] border-[#f385c]"
-                : "bg-white border-[#d5d5d5]"
-            )}
-            aria-label={`Go to banner ${index + 1}`}
-            type="button"
-          />
-        ))}
-      </div>
+      <Swiper
+        modules={[Autoplay, Navigation]}
+        className="w-full"
+        loop={banners.length > 1}
+        autoplay={{
+          delay: 5000,
+          disableOnInteraction: false,
+        }}
+        navigation={{
+            nextEl: ".banner-slider-next",
+            prevEl: ".banner-slider-prev",
+        }}
+      >
+        {banners.map((banner, index) => {
+          const imgSrc = getBannerImage(banner, locale, isMobile);
+          const bannerLink = getBannerLink(banner, locale);
+          return (
+            <SwiperSlide key={banner.id}>
+              {bannerLink ? (
+                <Link href={bannerLink} className="block w-full h-full">
+                  {imgSrc ? (
+                    <Image
+                      src={imgSrc}
+                      alt={`Banner ${index + 1}`}
+                      width={1920}
+                      height={622}
+                      className="w-full h-[622px] object-cover max-md:h-[200px]"
+                      priority={index === 0}
+                      quality={100}
+                    />
+                  ) : (
+                    <div className="w-full h-[622px] bg-gray-200 flex items-center justify-center">
+                      {t("No image")}
+                    </div>
+                  )}
+                </Link>
+              ) : (
+                <>
+                  {imgSrc ? (
+                    <Image
+                      src={imgSrc}
+                      alt={`Banner ${index + 1}`}
+                      width={1920}
+                      height={622}
+                      className="w-full h-[622px] object-cover max-md:h-[200px]"
+                      priority={index === 0}
+                      quality={100}
+                    />
+                  ) : (
+                    <div className="w-full h-[622px] bg-gray-200 flex items-center justify-center">
+                      {t("No image")}
+                    </div>
+                  )}
+                </>
+              )}
+            </SwiperSlide>
+          );
+        })}
+      </Swiper>
     </section>
   );
 };
