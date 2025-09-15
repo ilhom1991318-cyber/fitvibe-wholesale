@@ -4,6 +4,11 @@ import React, { useEffect, useState, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
+
+// Import Swiper styles
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { useParams } from "next/navigation";
@@ -86,7 +91,7 @@ const HeroSection = ({ shop_id   }: { shop_id?: string | number }) => {
     return (
       <section className="relative">
         <Swiper
-          modules={[Navigation, Pagination, Autoplay]}
+          modules={[Navigation, Autoplay]}
           className="w-full"
           loop={true}
           autoplay={{
@@ -133,19 +138,25 @@ const HeroSection = ({ shop_id   }: { shop_id?: string | number }) => {
             </button>
         </div>
 
-      <Swiper
-        modules={[Autoplay, Navigation]}
-        className="w-full"
-        loop={banners.length > 1}
-        autoplay={{
-          delay: 5000,
-          disableOnInteraction: false,
-        }}
-        navigation={{
-            nextEl: ".banner-slider-next",
-            prevEl: ".banner-slider-prev",
-        }}
-      >
+        <Swiper
+          modules={[Autoplay, Navigation, Pagination]}
+          className="w-full"
+          loop={banners.length > 1}
+          autoplay={{
+            delay: 5000,
+            disableOnInteraction: false,
+          }}
+          navigation={{
+              nextEl: ".banner-slider-next",
+              prevEl: ".banner-slider-prev",
+          }}
+          pagination={{
+            el: ".banner-pagination",
+            clickable: true,
+            bulletClass: "swiper-pagination-bullet",
+            bulletActiveClass: "swiper-pagination-bullet-active",
+          }}
+        >
         {banners.map((banner, index) => {
           const imgSrc = getBannerImage(banner, locale, isMobile);
           const bannerLink = getBannerLink(banner, locale);
@@ -190,10 +201,13 @@ const HeroSection = ({ shop_id   }: { shop_id?: string | number }) => {
               )}
             </SwiperSlide>
           );
-        })}
-      </Swiper>
-    </section>
-  );
+          })}
+        </Swiper>
+
+        {/* Pagination */}
+        <div className="banner-pagination"></div>
+      </section>
+    );
 };
 
 export default HeroSection;
