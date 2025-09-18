@@ -283,7 +283,7 @@
 /* Custom pagination styles */
 .banner-pagination,
 .banner-pagination-skeleton {
-  z-index: 30;
+  z-index: 5;
   left: 50%;
   bottom: 20px!important;
   width: 100%;
