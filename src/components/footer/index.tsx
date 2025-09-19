@@ -83,7 +83,7 @@ const Footer: FC = async () => {
         <div className="flex flex-col md:flex-row justify-between items-center">
           <div className="mb-4 md:mb-0">
             <p className="text-[#ffffff80] text-sm">
-              Авторское право © {currentYear} FitVibe. Все права защищены.
+              Авторское право © {currentYear} Fitvibe. Все права защищены.
             </p>
           </div>
 

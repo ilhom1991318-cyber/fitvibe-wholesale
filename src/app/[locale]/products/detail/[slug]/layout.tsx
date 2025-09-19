@@ -27,7 +27,7 @@ export async function generateMetadata({
     const productUrl = `https://fitvibe.uz/${locale}/products/detail/${slug}`;
 
     return {
-      title: `${productName} | FitVibe`,
+      title: `${productName} | Fitvibe`,
       description: productDescription,
       openGraph: {
         title: productName,
@@ -42,7 +42,7 @@ export async function generateMetadata({
             alt: productName,
           },
         ],
-        siteName: "FitVibe",
+        siteName: "Fitvibe",
         locale: locale,
       },
       twitter: {
@@ -58,7 +58,7 @@ export async function generateMetadata({
   } catch (error) {
     console.error("Error generating metadata:", error);
     return {
-      title: "Product | FitVibe",
+      title: "Product | Fitvibe",
       description: "Product details page",
     };
   }

@@ -43,31 +43,31 @@ const Reviews = () => {
     {
       id: "1",
       content:
-        "FitVibe's supplements have been a game-changer for my marathon training. I've seen a significant improvement in my endurance and recovery times.",
+        "Fitvibe's supplements have been a game-changer for my marathon training. I've seen a significant improvement in my endurance and recovery times.",
       rating: 5,
     },
     {
       id: "2",
       content:
-        "As a fitness coach, I only recommend products I truly believe in. FitVibe's protein blend is now my top recommendation for all my clients.",
+        "As a fitness coach, I only recommend products I truly believe in. Fitvibe's protein blend is now my top recommendation for all my clients.",
       rating: 5,
     },
     {
       id: "3",
       content:
-        "The energy gels from FitVibe have become an essential part of my race day strategy. Clean ingredients and great taste!",
+        "The energy gels from Fitvibe have become an essential part of my race day strategy. Clean ingredients and great taste!",
       rating: 4,
     },
     {
       id: "4",
       content:
-        "I started using FitVibe's multivitamins after a friend's recommendation. My overall energy levels have improved and I feel much better during my morning runs.",
+        "I started using Fitvibe's multivitamins after a friend's recommendation. My overall energy levels have improved and I feel much better during my morning runs.",
       rating: 5,
     },
     {
       id: "5",
       content:
-        "FitVibe's recovery formula has helped me maintain my intensive yoga practice schedule without feeling fatigued. Highly recommended!",
+        "Fitvibe's recovery formula has helped me maintain my intensive yoga practice schedule without feeling fatigued. Highly recommended!",
       rating: 5,
     },
   ];

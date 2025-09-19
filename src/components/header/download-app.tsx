@@ -60,7 +60,7 @@ const DownloadApp = () => {
                             <div className="w-full h-full bg-white rounded-xl flex items-center justify-center p-1.5">
                                 <Image
                                     src="/icons/short-logo.svg"
-                                    alt="FitVibe Logo"
+                                    alt="Fitvibe Logo"
                                     width={24}
                                     height={18}
                                     className="w-6 h-auto"
@@ -71,12 +71,12 @@ const DownloadApp = () => {
                         {/* App Text */}
                         <div className="flex flex-col">
                             <h3 className="text-white font-semibold text-sm leading-tight">
-                                {t('FitVibe: Vitamins & Supplements')}
+                                {t('Fitvibe: Vitamins & Supplements')}
                             </h3>
                             <p className="text-white/80 text-xs">
                                 {deviceType === 'ios'
-                                    ? t('Open in FitVibe app')
-                                    : t('Open in FitVibe app')
+                                    ? t('Open in Fitvibe app')
+                                    : t('Open in Fitvibe app')
                                 }
                             </p>
                         </div>

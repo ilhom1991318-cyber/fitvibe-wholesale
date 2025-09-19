@@ -20,15 +20,15 @@ const HeaderTop = () => {
       const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
       const currentPath = pathname;
       const currentSearch = searchParams.toString();
-      
+
       // To'liq URL yaratish
       let fullUrl = `${baseUrl}${currentPath}`;
       if (currentSearch) {
         fullUrl += `?${currentSearch}`;
       }
-      
+
       const referralCode = user?.referral_code;
-      
+
       if (referralCode) {
         // URL da allaqachon parametrlar bo'lsa & bilan, yo'qsa ? bilan qo'shish
         const separator = fullUrl.includes('?') ? '&' : '?';
@@ -45,7 +45,7 @@ const HeaderTop = () => {
     <div className="bg-[#f7f8f7] max-[1100px]:hidden">
       <div className="container h-11 flex justify-between items-center text-[#111] shadow-[inset_0px_-1px_0px_0px_rgba(255,255,255,0.16)]">
         <p className="opacity-50">
-          {t("Welcome to FitVibe online ecommerce store")}
+          {t("Welcome to Fitvibe online ecommerce store")}
         </p>
 
         <div className="flex items-center gap-6">
@@ -72,7 +72,7 @@ const HeaderTop = () => {
             {user && (
               <ShareButton
                 url={shareUrl}
-                title="FitVibe - Витамины и добавки"
+                title="Fitvibe - Витамины и добавки"
                 description="Более 50 000 топовых товаров для здоровья и хорошего самочувствия"
                 iconOnly={true}
                 className="hover:bg-gray-200"

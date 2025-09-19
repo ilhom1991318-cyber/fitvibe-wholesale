@@ -3,8 +3,8 @@
   "Failed to create order": "Не удалось создать заказ",
   "The given data was invalid": "Неверные данные",
   "Copy": "Копировать",
-  "Open in FitVibe app": "Открыть в приложении FitVibe",
-  "FitVibe: Vitamins & Supplements": "FitVibe: Витамины и добавки",
+  "Open in Fitvibe app": "Открыть в приложении Fitvibe",
+  "Fitvibe: Vitamins & Supplements": "Fitvibe: Витамины и добавки",
   "Download": "Скачать",
   "Open": "Открыть",
   "Our Shops": "Наши магазины",
@@ -125,7 +125,7 @@
   "header": {
     "Search": "Поиск",
     "Follow us": "Подписывайтесь на нас",
-    "Welcome to FitVibe online ecommerce store": "Добро пожаловать в онлайн-магазин FitVibe",
+    "Welcome to Fitvibe online ecommerce store": "Добро пожаловать в онлайн-магазин Fitvibe",
     "Home": "Главная",
     "About": "О нас",
     "Shops": "Наши магазины",
@@ -142,7 +142,7 @@
     "Clear search": "Очистить поиск"
   },
   "why": {
-    "Why FitVibe?": "Почему FitVibe?",
+    "Why Fitvibe?": "Почему Fitvibe?",
     "authenticProducts": "{count}+ Аутентичных продуктов",
     "Directly sourced products from authorized distributors": "Продукты напрямую от авторизованных дистрибьюторов",
     "Freshness guaranteed": "Гарантия свежести",

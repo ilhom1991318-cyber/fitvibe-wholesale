@@ -3,8 +3,8 @@
   "Failed to create order": "Buyurtma yaratishda xatolik",
   "The given data was invalid": "Berilgan ma'lumotlar noto'g'ri",
   "Copy": "Nusxalash",
-  "Open in FitVibe app": "FitVibe ilovasida ochish",
-  "FitVibe: Vitamins & Supplements": "FitVibe: Vitaminlar va qo'shimchalar",
+  "Open in Fitvibe app": "Fitvibe ilovasida ochish",
+  "Fitvibe: Vitamins & Supplements": "Fitvibe: Vitaminlar va qo'shimchalar",
   "Download": "Yuklash",
   "Open": "Ochish",
   "Our Shops": "Bizning do'konlar",
@@ -125,7 +125,7 @@
   "header": {
     "Search": "Qidiruv",
     "Follow us": "Bizni kuzatib boring",
-    "Welcome to FitVibe online ecommerce store": "FitVibe onlayn internet do‘koniga xush kelibsiz",
+    "Welcome to Fitvibe online ecommerce store": "Fitvibe onlayn internet do‘koniga xush kelibsiz",
     "Home": "Asosiy",
     "About": "Biz haqimizda",
     "Shops": "Bizning do'konlar",
@@ -142,7 +142,7 @@
     "Clear search": "Qidiruvni tozalash"
   },
   "why": {
-    "Why FitVibe?": "Nima uchun FitVibe?",
+    "Why Fitvibe?": "Nima uchun Fitvibe?",
     "authenticProducts": "{count}+ Asl mahsulotlar",
     "Directly sourced products from authorized distributors": "Mahsulotlar to'g'ridan-to'g'ri ruxsat etilgan distribyutorlardan",
     "Freshness guaranteed": "Yangi mahsulotlar kafolati",

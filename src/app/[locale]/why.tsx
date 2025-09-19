@@ -39,7 +39,7 @@ const Why = async ({ locale }: WhyProps) => {
       <section className="pb-[77px]">
         <div className="container">
           <h2 className="mb-6 text-center font-bold text-[32px] max-md:text-base max-md:mb-4">
-            {t("Why FitVibe?")}
+            {t("Why Fitvibe?")}
           </h2>
           <div
             className={cn(

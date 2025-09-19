@@ -85,7 +85,7 @@ const HeaderMobile = () => {
           {user && (
             <ShareButton
               url={shareUrl}
-              title="FitVibe - Витамины и добавки"
+              title="Fitvibe - Витамины и добавки"
               description="Более 50 000 топовых товаров для здоровья и хорошего самочувствия"
               iconOnly={true}
               isMobile={true}
