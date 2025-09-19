@@ -19,9 +19,10 @@ const HeaderMobile = () => {
   const searchParams = useSearchParams();
   const [shareUrl, setShareUrl] = useState("");
   const [deviceType, setDeviceType] = useState<'ios' | 'android' | null>(null);
+  const [isAppInstalled, setIsAppInstalled] = useState(false);
   const t = useTranslations();
 
-  // Device type detection
+  // Device type detection and app installation check
   useEffect(() => {
     const userAgent = navigator.userAgent.toLowerCase();
     const isIOS = /iphone|ipad|ipod/.test(userAgent);
@@ -32,7 +33,36 @@ const HeaderMobile = () => {
     } else if (isAndroid) {
       setDeviceType('android');
     }
+
+    // Check if app is installed
+    checkAppInstallation();
   }, []);
+
+  const checkAppInstallation = () => {
+    // Try to open the app using custom URL scheme
+    const appUrl = 'fitvibe://';
+    const iframe = document.createElement('iframe');
+    iframe.style.display = 'none';
+    iframe.src = appUrl;
+    
+    document.body.appendChild(iframe);
+    
+    // Set timeout to detect if app opened
+    const timeout = setTimeout(() => {
+      document.body.removeChild(iframe);
+      setIsAppInstalled(false);
+    }, 2000);
+
+    // If app is installed, it will open and this won't execute
+    const handleBlur = () => {
+      clearTimeout(timeout);
+      document.body.removeChild(iframe);
+      setIsAppInstalled(true);
+      window.removeEventListener('blur', handleBlur);
+    };
+
+    window.addEventListener('blur', handleBlur);
+  };
 
   // Share link yaratish va yangilash
   useEffect(() => {
@@ -61,11 +91,17 @@ const HeaderMobile = () => {
     updateShareUrl();
   }, [pathname, searchParams, user?.referral_code]);
 
-  const handleDownload = () => {
-    if (deviceType === 'ios') {
-      window.open('https://apps.apple.com/us/app/fitvibe-app/id6751524415', '_blank');
-    } else if (deviceType === 'android') {
-      window.open('https://play.google.com/store/apps/details?id=com.fitvibe', '_blank');
+  const handleAppAction = () => {
+    if (isAppInstalled) {
+      // Open the app
+      window.location.href = 'fitvibe://';
+    } else {
+      // Download the app
+      if (deviceType === 'ios') {
+        window.open('https://apps.apple.com/us/app/fitvibe-app/id6751524415', '_blank');
+      } else if (deviceType === 'android') {
+        window.open('https://play.google.com/store/apps/details?id=com.fitvibe', '_blank');
+      }
     }
   };
 
@@ -102,12 +138,12 @@ const HeaderMobile = () => {
             </div>
           </div>
 
-          {/* Right side - Download button */}
+          {/* Right side - Download/Open button */}
           <button
-            onClick={handleDownload}
+            onClick={handleAppAction}
             className="bg-white text-primary px-6 py-2 rounded-full text-sm font-semibold hover:bg-gray-100 transition-colors shadow-sm"
           >
-            {t('Download')}
+            {isAppInstalled ? t('Open') : t('Download')}
           </button>
         </div>
       )}
