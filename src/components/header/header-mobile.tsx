@@ -8,6 +8,8 @@ import { useSystem } from "@/context/system-context";
 import { cn } from "@/lib/utils";
 import ShareButton from "@/components/ShareButton";
 import { usePathname, useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
+import Image from "next/image";
 
 const HeaderMobile = () => {
   const { user } = useUser();
@@ -16,6 +18,21 @@ const HeaderMobile = () => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [shareUrl, setShareUrl] = useState("");
+  const [deviceType, setDeviceType] = useState<'ios' | 'android' | null>(null);
+  const t = useTranslations();
+
+  // Device type detection
+  useEffect(() => {
+    const userAgent = navigator.userAgent.toLowerCase();
+    const isIOS = /iphone|ipad|ipod/.test(userAgent);
+    const isAndroid = /android/.test(userAgent);
+    
+    if (isIOS) {
+      setDeviceType('ios');
+    } else if (isAndroid) {
+      setDeviceType('android');
+    }
+  }, []);
 
   // Share link yaratish va yangilash
   useEffect(() => {
@@ -23,15 +40,15 @@ const HeaderMobile = () => {
       const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
       const currentPath = pathname;
       const currentSearch = searchParams.toString();
-      
+
       // To'liq URL yaratish
       let fullUrl = `${baseUrl}${currentPath}`;
       if (currentSearch) {
         fullUrl += `?${currentSearch}`;
       }
-      
+
       const referralCode = user?.referral_code;
-      
+
       if (referralCode) {
         // URL da allaqachon parametrlar bo'lsa & bilan, yo'qsa ? bilan qo'shish
         const separator = fullUrl.includes('?') ? '&' : '?';
@@ -44,9 +61,57 @@ const HeaderMobile = () => {
     updateShareUrl();
   }, [pathname, searchParams, user?.referral_code]);
 
+  const handleDownload = () => {
+    if (deviceType === 'ios') {
+      window.open('https://apps.apple.com/us/app/fitvibe-app/id6751524415', '_blank');
+    } else if (deviceType === 'android') {
+      window.open('https://play.google.com/store/apps/details?id=com.fitvibe', '_blank');
+    }
+  };
+
   return (
     <>
-      <header className="h-[74px] bg-primary min-[1100px]:hidden fixed top-0 w-full z-10">
+      {deviceType && (
+        <div className='download-mobile-app h-[60px] w-full bg-gradient-to-r from-primary to-primary/90 flex items-center justify-between px-4 min-[1100px]:hidden'>
+          {/* Left side - App info */}
+          <div className="flex items-center space-x-3">
+            {/* App Icon */}
+            <div className="w-10 min-w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center relative overflow-hidden">
+              <div className="w-full h-full bg-white rounded-xl flex items-center justify-center p-1.5">
+                <Image
+                  src="/icons/short-logo.svg"
+                  alt="FitVibe Logo"
+                  width={24}
+                  height={18}
+                  className="w-6 h-auto"
+                />
+              </div>
+            </div>
+            
+            {/* App Text */}
+            <div className="flex flex-col">
+              <h3 className="text-white font-semibold text-sm leading-tight">
+                {t('FitVibe: Vitamins & Supplements')}
+              </h3>
+              <p className="text-white/80 text-xs">
+                {deviceType === 'ios' 
+                  ? t('Open in FitVibe app') 
+                  : t('Open in FitVibe app')
+                }
+              </p>
+            </div>
+          </div>
+
+          {/* Right side - Download button */}
+          <button
+            onClick={handleDownload}
+            className="bg-white text-primary px-6 py-2 rounded-full text-sm font-semibold hover:bg-gray-100 transition-colors shadow-sm"
+          >
+            {t('Download')}
+          </button>
+        </div>
+      )}
+      <header className="h-[74px] bg-primary min-[1100px]:hidden sticky top-[0] w-full z-10">
         <div className="container h-full flex gap-[15px] items-center max-[1100px]:!pl-4 max-[1100px]:!pr-5.5">
           {/* Search Bar */}
           <HeaderSearch />
@@ -93,7 +158,7 @@ const HeaderMobile = () => {
           )}
         </div>
       </header>
-      <div className='h-[74px] min-[1100px]:hidden'></div>
+      {/*<div className='h-[134px] min-[1100px]:hidden'></div>*/}
     </>
   );
 };
