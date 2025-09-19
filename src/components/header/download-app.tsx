@@ -57,13 +57,11 @@ const DownloadApp = () => {
                     <div className="flex items-center space-x-3">
                         {/* App Icon */}
                         <div className="w-10 min-w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center relative overflow-hidden">
-                            <div className="w-full h-full bg-white rounded-xl flex items-center justify-center p-1.5">
-                                <Image
-                                    src="/icons/short-logo.svg"
+                            <div className="w-full h-full bg-white rounded-xl flex items-center justify-center">
+                                <img
+                                    src="/small-logo.webp"
                                     alt="Fitvibe Logo"
-                                    width={24}
-                                    height={18}
-                                    className="w-6 h-auto"
+                                    className="w-full h-full"
                                 />
                             </div>
                         </div>
