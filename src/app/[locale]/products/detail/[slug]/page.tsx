@@ -28,6 +28,7 @@ import { ReviewCounts } from "@/types/reviews";
 // import RecentlyViewed from "../../[slug]/recently-viewed";
 import SimilarProductsSlider from "@/app/[locale]/products/detail/[slug]/SimilarProductsSlider";
 import {useSystem} from "@/context/system-context";
+import DownloadApp from "@/components/header/download-app";
 
 export default function ProductDetail() {
   const params = useParams<{ slug: string; locale: "uz" | "ru" | "en" }>();
@@ -90,6 +91,7 @@ export default function ProductDetail() {
 
   return (
     <>
+      <DownloadApp/>
       <div className="sticky top-0 w-full z-20 min-[1100px]:hidden flex gap-6 items-center p-[13px_16px] bg-primary">
         <ArrowLeft size={24} color="white" onClick={() => router.back()} />
         <h2 className="text-base font-bold text-white">Обзор продукта</h2>

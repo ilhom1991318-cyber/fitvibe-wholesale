@@ -19,6 +19,7 @@ import SelectedBrands from "./SelectedBrands";
 import { getCategoryBySlug } from "@/lib/api/getCategories";
 import { Category } from "@/types/categories";
 import {useSystem} from "@/context/system-context";
+import DownloadApp from "@/components/header/download-app";
 
 const ProductsMobile = () => {
     const router = useRouter();
@@ -163,6 +164,7 @@ const ProductsMobile = () => {
 
     return (
         <div className="relative min-[1100px]:hidden [&_.categories-subtitle]:hidden">
+            <DownloadApp/>
             <div className="sticky top-0 w-full z-10 p-[13px_16px] flex items-center gap-[15px] bg-primary">
                 <ArrowLeft size={24} color="white" onClick={() => router.back()} />
                 <HeaderSearch />
