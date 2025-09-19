@@ -116,6 +116,7 @@ export default function CheckoutPage() {
   };
 
   const onSubmit = async (data) => {
+    const source = localStorage.getItem('source');
     if(!loading){
       try {
         // Add loading state
@@ -131,6 +132,7 @@ export default function CheckoutPage() {
           ...cleanedData,
           billz_cashback: cashbackAmount,
           referral_cashback: referralAmount,
+          source: source ? source : isMobile ? 'mobile_web' : 'desktop_web'
         });
 
         toast.success(t("Order created successfully!"));

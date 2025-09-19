@@ -29,20 +29,22 @@ export default function UserInitializer() {
     // Check for _token in URL first
     const urlParams = new URLSearchParams(window.location.search);
     const urlToken = urlParams.get('_token');
-    
+
     let token = localStorage.getItem("token");
-    
+
     // If _token exists in URL, use it and save to localStorage
     if (urlToken) {
       token = urlToken;
       localStorage.setItem("token", urlToken);
-      
+      localStorage.setItem("source", "telegram")
+      window.location.href = '/'
+
       // Clean up URL by removing _token parameter
-      urlParams.delete('_token');
-      const newUrl = window.location.pathname + (urlParams.toString() ? `?${urlParams.toString()}` : '') + window.location.hash;
-      window.history.replaceState({}, '', newUrl);
+      // urlParams.delete('_token');
+      // const newUrl = window.location.pathname + (urlParams.toString() ? `?${urlParams.toString()}` : '') + window.location.hash;
+      // window.history.replaceState({}, '', newUrl);
     }
-    
+
     if (!token) return;
 
     getWithoutPagination<{ success: User }>(
@@ -64,7 +66,7 @@ export default function UserInitializer() {
   const loadCategories = () => {
     const baseUrl = `${process.env.NEXT_PUBLIC_API_URL}/categories?include=file&sort=sort&root=1&_f=json`;
     const url = selectedShop?.id ? `${baseUrl}&shop_id=${selectedShop.id}` : baseUrl;
-    
+
     axios
       .get(url)
       .then(({ data }) => {
