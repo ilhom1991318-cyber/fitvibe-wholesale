@@ -20,33 +20,78 @@ const DownloadApp = () => {
     }, []);
 
     const handleAppAction = () => {
-        // First try to open the app
-        const appUrl = 'fitvibe://';
-        const iframe = document.createElement('iframe');
-        iframe.style.display = 'none';
-        iframe.src = appUrl;
+        if (deviceType === 'ios') {
+            // For iOS, use a more reliable approach
+            const appUrl = 'fitvibe://';
+            const fallbackUrl = 'https://apps.apple.com/us/app/fitvibe-app/id6751524415';
+            
+            // Try to open the app directly
+            const startTime = Date.now();
+            
+            // Create a temporary link and click it
+            const link = document.createElement('a');
+            link.href = appUrl;
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Check if the app opened by monitoring page visibility
+            const checkAppOpened = () => {
+                const timeElapsed = Date.now() - startTime;
+                
+                // If enough time has passed and we're still visible, app probably didn't open
+                if (timeElapsed > 1000 && !document.hidden) {
+                    window.location.href = fallbackUrl;
+                }
+            };
+            
+            // Listen for page visibility changes
+            const handleVisibilityChange = () => {
+                if (document.hidden) {
+                    // Page became hidden, app likely opened
+                    document.removeEventListener('visibilitychange', handleVisibilityChange);
+                } else {
+                    // Page became visible again, check if we should redirect
+                    setTimeout(checkAppOpened, 500);
+                }
+            };
+            
+            document.addEventListener('visibilitychange', handleVisibilityChange);
+            
+            // Fallback timeout
+            setTimeout(() => {
+                document.removeEventListener('visibilitychange', handleVisibilityChange);
+                if (!document.hidden) {
+                    window.location.href = fallbackUrl;
+                }
+            }, 2000);
+            
+        } else if (deviceType === 'android') {
+            // For Android, use the iframe method (works better on Android)
+            const appUrl = 'fitvibe://';
+            const iframe = document.createElement('iframe');
+            iframe.style.display = 'none';
+            iframe.src = appUrl;
 
-        document.body.appendChild(iframe);
+            document.body.appendChild(iframe);
 
-        // Set timeout to detect if app opened
-        const timeout = setTimeout(() => {
-            document.body.removeChild(iframe);
-            // App is not installed, redirect to store
-            if (deviceType === 'ios') {
-                window.open('https://apps.apple.com/us/app/fitvibe-app/id6751524415', '_blank');
-            } else if (deviceType === 'android') {
+            // Set timeout to detect if app opened
+            const timeout = setTimeout(() => {
+                document.body.removeChild(iframe);
+                // App is not installed, redirect to store
                 window.open('https://play.google.com/store/apps/details?id=com.fitvibe', '_blank');
-            }
-        }, 2000);
+            }, 2000);
 
-        // If app is installed, it will open and this won't execute
-        const handleBlur = () => {
-            clearTimeout(timeout);
-            document.body.removeChild(iframe);
-            window.removeEventListener('blur', handleBlur);
-        };
+            // If app is installed, it will open and this won't execute
+            const handleBlur = () => {
+                clearTimeout(timeout);
+                document.body.removeChild(iframe);
+                window.removeEventListener('blur', handleBlur);
+            };
 
-        window.addEventListener('blur', handleBlur);
+            window.addEventListener('blur', handleBlur);
+        }
     };
 
     return (
