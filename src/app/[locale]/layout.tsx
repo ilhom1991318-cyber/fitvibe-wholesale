@@ -21,6 +21,7 @@ import { ToastContainer } from "react-toastify";
 import "../globals.css";
 import "react-toastify/dist/ReactToastify.css";
 import { CartDrawer } from "@/components/CartDrawer";
+import ChatWidget from "@/components/ChatWidget";
 
 const gilroy = localFont({
   src: [
@@ -129,6 +130,7 @@ export default async function RootLayout({
                   <Footer />
                 </div>
                 <CartDrawer />
+                <ChatWidget />
               </CategoriesProvider>
             </SystemProvider>
           </UserProvider>
