@@ -166,7 +166,13 @@ const ChatWidget = () => {
         }}
         aria-label="AI Chat"
       >
-        <MessageSquare className="w-6 h-6 text-white" />
+        <Image 
+          src="/ai-technology.svg" 
+          alt="AI Chat" 
+          width={34} 
+          height={34} 
+          className="w-7 h-7"
+        />
         <div className="absolute bg-blue-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-semibold" style={{ right: '-5px', top: '-5px' }}>
           AI
         </div>
