@@ -11,6 +11,7 @@ interface Message {
   isUser: boolean;
   timestamp: Date;
   image?: string;
+  responseId?: string;
 }
 
 const ChatWidget = () => {
@@ -100,13 +101,15 @@ const ChatWidget = () => {
         },
         body: JSON.stringify({
           model: 'gpt-5-mini',
+          previous_response_id: messages[messages.length - 1].responseId || null,
           input: (() => {
             // Oxirgi 5 ta xabarni olish (yangi xabar bilan birga)
-            const recentMessages = messages.slice(-5);
-            const conversationHistory = recentMessages.map(msg => ({
-              role: msg.isUser ? "user" : "assistant",
-              content: msg.text
-            }));
+            // const recentMessages = messages.slice(-5);
+            const conversationHistory = []
+            // const conversationHistory = recentMessages.map(msg => ({
+            //   role: msg.isUser ? "user" : "assistant",
+            //   content: msg.text as string | Array<{type: string, text?: string, image_url?: string}>
+            // }));
 
             const mainPromt = [
               {
@@ -118,7 +121,20 @@ const ChatWidget = () => {
                 - Faqat vitaminlar, biologik faol qo‘shimchalar va sog‘lom oziq-ovqat haqida javob ber.
                 - Boshqa mavzular bo‘yicha javob berma, muloyimlik bilan rad et.
                 - Javoblaring professional va tushunarli bo‘lsin, mutaxassis sifatida gapir.
-                - Foydali maslahatlar va tavsiyalar qo‘sh.`
+                - Foydali maslahatlar va tavsiyalar qo‘sh.
+                
+                Sen foydalanuvchilarga sog‘liq, vitaminlar, qo‘shimchalar va umumiy foydali maslahatlar bo‘yicha javob beradigan aqlli yordamchisan. 
+                Har safar javoblaring quyidagicha bo‘lishi shart:
+                - Markdown formatida yoz.
+                - Har bir bo‘limga emoji va sarlavha qo‘y.
+                - Javobni bloklarga bo‘lib, tartibli va tushunarli qilib yoz.
+                - Har bo‘limda 2–4 punkt bo‘lsin.
+                - Oxirida umumiy tavsiya yoki xulosa qo‘sh.
+                - Iloji boricha do‘stona va oddiy tilda gapir.
+                - Agar foydalanuvchi mavzudan tashqari narsa so‘rasa, muloyimlik bilan “Men faqat sog‘liq va foydali mahsulotlar bo‘yicha javob bera olaman” deb javob qaytar.
+
+                Javobni har doim html taglar orqali qaytarish kerak.
+`
               },
             ]
             
@@ -156,7 +172,8 @@ const ChatWidget = () => {
           id: (Date.now() + 1).toString(),
           text: data.output?.[1]?.content?.[0]?.text || data.reply || data.message || data.response || 'Извините, произошла ошибка при обработке вашего сообщения.',
           isUser: false,
-          timestamp: new Date()
+          timestamp: new Date(),
+          responseId: data.id
         };
         setMessages(prev => [...prev, botResponse]);
       } else {
