@@ -166,11 +166,11 @@ const ChatWidget = () => {
         }}
         aria-label="AI Chat"
       >
-        <Image 
-          src="/ai-technology.svg" 
-          alt="AI Chat" 
-          width={34} 
-          height={34} 
+        <Image
+          src="/ai-technology.svg"
+          alt="AI Chat"
+          width={34}
+          height={34}
           className="w-7 h-7"
         />
         <div className="absolute bg-blue-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-semibold" style={{ right: '-5px', top: '-5px' }}>
@@ -227,14 +227,14 @@ const ChatWidget = () => {
                   >
                     {msg.image && (
                       <div className="mb-2">
-                        <img 
-                          src={msg.image} 
-                          alt="Sent image" 
+                        <img
+                          src={msg.image}
+                          alt="Sent image"
                           className="max-w-full h-auto rounded-lg"
                         />
                       </div>
                     )}
-                    {msg.text && <p className="text-sm leading-relaxed">{msg.text}</p>}
+                    {msg.text && <p className="text-sm leading-relaxed chat-message" dangerouslySetInnerHTML={{__html: msg.text}}></p>}
                     <p className={`text-xs mt-1 ${
                       msg.isUser ? 'text-white/70' : 'text-gray-500'
                     }`}>
@@ -278,9 +278,9 @@ const ChatWidget = () => {
             <div className="p-4 bg-white border-t">
               {selectedImage && (
                 <div className="mb-3 relative">
-                  <img 
-                    src={selectedImage} 
-                    alt="Selected" 
+                  <img
+                    src={selectedImage}
+                    alt="Selected"
                     className="max-w-[200px] h-auto rounded-lg"
                   />
                   <button
