@@ -91,14 +91,62 @@ const ChatWidget = () => {
     setIsTyping(true);
 
     try {
-      // API ga so'rov yuborish
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/ai/chat/ask`, {
+      // OpenAI API ga so'rov yuborish
+      const response = await fetch('https://api.openai.com/v1/responses', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Authorization': 'Bearer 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'
         },
         body: JSON.stringify({
-          message: userMessage
+          model: 'gpt-5-mini',
+          input: (() => {
+            // Oxirgi 5 ta xabarni olish (yangi xabar bilan birga)
+            const recentMessages = messages.slice(-5);
+            const conversationHistory = recentMessages.map(msg => ({
+              role: msg.isUser ? "user" : "assistant",
+              content: msg.text
+            }));
+
+            const mainPromt = [
+              {
+                role: "system",
+                content: `Sen Fitvibe.uz internet do‘konining rasmiy virtual yordamchisisan.
+                Fitvibe | это витамины, добавки и натуральные полезные продукты.
+                
+                Qoidalar:
+                - Faqat vitaminlar, biologik faol qo‘shimchalar va sog‘lom oziq-ovqat haqida javob ber.
+                - Boshqa mavzular bo‘yicha javob berma, muloyimlik bilan rad et.
+                - Javoblaring professional va tushunarli bo‘lsin, mutaxassis sifatida gapir.
+                - Foydali maslahatlar va tavsiyalar qo‘sh.`
+              },
+            ]
+            
+            // Yangi xabarni qo'shish
+            if (selectedImage) {
+              // Rasm bilan xabar
+              conversationHistory.push({
+                role: "user",
+                content: [
+                  { type: "input_text", text: userMessage || "Bu rasmda nima ko'rsatilganini tushuntiring." },
+                  { type: "input_image", image_url: selectedImage }
+                ]
+              });
+            } else {
+              // Oddiy matn xabari
+              conversationHistory.push({
+                role: "user",
+                content: `${userMessage}`
+              });
+            }
+
+            conversationHistory.push({
+              role: "user",
+              content: `Javobni html taglar orqali qaytarish kerak`
+            });
+            
+            return [...mainPromt, ...conversationHistory];
+          })()
         })
       });
 
@@ -106,7 +154,7 @@ const ChatWidget = () => {
         const data = await response.json();
         const botResponse: Message = {
           id: (Date.now() + 1).toString(),
-          text: data.reply || data.message || data.response || 'Извините, произошла ошибка при обработке вашего сообщения.',
+          text: data.output?.[1]?.content?.[0]?.text || data.reply || data.message || data.response || 'Извините, произошла ошибка при обработке вашего сообщения.',
           isUser: false,
           timestamp: new Date()
         };

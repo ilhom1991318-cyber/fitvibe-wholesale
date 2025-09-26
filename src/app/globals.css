@@ -648,7 +648,11 @@
   list-style: disc;
   padding-left: 15px;
 }
-.chat-message h3{
+.chat-message h3, .chat-message h1, .chat-message h2{
   font-weight: bold;
-  margin-bottom: 16px;
+  margin: 8px 0;
+}
+
+.chat-message p{
+  margin: 10px 0;
 }
