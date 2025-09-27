@@ -242,7 +242,7 @@ const ChatWidget = () => {
                               </div>
                           )}
                           {msg.text && <p className="text-sm leading-relaxed chat-message" dangerouslySetInnerHTML={{__html: msg.text}}></p>}
-                          
+
                           {/* Recommended Products */}
                           {msg.recommended_products && msg.recommended_products.length > 0 && (
                               <div className="mt-3">
@@ -265,14 +265,14 @@ const ChatWidget = () => {
                                           onClick={() => setIsOpen(false)}
                                           className="inline-block bg-gray-100 hover:bg-gray-200 text-gray-600 text-xs px-2 py-1 rounded-full transition-colors duration-200 hover:shadow-sm"
                                       >
-                                          + ({msg.recommended_products.length - 5}) товар
-                                      </Link>
+                                          Посмотреть + {msg.recommended_products.length - 8} рекомендуемых товаров
+                                        </Link>
                                       </div>
                                   )}
                                 </div>
                               </div>
                           )}
-                          
+
                           <p className={`text-xs mt-1 ${
                               msg.isUser ? 'text-white/70' : 'text-gray-500'
                           }`}>

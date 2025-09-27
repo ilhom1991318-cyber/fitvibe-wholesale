@@ -49,6 +49,7 @@ const ProductsMobile = () => {
     const brandIds = searchParams.get("filter[brand_ids]");
     const price = searchParams.get("filter[price]");
     const sort = searchParams.get("sort");
+    const ids = searchParams.get("ids");
     const categorySlug = params.slug;
 
     useEffect(() => {
@@ -82,7 +83,8 @@ const ProductsMobile = () => {
                 max_price: price ? price.split(",")[1] : undefined,
                 category: categorySlug,
                 search: search,
-                shop_id: get(selectedShop, 'id')
+                shop_id: get(selectedShop, 'id'),
+                _ids: ids
             },
             include: "file,brand,promotionGroup,categories,translate",
             limit: 32,
@@ -114,7 +116,8 @@ const ProductsMobile = () => {
                     max_price: price ? price.split(",")[1] : undefined,
                     category: categorySlug,
                     search: search,
-                    shop_id: get(selectedShop, 'id')
+                    shop_id: get(selectedShop, 'id'),
+                    _ids: ids
                 },
                 include: "file,brand,promotionGroup,categories,translate",
                 limit: 32,
