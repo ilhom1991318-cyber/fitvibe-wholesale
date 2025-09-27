@@ -149,6 +149,20 @@ const ChatWidget = () => {
     });
   };
 
+  // Filter recommended products by unique categories
+  const getUniqueProductsByCategory = (products: RecommendedProduct[]) => {
+    const seenCategories = new Set<number>();
+    return products.filter(product => {
+      // Try both possible structures: direct categories or nested product.categories
+      const categoryId = product.categories?.[0]?.id || product.product?.categories?.[0]?.id;
+      if (categoryId && !seenCategories.has(categoryId)) {
+        seenCategories.add(categoryId);
+        return true;
+      }
+      return false;
+    });
+  };
+
   return (
       <>
         <style jsx>{`
@@ -244,11 +258,22 @@ const ChatWidget = () => {
                           {msg.text && <p className="text-sm leading-relaxed chat-message" dangerouslySetInnerHTML={{__html: msg.text}}></p>}
 
                           {/* Recommended Products */}
-                          {msg.recommended_products && msg.recommended_products.length > 0 && (
+                          {msg.recommended_products && msg.recommended_products.length > 0 && (() => {
+                            // Debug: log the structure
+                            console.log('Recommended products structure:', msg.recommended_products[0]);
+                            
+                            const uniqueProducts = getUniqueProductsByCategory(msg.recommended_products);
+                            console.log('Unique products after filtering:', uniqueProducts.length);
+                            
+                            // If no unique products found, show all products
+                            const displayProducts = uniqueProducts.length > 0 ? uniqueProducts.slice(0, 8) : msg.recommended_products.slice(0, 8);
+                            const remainingCount = msg.recommended_products.length - displayProducts.length;
+                            
+                            return (
                               <div className="mt-3">
                                 <p className="text-xs font-medium text-gray-600 mb-2">Рекомендуемые товары:</p>
                                 <div className="flex flex-wrap gap-1">
-                                  {msg.recommended_products.slice(0, 8).map((recProduct, index) => (
+                                  {displayProducts.map((recProduct, index) => (
                                       <Link
                                           key={recProduct.id || index}
                                           href={`/products/detail/${recProduct.slug}`}
@@ -258,20 +283,21 @@ const ChatWidget = () => {
                                           {recProduct.translate?.name || recProduct.name}
                                       </Link>
                                   ))}
-                                  {msg.recommended_products.length > 5 && (
+                                  {remainingCount > 0 && (
                                       <div className='w-full'>
                                         <Link
                                           href={`/products?ids=${msg.recommended_products.map(p => p.id).join(',')}`}
                                           onClick={() => setIsOpen(false)}
                                           className="inline-block bg-gray-100 hover:bg-gray-200 text-gray-600 text-xs px-2 py-1 rounded-full transition-colors duration-200 hover:shadow-sm"
                                       >
-                                          Посмотреть + {msg.recommended_products.length - 8} рекомендуемых товаров
+                                          Посмотреть + {remainingCount} рекомендуемых товаров
                                         </Link>
                                       </div>
                                   )}
                                 </div>
                               </div>
-                          )}
+                            );
+                          })()}
 
                           <p className={`text-xs mt-1 ${
                               msg.isUser ? 'text-white/70' : 'text-gray-500'

@@ -41,6 +41,19 @@ export interface RecommendedProduct {
   translate?: {
     name: string;
   };
+  categories?: Array<{
+    id: number;
+    name_ru: string;
+    name_en: string;
+    name_uz: string;
+    slug: string;
+    parent_id: number;
+    parent?: {
+      id: number;
+      name_ru: string;
+      name_uz: string;
+    };
+  }>;
   product: Product;
 }
 
