@@ -179,7 +179,7 @@ const ProductCard = ({
             "max-[768px]:text-[12px] max-md:leading-[1.5]"
           )}
         >
-          <div>{get(item, "translate.name")}</div>
+          <div>{get(item, "translate.name") || item.name}</div>
         </h3>
         <div className="flex items-center justify-between min-h-[42px] max-md:min-h-[30px]">
           <div className="flex flex-col">

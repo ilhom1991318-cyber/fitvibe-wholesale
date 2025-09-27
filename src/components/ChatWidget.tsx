@@ -4,6 +4,8 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { MessageCircle, X, Send, Phone, Mail, Clock, User, Bot, MessageSquare, Image as ImageIcon, Paperclip } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { RecommendedProduct } from '@/types/products';
 
 interface Message {
   id: string;
@@ -12,6 +14,7 @@ interface Message {
   timestamp: Date;
   image?: string;
   responseId?: string;
+  recommended_products?: RecommendedProduct[];
 }
 
 const ChatWidget = () => {
@@ -93,76 +96,14 @@ const ChatWidget = () => {
 
     try {
       // OpenAI API ga so'rov yuborish
-      const response = await fetch('https://api.openai.com/v1/responses', {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/ai/chat/ask`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': 'Bearer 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'
         },
         body: JSON.stringify({
-          model: 'gpt-5-mini',
+          message: userMessage,
           previous_response_id: messages[messages.length - 1].responseId || null,
-          input: (() => {
-            // Oxirgi 5 ta xabarni olish (yangi xabar bilan birga)
-            // const recentMessages = messages.slice(-5);
-            const conversationHistory = []
-            // const conversationHistory = recentMessages.map(msg => ({
-            //   role: msg.isUser ? "user" : "assistant",
-            //   content: msg.text as string | Array<{type: string, text?: string, image_url?: string}>
-            // }));
-
-            const mainPromt = [
-              {
-                role: "system",
-                content: `Sen Fitvibe.uz internet do‘konining rasmiy virtual yordamchisisan.
-                Fitvibe | это витамины, добавки и натуральные полезные продукты.
-                
-                Qoidalar:
-                - Faqat vitaminlar, biologik faol qo‘shimchalar va sog‘lom oziq-ovqat haqida javob ber.
-                - Boshqa mavzular bo‘yicha javob berma, muloyimlik bilan rad et.
-                - Javoblaring professional va tushunarli bo‘lsin, mutaxassis sifatida gapir.
-                - Foydali maslahatlar va tavsiyalar qo‘sh.
-                
-                Sen foydalanuvchilarga sog‘liq, vitaminlar, qo‘shimchalar va umumiy foydali maslahatlar bo‘yicha javob beradigan aqlli yordamchisan. 
-                Har safar javoblaring quyidagicha bo‘lishi shart:
-                - Markdown formatida yoz.
-                - Har bir bo‘limga emoji va sarlavha qo‘y.
-                - Javobni bloklarga bo‘lib, tartibli va tushunarli qilib yoz.
-                - Har bo‘limda 2–4 punkt bo‘lsin.
-                - Oxirida umumiy tavsiya yoki xulosa qo‘sh.
-                - Iloji boricha do‘stona va oddiy tilda gapir.
-                - Agar foydalanuvchi mavzudan tashqari narsa so‘rasa, muloyimlik bilan “Men faqat sog‘liq va foydali mahsulotlar bo‘yicha javob bera olaman” deb javob qaytar.
-
-                Javobni har doim html taglar orqali qaytarish kerak.
-`
-              },
-            ]
-            
-            // Yangi xabarni qo'shish
-            if (selectedImage) {
-              // Rasm bilan xabar
-              conversationHistory.push({
-                role: "user",
-                content: [
-                  { type: "input_text", text: userMessage || "Bu rasmda nima ko'rsatilganini tushuntiring." },
-                  { type: "input_image", image_url: selectedImage }
-                ]
-              });
-            } else {
-              // Oddiy matn xabari
-              conversationHistory.push({
-                role: "user",
-                content: `${userMessage}`
-              });
-            }
-
-            conversationHistory.push({
-              role: "user",
-              content: `Javobni html taglar orqali qaytarish kerak`
-            });
-            
-            return [...mainPromt, ...conversationHistory];
-          })()
         })
       });
 
@@ -170,10 +111,11 @@ const ChatWidget = () => {
         const data = await response.json();
         const botResponse: Message = {
           id: (Date.now() + 1).toString(),
-          text: data.output?.[1]?.content?.[0]?.text || data.reply || data.message || data.response || 'Извините, произошла ошибка при обработке вашего сообщения.',
+          text: data.reply || 'Извините, произошла ошибка при обработке вашего сообщения.',
           isUser: false,
           timestamp: new Date(),
-          responseId: data.id
+          responseId: data.id,
+          recommended_products: data.recommended_products
         };
         setMessages(prev => [...prev, botResponse]);
       } else {
@@ -208,192 +150,223 @@ const ChatWidget = () => {
   };
 
   return (
-    <>
-      <style jsx>{`
-        @keyframes shadow-pulse {
-          0% {
-            box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.7);
+      <>
+        <style jsx>{`
+          @keyframes shadow-pulse {
+            0% {
+              box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.7);
+            }
+            70% {
+              box-shadow: 0 0 0 10px rgba(255, 77, 109, 0);
+            }
+            100% {
+              box-shadow: 0 0 0 0 rgba(255, 77, 109, 0);
+            }
           }
-          70% {
-            box-shadow: 0 0 0 10px rgba(255, 77, 109, 0);
-          }
-          100% {
-            box-shadow: 0 0 0 0 rgba(255, 77, 109, 0);
-          }
-        }
-      `}</style>
-      {/* Fixed Chat Button */}
-      <button
-        onClick={() => setIsOpen(true)}
-        className="fixed bottom-20 right-6 z-50 bg-[#ff4d6d] hover:bg-[#ff4d6d]/90 text-white w-[60px] h-[60px] rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 group cursor-pointer animate-pulse flex items-center justify-center"
-        style={{
-          animation: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite, shadow-pulse 2s ease-in-out infinite'
-        }}
-        aria-label="AI Chat"
-      >
-        <Image
-          src="/ai-technology.svg"
-          alt="AI Chat"
-          width={34}
-          height={34}
-          className="w-7 h-7"
-        />
-        <div className="absolute bg-blue-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-semibold" style={{ right: '-5px', top: '-5px' }}>
-          AI
-        </div>
-      </button>
-
-      {/* Chat Modal */}
-      {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-end justify-end p-0 sm:p-4 sm:p-6">
-          {/* Backdrop */}
-          <div
-            className="absolute inset-0 bg-black/20 backdrop-blur-sm"
-            onClick={() => setIsOpen(false)}
+        `}</style>
+        {/* Fixed Chat Button */}
+        <button
+            onClick={() => setIsOpen(true)}
+            className="fixed bottom-20 right-6 z-50 bg-[#ff4d6d] hover:bg-[#ff4d6d]/90 text-white w-[60px] h-[60px] rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 group cursor-pointer animate-pulse flex items-center justify-center"
+            style={{
+              animation: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite, shadow-pulse 2s ease-in-out infinite'
+            }}
+            aria-label="AI Chat"
+        >
+          <Image
+              src="/ai-technology.svg"
+              alt="AI Chat"
+              width={34}
+              height={34}
+              className="w-7 h-7"
           />
+          <div className="absolute bg-blue-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-semibold" style={{ right: '-5px', top: '-5px' }}>
+            AI
+          </div>
+        </button>
 
-          {/* Chat Window */}
-          <div className="relative bg-white rounded-none sm:rounded-2xl shadow-2xl w-full max-w-md h-screen sm:h-[600px] flex flex-col animate-in slide-in-from-bottom-4 duration-300">
-            {/* Header */}
-            <div className="bg-gradient-to-r from-primary to-primary/90 text-white p-4 rounded-t-none sm:rounded-t-2xl flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
-                  <MessageSquare className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-sm">AI Assistant</h3>
-                  <p className="text-xs text-white/80 flex items-center">
-                    <div className="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
-                    Онлайн
-                  </p>
-                </div>
-              </div>
-              <button
-                onClick={() => setIsOpen(false)}
-                className="text-white/80 hover:text-white transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+        {/* Chat Modal */}
+        {isOpen && (
+            <div className="fixed inset-0 z-50 flex items-end justify-end p-0 sm:p-4 sm:p-6">
+              {/* Backdrop */}
+              <div
+                  className="absolute inset-0 bg-black/20 backdrop-blur-sm"
+                  onClick={() => setIsOpen(false)}
+              />
 
-            {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50/50">
-              {messages.map((msg) => (
-                <div
-                  key={msg.id}
-                  className={`flex ${msg.isUser ? 'justify-end' : 'justify-start'}`}
-                >
-                  <div
-                    className={`max-w-[80%] rounded-2xl px-4 py-3 ${
-                      msg.isUser
-                        ? 'bg-gradient-to-r from-primary to-primary/90 text-white'
-                        : 'bg-white text-gray-800 shadow-sm border'
-                    }`}
-                  >
-                    {msg.image && (
-                      <div className="mb-2">
-                        <img
-                          src={msg.image}
-                          alt="Sent image"
-                          className="max-w-full h-auto rounded-lg"
-                        />
-                      </div>
-                    )}
-                    {msg.text && <p className="text-sm leading-relaxed chat-message" dangerouslySetInnerHTML={{__html: msg.text}}></p>}
-                    <p className={`text-xs mt-1 ${
-                      msg.isUser ? 'text-white/70' : 'text-gray-500'
-                    }`}>
-                      {formatTime(msg.timestamp)}
-                    </p>
-                  </div>
-                </div>
-              ))}
-
-              {/* Typing Indicator */}
-              {isTyping && (
-                <div className="flex justify-start">
-                  <div className="bg-white text-gray-800 shadow-sm border rounded-2xl px-4 py-3">
-                    <div className="flex space-x-1">
-                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
-                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+              {/* Chat Window */}
+              <div className="relative bg-white rounded-none sm:rounded-2xl shadow-2xl w-full max-w-md h-screen sm:h-[600px] flex flex-col animate-in slide-in-from-bottom-4 duration-300">
+                {/* Header */}
+                <div className="bg-gradient-to-r from-primary to-primary/90 text-white p-4 rounded-t-none sm:rounded-t-2xl flex items-center justify-between">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                      <MessageSquare className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-sm">AI Assistant</h3>
+                      <p className="text-xs text-white/80 flex items-center">
+                        <div className="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
+                        Онлайн
+                      </p>
                     </div>
                   </div>
-                </div>
-              )}
-
-              <div ref={messagesEndRef} />
-            </div>
-
-            {/* Quick Actions */}
-            <div className="px-4 py-2 bg-white border-t">
-              <div className="flex space-x-2">
-                <button className="flex items-center space-x-2 text-xs text-gray-600 hover:text-primary transition-colors bg-gray-100 hover:bg-gray-200 px-3 py-2 rounded-full">
-                  <Phone className="w-3 h-3" />
-                  <span>Звонок</span>
-                </button>
-                <button className="flex items-center space-x-2 text-xs text-gray-600 hover:text-primary transition-colors bg-gray-100 hover:bg-gray-200 px-3 py-2 rounded-full">
-                  <Mail className="w-3 h-3" />
-                  <span>Email</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Message Input */}
-            <div className="p-4 bg-white border-t">
-              {selectedImage && (
-                <div className="mb-3 relative">
-                  <img
-                    src={selectedImage}
-                    alt="Selected"
-                    className="max-w-[200px] h-auto rounded-lg"
-                  />
                   <button
-                    onClick={() => setSelectedImage(null)}
-                    className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs hover:bg-red-600"
+                      onClick={() => setIsOpen(false)}
+                      className="text-white/80 hover:text-white transition-colors"
                   >
-                    ×
+                    <X className="w-5 h-5" />
                   </button>
                 </div>
-              )}
-              <div className="flex items-center space-x-2">
-                <input
-                  type="file"
-                  ref={fileInputRef}
-                  onChange={handleImageSelect}
-                  accept="image/*"
-                  className="hidden"
-                />
-                <button
-                  onClick={() => fileInputRef.current?.click()}
-                  className="p-2 text-gray-500 hover:text-primary transition-colors"
-                >
-                  <Paperclip className="w-5 h-5" />
-                </button>
-                <div className="flex-1">
-                  <textarea
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    onKeyPress={handleKeyPress}
-                    placeholder="Введите сообщение..."
-                    className="w-full resize-none border border-gray-200 rounded-2xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors block"
-                    rows={1}
-                    style={{ minHeight: '48px', maxHeight: '120px' }}
-                  />
+
+                {/* Messages */}
+                <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50/50">
+                  {messages.map((msg) => (
+                      <div
+                          key={msg.id}
+                          className={`flex ${msg.isUser ? 'justify-end' : 'justify-start'}`}
+                      >
+                        <div
+                            className={`max-w-[80%] rounded-2xl px-4 py-3 ${
+                                msg.isUser
+                                    ? 'bg-gradient-to-r from-primary to-primary/90 text-white'
+                                    : 'bg-white text-gray-800 shadow-sm border'
+                            }`}
+                        >
+                          {msg.image && (
+                              <div className="mb-2">
+                                <img
+                                    src={msg.image}
+                                    alt="Sent image"
+                                    className="max-w-full h-auto rounded-lg"
+                                />
+                              </div>
+                          )}
+                          {msg.text && <p className="text-sm leading-relaxed chat-message" dangerouslySetInnerHTML={{__html: msg.text}}></p>}
+                          
+                          {/* Recommended Products */}
+                          {msg.recommended_products && msg.recommended_products.length > 0 && (
+                              <div className="mt-3">
+                                <p className="text-xs font-medium text-gray-600 mb-2">Рекомендуемые товары:</p>
+                                <div className="flex flex-wrap gap-1">
+                                  {msg.recommended_products.slice(0, 8).map((recProduct, index) => (
+                                      <Link
+                                          key={recProduct.id || index}
+                                          href={`/products/detail/${recProduct.slug}`}
+                                          onClick={() => setIsOpen(false)}
+                                          className="inline-block bg-blue-100 hover:bg-blue-200 text-blue-800 text-xs px-2 py-1 rounded-full transition-colors duration-200 hover:shadow-sm"
+                                      >
+                                          {recProduct.translate?.name || recProduct.name}
+                                      </Link>
+                                  ))}
+                                  {msg.recommended_products.length > 5 && (
+                                      <div className='w-full'>
+                                        <Link
+                                          href={`/products?ids=${msg.recommended_products.map(p => p.id).join(',')}`}
+                                          onClick={() => setIsOpen(false)}
+                                          className="inline-block bg-gray-100 hover:bg-gray-200 text-gray-600 text-xs px-2 py-1 rounded-full transition-colors duration-200 hover:shadow-sm"
+                                      >
+                                          + ({msg.recommended_products.length - 5}) товар
+                                      </Link>
+                                      </div>
+                                  )}
+                                </div>
+                              </div>
+                          )}
+                          
+                          <p className={`text-xs mt-1 ${
+                              msg.isUser ? 'text-white/70' : 'text-gray-500'
+                          }`}>
+                            {formatTime(msg.timestamp)}
+                          </p>
+                        </div>
+                      </div>
+                  ))}
+
+                  {/* Typing Indicator */}
+                  {isTyping && (
+                      <div className="flex justify-start">
+                        <div className="bg-white text-gray-800 shadow-sm border rounded-2xl px-4 py-3">
+                          <div className="flex space-x-1">
+                            <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                            <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+                            <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                          </div>
+                        </div>
+                      </div>
+                  )}
+
+                  <div ref={messagesEndRef} />
                 </div>
-                <button
-                  onClick={handleSendMessage}
-                  disabled={!message.trim() && !selectedImage}
-                  className="bg-gradient-to-r from-primary to-primary/90 text-white p-3 rounded-full hover:from-primary/90 hover:to-primary disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 hover:scale-105"
-                >
-                  <Send className="w-4 h-4" />
-                </button>
+
+                {/* Quick Actions */}
+                <div className="px-4 py-2 bg-white border-t">
+                  <div className="flex space-x-2">
+                    <button className="flex items-center space-x-2 text-xs text-gray-600 hover:text-primary transition-colors bg-gray-100 hover:bg-gray-200 px-3 py-2 rounded-full">
+                      <Phone className="w-3 h-3" />
+                      <span>Звонок</span>
+                    </button>
+                    <button className="flex items-center space-x-2 text-xs text-gray-600 hover:text-primary transition-colors bg-gray-100 hover:bg-gray-200 px-3 py-2 rounded-full">
+                      <Mail className="w-3 h-3" />
+                      <span>Email</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Message Input */}
+                <div className="p-4 bg-white border-t">
+                  {selectedImage && (
+                      <div className="mb-3 relative">
+                        <img
+                            src={selectedImage}
+                            alt="Selected"
+                            className="max-w-[200px] h-auto rounded-lg"
+                        />
+                        <button
+                            onClick={() => setSelectedImage(null)}
+                            className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs hover:bg-red-600"
+                        >
+                          ×
+                        </button>
+                      </div>
+                  )}
+                  <div className="flex items-center space-x-2">
+                    <input
+                        type="file"
+                        ref={fileInputRef}
+                        onChange={handleImageSelect}
+                        accept="image/*"
+                        className="hidden"
+                    />
+                    <button
+                        onClick={() => fileInputRef.current?.click()}
+                        className="p-2 text-gray-500 hover:text-primary transition-colors"
+                    >
+                      <Paperclip className="w-5 h-5" />
+                    </button>
+                    <div className="flex-1">
+                  <textarea
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      onKeyPress={handleKeyPress}
+                      placeholder="Введите сообщение..."
+                      className="w-full resize-none border border-gray-200 rounded-2xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors block"
+                      rows={1}
+                      style={{ minHeight: '48px', maxHeight: '120px' }}
+                  />
+                    </div>
+                    <button
+                        onClick={handleSendMessage}
+                        disabled={!message.trim() && !selectedImage}
+                        className="bg-gradient-to-r from-primary to-primary/90 text-white p-3 rounded-full hover:from-primary/90 hover:to-primary disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 hover:scale-105"
+                    >
+                      <Send className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
-    </>
+        )}
+      </>
   );
 };
 

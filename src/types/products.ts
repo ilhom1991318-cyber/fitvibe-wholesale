@@ -36,6 +36,11 @@ export interface RecommendedProduct {
   sort: unknown;
   created_at: unknown;
   updated_at: unknown;
+  name: string;
+  slug: string;
+  translate?: {
+    name: string;
+  };
   product: Product;
 }
 
