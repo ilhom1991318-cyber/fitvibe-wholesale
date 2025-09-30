@@ -6,6 +6,8 @@ import { MessageCircle, X, Send, Phone, Mail, Clock, User, Bot, MessageSquare, I
 import Image from 'next/image';
 import Link from 'next/link';
 import { RecommendedProduct } from '@/types/products';
+import {get} from "lodash";
+import {useSystem} from "@/context/system-context";
 
 interface Message {
   id: string;
@@ -18,6 +20,8 @@ interface Message {
 }
 
 const ChatWidget = () => {
+  const { system } = useSystem();
+  const selectedShop = get(system, 'selectedShop')
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState('');
   const [messages, setMessages] = useState<Message[]>(() => {
@@ -179,25 +183,27 @@ const ChatWidget = () => {
           }
         `}</style>
         {/* Fixed Chat Button */}
-        <button
-            onClick={() => setIsOpen(true)}
-            className="fixed bottom-20 right-6 z-50 bg-[#ff4d6d] hover:bg-[#ff4d6d]/90 text-white w-[60px] h-[60px] rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 group cursor-pointer animate-pulse flex items-center justify-center"
-            style={{
-              animation: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite, shadow-pulse 2s ease-in-out infinite'
-            }}
-            aria-label="AI Chat"
-        >
-          <Image
-              src="/ai-technology.svg"
-              alt="AI Chat"
-              width={34}
-              height={34}
-              className="w-7 h-7"
-          />
-          <div className="absolute bg-blue-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-semibold" style={{ right: '-5px', top: '-5px' }}>
-            AI
-          </div>
-        </button>
+        {!selectedShop && (
+            <button
+                onClick={() => setIsOpen(true)}
+                className="fixed bottom-20 right-6 z-50 bg-[#ff4d6d] hover:bg-[#ff4d6d]/90 text-white w-[60px] h-[60px] rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 group cursor-pointer animate-pulse flex items-center justify-center"
+                style={{
+                  animation: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite, shadow-pulse 2s ease-in-out infinite'
+                }}
+                aria-label="AI Chat"
+            >
+              <Image
+                  src="/ai-technology.svg"
+                  alt="AI Chat"
+                  width={34}
+                  height={34}
+                  className="w-7 h-7"
+              />
+              <div className="absolute bg-blue-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-semibold" style={{ right: '-5px', top: '-5px' }}>
+                AI
+              </div>
+            </button>
+        )}
 
         {/* Chat Modal */}
         {isOpen && (
@@ -261,14 +267,14 @@ const ChatWidget = () => {
                           {msg.recommended_products && msg.recommended_products.length > 0 && (() => {
                             // Debug: log the structure
                             console.log('Recommended products structure:', msg.recommended_products[0]);
-                            
+
                             const uniqueProducts = getUniqueProductsByCategory(msg.recommended_products);
                             console.log('Unique products after filtering:', uniqueProducts.length);
-                            
+
                             // If no unique products found, show all products
                             const displayProducts = uniqueProducts.length > 0 ? uniqueProducts.slice(0, 8) : msg.recommended_products.slice(0, 8);
                             const remainingCount = msg.recommended_products.length - displayProducts.length;
-                            
+
                             return (
                               <div className="mt-3">
                                 <p className="text-xs font-medium text-gray-600 mb-2">Рекомендуемые товары:</p>
