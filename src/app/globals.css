@@ -657,6 +657,6 @@
   margin: 10px 0;
 }
 
-.pswp img{
+.pswp__img{
   object-fit: contain!important;
 }
