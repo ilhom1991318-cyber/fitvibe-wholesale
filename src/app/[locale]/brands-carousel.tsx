@@ -28,7 +28,7 @@ const BrandsCarousel = ({ shop_id }: { shop_id?: string | number }) => {
       .finally(() => setLoading(false));
   }, [shop_id]);
 
-  return (
+  return brends.length > 0 ? (
     <section className="max-[1100px]:hidden">
       <div className="container">
         <div>
@@ -79,7 +79,7 @@ const BrandsCarousel = ({ shop_id }: { shop_id?: string | number }) => {
         </div>
       </div>
     </section>
-  );
+  ) : <div></div>;
 };
 
 export default BrandsCarousel;

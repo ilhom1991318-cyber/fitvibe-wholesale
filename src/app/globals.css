@@ -656,3 +656,7 @@
 .chat-message p{
   margin: 10px 0;
 }
+
+.pswp img{
+  object-fit: contain!important;
+}

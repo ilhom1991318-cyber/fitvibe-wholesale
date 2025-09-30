@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 const LowPrices = ({ items }) => {
   const t = useTranslations("");
 
-  return (
+  return items.length > 0 ? (
     <section>
       <div className="pt-[55px] pb-[80px] max-[1100px]:py-5">
         <div className={cn("container !mb-[35px]", "max-[1100px]:!mb-[15px]")}>
@@ -80,7 +80,7 @@ const LowPrices = ({ items }) => {
         </div>
       </div>
     </section>
-  );
+  ) : <div></div>;
 };
 
 export default LowPrices;

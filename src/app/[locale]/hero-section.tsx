@@ -137,9 +137,7 @@ const HeroSection = ({ shop_id   }: { shop_id?: string | number }) => {
 
   if (!banners.length) {
     return (
-      <section className="h-[622px] flex items-center justify-center">
-        <span>{t("No banners found")}</span>
-      </section>
+      <div></div>
     );
   }
 

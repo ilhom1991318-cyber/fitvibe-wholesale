@@ -57,10 +57,18 @@ const ProductTop = (props: IProps) => {
           []
         )
       );
+    }else if(productData.files.length > 0){
+      setImages(
+          [...productData.files].reduce(
+              (prev, curr) => [...prev, curr.thumbnails.normal],
+              []
+          )
+      );
     }
   }, []);
   const isWaiting = system.waiting_products.some((item) => item.product_id === productData?.id);
 
+  console.log(productData)
   const loadVariations = () => {
     axios
       .get(
