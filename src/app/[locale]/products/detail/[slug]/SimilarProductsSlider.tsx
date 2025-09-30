@@ -40,7 +40,7 @@ const SimilarProductsSlider = ({productData}) => {
                 .finally(() => {});
         }
     }, [productData]);
-    return (
+    return items.length > 0 ? (
         <div className="mb-12.5 pt-5 border-t border-[#d8d8d8]">
             <h2 className="mb-5 text-[32px] font-bold leading-[100%] text-[#000000]">
                 Похожие товары
@@ -89,7 +89,7 @@ const SimilarProductsSlider = ({productData}) => {
                 </Swiper>
             </div>
         </div>
-    );
+    ) : <div></div>;
 };
 
 export default SimilarProductsSlider;

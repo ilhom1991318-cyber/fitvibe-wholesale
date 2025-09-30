@@ -68,7 +68,6 @@ const ProductTop = (props: IProps) => {
   }, []);
   const isWaiting = system.waiting_products.some((item) => item.product_id === productData?.id);
 
-  console.log(productData)
   const loadVariations = () => {
     axios
       .get(
@@ -210,6 +209,7 @@ const ProductTop = (props: IProps) => {
   const {price, salePrice, hasSale, percent} = helpers.calcProductPriceAndSalePrice({product: productData})
   const recommended = system.recommendedProducts.filter(r => r.id !== get(productData, 'id'));
 
+  console.log(selectedShop)
   return (
     <div className="max-md:hidden">
       <h1 className="text-sm font-semibold text-[#1a1a1a] leading-tight mb-2.5 min-[1000px]:hidden">
@@ -323,7 +323,7 @@ const ProductTop = (props: IProps) => {
           </div>
         </div>
 
-        <div className="max-[845px]:w-full">
+        <div className="w-full">
           {/* Product Details Section */}
           <div className="flex max-[1200px]:flex-col max-[845px]:flex-row items-start">
             <div className="product-single-top__center">
@@ -550,8 +550,10 @@ const ProductTop = (props: IProps) => {
             </div>
           </div>
 
-          {(recommended.length > 0 && get(productData, 'quantity') > 0) && (
-              <Recommended {...{recommended, productData}} />
+          {!selectedShop && (
+              (recommended.length > 0 && get(productData, 'quantity') > 0) && (
+                  <Recommended {...{recommended, productData}} />
+              )
           )}
         </div>
 

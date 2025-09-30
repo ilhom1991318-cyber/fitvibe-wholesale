@@ -138,105 +138,107 @@ export default function ProductDetail() {
           )}
 
           <div className="max-md:hidden mb-7.5">
-            <Accordion
-              type="single"
-              collapsible
-              className="w-full"
-              defaultValue="item-1"
-            >
-              <AccordionItem value="item-1">
-                <AccordionTrigger className="mb-5 py-4 px-[19px] bg-[#F7F8F7] items-center">
-                  {t("Products Overview")}
-                </AccordionTrigger>
-                <AccordionContent className="p-[30px] border border-[#DCDCDC] rounded-[10px]">
-                  <div className="grid grid-cols-12 gap-4">
-                    <div className="col-span-7">
-                      <div className="editor-content">
-                        {get(productData, "translate.description") && (
-                          <>
-                            <h3>Описание</h3>
-                            <div
-                              className=""
-                              dangerouslySetInnerHTML={{
-                                __html: get(
-                                  productData,
-                                  "translate.description",
-                                  "There is no description"
-                                ),
-                              }}
-                            ></div>
-                          </>
-                        )}
-                        {get(
-                          productData,
-                          "translate.recommendations_for_use"
-                        ) && (
-                            <>
-                              <h3>Рекомендации по применению</h3>
-                              <div
-                                className=""
-                                dangerouslySetInnerHTML={{
-                                  __html: get(
-                                    productData,
-                                    "translate.recommendations_for_use",
-                                    "There is no description"
-                                  ),
-                                }}
-                              ></div>
-                            </>
-                          )}
-                        {get(productData, "translate.ingredients") && (
-                          <>
-                            <h3>Ингредиенты</h3>
-                            <div
-                              className=""
-                              dangerouslySetInnerHTML={{
-                                __html: get(
-                                  productData,
-                                  "translate.ingredients",
-                                  "There is no description"
-                                ),
-                              }}
-                            ></div>
-                          </>
-                        )}
-                        {get(productData, "translate.warnings") && (
-                          <>
-                            <h3>Предупреждения</h3>
-                            <div
-                              className=""
-                              dangerouslySetInnerHTML={{
-                                __html: get(
-                                  productData,
-                                  "translate.warnings",
-                                  "There is no description"
-                                ),
-                              }}
-                            ></div>
-                          </>
-                        )}
-                      </div>
-                    </div>
-                    <div className="col-span-5">
-                      <div className="">
-                        {get(productData, "translate.supplement_facts") && (
-                          <div
-                            className="editor-content-supplement-table"
-                            dangerouslySetInnerHTML={{
-                              __html: get(
+            {get(productData, "translate.description") && (
+                <Accordion
+                    type="single"
+                    collapsible
+                    className="w-full"
+                    defaultValue="item-1"
+                >
+                  <AccordionItem value="item-1">
+                    <AccordionTrigger className="mb-5 py-4 px-[19px] bg-[#F7F8F7] items-center">
+                      {t("Products Overview")}
+                    </AccordionTrigger>
+                    <AccordionContent className="p-[30px] border border-[#DCDCDC] rounded-[10px]">
+                      <div className="grid grid-cols-12 gap-4">
+                        <div className="col-span-7">
+                          <div className="editor-content">
+                            {get(productData, "translate.description") && (
+                                <>
+                                  <h3>Описание</h3>
+                                  <div
+                                      className=""
+                                      dangerouslySetInnerHTML={{
+                                        __html: get(
+                                            productData,
+                                            "translate.description",
+                                            "There is no description"
+                                        ),
+                                      }}
+                                  ></div>
+                                </>
+                            )}
+                            {get(
                                 productData,
-                                "translate.supplement_facts",
-                                "There is no description"
-                              ),
-                            }}
-                          ></div>
-                        )}
+                                "translate.recommendations_for_use"
+                            ) && (
+                                <>
+                                  <h3>Рекомендации по применению</h3>
+                                  <div
+                                      className=""
+                                      dangerouslySetInnerHTML={{
+                                        __html: get(
+                                            productData,
+                                            "translate.recommendations_for_use",
+                                            "There is no description"
+                                        ),
+                                      }}
+                                  ></div>
+                                </>
+                            )}
+                            {get(productData, "translate.ingredients") && (
+                                <>
+                                  <h3>Ингредиенты</h3>
+                                  <div
+                                      className=""
+                                      dangerouslySetInnerHTML={{
+                                        __html: get(
+                                            productData,
+                                            "translate.ingredients",
+                                            "There is no description"
+                                        ),
+                                      }}
+                                  ></div>
+                                </>
+                            )}
+                            {get(productData, "translate.warnings") && (
+                                <>
+                                  <h3>Предупреждения</h3>
+                                  <div
+                                      className=""
+                                      dangerouslySetInnerHTML={{
+                                        __html: get(
+                                            productData,
+                                            "translate.warnings",
+                                            "There is no description"
+                                        ),
+                                      }}
+                                  ></div>
+                                </>
+                            )}
+                          </div>
+                        </div>
+                        <div className="col-span-5">
+                          <div className="">
+                            {get(productData, "translate.supplement_facts") && (
+                                <div
+                                    className="editor-content-supplement-table"
+                                    dangerouslySetInnerHTML={{
+                                      __html: get(
+                                          productData,
+                                          "translate.supplement_facts",
+                                          "There is no description"
+                                      ),
+                                    }}
+                                ></div>
+                            )}
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
+            )}
           </div>
 
           <div className="min-md:hidden">
