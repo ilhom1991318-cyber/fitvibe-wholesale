@@ -62,10 +62,10 @@ const ChatWidget = () => {
     scrollToBottom();
   }, [messages]);
 
-  // Save messages to localStorage (keep only last 20)
+  // Save messages to localStorage (keep only last 10)
   useEffect(() => {
     if (typeof window !== 'undefined' && messages.length > 0) {
-      const messagesToSave = messages.slice(-20); // Keep only last 20 messages
+      const messagesToSave = messages.slice(-10); // Keep only last 20 messages
       localStorage.setItem('chat-messages', JSON.stringify(messagesToSave));
     }
   }, [messages]);
@@ -119,7 +119,15 @@ const ChatWidget = () => {
           isUser: false,
           timestamp: new Date(),
           responseId: data.id,
-          recommended_products: data.recommended_products
+          recommended_products: data.recommended_products.reduce((prev,curr) => [...prev, {
+            id: curr.id,
+            slug: curr.slug,
+            translate: {
+              name: get(curr.translate, 'name')
+            },
+            name: curr.name,
+            quantity: curr.quantity
+          }], [])
         };
         setMessages(prev => [...prev, botResponse]);
       } else {
