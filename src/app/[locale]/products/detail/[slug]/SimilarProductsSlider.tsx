@@ -5,10 +5,13 @@ import ProductCard from "@/app/[locale]/products/components/product-card";
 import {getAll} from "@/lib/api/api";
 import get from "lodash/get";
 import {useLocale} from "next-intl";
+import {useSystem} from "@/context/system-context";
 
 const SimilarProductsSlider = ({productData}) => {
     const category = get(productData, 'categories[0]');
     const hasExtraCategory = get(category, 'parent.parent.parent');
+    const { system } = useSystem();
+    const selectedShop = get(system, 'selectedShop');
 
     const [items, setItems] = useState([])
     const locale = useLocale();
@@ -28,8 +31,8 @@ const SimilarProductsSlider = ({productData}) => {
 
 
     useEffect(() => {
-        const url2 = `/products?per_page=50&sort=recommended&include=file,translate&_l=${locale}`;
-        const url1 = `/products?per_page=50&sort=recommended&include=file,translate&_l=${locale}&categories=${getCategoryIds()}`
+        const url2 = `/products?per_page=50&sort=recommended&include=file,translate&_l=${locale}&shop_id=${selectedShop.id}`;
+        const url1 = `/products?per_page=50&sort=recommended&include=file,translate&_l=${locale}&shop_id=${selectedShop.id}&categories=${getCategoryIds()}`
         if(productData){
             getAll<any>(category ? url1 : url2)
                 .then((data) => {
