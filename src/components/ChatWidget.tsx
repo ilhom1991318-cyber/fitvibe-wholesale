@@ -63,6 +63,25 @@ const ChatWidget = () => {
     scrollToBottom();
   }, [messages]);
 
+  useEffect(() => {
+    scrollToBottom();
+  }, [isOpen]);
+
+  // Prevent body scroll when chat is open
+  useEffect(() => {
+    if (isOpen) {
+      // Save current overflow style
+      const originalStyle = window.getComputedStyle(document.body).overflow;
+      // Prevent body scroll
+      document.body.style.overflow = 'hidden';
+      
+      // Cleanup function to restore original overflow
+      return () => {
+        document.body.style.overflow = originalStyle;
+      };
+    }
+  }, [isOpen]);
+
   // Save messages to localStorage (keep only last 10)
   useEffect(() => {
     if (typeof window !== 'undefined' && messages.length > 0) {
