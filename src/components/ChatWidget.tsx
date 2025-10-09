@@ -17,6 +17,7 @@ interface Message {
   image?: string;
   responseId?: string;
   recommended_products?: RecommendedProduct[];
+  first_products?: RecommendedProduct[];
 }
 
 const ChatWidget = () => {
@@ -127,7 +128,16 @@ const ChatWidget = () => {
             },
             name: curr.name,
             quantity: curr.quantity
-          }], [])
+          }], []),
+          first_products: data.first_products ? data.first_products.reduce((prev,curr) => [...prev, {
+            id: curr.id,
+            slug: curr.slug,
+            translate: {
+              name: get(curr.translate, 'name')
+            },
+            name: curr.name,
+            quantity: curr.quantity
+          }], []) : []
         };
         setMessages(prev => [...prev, botResponse]);
       } else {
@@ -271,45 +281,65 @@ const ChatWidget = () => {
                           )}
                           {msg.text && <p className="text-sm leading-relaxed chat-message" dangerouslySetInnerHTML={{__html: msg.text}}></p>}
 
-                          {/* Recommended Products */}
-                          {msg.recommended_products && msg.recommended_products.length > 0 && (() => {
-                            // Debug: log the structure
-                            console.log('Recommended products structure:', msg.recommended_products[0]);
-
-                            const uniqueProducts = getUniqueProductsByCategory(msg.recommended_products);
-                            console.log('Unique products after filtering:', uniqueProducts.length);
-
-                            // If no unique products found, show all products
-                            const displayProducts = uniqueProducts.length > 0 ? uniqueProducts.slice(0, 8) : msg.recommended_products.slice(0, 8);
-                            const remainingCount = msg.recommended_products.length - displayProducts.length;
+                          {/* First Products */}
+                          {msg.first_products && msg.first_products.length > 0 && (() => {
+                            const displayFirstProducts = msg.first_products.slice(0, 5);
+                            const remainingFirstCount = msg.first_products.length - displayFirstProducts.length;
 
                             return (
                               <div className="mt-3">
-                                <p className="text-xs font-medium text-gray-600 mb-2">Рекомендуемые товары:</p>
+                                <p className="text-xs font-medium text-gray-600 mb-2">Популярные товары:</p>
                                 <div className="flex flex-wrap gap-1">
-                                  {displayProducts.map((recProduct, index) => (
+                                  {displayFirstProducts.map((recProduct, index) => (
                                       <Link
                                           key={recProduct.id || index}
                                           href={`/products/detail/${recProduct.slug}`}
                                           onClick={() => setIsOpen(false)}
-                                          className="inline-block bg-blue-100 hover:bg-blue-200 text-blue-800 text-xs px-2 py-1 rounded-full transition-colors duration-200 hover:shadow-sm"
+                                          className="inline-block bg-green-100 hover:bg-green-200 text-green-800 text-xs px-2 py-1 rounded-full transition-colors duration-200 hover:shadow-sm"
                                       >
                                           {recProduct.translate?.name || recProduct.name}
                                       </Link>
                                   ))}
-                                  {remainingCount > 0 && (
+                                  {remainingFirstCount > 0 && (
                                       <div className='w-full'>
                                         <Link
-                                          href={`/products?ids=${msg.recommended_products.map(p => p.id).join(',')}`}
+                                          href={`/products?ids=${msg.first_products.map(p => p.id).join(',')}`}
                                           onClick={() => setIsOpen(false)}
                                           className="inline-block bg-gray-100 hover:bg-gray-200 text-gray-600 text-xs px-2 py-1 rounded-full transition-colors duration-200 hover:shadow-sm"
                                       >
-                                          Посмотреть + {remainingCount} рекомендуемых товаров
+                                          Посмотреть + {remainingFirstCount} популярных товаров
                                         </Link>
                                       </div>
                                   )}
                                 </div>
                               </div>
+                            );
+                          })()}
+
+                          {/* Recommended Products */}
+                          {msg.recommended_products && msg.recommended_products.length > 0 && (() => {
+                            // Debug: log the structure
+                            const uniqueProducts = getUniqueProductsByCategory(msg.recommended_products);
+                            // If no unique products found, show all products
+                            const displayProducts = uniqueProducts.length > 0 ? uniqueProducts.slice(0, 8) : msg.recommended_products.slice(0, 8);
+                            const remainingCount = msg.recommended_products.length - displayProducts.length;
+                            return (
+                                <div className="mt-3">
+                                  {remainingCount > 0 && (
+                                      <div className='w-full'>
+                                        <Link
+                                            href={`/products?ids=${[
+                                              ...msg.recommended_products.map(p => p.id),
+                                              ...(msg.first_products ? msg.first_products.map(p => p.id) : [])
+                                            ].join(',')}`}
+                                            onClick={() => setIsOpen(false)}
+                                            className="inline-block bg-gray-100 hover:bg-gray-200 text-gray-600 text-xs px-2 py-1 rounded-full transition-colors duration-200 hover:shadow-sm"
+                                        >
+                                          Посмотреть все товары
+                                        </Link>
+                                      </div>
+                                  )}
+                                </div>
                             );
                           })()}
 
