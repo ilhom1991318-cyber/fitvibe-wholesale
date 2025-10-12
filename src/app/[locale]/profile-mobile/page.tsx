@@ -3,13 +3,11 @@ import FooterMobile from '@/components/footer/footer-mobile'
 import { useUser } from '@/context/user-context'
 import { Link } from '@/i18n/navigation'
 import { get } from 'lodash'
-import { ChevronRight, LogOut, Bell, User, MapPin, Lock, Package, Heart, Globe, Copy } from 'lucide-react'
+import { ChevronRight, LogOut, Bell, User, MapPin, Lock, Package, Heart, Globe } from 'lucide-react'
 import { useNotificationCount } from '@/hooks/useNotificationCount'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import React from 'react'
-import { toast } from 'react-toastify'
-import helpers from '@/helpers'
 
 const ProfileMobile = () => {
     const { user } = useUser()
@@ -29,63 +27,6 @@ const ProfileMobile = () => {
             </div>
 
             <div className="container !pt-2.5">
-            {user?.referral_code && (
-                    <div className='mb-4 bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden'>
-                        {/* Header */}
-                        <div className='px-4 py-3 border-b border-gray-100 bg-gray-50'>
-                            <div className="flex items-center gap-2">
-                                <Copy size={20} className="text-gray-600" />
-                                <span className="text-lg font-semibold text-gray-900">{t("Referral ID")}</span>
-                            </div>
-                        </div>
-                        
-                        {/* Content */}
-                        <div className='p-4'>
-                            <div className="flex flex-col space-y-3">
-                                <div className="">
-                                    <div className="flex-1">
-                                        <p className="text-lg font-mono font-semibold text-gray-900">{user.referral_code}</p>
-                                        <p className="text-sm text-gray-500 mt-1">{t("Share this code with friends to earn rewards")}</p>
-                                        <p className="text-sm text-gray-500 mt-1">
-                                            {t("For full information about rewards, visit")}{" "}
-                                            <Link href="/pages/referral-rules-pages" className="text-blue-600 hover:text-blue-800 underline">
-                                                {t("this link")}
-                                            </Link>
-                                        </p>
-                                    </div>
-                                    <button
-                                        onClick={() => {
-                                            navigator.clipboard.writeText(user.referral_code);
-                                            toast.success(t("Referral ID copied to clipboard!"));
-                                        }}
-                                        className="mt-5 px-3 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 flex items-center gap-2 text-sm font-medium transition-colors"
-                                    >
-                                        <Copy size={16} />
-                                        {t("Copy")}
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        {/* Footer with balances */}
-                        <div className='px-4 py-3 border-t border-gray-100 bg-gray-50 space-y-2'>
-                            <div className="flex items-center justify-between">
-                                <span className="text-sm font-semibold text-gray-700">{t("Accumulated Rewards")}:</span>
-                                <span className="text-base font-semibold text-green-600">
-                                    {user.referral_balance ? `${helpers.convertToReadable(user.referral_balance, 0)} сум` : "0 сум"}
-                                </span>
-                            </div>
-                            <div className="flex items-center justify-between">
-                                <span className="text-sm font-semibold text-gray-700">Накопленные кешбек:</span>
-                                <span className="text-base font-semibold text-green-600">
-                                    {user.billz_balance ? `${helpers.convertToReadable(user.billz_balance, 0)} сум` : "0 сум"}
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                )}
-
-
                 <h2 className='mb-2.5 text-sm opacity-50'>{t("Account")}</h2>
 
                 <div className='mb-2.5'>
@@ -111,7 +52,7 @@ const ProfileMobile = () => {
                         <ChevronRight />
                     </Link>
                 </div>
-            
+
                 <div className='mb-2.5'>
                     <Link href='/profile-mobile/addresses' className='py-2 flex items-center justify-between text-[18px] font-medium'>
                         <div className="flex items-center gap-2">
@@ -132,7 +73,7 @@ const ProfileMobile = () => {
                 </div>
 
                 {/* Referral ID Section */}
-                
+
                 <h2 className='mb-2.5 text-sm opacity-50'>{t("Orders")}</h2>
 
                 <div className='mb-2.5'>

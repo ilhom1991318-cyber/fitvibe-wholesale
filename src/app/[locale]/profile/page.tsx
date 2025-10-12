@@ -1,10 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { FaRegTrashAlt } from "react-icons/fa";
-import { AiOutlineEdit } from "react-icons/ai";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -21,12 +17,12 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useUser } from "@/context/user-context";
 import { get } from "lodash";
-import { UploadedFile, uploadFile } from "@/lib/api/file";
+import { UploadedFile } from "@/lib/api/file";
 import { updateUser } from "@/lib/api/user";
 import AddressForm from "./address-form";
 import { toast } from "react-toastify";
 import { Address, useSystem } from "@/context/system-context";
-import { Eye, Trash2, User, Phone, MapPin, Camera, Settings, Copy, Check } from "lucide-react";
+import { Eye, Trash2, User, Phone, MapPin, Settings } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -35,15 +31,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import api from "@/lib/api/axios";
 import { YMaps, Map, Placemark } from "@pbe/react-yandex-maps";
 import { useTranslations } from "next-intl";
-import { cn } from "@/lib/utils";
 import FooterMobile from "@/components/footer/footer-mobile";
-import helpers from "@/helpers";
-import Link from "next/link";
 
 const uzbekPhoneSchema = z
   .string()
@@ -158,61 +150,6 @@ const Page = () => {
 
                 <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-            {/* Referral Code Section */}
-            {user?.referral_code && (
-              <Card className="border border-gray-200 shadow-none py-0 gap-0">
-                <CardHeader className="border-b border-gray-100 pt-6 space-y-0">
-                  <CardTitle className="flex items-center gap-2 text-gray-900">
-                    <Copy className="h-5 w-5 text-gray-600" />
-                    {t("Referral ID")}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="p-6 pt-4">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-xl font-mono font-semibold text-gray-900">{user.referral_code}</p>
-                      <p className="text-sm text-gray-500 mt-1">{t("Share this code with friends to earn rewards")}</p>
-                      <p className="text-sm text-gray-500 mt-1">
-                        {t("For full information about rewards, visit")}{" "}
-                        <Link href="/pages/referral-rules-pages" className="text-blue-600 hover:text-blue-800 underline">
-                          {t("this link")}
-                        </Link>
-                      </p>
-                    </div>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      className="flex items-center gap-2 border-gray-300 text-gray-700 hover:bg-gray-50"
-                      onClick={() => {
-                        navigator.clipboard.writeText(user.referral_code);
-                        toast.success(t("Referral ID copied to clipboard!"));
-                      }}
-                    >
-                      <Copy className="h-4 w-4" />
-                      {t("Copy")}
-                    </Button>
-                  </div>
-                </CardContent>
-                <CardFooter className="border-t border-gray-100 bg-gray-50 px-6 py-4 rounded-b-[18px]">
-                  <div className="space-y-3 w-full">
-                    <div className="flex items-center justify-between w-full">
-                      <span className="text-md font-bold text-gray-700">{t("Accumulated Rewards")}:</span>
-                      <p className="text-lg font-semibold text-green-600">
-                        {user.referral_balance ? `${helpers.convertToReadable(user.referral_balance, 0)} сум` : "0 сум"}
-                      </p>
-                    </div>
-                    <div className="flex items-center justify-between w-full">
-                      <span className="text-md font-bold text-gray-700">Накопленные кешбек:</span>
-                      <p className="text-lg font-semibold text-green-600">
-                        {user.billz_balance ? `${helpers.convertToReadable(user.billz_balance, 0)} сум` : "0 сум"}
-                      </p>
-                    </div>
-                  </div>
-                </CardFooter>
-              </Card>
-            )}
-
                          {/* Personal Information */}
              <Card className="border border-gray-200 shadow-none py-0 gap-0">
                <CardHeader className="border-b border-gray-100 pt-6 space-y-0">
