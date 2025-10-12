@@ -31,8 +31,8 @@ const SimilarProductsSlider = ({productData}) => {
 
 
     useEffect(() => {
-        const url2 = `/products?per_page=50&sort=recommended&include=file,translate&_l=${locale}&shop_id=${selectedShop.id}`;
-        const url1 = `/products?per_page=50&sort=recommended&include=file,translate&_l=${locale}&shop_id=${selectedShop.id}&categories=${getCategoryIds()}`
+        const url2 = selectedShop ? `/products?per_page=50&sort=recommended&include=file,translate&_l=${locale}&shop_id=${selectedShop.id}` : `/products?per_page=50&sort=recommended&include=file,translate&_l=${locale}`;
+        const url1 = selectedShop ? `/products?per_page=50&sort=recommended&include=file,translate&_l=${locale}&shop_id=${selectedShop.id}&categories=${getCategoryIds()}` : `/products?per_page=50&sort=recommended&include=file,translate&_l=${locale}&categories=${getCategoryIds()}`
         if(productData){
             getAll<any>(category ? url1 : url2)
                 .then((data) => {

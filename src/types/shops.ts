@@ -1,5 +1,6 @@
 export interface Shop {
   id: number;
+  template_type: number;
   name: string;
   name_ru: string;
   name_uz: string;
