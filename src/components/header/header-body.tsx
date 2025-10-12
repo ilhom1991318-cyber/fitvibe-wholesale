@@ -9,7 +9,6 @@ import { useUser } from "@/context/user-context";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useSystem } from "@/context/system-context";
 import HeaderSearch from "./header-search";
-import HeaderShopsDropdown from "./header-shops-dropdown";
 import { cn } from "@/lib/utils";
 import NotificationButton from "@/components/NotificationButton";
 
@@ -50,7 +49,6 @@ const HeaderBody = () => {
           <nav className="ml-[63px] hidden min-[1100px]:flex items-center space-x-10 text-third font-semibold">
             <Link href="/">{t("Home")}</Link>
             <Link href="/pages/about-pages">{t("About")}</Link>
-            <HeaderShopsDropdown />
           </nav>
 
           {/* Search Bar */}
@@ -101,7 +99,6 @@ const HeaderBody = () => {
         <nav className="ml-[63px] hidden min-[1100px]:flex items-center space-x-10 text-third font-semibold">
           <Link href="/">{t("Home")}</Link>
           <Link href="/pages/about-pages">{t("About")}</Link>
-          <HeaderShopsDropdown />
         </nav>
 
         {/* Search Bar */}

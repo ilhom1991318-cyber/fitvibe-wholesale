@@ -70,25 +70,6 @@ const FooterMobile = () => {
           )}
         </Link>
 
-        {/* Profile Link */}
-        <Link
-          href={"/shops"}
-          className={`relative flex flex-col items-center`}
-        >
-          {selectedShop ? (
-              <>
-                <img className='mb-[3px] max-w-[25px] h-[20px]' src={get(selectedShop, 'file.thumbnails.small.src')} alt=""/>
-                <span className="text-xs">{selectedShop.name}</span>
-              </>
-          ) : (
-              <>
-                <img className='mb-[3px] max-w-[25px] h-[20px]' src="/icons/short-logo.svg" alt=""/>
-                <span className="text-xs">Fitvibe</span>
-              </>
-          )}
-        </Link>
-
-
         <Link
           href={user ? "/profile-mobile" : "/auth"}
           className={`relative flex flex-col items-center ${pathname.startsWith(user ? "/profile-mobile" : "/auth")

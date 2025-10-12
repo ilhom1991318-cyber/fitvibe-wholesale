@@ -24,7 +24,6 @@ import ProductVariationItem from "@/app/[locale]/products/detail/[slug]/ProductV
 import { Gallery, Item } from "react-photoswipe-gallery";
 import "photoswipe/style.css";
 import { WaitingProduct } from "@/types/waiting-products";
-import Recommended from "./recommended";
 import ShareButton from "@/components/ShareButton";
 
 interface IProps {
@@ -549,12 +548,6 @@ const ProductTop = (props: IProps) => {
               </div>
             </div>
           </div>
-
-          {!selectedShop && (
-              (recommended.length > 0 && get(productData, 'quantity') > 0) && (
-                  <Recommended {...{recommended, productData}} />
-              )
-          )}
         </div>
 
       </div>
