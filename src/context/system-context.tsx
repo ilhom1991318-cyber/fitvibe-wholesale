@@ -125,7 +125,7 @@ export const SystemProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     const fetchRecommended = async () => {
       try {
-        const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/products?per_page=50&sort=recommended&include=file,translate,promotionGroup`);
+        const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/products?per_page=50&sort=recommended&include=file,translate`);
         setSystem(prev => ({
           ...prev,
           recommendedProducts: res.data?.data || [],
@@ -142,7 +142,7 @@ export const SystemProvider = ({ children }: { children: ReactNode }) => {
   const loadCartProducts = () => {
     const token = localStorage.getItem("token");
     getWithoutPagination(
-      `/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate&_t=${unixTime}`,
+      `/profile/cart?include=product.productFiles.file,product.categories,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate&_t=${unixTime}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,

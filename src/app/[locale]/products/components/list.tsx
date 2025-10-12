@@ -53,7 +53,7 @@ const ProductsList = ({activeCategory}:{activeCategory: any}) => {
         shop_id: get(selectedShop, 'id'),
         _ids: ids
       },
-      include: "file,brand,promotionGroup,categories,translate",
+      include: "file,brand,categories,translate",
       limit: 32,
       sort: sort ? sort : "-id",
       page: 1
@@ -86,7 +86,7 @@ const ProductsList = ({activeCategory}:{activeCategory: any}) => {
           shop_id: get(selectedShop, 'id'),
           _ids: ids
         },
-        include: "file,brand,promotionGroup,categories,translate",
+        include: "file,brand,categories,translate",
         limit: 32,
         sort: sort ? sort : "-id",
         page: page

@@ -84,7 +84,7 @@ export default function CheckoutPage() {
   const loadCartProducts = () => {
     const token = localStorage.getItem("token");
     getWithoutPagination(
-      `/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate&_t=${unixTime}`,
+      `/profile/cart?include=product.productFiles.file,product.categories,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate&_t=${unixTime}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -128,7 +128,7 @@ export default function CheckoutPage() {
         );
 
         // Send POST request to create order
-        await api.post("/profile/orders", {
+        await api.post("/profile/orders/wholesale", {
           ...cleanedData,
           billz_cashback: cashbackAmount,
           referral_cashback: referralAmount,
@@ -181,16 +181,15 @@ export default function CheckoutPage() {
   useEffect(() => {
     if (user) {
       let totalProducts = 0;
-      let totalSale = 0;
 
       cartProducts.forEach((item) => {
         const quantity = item.quantity;
-        const { price, salePrice } = helpers.calcProductPriceAndSalePrice(item);
+        const price = get(item, 'product.wholesale_price') ? Number(item.product.wholesale_price) : 0;
+
         totalProducts += price * quantity;
-        totalSale += salePrice * quantity;
       });
 
-      const sum = totalProducts - totalSale;
+      const sum = totalProducts;
       form.reset({
         name: user.name || "",
         phone: user.phone || "",

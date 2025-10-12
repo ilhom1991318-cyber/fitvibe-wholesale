@@ -22,24 +22,9 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, loading, address, referr
     const groupedItemsArray = Object.values(groupedItems)
 
     useEffect(() => {
-        let totalPrice = 0;
-        let totalSale = 0;
-        groupedItemsArray.forEach(items => {
-            const mainProduct = items.find(i => i.is_main === 1);
-
-            items.forEach(item => {
-                const a = get(mainProduct, 'product.recommended_products', []).find(pr => pr.product_id === item.product_id);
-                const b = get(a, 'discount_percent') ? Number(a.discount_percent) : 0;
-                const c = b > 0 ? (Number(item.product.price) * b / 100) : 0
-
-                const quantity = item.quantity ? Number(item.quantity) : 1;
-                const {price, salePrice} = helpers.calcProductPriceAndSalePrice(item);
-                totalPrice += price * quantity;
-                totalSale += (salePrice + c) * quantity;
-            })
-        })
+        // @ts-ignore
+        const totalPrice = cartProducts.reduce((prev,curr) => prev + curr.quantity * curr.product.wholesale_price, 0)
         setTotalProducts(totalPrice)
-        setTotalSale(totalSale)
     }, [JSON.stringify(cartProducts)]);
 
     const hasDeliveryPrice = get(address, 'region_id') === 12;
@@ -48,8 +33,7 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, loading, address, referr
 
     // Render single product item
     const renderProductItem = (item: CartItem, discount_percent=0) => {
-        const {price, salePrice, percent} = helpers.calcProductPriceAndSalePrice(item)
-        const newSalePrice = discount_percent > 0 ? discount_percent * price / 100 : 0
+        const price = get(item, 'product.wholesale_price') ? Number(item.product.wholesale_price) : 0;
 
         return (
             <div className={cn("flex space-x-4")}>
@@ -71,15 +55,9 @@ const Aside = ({ deliveryPriceStandard, cashbackAmount, loading, address, referr
                             {item.quantity} x
                         </span>
                         <span className="ml-1 text-[16px] font-medium leading-normal text-[#111111] max-md:text-[18px] max-[450px]:!text-sm">
-                            {helpers.convertToReadable(price - salePrice - newSalePrice)} сум
+                            {helpers.convertToReadable(price)} сум
                         </span>
                     </div>
-                    {/* Discount badge for recommended products */}
-                    {(percent > 0 || discount_percent > 0) && (
-                        <div className="absolute top-0 right-0 bg-green-500 text-white px-2 py-1 rounded-full text-xs max-[500px]:left-[-45px] max-[500px]:right-auto max-[500px]:text-[10px]">
-                            -{discount_percent || percent}%
-                        </div>
-                    )}
                 </div>
             </div>
         );

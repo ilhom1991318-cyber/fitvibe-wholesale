@@ -20,7 +20,7 @@ const Bestsellers = ({ shop_id }: { shop_id?: string | number }) => {
   const locale = useLocale();
 
   const loadProducts = () => {
-    const baseUrl = `${process.env.NEXT_PUBLIC_API_URL}/products?sort=bestsellers&categories=${activeCategory}&include=file,translate,promotionGroup&is_wholesale=1&_f=json&_l=${locale}&_t=${Date.now()}`;
+    const baseUrl = `${process.env.NEXT_PUBLIC_API_URL}/products?sort=bestsellers&categories=${activeCategory}&include=file,translate&is_wholesale=1&_f=json&_l=${locale}&_t=${Date.now()}`;
     const url = shop_id ? `${baseUrl}&shop_id=${shop_id}` : baseUrl;
 
     axios

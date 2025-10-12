@@ -2,6 +2,7 @@ import { Brend } from "./brends";
 import { Category } from "./categories";
 
 export interface Product {
+  wholesale_price: string;
   id: number;
   name: string;
   upc: string;

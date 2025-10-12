@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, ShoppingCart } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useSystem } from "@/context/system-context";
@@ -23,24 +23,9 @@ export default function ShoppingCartPage() {
   const groupedItemsArray = Object.values(groupedItems)
 
   useEffect(() => {
-    let totalPrice = 0;
-    let totalSale = 0;
-    groupedItemsArray.forEach(items => {
-      const mainProduct = items.find(i => i.is_main === 1);
-
-      items.forEach(item => {
-        const a = get(mainProduct, 'product.recommended_products', []).find(pr => pr.product_id === item.product_id);
-        const b = get(a, 'discount_percent') ? Number(a.discount_percent) : 0;
-        const c = b > 0 ? (Number(item.product.price) * b / 100) : 0
-
-        const quantity = item.quantity ? Number(item.quantity) : 1;
-        const {price, salePrice} = helpers.calcProductPriceAndSalePrice(item);
-        totalPrice += price * quantity;
-        totalSale += (salePrice + c) * quantity;
-      })
-    })
+    // @ts-ignore
+    const totalPrice = cartProducts.reduce((prev,curr) => prev + curr.quantity * curr.product.wholesale_price, 0)
     setTotalProducts(totalPrice)
-    setTotalSale(totalSale)
   }, [JSON.stringify(cartProducts)]);
 
   return (

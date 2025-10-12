@@ -28,7 +28,7 @@ const WishlistPage = () => {
         getAll<any>(
             `/products?_ids=${favorites.join(
                 ","
-            )}&include=file,brand,promotionGroup,categories,translate`
+            )}&include=file,brand,categories,translate`
         )
             .then((data) => {
                 setProducts(data?.data || []);

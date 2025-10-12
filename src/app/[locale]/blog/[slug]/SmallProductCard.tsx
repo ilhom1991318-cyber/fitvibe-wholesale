@@ -107,7 +107,7 @@ const SmallProductCard = ({
   const loadCartProducts = () => {
     const token = localStorage.getItem("token");
     getWithoutPagination(
-      `/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate&_t=${currentTimestamp}`,
+      `/profile/cart?include=product.productFiles.file,product.categories,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate&_t=${currentTimestamp}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,

@@ -75,7 +75,7 @@ const DrawerCartItem = ({item, discount_percent}: { item: CartItem, discount_per
     const loadCartProducts = () => {
         const token = localStorage.getItem("token");
         getWithoutPagination(
-            `/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate&_t=${unixTime}`,
+            `/profile/cart?include=product.productFiles.file,product.categories,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate&_t=${unixTime}`,
             {
                 headers: {
                     Authorization: `Bearer ${token}`,

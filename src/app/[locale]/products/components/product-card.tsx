@@ -27,8 +27,8 @@ const ProductCard = ({
   const router = useRouter();
   const [loading, setLoading] = useState(false);
 
-  const {price, salePrice, hasSale, percent} = helpers.calcProductPriceAndSalePrice({product: item})
-  const quantity = get(item, "quantity") ? Number(item.quantity) : 0;
+  const price = get(item, 'wholesale_price') ? Number(item.wholesale_price) : 0;
+  const quantity = get(item, "quantity") ? Number(item.quantity) > 4 ? Number(item.quantity) : 0 : 0;
 
   const cartItems = system.cart;
   const onCart = cartItems.find((c) => c.product_id === item.id);
@@ -98,7 +98,7 @@ const ProductCard = ({
   const loadCartProducts = () => {
     const token = localStorage.getItem("token");
     getWithoutPagination(
-      `/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate&_t=${currentTimestamp}`,
+      `/profile/cart?include=product.productFiles.file,product.categories,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate&_t=${currentTimestamp}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -140,17 +140,6 @@ const ProductCard = ({
         className={"product-card__link"}
       ></Link>
       <div className="product-image-wrapper relative p-2.5 pr-[11px]">
-        {hasSale && (
-          <Badge
-            className={cn(
-              "absolute top-2.5 left-2.5 w-[53px] h-[40px] p-0 bg-[#0ba95a] text-base font-bold",
-              "max-[768px]:w-[33px] max-[768px]:h-[25px] max-[768px]:text-[10px] rounded-[8px]"
-            )}
-          >
-            -{percent}%
-          </Badge>
-        )}
-
         {item.shelf_life && (
           <div style={{ maxWidth: "calc(100% - 40px)" }} className="absolute bottom-[-15px] left-[20px] flex items-center gap-1 bg-third text-white text-[11px] font-semibold px-2 py-1 rounded-md animate-pulse">
             <Clock className="h-3 w-3 min-w-3" />
@@ -183,37 +172,18 @@ const ProductCard = ({
         </h3>
         <div className="flex items-center justify-between min-h-[42px] max-md:min-h-[30px]">
           <div className="flex flex-col">
-            {hasSale ? (
-              <>
-                <span
-                  className={cn(
-                    "text-third line-through text-base leading-[100%]",
-                    "max-md:text-[12px] max-md:leading-[1]"
-                  )}
+            {price > 0 && (
+                <strong
+                    className={cn(
+                        "text-[#3AB57C] font-bold text-[18px] leading-[100%]",
+                        "max-md:text-sm"
+                    )}
                 >
                   {helpers.convertToReadable(price)} сум
-                </span>
-                <strong
-                  className={cn(
-                    "text-[#3AB57C] font-bold text-[21px] leading-[100%]",
-                    "max-md:text-sm max-md:leading-[1]"
-                  )}
-                >
-                  {helpers.convertToReadable(price - salePrice)} сум
                 </strong>
-              </>
-            ) : (
-              <strong
-                className={cn(
-                  "text-[#3AB57C] font-bold text-[18px] leading-[100%]",
-                  "max-md:text-sm"
-                )}
-              >
-                {helpers.convertToReadable(price)} сум
-              </strong>
             )}
           </div>
-          {quantity > 0 && (
+          {(quantity > 0 && price > 0) && (
             <div
               onClick={handleClickOnCart}
               className={`${onCart ? "--active" : ""

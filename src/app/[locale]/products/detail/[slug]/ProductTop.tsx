@@ -180,7 +180,7 @@ const ProductTop = (props: IProps) => {
   const loadCartProducts = () => {
     const token = localStorage.getItem("token");
     getWithoutPagination(
-      `/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate&_t=${unixTime}`,
+      `/profile/cart?include=product.productFiles.file,product.categories,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate&_t=${unixTime}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -199,16 +199,13 @@ const ProductTop = (props: IProps) => {
   };
 
   const name = get(productData, "translate.name", "");
-  const productQuantity = get(productData, "quantity")
-    ? Number(productData.quantity)
-    : 0;
+  const productQuantity = get(productData, "quantity") ? Number(productData.quantity) > 4 ? Number(productData.quantity) : 0 : 0;
+
   const options = get(productData, "options", [])
     .slice(0, 2)
     .sort((a, b) => a.option_id - b.option_id);
-  const {price, salePrice, hasSale, percent} = helpers.calcProductPriceAndSalePrice({product: productData})
-  const recommended = system.recommendedProducts.filter(r => r.id !== get(productData, 'id'));
+  const price = get(productData, 'wholesale_price') ? Number(productData.wholesale_price) : 0;
 
-  console.log(selectedShop)
   return (
     <div className="max-md:hidden">
       <h1 className="text-sm font-semibold text-[#1a1a1a] leading-tight mb-2.5 min-[1000px]:hidden">
@@ -220,13 +217,6 @@ const ProductTop = (props: IProps) => {
 
         <div className="product-single-top__left">
           <div className="relative border border-[#e0e0e0] rounded-lg p-4 mb-4">
-            {/* Discount Badge */}
-            {hasSale && (
-              <div className="absolute top-4 left-4 bg-[#00b050] text-white font-bold text-sm py-1 px-2 rounded-md z-10">
-                -{percent}%
-              </div>
-            )}
-
             {/* Wishlist Button */}
             <Favorite item={productData} />
 
@@ -445,108 +435,99 @@ const ProductTop = (props: IProps) => {
             </div>
 
             {/* Price and Actions Section */}
-            <div className="product-single-top__right relative">
-              {loading && (
-                <div className="absolute inset-0 flex justify-center items-center bg-[rgba(255,255,255,0.5)] z-10">
-                  <div
-                    className="w-8 h-8 border-4 border-t-transparent rounded-full animate-spin"
-                    style={{
-                      borderColor: "var(--third-color)",
-                      borderTopColor: "transparent",
-                    }}
-                  ></div>
-                </div>
-              )}
+            {(price > 0 && productQuantity > 0) && (
+                <div className="product-single-top__right relative">
+                  {loading && (
+                      <div className="absolute inset-0 flex justify-center items-center bg-[rgba(255,255,255,0.5)] z-10">
+                        <div
+                            className="w-8 h-8 border-4 border-t-transparent rounded-full animate-spin"
+                            style={{
+                              borderColor: "var(--third-color)",
+                              borderTopColor: "transparent",
+                            }}
+                        ></div>
+                      </div>
+                  )}
 
-              <div className="flex flex-col gap-5">
-                <div>
-                  <div className="text-[#1a1a1a] font-medium mb-1">
-                    {t("Price")}:
-                  </div>
-                  {hasSale ? (
-                    <div className="flex items-center gap-2">
-                      <span className="text-[#7d7d7d] line-through">
-                        {helpers.convertToReadable(price)} сум
-                      </span>
+                  <div className="flex flex-col gap-5">
+                    <div>
+                      <div className="text-[#1a1a1a] font-medium mb-1">
+                        {t("Price")}:
+                      </div>
                       <span className="text-[#00b050] text-2xl font-bold">
-                        {helpers.convertToReadable(price - salePrice)} сум
-                      </span>
-                    </div>
-                  ) : (
-                    <span className="text-[#00b050] text-2xl font-bold">
                       {helpers.convertToReadable(price)} сум
                     </span>
-                  )}
+                    </div>
+
+                    <div>
+                      {(productQuantity === quantity && !onCart) && (
+                          <div className="text-[#1a1a1a] font-medium mb-1">
+                            Максимум {productQuantity} ед. в заказе
+                          </div>
+                      )}
+
+                      {/* Quantity Selector */}
+                      {(productQuantity > 0 && !onCart) && (
+                          <div className="flex items-center border border-[#e0e0e0] rounded-full w-full">
+                            <button
+                                className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
+                                onClick={decrementQuantity}
+                            >
+                              <Minus className="w-5 h-5" />
+                            </button>
+                            <div className="flex-1 text-center font-medium">
+                              {quantity.toString().padStart(2, "0")}
+                            </div>
+                            <button
+                                className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
+                                onClick={incrementQuantity}
+                            >
+                              <Plus className="w-5 h-5" />
+                            </button>
+                          </div>
+                      )}
+                    </div>
+
+                    {/* Add to Cart Button */}
+                    {!isWaiting && (onCart ? (
+                        <button
+                            onClick={handleClickOnCart}
+                            className="cursor-pointer border border-[#e0e0e0] hover:bg-[#f5f5f5] text-[#1a1a1a] font-medium py-3 px-6 rounded-full transition-colors flex items-center justify-center gap-2"
+                        >
+                          <ShoppingBag className="w-5 h-5" />
+                          {t("Remove from cart")}
+                        </button>
+                    ) : get(productData, "quantity") === 0 ? (
+                        <button
+                            onClick={handleClickOnNotify}
+                            className="cursor-pointer bg-[#00b050] hover:bg-[#00b04fd7] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors"
+                        >
+                          <BellPlus className="w-5 h-5" />
+                          {t("Уведомить меня")}
+                        </button>
+                    ) : (
+                        <button
+                            onClick={handleClickOnCart}
+                            className="cursor-pointer bg-[#ff4d6d] hover:bg-[#ff3a5f] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors"
+                        >
+                          <ShoppingBag className="w-5 h-5" />
+                          {t("Add to cart")}
+                        </button>
+                    ))}
+
+                    {
+                        isWaiting && (
+                            <div className="flex gap-2 p-4 border border-[#00800026] rounded-[8px]" style={{ background: '#00800026' }}>
+                              <CircleCheck size={20} className="shrink-0" color="green" />
+                              <div>
+                                <p className="font-medium">Мы сообщим вам, когда этот товар снова появится в наличии.</p>
+                              </div>
+                            </div>
+                        )
+                    }
+                  </div>
                 </div>
-
-                <div>
-                  {(productQuantity === quantity && !onCart) && (
-                    <div className="text-[#1a1a1a] font-medium mb-1">
-                      Максимум {productQuantity} ед. в заказе
-                    </div>
-                  )}
-
-                  {/* Quantity Selector */}
-                  {(productQuantity > 0 && !onCart) && (
-                    <div className="flex items-center border border-[#e0e0e0] rounded-full w-full">
-                      <button
-                        className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
-                        onClick={decrementQuantity}
-                      >
-                        <Minus className="w-5 h-5" />
-                      </button>
-                      <div className="flex-1 text-center font-medium">
-                        {quantity.toString().padStart(2, "0")}
-                      </div>
-                      <button
-                        className="w-12 h-12 flex items-center justify-center text-[#7d7d7d] cursor-pointer"
-                        onClick={incrementQuantity}
-                      >
-                        <Plus className="w-5 h-5" />
-                      </button>
-                    </div>
-                  )}
-                </div>
-
-                {/* Add to Cart Button */}
-                {!isWaiting && (onCart ? (
-                  <button
-                    onClick={handleClickOnCart}
-                    className="cursor-pointer border border-[#e0e0e0] hover:bg-[#f5f5f5] text-[#1a1a1a] font-medium py-3 px-6 rounded-full transition-colors flex items-center justify-center gap-2"
-                  >
-                    <ShoppingBag className="w-5 h-5" />
-                    {t("Remove from cart")}
-                  </button>
-                ) : get(productData, "quantity") === 0 ? (
-                  <button
-                    onClick={handleClickOnNotify}
-                    className="cursor-pointer bg-[#00b050] hover:bg-[#00b04fd7] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors"
-                  >
-                    <BellPlus className="w-5 h-5" />
-                    {t("Уведомить меня")}
-                  </button>
-                ) : (
-                  <button
-                    onClick={handleClickOnCart}
-                    className="cursor-pointer bg-[#ff4d6d] hover:bg-[#ff3a5f] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors"
-                  >
-                    <ShoppingBag className="w-5 h-5" />
-                    {t("Add to cart")}
-                  </button>
-                ))}
-
-                {
-                  isWaiting && (
-                    <div className="flex gap-2 p-4 border border-[#00800026] rounded-[8px]" style={{ background: '#00800026' }}>
-                      <CircleCheck size={20} className="shrink-0" color="green" />
-                      <div>
-                        <p className="font-medium">Мы сообщим вам, когда этот товар снова появится в наличии.</p>
-                      </div>
-                    </div>
-                  )
-                }
-              </div>
-            </div>
+            )}
           </div>
         </div>
 

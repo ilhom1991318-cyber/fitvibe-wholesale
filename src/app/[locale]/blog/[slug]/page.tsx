@@ -48,7 +48,7 @@ const BlogDetailPage = ({ params }: { params: Promise<{ slug: string; locale: st
       // Fetch post
       try {
         setLoading(true);
-        const response = await api.get(`/posts/${slug}?include=file,translate,category,products.file,products.translate,products.promotionGroup&_l=${locale}`);
+        const response = await api.get(`/posts/${slug}?include=file,translate,category,products.file,products.translate&_l=${locale}`);
         setPost(response.data);
       } catch (error) {
         console.error("Error fetching post:", error);

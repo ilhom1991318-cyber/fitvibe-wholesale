@@ -33,7 +33,7 @@ export const getSingleProduct = async (
         queryBuilder(`/products/${slug}`, {
             extra: extraParams,
             include:
-                "file,brand,options.option,categories,translate,promotionGroup,files,recommendedProducts.product.file,recommendedProducts.product.promotionGroup,recommendedProducts.product.translate",
+                "file,brand,options.option,categories,translate,files,recommendedProducts.product.file,recommendedProducts,recommendedProducts.product.translate",
             limit: 1,
         })
     );

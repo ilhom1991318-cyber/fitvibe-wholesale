@@ -15,10 +15,9 @@ const CartItem = ({ item, isMain = false, discount_percent }) => {
   const [loading, setLoading] = useState(false);
   const unixTime = Math.floor(Date.now() / 1000);
 
-  const {hasSale, percent, salePrice, price} = helpers.calcProductPriceAndSalePrice(item)
+  const price = get(item, 'product.wholesale_price') ? Number(item.product.wholesale_price) : 0;
   const quantity = get(item, "quantity") ? Number(item.quantity) : 0;
-  const productQuantity = get(item, "product.quantity")
-    ? Number(item.product.quantity)
+  const productQuantity = get(item, "product.quantity") ? Number(item.product.quantity)
     : 0;
 
   function detach() {
@@ -71,7 +70,7 @@ const CartItem = ({ item, isMain = false, discount_percent }) => {
   const loadCartProducts = () => {
     const token = localStorage.getItem("token");
     getWithoutPagination(
-      `/profile/cart?include=product.productFiles.file,product.categories,product.promotionGroup,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate&_t=${unixTime}`,
+      `/profile/cart?include=product.productFiles.file,product.categories,product.file,product.translate,product.recommended_products.product.file,product.recommended_products.product.translate&_t=${unixTime}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -119,11 +118,6 @@ const CartItem = ({ item, isMain = false, discount_percent }) => {
               className="object-contain max-md:size-[72px] shrink-0 max-w-[134px] max-h-[134px]"
             />
           </div>
-          {(hasSale || discount_percent > 0) && (
-            <div className="absolute top-2 left-2 bg-[#0BA95A] text-white text-xs font-bold p-2 rounded-[8px] max-md:text-[10px] max-md:p-[2px] max-md:rounded-[5px] max-md:top-1.5 max-md:-right-1.5 max-md:left-auto">
-              -{discount_percent || percent}%
-            </div>
-          )}
         </div>
 
         <div className="flex-1">
@@ -135,31 +129,11 @@ const CartItem = ({ item, isMain = false, discount_percent }) => {
           </Link>
 
           <div>
-            {(hasSale || discount_percent > 0) ? (
-              <div className="flex items-center gap-[5px] min-md:hidden">
-                {price > 0 && (
-                  <div className="text-sm text-third line-through mb-1">
-                    {helpers.convertToReadable(price * quantity)} сум
-                  </div>
-                )}
-                {discount_percent > 0 ? (
-                    <div className="text-sm font-bold text-[#3AB57C]">
-                      {helpers.convertToReadable((price - newSalePrice) * quantity)}  сум
-                    </div>
-                ) : (
-                    <div className="text-sm font-bold text-[#3AB57C]">
-                      {helpers.convertToReadable((price - salePrice) * quantity)}  сум
-                    </div>
-                )}
-
+            <div className="text-right min-md:hidden max-md:text-left">
+              <div className="text-lg font-bold text-[#3AB57C]">
+                {helpers.convertToReadable(price * quantity)} сум
               </div>
-            ) : (
-              <div className="text-right min-md:hidden max-md:text-left">
-                <div className="text-lg font-bold text-[#3AB57C]">
-                  {helpers.convertToReadable(price * quantity)} сум
-                </div>
-              </div>
-            )}
+            </div>
           </div>
 
           <div className="flex items-center gap-4 max-md:hidden">
@@ -204,31 +178,11 @@ const CartItem = ({ item, isMain = false, discount_percent }) => {
           </div>
         </div>
 
-        {(hasSale || discount_percent > 0) ? (
-          <div className="text-right max-md:hidden">
-            {price > 0 && (
-              <div className="text-sm text-third line-through mb-1">
-                {helpers.convertToReadable(price * quantity)} сум
-              </div>
-            )}
-            {discount_percent > 0 ? (
-                <div className="text-lg font-bold text-[#3AB57C]">
-                  {helpers.convertToReadable((price - newSalePrice) * quantity)}  сум
-                </div>
-            ) : (
-                <div className="text-lg font-bold text-[#3AB57C]">
-                  {helpers.convertToReadable((price - salePrice) * quantity)}  сум
-                </div>
-            )}
-
+        <div className="text-right max-md:hidden">
+          <div className="text-lg font-bold text-[#3AB57C]">
+            {helpers.convertToReadable(price * quantity)} сум
           </div>
-        ) : (
-          <div className="text-right max-md:hidden">
-            <div className="text-lg font-bold text-[#3AB57C]">
-              {helpers.convertToReadable(price * quantity)} сум
-            </div>
-          </div>
-        )}
+        </div>
       </div>
 
       <div className="min-md:hidden flex items-center justify-end gap-5">
