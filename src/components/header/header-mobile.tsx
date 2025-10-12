@@ -8,7 +8,6 @@ import { useSystem } from "@/context/system-context";
 import { cn } from "@/lib/utils";
 import ShareButton from "@/components/ShareButton";
 import { usePathname, useSearchParams } from "next/navigation";
-import DownloadApp from "@/components/header/download-app";
 
 const HeaderMobile = () => {
   const { user } = useUser();
@@ -47,7 +46,6 @@ const HeaderMobile = () => {
 
   return (
     <>
-      <DownloadApp/>
       <header className="h-[74px] bg-primary min-[1100px]:hidden sticky top-[0] w-full z-10">
         <div className="container h-full flex gap-[15px] items-center max-[1100px]:!pl-4 max-[1100px]:!pr-5.5">
           {/* Search Bar */}
