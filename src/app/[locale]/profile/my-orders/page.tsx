@@ -38,6 +38,12 @@ const Page = () => {
 
   const getStatusBadge = (status: number) => {
     switch (status) {
+      case 0:
+        return {
+          text: t("Ожидание подтверждения"),
+          color: "text-[#000000]",
+          bg: "bg-[#000000]",
+        };
       case 1: // STATUS_CREATED
         return {
           text: t("Заказ собирается"),

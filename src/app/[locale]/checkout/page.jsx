@@ -143,7 +143,7 @@ export default function CheckoutPage() {
       } catch (error) {
         console.error("Error creating order:", error);
         const errorMessage =
-            error.response?.data?.message || "Failed to create order";
+            error.response?.data?.errorMessage || "Failed to create order";
         toast.error(t(errorMessage));
       } finally {
         setLoading(false);
