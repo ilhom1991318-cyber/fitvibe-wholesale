@@ -43,7 +43,7 @@ const HeaderSearch = () => {
     }
     setLoading(true);
 
-    const baseUrl = `/products?per_page=50&include=translate,file&search=${encodeURIComponent(debouncedSearch)}&_l=${locale}`;
+    const baseUrl = `/products?per_page=50&is_wholesale=1&include=translate,file&search=${encodeURIComponent(debouncedSearch)}&_l=${locale}`;
     const shopId = get(system.selectedShop, 'id');
     const url = shopId ? `${baseUrl}&shop_id=${shopId}` : baseUrl;
 

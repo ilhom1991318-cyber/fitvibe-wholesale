@@ -14,6 +14,7 @@ export const getShopProducts = async (
       ...baseParams,
       extra: {
         ...baseParams.extra,
+          is_wholesale: 1,
         shop_id: shopId,
       }
     })
@@ -32,6 +33,7 @@ export const getSingleShopProduct = async (
         _l: lang,
         _f: "json",
         append: "quantity",
+          is_wholesale: 1,
         shop_id: shopId,
       },
       include:

@@ -21,6 +21,7 @@ export const getSingleProduct = async (
         _l: lang,
         _f: "json",
         append: "quantity",
+        is_wholesale: 1
     };
 
     // Add shop_id only if provided

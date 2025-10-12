@@ -11,9 +11,9 @@ const ShopByCategory = ({ locale, shop_id }: { locale: string, shop_id?: string 
   const t = useTranslations("");
   const [categories, setCategories] = useState([]);
   const loadCategories = () => {
-    const baseUrl = `${process.env.NEXT_PUBLIC_API_URL}/categories?include=file&sort=sort&root=1&_f=json`;
+    const baseUrl = `${process.env.NEXT_PUBLIC_API_URL}/categories?is_wholesale=1&include=file&sort=sort&root=1&_f=json`;
     const url = shop_id ? `${baseUrl}&shop_id=${shop_id}` : baseUrl;
-    
+
     axios
       .get(url)
       .then(({ data }) => {

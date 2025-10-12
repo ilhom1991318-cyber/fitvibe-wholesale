@@ -22,7 +22,7 @@ const HeaderNavigation = () => {
       getCategories({
         include: "children.children",
         sort: "sort",
-        extra: { root: 1, shop_id: selectedShop.id },
+        extra: { root: 1, is_wholesale: 1, shop_id: selectedShop.id },
       }).then((data) => {
         setCategories(data.data);
       });

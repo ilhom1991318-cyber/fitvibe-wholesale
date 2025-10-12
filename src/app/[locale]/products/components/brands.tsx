@@ -32,7 +32,7 @@ const BrandsFilter = ({ locale }: { locale: "uz" | "ru" | "en" }) => {
 
   useEffect(() => {
     setLoading(true);
-    getAllBrands({ limit: 1000, sort: `name_${locale}`, extra: {shop_id: get(selectedShop, 'id')} })
+    getAllBrands({ limit: 1000, sort: `name_${locale}`, extra: {is_wholesale: 1, shop_id: get(selectedShop, 'id')} })
       .then((response) => setBrends(response || []))
       .catch((error) => {
         console.error("Error fetching brands:", error);

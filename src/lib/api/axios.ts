@@ -10,6 +10,7 @@ const api = axios.create({
     "Cache-Control": "no-cache",
   },
   params: {
+    is_wholesale: 1,
     t: Date.now(), // 🧠 prevents Next.js from deduplicating during SSR
   },
 });

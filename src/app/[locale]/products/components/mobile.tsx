@@ -57,6 +57,7 @@ const ProductsMobile = () => {
             getCategoryBySlug(categorySlug, {
                 include: "children",
                 extra: {
+                    is_wholesale: 1,
                     shop_id: get(selectedShop, 'id')
                 }
             })
@@ -83,6 +84,7 @@ const ProductsMobile = () => {
                 max_price: price ? price.split(",")[1] : undefined,
                 category: categorySlug,
                 search: search,
+                is_wholesale: 1,
                 shop_id: get(selectedShop, 'id'),
                 _ids: ids
             },
@@ -116,6 +118,7 @@ const ProductsMobile = () => {
                     max_price: price ? price.split(",")[1] : undefined,
                     category: categorySlug,
                     search: search,
+                    is_wholesale: 1,
                     shop_id: get(selectedShop, 'id'),
                     _ids: ids
                 },

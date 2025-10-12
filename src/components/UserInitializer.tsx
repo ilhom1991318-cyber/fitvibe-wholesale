@@ -64,7 +64,7 @@ export default function UserInitializer() {
   }, []);
 
   const loadCategories = () => {
-    const baseUrl = `${process.env.NEXT_PUBLIC_API_URL}/categories?include=file&sort=sort&root=1&_f=json`;
+    const baseUrl = `${process.env.NEXT_PUBLIC_API_URL}/categories?is_wholesale=1&include=file&sort=sort&root=1&_f=json`;
     const url = selectedShop?.id ? `${baseUrl}&shop_id=${selectedShop.id}` : baseUrl;
 
     axios

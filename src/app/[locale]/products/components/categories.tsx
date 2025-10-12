@@ -17,6 +17,7 @@ const Categories = ({ locale, slug }: { locale: "uz" | "ru" | "en", slug?: strin
       getCategoryBySlug(slug, {
         include: "children",
         extra: {
+          is_wholesale: 1,
           shop_id: get(selectedShop, 'id')
         }
       })
@@ -31,6 +32,7 @@ const Categories = ({ locale, slug }: { locale: "uz" | "ru" | "en", slug?: strin
         extra: {
           root: 1,
           _f: "json",
+          is_wholesale: 1,
           shop_id: get(selectedShop, 'id')
         },
         sort: "sort",

@@ -71,7 +71,7 @@ const ProductTop = (props: IProps) => {
     axios
       .get(
         `${process.env.NEXT_PUBLIC_API_URL}/products/${productData?.id
-        }/variations?_f=json&_l=${locale}&_t=${Date.now()}&shop_id=${get(selectedShop, 'id')}`
+        }/variations?_f=json&_l=${locale}&_t=${Date.now()}&is_wholesale=1&shop_id=${get(selectedShop, 'id')}`
       )
       .then(({ data }) => {
         setVariations(data);
