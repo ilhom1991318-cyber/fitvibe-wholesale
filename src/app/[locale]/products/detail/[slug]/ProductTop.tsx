@@ -199,7 +199,7 @@ const ProductTop = (props: IProps) => {
   };
 
   const name = get(productData, "translate.name", "");
-  const productQuantity = get(productData, "quantity") ? Number(productData.quantity) > 4 ? Number(productData.quantity) : 0 : 0;
+  const productQuantity = get(productData, "quantity") ? Number(productData.quantity) : 0;
 
   const options = get(productData, "options", [])
     .slice(0, 2)

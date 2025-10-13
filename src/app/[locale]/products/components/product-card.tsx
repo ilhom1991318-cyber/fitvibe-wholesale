@@ -28,7 +28,7 @@ const ProductCard = ({
   const [loading, setLoading] = useState(false);
 
   const price = get(item, 'wholesale_price') ? Number(item.wholesale_price) : 0;
-  const quantity = get(item, "quantity") ? Number(item.quantity) > 4 ? Number(item.quantity) : 0 : 0;
+  const quantity = get(item, "quantity") ? Number(item.quantity) : 0;
 
   const cartItems = system.cart;
   const onCart = cartItems.find((c) => c.product_id === item.id);
