@@ -168,7 +168,7 @@ const ProductTopMobile = (props: IProps) => {
     .slice(0, 2)
     .sort((a, b) => a.option_id - b.option_id);
 
-  const {price, salePrice, hasSale, percent} = helpers.calcProductPriceAndSalePrice({product: productData})
+  const price = get(productData, 'wholesale_price') ? Number(productData.wholesale_price) : 0;
 
   const loadNotifies = () => {
     const token = localStorage.getItem("token");
@@ -208,13 +208,6 @@ const ProductTopMobile = (props: IProps) => {
 
       <div>
         <div className="relative border border-[#e0e0e0] rounded-lg p-2 mb-2.5">
-          {/* Discount Badge */}
-          {hasSale && (
-            <div className="absolute top-2.5 left-2.5 bg-[#00b050] text-white font-bold text-[21px] py-1 px-2 rounded-[5px] z-10">
-              -{percent}%
-            </div>
-          )}
-
           {/* Wishlist Button */}
           <Favorite item={productData} />
           <div className="absolute top-[50px] right-[6px] z-10">
@@ -284,20 +277,9 @@ const ProductTopMobile = (props: IProps) => {
       <div className="flex flex-col mb-5 pb-5 gap-5 border-b border-[#E4E7E9]">
         <div className="flex">
           <div className="grow">
-            {hasSale ? (
-              <div className="flex flex-col items-start gap-[5px]">
-                <span className="text-[#7d7d7d] text-[18px] line-through">
-                  {helpers.convertToReadable(price)} сум
-                </span>
-                <span className="text-[#00b050] text-[21px] font-bold">
-                  {helpers.convertToReadable(price - salePrice)} сум
-                </span>
-              </div>
-            ) : (
-              <span className="text-[#00b050] text-2xl font-bold">
+            <span className="text-[#00b050] text-2xl font-bold">
                 {helpers.convertToReadable(price)} сум
               </span>
-            )}
           </div>
 
           {!onCart && (
@@ -357,13 +339,17 @@ const ProductTopMobile = (props: IProps) => {
             {t("Уведомить меня")}
           </button>
         ) : (
-          <button
-            onClick={handleClickOnCart}
-            className="cursor-pointer bg-[#ff4d6d] hover:bg-[#ff3a5f] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors"
-          >
-            <ShoppingBag className="w-5 h-5" />
-            {t("Add to cart")}
-          </button>
+          price > 0 ? (
+              <button
+                  onClick={handleClickOnCart}
+                  className="cursor-pointer bg-[#ff4d6d] hover:bg-[#ff3a5f] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors"
+              >
+                <ShoppingBag className="w-5 h-5" />
+                {t("Add to cart")}
+              </button>
+          ) : (
+              <div></div>
+          )
         ))}
 
         {

@@ -435,7 +435,7 @@ const ProductTop = (props: IProps) => {
             </div>
 
             {/* Price and Actions Section */}
-            {(price > 0 && productQuantity > 0) && (
+            {(price > 0) && (
                 <div className="product-single-top__right relative">
                   {loading && (
                       <div className="absolute inset-0 flex justify-center items-center bg-[rgba(255,255,255,0.5)] z-10">
@@ -506,13 +506,15 @@ const ProductTop = (props: IProps) => {
                           {t("Уведомить меня")}
                         </button>
                     ) : (
-                        <button
-                            onClick={handleClickOnCart}
-                            className="cursor-pointer bg-[#ff4d6d] hover:bg-[#ff3a5f] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors"
-                        >
-                          <ShoppingBag className="w-5 h-5" />
-                          {t("Add to cart")}
-                        </button>
+                        productQuantity > 0 && (
+                            <button
+                                onClick={handleClickOnCart}
+                                className="cursor-pointer bg-[#ff4d6d] hover:bg-[#ff3a5f] text-white font-medium py-3 px-6 rounded-full flex items-center justify-center gap-2 transition-colors"
+                            >
+                              <ShoppingBag className="w-5 h-5" />
+                              {t("Add to cart")}
+                            </button>
+                        )
                     ))}
 
                     {
