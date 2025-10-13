@@ -158,10 +158,10 @@ const HeroSection = ({ shop_id   }: { shop_id?: string | number }) => {
           modules={[Autoplay, Navigation, Pagination]}
           className="w-full"
           loop={banners.length > 1}
-          autoplay={{
-            delay: autoplayDelay,
-            disableOnInteraction: false,
-          }}
+          // autoplay={{
+          //   delay: autoplayDelay,
+          //   disableOnInteraction: false,
+          // }}
           navigation={{
               nextEl: ".banner-slider-next",
               prevEl: ".banner-slider-prev",
@@ -176,19 +176,16 @@ const HeroSection = ({ shop_id   }: { shop_id?: string | number }) => {
         {banners.map((banner, index) => {
           const imgSrc = getBannerImage(banner, locale, isMobile);
           const bannerLink = getBannerLink(banner, locale);
+          const link = bannerLink.replace("fitvibe.uz", "wholesale.fitvibe.uz")
           return (
             <SwiperSlide key={banner.id}>
               {bannerLink ? (
-                <Link href={bannerLink} className="block w-full h-full">
+                <Link href={link} className="hero-section-banner">
                   {imgSrc ? (
-                    <Image
+                    <img
                       src={imgSrc}
                       alt={`Banner ${index + 1}`}
-                      width={1920}
-                      height={622}
-                      className="w-full h-[622px] object-cover max-md:h-[200px]"
-                      priority={index === 0}
-                      quality={100}
+                      className=""
                     />
                   ) : (
                     <div className="w-full h-[622px] bg-gray-200 flex items-center justify-center">
@@ -197,14 +194,14 @@ const HeroSection = ({ shop_id   }: { shop_id?: string | number }) => {
                   )}
                 </Link>
               ) : (
-                <>
+                <div className='hero-section-banner'>
                   {imgSrc ? (
                     <Image
                       src={imgSrc}
                       alt={`Banner ${index + 1}`}
                       width={1920}
                       height={622}
-                      className="w-full h-[622px] object-cover max-md:h-[200px]"
+                      className=""
                       priority={index === 0}
                       quality={100}
                     />
@@ -213,7 +210,7 @@ const HeroSection = ({ shop_id   }: { shop_id?: string | number }) => {
                       {t("No image")}
                     </div>
                   )}
-                </>
+                </div>
               )}
             </SwiperSlide>
           );

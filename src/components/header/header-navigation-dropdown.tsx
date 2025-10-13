@@ -57,7 +57,7 @@ const HeaderNavigationDropdown = ({ categories }) => {
         <li key={ct.id} onMouseEnter={() => handleMouseEnter(ct)}>
           <Link
             href={`/products/${ct.slug}`}
-            className="h-[68px] py-[10px] px-[25px] flex items-center gap-2 cursor-pointer hover:bg-[#ffffff33] transition-colors"
+            className="header-menu-link h-[68px] py-[10px] px-[25px] flex items-center gap-2 cursor-pointer hover:bg-[#ffffff33] transition-colors"
           >
             <span className="font-medium text-sm text-secondary">
               {get(ct, `name_${locale}`, ct.name_ru)}
