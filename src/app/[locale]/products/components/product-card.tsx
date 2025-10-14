@@ -140,13 +140,6 @@ const ProductCard = ({
         className={"product-card__link"}
       ></Link>
       <div className="product-image-wrapper relative p-2.5 pr-[11px]">
-        {item.shelf_life && (
-          <div style={{ maxWidth: "calc(100% - 40px)" }} className="absolute bottom-[-15px] left-[20px] flex items-center gap-1 bg-third text-white text-[11px] font-semibold px-2 py-1 rounded-md animate-pulse">
-            <Clock className="h-3 w-3 min-w-3" />
-            <span>Срок на подходе {helpers.formatDate(item.shelf_life)}</span>
-          </div>
-        )}
-
         {item && <Favorite item={item} />}
         <Image
           src={get(item, "file.thumbnails.small.src") || "/images/product.png"}

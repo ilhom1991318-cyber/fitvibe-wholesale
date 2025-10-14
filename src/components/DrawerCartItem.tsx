@@ -13,7 +13,7 @@ const DrawerCartItem = ({item, discount_percent}: { item: CartItem, discount_per
     const { setSystem } = useSystem();
     const [loading, setLoading] = useState(false);
 
-    const {hasSale, percent, salePrice, price} = helpers.calcProductPriceAndSalePrice(item)
+    const price = get(item, 'product.wholesale_price') ? Number(item.product.wholesale_price) : 0
     const newSalePrice = discount_percent > 0 ? discount_percent * price / 100 : 0
     const unixTime = Math.floor(Date.now() / 1000);
 
@@ -108,11 +108,6 @@ const DrawerCartItem = ({item, discount_percent}: { item: CartItem, discount_per
                         className="object-contain max-md:size-[60px] max-w-[82px] max-h-[82px]"
                     />
                 </div>
-                {(hasSale || discount_percent > 0) && (
-                    <div className="absolute top-2 left-2 bg-[#0BA95A] text-white text-xs font-bold p-2 rounded-[8px] max-md:text-[10px] max-md:p-[2px] max-md:rounded-[5px] max-md:top-1.5 max-md:-right-1.5 max-md:left-auto">
-                        -{discount_percent || percent}%
-                    </div>
-                )}
             </div>
 
             <div className="grow">
@@ -124,30 +119,11 @@ const DrawerCartItem = ({item, discount_percent}: { item: CartItem, discount_per
                 </Link>
 
                 <div>
-                    {(hasSale || discount_percent > 0) ? (
-                        <div className="flex items-center gap-[5px] sm:flex-nowrap flex-wrap">
-                            {price > 0 && (
-                                <div className="text-sm text-third line-through max-md:text-[12px]">
-                                    {helpers.convertToReadable(price * quantity)} сум
-                                </div>
-                            )}
-                            {discount_percent > 0 ? (
-                                <div className="text-lg font-bold text-[#3AB57C] max-md:text-[14px]">
-                                    {helpers.convertToReadable((price - newSalePrice) * quantity)}  сум
-                                </div>
-                            ) : (
-                                <div className="text-lg font-bold text-[#3AB57C] max-md:text-[14px]">
-                                    {helpers.convertToReadable((price - salePrice) * quantity)}  сум
-                                </div>
-                            )}
+                    <div className="">
+                        <div className="text-lg font-bold text-[#3AB57C]">
+                            {helpers.convertToReadable(price * quantity)} сум
                         </div>
-                    ) : (
-                        <div className="">
-                            <div className="text-lg font-bold text-[#3AB57C]">
-                                {helpers.convertToReadable(price * quantity)} сум
-                            </div>
-                        </div>
-                    )}
+                    </div>
                 </div>
             </div>
             <div className="flex items-center gap-4">
