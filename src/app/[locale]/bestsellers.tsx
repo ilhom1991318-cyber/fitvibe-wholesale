@@ -27,7 +27,8 @@ const Bestsellers = ({ shop_id }: { shop_id?: string | number }) => {
       .get(url)
       .then(({ data }) => {
         const items = data.data;
-        setProducts(items);
+        const arr = items.filter(i => Number(i.quantity > 0))
+        setProducts(arr);
       })
       .catch((error) => {});
   };
