@@ -1,6 +1,6 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import React, { useEffect, useState } from "react";
+import React, {useEffect, useRef, useState} from "react";
 import ProductCard from "./product-card";
 import { getProducts } from "@/lib/api/getProducts";
 import { Product } from "@/types/products";
@@ -14,6 +14,7 @@ import {useSystem} from "@/context/system-context";
 const ProductsList = ({activeCategory}:{activeCategory: any}) => {
   const t = useTranslations("");
   const locale = useLocale();
+  const loaderRef = useRef(null);
 
   const [products, setProducts] = useState<Product[]>([]);
   const [meta, setMeta] = useState({
@@ -35,6 +36,21 @@ const ProductsList = ({activeCategory}:{activeCategory: any}) => {
   const sort = searchParams.get("sort");
   const ids = searchParams.get("ids");
   const categorySlug = params.slug;
+
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      const target = entries[0];
+      if (target.isIntersecting && !loading) {
+        setPage(page + 1)
+      }
+    });
+
+    if (loaderRef.current) {
+      observer.observe(loaderRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, [loading]);
 
   useEffect(() => {
     setPage(1)
@@ -170,13 +186,7 @@ const ProductsList = ({activeCategory}:{activeCategory: any}) => {
 
       {(meta.last_page > meta.current_page) && (
           <div className="mb-[137px] flex items-center justify-center">
-            <Button
-                onClick={() => setPage(page + 1)}
-                variant="outline"
-                className="h-[40px] mt-[28px] rounded-[25px] text-[16px] font-medium leading-[100%] text-[#141721] cursor-pointer"
-            >
-              {t("Load more")}
-            </Button>
+            <div ref={loaderRef}></div>
           </div>
       )}
     </div>

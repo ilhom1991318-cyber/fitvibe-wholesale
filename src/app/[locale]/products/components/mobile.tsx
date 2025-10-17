@@ -3,7 +3,7 @@ import HeaderSearch from "@/components/header/header-search";
 import { useRouter } from "@/i18n/navigation";
 import { ArrowLeft, Funnel, RefreshCcw, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import React, { useEffect, useState } from "react";
+import React, {useEffect, useRef, useState} from "react";
 import CategoryFilter from "../../categories";
 import FooterMobile from "@/components/footer/footer-mobile";
 import { TfiMenuAlt } from "react-icons/tfi";
@@ -27,6 +27,7 @@ const ProductsMobile = () => {
     const [categories, setCategories] = useState([]);
     const { system } = useSystem();
     const selectedShop = get(system, 'selectedShop');
+    const loaderRef = useRef(null);
 
     const locale = useLocale();
 
@@ -51,6 +52,21 @@ const ProductsMobile = () => {
     const sort = searchParams.get("sort");
     const ids = searchParams.get("ids");
     const categorySlug = params.slug;
+
+    useEffect(() => {
+        const observer = new IntersectionObserver((entries) => {
+            const target = entries[0];
+            if (target.isIntersecting && !loading) {
+                setPage(page + 1)
+            }
+        });
+
+        if (loaderRef.current) {
+            observer.observe(loaderRef.current);
+        }
+
+        return () => observer.disconnect();
+    }, [loading]);
 
     useEffect(() => {
         if(categorySlug){
@@ -247,15 +263,11 @@ const ProductsMobile = () => {
 
                 {hasMore && (
                     <button
-                        className={`w-full mb-[15px] py-[14px] flex items-center justify-center gap-[6px] border border-[#1417214D] rounded-[54px] ${loading ? "opacity-50 cursor-not-allowed" : ""
-                            }`}
-                        onClick={handleLoadMore}
-                        disabled={loading}
+                        ref={loaderRef}
+                        type="button"
+                        className={`btn--loading w-full bg-[#FF385C] hover:bg-[#ff3a5f] text-white font-medium py-3 px-6 rounded-full`}
                     >
-                        <RefreshCcw size={16} />
-                        <span className="text-sm text-[#141721]">
-                            {loading ? t("Loading") : t("Load more")}
-                        </span>
+                        Loading
                     </button>
                 )}
             </div>

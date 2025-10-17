@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -35,6 +35,7 @@ import { toast } from "react-toastify";
 import { useRouter, useParams } from "next/navigation";
 import { getWithoutPagination } from "../../../lib/api/api";
 import { ArrowLeft } from "lucide-react";
+import FooterMobile from "../../../components/footer/footer-mobile";
 
 const formSchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -362,6 +363,7 @@ export default function CheckoutPage() {
           </section>
         </form>
       </Form>
+      <FooterMobile />
     </div>
   );
 }
